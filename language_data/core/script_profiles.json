@@ -1,0 +1,34 @@
+{
+  "version": "0.1.0-research",
+  "as_of": "2026-10-15",
+  "profiles": [
+    {
+      "id": "old_latin",
+      "status": "effective_retrieved_1995_text",
+      "source": "law_alphabet"
+    },
+    {
+      "id": "proposed_latin",
+      "status": "proposal_senate_approved_effective_date_unverified",
+      "effective_date": null,
+      "mapping": {
+        "Oʻ": "Ö",
+        "Gʻ": "Ğ",
+        "Sh": "Ş",
+        "Ch": "Ç"
+      },
+      "ng": "preserve n+g; detailed final law not obtained",
+      "tutuq": "retain; distinguish from modifier on O/G"
+    },
+    {
+      "id": "cyrillic",
+      "status": "legacy_script_supported_as_reference"
+    }
+  ],
+  "unicode": {
+    "normalization": "NFC, not NFKC",
+    "letter_modifier": "U+02BB",
+    "tutuq": "U+02BC",
+    "note": "engineering storage policy; official source does not mandate these Unicode code points; quote variants can be ambiguous"
+  }
+}

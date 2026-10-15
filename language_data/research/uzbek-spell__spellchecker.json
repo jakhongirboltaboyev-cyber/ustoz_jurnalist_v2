@@ -1,0 +1,30 @@
+{
+  "repo": "uzbek-spell/spellchecker",
+  "url": "https://github.com/uzbek-spell/spellchecker",
+  "license": null,
+  "pushed_at": "2025-09-29T19:21:04Z",
+  "commit": "77fb8eebc6e4196e9f188704cb92d6175e8389ee",
+  "commit_date": "2025-09-29T19:20:29Z",
+  "files": [
+    {
+      "path": "evaluation/evaluation.ods",
+      "size": 173061
+    },
+    {
+      "path": "evaluation/input.txt",
+      "size": 29182
+    },
+    {
+      "path": "evaluation/process.py",
+      "size": 1261
+    },
+    {
+      "path": "evaluation/readme.md",
+      "size": 461
+    },
+    {
+      "path": "soros/numbers.txt",
+      "size": 806
+    }
+  ]
+}

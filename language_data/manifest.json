@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "data_version": "0.1.0-research",
+  "created": "2026-10-15",
+  "effective_new_alphabet_verified": false,
+  "flutter_integrated": false,
+  "core_assets": [
+    {
+      "path": "core/ambiguities.json",
+      "bytes": 1858,
+      "sha256": "b17e7cc6200740883e4694d5d773ba0f9ddbdc2c2c07cc9f829c93c376fd03c7",
+      "license": "Official document derivations and original engineering annotations; see licenses/NOTICE.md",
+      "status": "research_seed_not_production"
+    },
+    {
+      "path": "core/error_examples.json",
+      "bytes": 4987,
+      "sha256": "d6e0a1c8fbfe6f9fa3cf249bad09cf5e0eada85329798c2f1b855e0fc25ea406",
+      "license": "Official document derivations and original engineering annotations; see licenses/NOTICE.md",
+      "status": "research_seed_not_production"
+    },
+    {
+      "path": "core/lexemes.json",
+      "bytes": 297950,
+      "sha256": "ee9d660808226f4b38df4383ec867889c691900290d16d1effcecef781ad1fe5",
+      "license": "Official document derivations and original engineering annotations; see licenses/NOTICE.md",
+      "status": "research_seed_not_production"
+    },
+    {
+      "path": "core/morphology.json",
+      "bytes": 2994,
+      "sha256": "23a996c284c310b8aad529e5153fa3d1118e1581a999cb1768b46515e67f0080",
+      "license": "Official document derivations and original engineering annotations; see licenses/NOTICE.md",
+      "status": "research_seed_not_production"
+    },
+    {
+      "path": "core/script_equivalents.json",
+      "bytes": 27532,
+      "sha256": "48a488ed853a416e9c9e73a37c9a11edc28f2964b11acb615ff83ee8d08eab94",
+      "license": "Official document derivations and original engineering annotations; see licenses/NOTICE.md",
+      "status": "research_seed_not_production"
+    },
+    {
+      "path": "core/script_profiles.json",
+      "bytes": 908,
+      "sha256": "b0d03be539ed53e27ce003c89e9081ad22bdbdeb26b3b642586283de7c155d88",
+      "license": "Official document derivations and original engineering annotations; see licenses/NOTICE.md",
+      "status": "research_seed_not_production"
+    },
+    {
+      "path": "core/uzbek_seed.sqlite",
+      "bytes": 180224,
+      "sha256": "5c9fc728265e0e15d266a62736a1d9b0952a8bca905ebd49eb4a7eb888437162",
+      "license": "Official document derivations and original engineering annotations; see licenses/NOTICE.md",
+      "status": "research_seed_not_production"
+    }
+  ],
+  "optional_packs": "upstream/ and quarantine/ contain GPL-3.0 candidates; never bundle by default",
+  "source_registry": "research/sources.json",
+  "update_policy": "pin revisions, verify licenses/hashes, rebuild, validate; explicit legal review before changing default profile"
+}

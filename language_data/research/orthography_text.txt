@@ -1,0 +1,836 @@
+
+
+    
+   
+   
+   
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', 'UA-2682682-1');
+   
+
+     339-ÑÐ¾Ð½ 24.08.1995. OÊ»zbek tilining asosiy imlo qoidalarini tasdiqlash haqida
+    
+
+
+
+
+    
+
+    
+
+    
+
+    
+
+    
+    
+    
+    
+    
+    
+    
+        .lx_revive_adserver.lx_adv_doc {
+            margin-left: auto;
+            margin-right: auto;
+            z-index: 998;
+        }
+
+        #lx_gte {
+            line-height: 1;
+            background-color: #0064A9;
+            border: solid 4px #0064A9;
+            border-radius: 4px;
+            padding: 2px 4px 0;
+            margin: 0 0 0 4px;
+        }
+
+            #lx_gte img {
+                max-width: 19px;
+            }
+
+            #lx_gte #google_translate_element {
+                margin-bottom: 4px;
+            }
+
+            #lx_gte .lx_ot {
+                font-size: 12px;
+                color: #fff;
+                text-align: center;
+            }
+
+            #lx_gte .goog-te-gadget-simple {
+                width: 100%;
+                padding: 2px 1px 2.5px 1px !important;
+            }
+
+                #lx_gte .goog-te-gadget-simple > span {
+                    display: inline-block;
+                }
+
+                    #lx_gte .goog-te-gadget-simple > span > a {
+                        display: inline-block;
+                        margin: 0;
+                    }
+
+                        #lx_gte .goog-te-gadget-simple > span > a > span {
+                            display: none;
+                        }
+
+                            #lx_gte .goog-te-gadget-simple > span > a > span:first-of-type {
+                                display: inline;
+                            }
+
+                #lx_gte .goog-te-gadget-simple:hover {
+                    color: #fff;
+                    background-color: #0064A9;
+                }
+
+                    #lx_gte .goog-te-gadget-simple:hover a {
+                        color: #fff;
+                        background-color: #0064A9;
+                        text-decoration: none;
+                    }
+
+        .toc_show {
+            display: block !important;
+        }
+
+            .toc_show .fas {
+                display: none !important;
+            }
+
+        .toc_hide {
+            display: none !important;
+        }
+
+        .show_context {
+            background-color: #FFFF00;
+            color: inherit;
+        }
+
+        .act_warning {
+            color: red;
+        }
+
+        .lx_date_ddm {
+            padding: 0 !important;
+            width: 170px !important;
+            max-height: 70vh !important;
+            overflow-y: auto !important;
+        }
+
+            .lx_date_ddm > div {
+                padding: 5px 20px !important;
+                margin-bottom: 0 !important;
+            }
+
+        .lx_date_selected {
+            cursor: default;
+            color: gray;
+        }
+
+        .lx_date_link:hover {
+            cursor: pointer;
+            background: #0064a9;
+            color: #fff;
+        }
+
+        .docContentHeader__item-link .icon {
+            height: 25px;
+            fill: #0064a9;
+        }
+
+            .docContentHeader__item-link .icon.sm {
+                height: 17px;
+            }
+
+        .docContentHeader__item-link:hover .icon {
+            fill: #fff;
+        }
+
+        .lx_text_on_other_lang {
+            margin: 12px 0 8px 0;
+            padding: 8px 16px;
+            color: black;
+            background-color: #fef1e1;
+            font-style: italic;
+        }
+
+        #lxPlayButton {
+            display: none;
+            position: absolute;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 18px;
+            width: 32px;
+            height: 32px;
+            margin: 0;
+            padding: 0;
+            z-index: 1000;
+        }
+
+            #lxPlayButton:focus {
+                outline: none;
+            }
+
+        #divCont a.lx_next_ver {
+            margin: 4px 0px;
+            padding: 4px 16px;
+            color: #ffffff;
+            background-color: #0064a9;
+            border-radius: 16px;
+            display: inline-block;
+            text-align: center;
+            text-indent: initial;
+        }
+
+            #divCont a.lx_next_ver:hover {
+                color: #ffffff;
+            }
+
+        @media (max-width:720px) {
+            #divCont a.lx_next_ver {
+                display: block;
+            }
+        }
+    
+
+    
+    
+        /*#divCont > div {
+            overflow-x: auto;
+            max-width: calc(100vw - 42px);
+            padding-right: 30px;
+        }*/
+
+        /* .TABLE_STD, .BY_DEFAULT {
+            overflow-y: auto;
+            max-height: 80vh;
+        }*/
+    
+    
+
+
+    
+    
+        
+        
+            
+
+<!--//<![CDATA[
+    var m3_u = (location.protocol == 'https:' ? 'https://rk.adolatmarkazi.uz/www/delivery/ajs.php' : 'http://rk.adolatmarkazi.uz/www/delivery/ajs.php');
+    var m3_r = Math.floor(Math.random() * 99999999999);
+    if (!document.MAX_used) document.MAX_used = ',';
+    document.write("<scr" + "ipt type='text/javascript' src='" + m3_u);
+    document.write("?zoneid=6");
+    document.write('&amp;cb=' + m3_r);
+    if (document.MAX_used != ',') document.write("&amp;exclude=" + document.MAX_used);
+    document.write(document.charset ? '&amp;charset=' + document.charset : (document.characterSet ? '&amp;charset=' + document.characterSet : ''));
+    document.write("&amp;loc=" + escape(window.location));
+    if (document.referrer) document.write("&amp;referer=" + escape(document.referrer));
+    if (document.context) document.write("&context=" + escape(document.context));
+    document.write("'><\/scr" + "ipt>");
+    //]]>-->
+
+        
+        
+        
+            
+                
+                    
+                        
+                        24.08.1995 yildagi 339-son
+                    
+                    
+                        
+                            
+                            
+                                
+                            
+                            
+                                
+                            
+                            
+                                
+                            
+                            
+                                
+                            
+                            
+                        
+                    
+                
+            
+            
+                
+                    
+                        
+                            
+                        
+                        
+                            
+                                
+                                    
+                                    
+                                        
+                                    
+                                    
+                                        
+                                    
+                                    
+                                    
+                                        
+                                            
+                                        
+                                        
+                                            
+                                                
+                                                    
+                                                    
+                                                
+                                                Hammasi
+                                            
+                                            
+                                                
+                                                    
+                                                    
+                                                
+                                                Keyingi tahrirga havola
+                                            
+                                            
+                                                
+                                                    
+                                                    
+                                                
+                                                Oldingi tahrirga havola
+                                            
+                                            
+                                                
+                                                    
+                                                    
+                                                
+                                                QTUK boâyicha indekslash
+                                            
+                                            
+                                                
+                                                    
+                                                    
+                                                
+                                                QMQ boâyicha indekslash
+                                            
+                                            
+                                                
+                                                    
+                                                    
+                                                
+                                                Oâzgartirishlar manbasi
+                                            
+                                            
+                                                
+                                                    
+                                                    
+                                                
+                                                Rasmiy nashr manbasi
+                                            
+                                        
+                                    
+                                    
+                                        
+                                    
+                                    
+                                    
+                                        
+                                            
+                                    
+                                    
+                                    
+                                        
+                                    
+                                    
+                                
+                                
+                                    
+                                        
+                                            
+                                        
+                                        
+                                            Koârinish
+                                            
+                                                
+                                                    A
+                                                
+                                                
+                                                    A
+                                                
+                                                
+                                                    A
+                                                
+                                            
+                                        
+                                    
+                                    Ð ÑÑEngÐÐ·Ð±OâzbOâzb|Ð ÑÑ
+                                    
+                                    
+                                        
+                                        ONLINE TRANSLATE
+                                    
+                                    
+                                
+                            
+                        
+                    
+                
+            
+        
+        
+        
+            
+                
+                    
+                        
+                        
+                            
+                        
+                    
+                    
+                    
+                        
+
+<!--//<![CDATA[
+    var m3_u = (location.protocol == 'https:' ? 'https://rk.adolatmarkazi.uz/www/delivery/ajs.php' : 'http://rk.adolatmarkazi.uz/www/delivery/ajs.php');
+    var m3_r = Math.floor(Math.random() * 99999999999);
+    if (!document.MAX_used) document.MAX_used = ',';
+    document.write("<scr" + "ipt type='text/javascript' src='" + m3_u);
+    document.write("?zoneid=7");
+    document.write('&amp;cb=' + m3_r);
+    if (document.MAX_used != ',') document.write("&amp;exclude=" + document.MAX_used);
+    document.write(document.charset ? '&amp;charset=' + document.charset : (document.characterSet ? '&amp;charset=' + document.characterSet : ''));
+    document.write("&amp;loc=" + escape(window.location));
+    if (document.referrer) document.write("&amp;referer=" + escape(document.referrer));
+    if (document.context) document.write("&context=" + escape(document.context));
+    document.write("'><\/scr" + "ipt>");
+    //]]>-->
+
+                    
+                    OÊ»ZBEK TILINING ASOSIY IMLO QOIDALARINI TASDIQLASH HAQIDAILOVAOÊ»ZBEK TILINING ASOSIY IMLO QOIDALARI HARFLAR IMLOSIUnlilar imlosiUndoshlar imlosiAsos va qoÊ»shimchalar imlosiQoÊ»shib yozishChiziqcha bilan yozishAjratib yozishBosh harflar imlosiKoÊ»chirish qoidalari
+                
+            
+        
+        
+        
+            
+                
+                    
+                        
+                            OÊ»zbekiston Respublikasi Vazirlar Mahkamasining qarori, 24.08.1995 yildagi 339-son
+                        
+                    
+                    
+                        
+                            Kuchga kirish sanasi
+                            24.08.1995
+                        
+                    
+                    
+                        
+                            
+                                
+                                    Qoâshimcha axborot
+                                    
+                                        Asosiy rekvizitlar
+                                        Kodifikatsiya
+                                        Qayta koârib chiqilgan hujjatlar
+                                        Hujjatni qayta koârib chiqishga asos boâlgan hujjatlar
+                                        Korrespondentlar
+                                        Respondentlar
+                                    
+                                
+                            
+                            
+                                
+                                    Ulashish
+                                    
+                                        Telegram
+                                        Facebook
+                                        Twitter
+                                        Instagram
+                                    
+                                
+                            
+                        
+                    
+                
+            
+            
+                
+                    
+                        
+                            
+                                
+                                    
+                                
+                                
+                                
+                                    
+                                        
+                                    
+                                    
+                                        
+                                            
+                                                
+                                                
+                                            
+                                            Hammasi
+                                        
+                                        
+                                            
+                                                
+                                                
+                                            
+                                            Keyingi tahrirga havola
+                                        
+                                        
+                                            
+                                                
+                                                
+                                            
+                                            Oldingi tahrirga havola
+                                        
+                                        
+                                            
+                                                
+                                                
+                                            
+                                            QTUK boâyicha indekslash
+                                        
+                                        
+                                            
+                                                
+                                                
+                                            
+                                            QMQ boâyicha indekslash
+                                        
+                                        
+                                            
+                                                
+                                                
+                                            
+                                            Oâzgartirishlar manbasi
+                                        
+                                        
+                                            
+                                                
+                                                
+                                            
+                                            Rasmiy nashr manbasi
+                                        
+                                    
+                                
+                                
+                                    
+                                
+                                
+                                
+                                    
+                                        
+                                
+                                
+                                
+                                    
+                                
+                                
+                            
+                            
+                                
+                                    
+                                        
+                                    
+                                    
+                                        Koârinish
+                                        
+                                            
+                                                A
+                                            
+                                            
+                                                A
+                                            
+                                            
+                                                A
+                                            
+                                        
+                                    
+                                
+                                Ð ÑÑEngÐÐ·Ð±OâzbOâzb|Ð ÑÑ
+                            
+                        
+                        
+                            
+                                
+                                    
+                                        
+                                        
+                                            
+                                                
+                                                    
+                                                
+                                                
+                                                    
+                                                    
+                                                
+                                            
+                                            
+                                        
+                                        
+                                            
+                                                [OKOZ:1.01.00.00.00 Konstitutsiyaviy tuzum / 01.03.00.00 Davlat tili][TSZ:1.Davlat va jamiyat qurilishi / Davlat gerbi. Davlat madhiyasi. Davlat bayrogÊ»i. Davlat tili. Poytaxt. Bayramlar. Xotira kunlari. Yubileylar]Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olishOÊ»zbekiston Respublikasi Vazirlar MahkamasiningHujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olishqaroriHujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olishOÊ»ZBEK TILINING ASOSIY IMLO QOIDALARINI TASDIQLASH HAQIDAHujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olishHujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olishOÊ»zbekiston Respublikasining âLotin yozuviga asoslangan oÊ»zbek alifbosini joriy etish toÊ»gÊ»risidaâgi Qonunini bajarish maqsadida Vazirlar Mahkamasi qaror qiladi: Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish1. OÊ»zbek tilining asosiy imlo qoidalari tasdiqlansin (ilova qilinadi).[OKOZ:1.01.00.00.00 Konstitutsiyaviy tuzum / 01.03.00.00 Davlat tili]Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish2. Respublika vazirliklari, idoralari, mahalliy hokimiyat va boshqaruv idoralari, ommaviy axborot vositalari lotin yozuviga asoslangan oÊ»zbek alifbosidagi barcha turdagi yozishmalarda, matbuotda, ish yuritishda ushbu qoidalarni joriy qilish yuzasidan tegishli tadbirlarni ishlab chiqsinlar va amalga oshirsinlar.[OKOZ:1.01.00.00.00 Konstitutsiyaviy tuzum / 01.02.00.00 Davlat ramzlari. Poytaxt / 01.02.03.00 Nomlar va ramzlarning ishlatilishi;2.01.00.00.00 Konstitutsiyaviy tuzum / 01.03.00.00 Davlat tili;3.01.00.00.00 Konstitutsiyaviy tuzum / 01.24.00.00 Buyuk shaxslar xotirasi, tarixiy voqealarni abadiylashtirish. Nom berish, toponimik obyektlarni nomlash va nomini oÊ»zgartirish;4.02.00.00.00 Davlat boshqaruvi asoslari / 02.03.00.00 Respublika ijro etuvchi hokimiyat organlari va xoÊ»jalik boshqaruvi organlari / 02.03.02.00 Vazirliklar;5.02.00.00.00 Davlat boshqaruvi asoslari / 02.03.00.00 Respublika ijro etuvchi hokimiyat organlari va xoÊ»jalik boshqaruvi organlari / 02.03.03.00 QoÊ»mitalar;6.13.00.00.00 TaÊ¼lim. Fan. Madaniyat / 13.02.00.00 Fan / 13.02.06.00 Fanlar akademiyasi;7.13.00.00.00 TaÊ¼lim. Fan. Madaniyat / 13.03.00.00 Madaniyat / 13.03.11.00 Adabiyot. Kutubxona ishi]Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish3. OÊ»zbekiston Respublikasi Fanlar akademiyasi, Oliy va oÊ»rta maxsus taÊ¼lim vazirligi, Xalq taÊ¼limi vazirligi, Davlat matbuot qoÊ»mitasi uch oy muddat ichida maktablar uchun qoÊ»llanma sifatida oÊ»zbek tilining imlo lugÊ»atini, kishi ismlari va joy nomlari lugÊ»atlarini tayyorlasinlar va nashr etish choralarini koÊ»rsinlar.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish4. Mazkur qarorning bajarilishini nazorat qilish Vazirlar Mahkamasining TaÊ¼lim va fan hamda Ijtimoiy masalalar va madaniyat boÊ»limlariga yuklansin.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olishVazirlar Mahkamasining Raisi I. KARIMOVHujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olishToshkent sh.,Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish1995-yil 24-avgust,Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish339-sonHujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olishHujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olishVazirlar Mahkamasining 1995-yil 24-avgustdagi 339-son qaroriga ILOVA Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olishOÊ»ZBEK TILINING ASOSIY IMLO QOIDALARIHujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olishHARFLAR IMLOSIHujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olishHujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olishUnlilar imlosiHujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish1. A a harfi:Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish1) aka, alanga, aloqa, ogÊ»a; sentabr, noyabr kabi soÊ»zlarda old qator keng unlini ifodalash uchun yoziladi;Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish2) bahor, zamon; savol, gavda; vasvasa kabi soÊ»zlarning oldingi boÊ»gÊ»inida, vaqt, vahm kabi soÊ»zlarda a aytiladi va yoziladiHujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish2. O o harfi:Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish1) ona, omon, quyosh, fido, baho, xola, lotin; mukofot, mahorat kabi soÊ»zlarda orqa qator keng unlini ifodalash uchun yoziladi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish2) boks, poyezd, tonna, talon; agronom, mikrofon; direktor, termos kabi oÊ»zlashma soÊ»zlardagi unlini ifodalash uchun yoziladi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish3. I i harfi:Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish1) ish, iz, qil; xirmon, ilhom, ikki, ixtisos, shoyi, tulki; volida, piramida; bilan, biroq, sira, qishloq, chiroq kabi soÊ»zlarda old qator tor unlini ifodalash uchun yoziladi;Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish2) oÊ»tin, oÊ»rik, boÊ»lim kabi oldingi boÊ»gÊ»inida oÊ» unlisi keladigan soÊ»zlarning keyingi boÊ»gÊ»inida i aytiladi va yoziladi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish4. U u harfi:Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish1) uy, kun; buzoq, buloq, Buxoro; butun, uchuq, usul, yulduz; mafkura; koÊ»zgu, uyqu; aluminiy, yubiley kabi soÊ»zlarda orqa qator tor unlini ifodalash uchun yoziladi;Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish2) qovun, sovun, tovush, yovuz, qirgÊ»ovul, chirmovuq kabi soÊ»zlarning oldingi boÊ»gÊ»inida o unlisi kelsa, keyingi yopiq boÊ»gÊ»in boshidagi v undoshidan keyin u aytiladi va yoziladi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish5. OÊ» oÊ» harfi oÊ»t, oÊ»q, oÊ»zbek, oÊ»simlik, doÊ»ppi, boÊ»takoÊ»z, semizoÊ»t, gulkoÊ»rpa, nooÊ»rin kabi soÊ»zlarda orqa qator oÊ»rta-keng unlini ifodalash uchun yoziladi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish6. E e harfi ekin, esla, evara, ekran, eksport; kel, zehn; kecha, behi; telefon, teatr; poyezd, atelye; eÊ¼lon, neÊ¼mat, sheÊ¼r kabi soÊ»zlarda old qator oÊ»rta-keng unlini ifodalash uchun yoziladi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish7. Yonma-yon keladigan unlilar imlosi:Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish1) unlilar orasiga baÊ¼zan y undoshi qoÊ»shib aytilsa ham, yozilmaydi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olisha) ia: material, milliard, radiator; tabiat, shariat kabi;Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olishb) io: biologiya, million, stadion, radio kabi;Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olishv) ai: mozaika, ukrain, said, maishat kabi;Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olishg) oi: alkoloid, ellipsoid, doim, shoir, oila kabi;Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olishd) yea: teatr, okean, laureat kabi;Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish2) ae, oe unlilari soÊ»z ichida kelganda ikkinchi unli y aytilsa ham, asliga muvofiq e yoziladi: aerostat, poema kabi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olishBoshqa hollarda yonma-yon kelgan unlilar odatda aynan aytiladi va yoziladi: manfaat, kauchuk, aorta, saodat, burjua, shuaro, inshoot, sanoat, vakuum, muammo, matbuot, tabiiy, rioya va boshqalar.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olishUndoshlar imlosiHujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish8. V b harfi:Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish1) bobo, bahor, bir, majbur, zarb kabi soÊ»zlarda jarangli portlovchi lab undoshini ifodalash uchun yoziladi;Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish2) kitob, yuzlab, kelib kabi soÊ»zlar oxirida p aytilsa ham, b yoziladi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish3) qibla, tobla kabi soÊ»zlarda baÊ¼zan v aytilsa ham, b yoziladi;Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish9. P p harfi paxta, pichoq, opa, tepa, tup, yop kabi soÊ»zlarda jarangsiz portlovchi lab undoshini ifodalash uchun yoziladi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish10. V v harfi:Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish1) ov, suv, kuyov; ovoz, savol; volida, vatan kabi soÊ»zlarda ovozdor sirgÊ»aluvchi lab undoshini ifodalash uchun yoziladi;Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish2) avtobus, avtomat kabi oÊ»zlashma soÊ»zlarda v baÊ¼zan f aytilsa ham, v yoziladi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish11. F f harfi:Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish1) fan, feÊ¼l, futbol, fizika; asfalt, juft; insof, isrof kabi soÊ»zlarda jarangsiz sirgÊ»aluvchi lab undoshini ifodalash uchun yoziladi;Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish2) fasl, fayz, Fotima, fursat kabi soÊ»zlarda f tovushi baÊ¼zan r aytilsa ham, asliga muvofiq f yoziladi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish12. M m harfi moy, muborak, tomon, ilhom kabi soÊ»zlarda ovozdor lab-lab burun undoshini ifodalash uchun yoziladi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish13. D d harfi:Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish1) dala, odat, bunyod, modda, jiddiy kabi soÊ»zlarda til oldi jarangli portlovchi undoshni ifodalash uchun yoziladi;Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish2) obod, savod, marvarid; zavod, pud, sud; badqovoq, badxoÊ»r kabi soÊ»zlarda t aytilsa ham, d yoziladi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish14. T t harfi tong, tun; butun, oÊ»tin, oÊ»t, kut kabi soÊ»zlarda til oldi jarangsiz portlovchi undoshni ifodalash uchun yoziladi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish15. Z z harfi:Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish1) zar, zamon, toza, oÊ»zbek, yoz, gÊ»oz kabi soÊ»zlarda til oldi jarangli sirgÊ»aluvchi undoshni ifodalash uchun yoziladi;Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish2) iztirob, izquvar, boÊ»zchi, tuzsiz kabi soÊ»zlarda jarangsiz undoshdan oldin s aytilsa ham, z yoziladi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish16. S s harfi sogÊ», somon, oson, asos, olmos kabi soÊ»zlarda til oldi jarangsiz sirgÊ»aluvchi undoshni ifodalash uchun yoziladi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish17. Sh sh harflar birikmasi shahar, shisha, shodlik; ishq, pishiq; bosh, tosh kabi soÊ»zlarda til oldi jarangsiz sirgÊ»aluvchi undoshni ifodalash uchun yoziladi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olishSh harflari ikki tovushni ifodalasa, ular orasiga Ê¼ tutuq belgisi qoÊ»yiladi: IsÊ¼hoq, asÊ¼hob kabi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish18. J j harfi:Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish1) jon, jahon, jiyda, tijorat; rivoj, vaj kabi soÊ»zlarda til oldi jarangli qorishiq undoshni ifodalash uchun yoziladi;Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish2) jurnal, projektor; gijda, ajdar; garaj, tiraj kabi oÊ»zlashma soÊ»zlarda til oldi jarangli sirgÊ»aluvchi undoshni ifodalash uchun yoziladi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish19. Ch ch harflar birikmasi choy, chevar, chiroyli, chaman; achchiq, uchun, bichiqchi; kuch, kech kabi soÊ»zlarda til oldi jarangsiz qorishiq undoshni ifodalash uchun yoziladi. Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish20. R r harfi rahmat, rohat, orom, doira, bor, diyor kabi soÊ»zlarda til oldi ovozdor titroq, undoshni ifodalash uchun yoziladi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish21. L l harfi lola, loyiq, laÊ¼l, iloj, mahal kabi soÊ»zlarda sirgÊ»aluvchi ovozdor yon undoshni ifodalash uchun yoziladi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish22. N n harfi:Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish1) non, nomus; ona, tana; bilan, tomon kabi soÊ»zlarda til oldi ovozdor burun undoshini ifodalash uchun yoziladi;Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish2) shanba, yonbosh, jonbozlik; yonma-yon, koÊ»rinmaslik kabi soÊ»zlarda n tovushi baÊ¼zan m aytilsa xam, n yoziladi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish23. G g harfi: gul, goÊ»zal; ega, gugurt; teg, eg kabi soÊ»zlarda til oldi jarangli portlovchi undoshni ifodalash uchun yoziladi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish24. K k harfi koÊ»l, koÊ»ylak; uka, moki; tok, bilak kabi soÊ»zlarda til orqa jarangsiz portlovchi undoshni ifodalash uchun yoziladi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish25. Y y harfi yoÊ»l, yigit, yetti, yaxshi, yoz, yulduz; tuya, dunyo, tayyor; soy, tuy kabi soÊ»zlarda til oÊ»rta sirgÊ»aluvchi undoshni ifodalash uchun yoziladi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish26. Ng ng harflar birikmasi yangi, koÊ»ngil, dengiz, singil, keling, bordingiz; tong, ming, teng kabi soÊ»zlarda til orqa ovozdor burun tovushini ifodalash uchun yoziladi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish27. Q q harfi qizil, qimiz, qirq, haqiqiy, aql kabi soÊ»zlarda chuqur til orqa jarangsiz portlovchi undoshni ifodalash uchun yoziladi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish28. GÊ» gÊ» harfi gÊ»oz, bagÊ»ir, togÊ» kabi soÊ»zlarda chuqur til orqa jarangli sirgÊ»aluvchi undoshni ifodalash uchun yoziladi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish29. X x harfi xabar, xoÊ»roz, xohish, xushnud, baxt, axborot, mix kabi soÊ»zlarda chuqur til orqa jarangsiz sirgÊ»aluvchi undoshni ifodalash uchun yoziladi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish30. H h harfi hosil, hamma, bahor; isloh, nikoh kabi soÊ»zlarda jarangsiz sirgÊ»aluvchi boÊ»gÊ»iz undoshini ifodalash uchun yoziladi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish31. Yonma-yon keladigan undoshlarning imlosi:Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish1) baland, Samarqand, poyezd; doÊ»st, past, artist, gÊ»isht kabi soÊ»zlarda d, t tovushi baÊ¼zan aytilmasa ham, yoziladi;Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish2) metall, kilogramm, kilovatt, kongress kabi oÊ»zlashma soÊ»zlar oxirida bir undosh aytilsa ham, ikki harf yoziladi. Lekin bunday soÊ»zga xuddi shu tovush bilan boshlanadigan qism qoÊ»shilsa, soÊ»z oxiridagi bir harf yozilmaydi: metall + lar = metallar, kilogramm + mi = kilogrammi kabi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish32. Ê¼ â tutuq belgisi:Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish1) aÊ¼lo, baÊ¼zan, maÊ¼yus, taÊ¼zim; raÊ¼y, taÊ¼b; eÊ¼lon, eÊ¼tibor, eÊ¼tiqod, meÊ¼mor, neÊ¼mat, sheÊ¼r, feÊ¼l; NuÊ¼mon, shuÊ¼la kabi oÊ»zlashma soÊ»zlarda unlidan keyin shu unli tovushning choÊ»ziqroq aytilishini ifodalash uchun qoÊ»yiladi; moÊ»jiza, moÊ»tadil, moÊ»tabar kabi soÊ»zlarda oÊ» unlisi choÊ»ziqroq aytilsa ham, tutuq belgisi qoÊ»yilmaydi;Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish2) inÊ¼om, sanÊ¼at, qatÊ¼iy, masÊ¼ul kabi oÊ»zlashma soÊ»zlarda unlidan oldin shu unli oldingi undosh tovushdan ajratib aytilishini ifodalash uchun qoÊ»yiladi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olishAsos va qoÊ»shimchalar imlosiHujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish33. QoÊ»shimcha qoÊ»shilishi bilan soÊ»z oxiridagi unli oÊ»zgaradi:Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish1) a unlisi bilan tugagan feÊ¼llarga -v, -q, -qi qoÊ»shimchasi qoÊ»shilganda a unlisi o aytiladi va shunday yoziladi: sayla â saylov, sina â sinov, aya â ayovsiz; soÊ»ra â soÊ»roq, boÊ»ya â boÊ»yoq; oÊ»yna â oÊ»ynoqi, saura â sayroqi kabi;Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish2) i unlisi bilan tugagan koÊ»pchilik feÊ¼llarga -v, -q qoÊ»shimchasi qoÊ»shilganda bu unli u aytiladi va shunday yoziladi: oÊ»qi â oÊ»quvchi, qazi â qazuvchi, sovi â sovuq kabi. Lekin i unlisi bilan tugagan ayrim feÊ¼llarga -q qoÊ»shimchasi qoÊ»shilganda bu unli i aytiladi va shunday yoziladi: ogÊ»ri â ogÊ»riq, qavi â qaviq kabi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olishEslatma:Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish1) undosh bilan tugagan barcha feÊ¼llarga -uv qoÊ»shiladi: ol â oluv, yoz â yozuv kabi;Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish2) undosh bilan tugab, tarkibida u unlisi bor feÊ¼lga -uq qoÊ»shiladi: uz â uzuq, yut â yutuq kabi. Lekin uyushiq, burushiq, uchuriq, bulduriq (shuningdek bulduriq) kabi soÊ»zlarning uchinchi boÊ»gÊ»inida i aytiladi va shunday yoziladi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish34. k, q undoshi bilan tugagan koÊ»p boÊ»gÊ»inli soÊ»zlarga, shuningdek, bek, yoÊ»q kabi ayrim bir boÊ»gÊ»inli soÊ»zlarga egalik qoÊ»shimchasi qoÊ»shilganda k undoshi g undoshiga, q undoshi gÊ» undoshiga aylanadi va shunday yoziladi: tilak â tilaging, yurak â yuragim, kubok â kubogi, bek â begi; tayoq â tayogÊ»i, qoshiq â qoshigÊ»i, yaxshiroq â yaxshirogÊ»i, yoÊ»q â yoÊ»gÊ»i kabi. Lekin koÊ»p boÊ»gÊ»inli oÊ»zlashma soÊ»zlarga, bir boÊ»gÊ»inli koÊ»pchilik soÊ»zlarga egalik qoÊ»shimchasi qoÊ»shilganda k, q tovushi aslicha aytiladi va yoziladi: ishtirok â ishtiroki, ocherk â ocherki, erk â erki, huquq â huquqim, ravnaq â ravnaqi, yuq â yuqi kabi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish35. Quyidagi qoÊ»shimchalar qoÊ»shilishi bilan soÊ»zning tarkibida tovush tushadi yoki ortadi:Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish1) oÊ»rin, qorin, burun, oÊ»gÊ»il, boÊ»yin, koÊ»ngil kabi baÊ¼zi soÊ»zlarga egalik qoÊ»shimchasi qoÊ»shilganda, qayir, ayir kabi feÊ¼llarga nisbat shaklini yasovchi -il qoÊ»shimchasi qoÊ»shilganda, ikki, olti, yetti soÊ»zlariga -ov, -ala qoÊ»shimchalari qoÊ»shilganda ikkinchi boÊ»gÊ»indagi unli aytilmaydi va yozilmaydi: oÊ»rin â oÊ»rnim, qorin â qorni, burun â burning, oÊ»gÊ»il â oÊ»gÊ»ling, koÊ»ngil â koÊ»ngli, yarim â yarmi; qayir â qayril, ulugÊ» â ulgÊ»ay, sariq â sargÊ»ay, ikki â ikkov, ikki â ikkala, yetti â yettov kabi;Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish2) u, bu, shu, oÊ»sha olmoshlariga -da, -dan, -day, -dagi, -ga, -gacha, -cha qoÊ»shimchalari qoÊ»shilganda n tovushi qoÊ»shib aytiladi va shunday yoziladi: unda, bunday, shunda, oÊ»shancha kabi; bu olmoshlarga egalik qoÊ»shimchalari quyidagicha qoÊ»shiladi; buningiz, oÊ»shanisi kabi;Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish3) o, o, u, e unlilari bilan tugaydigan soÊ»zlarga egalik qoÊ»shimchalari quyidagicha qoÊ»shiladi:Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olisha) koÊ»pchilik soÊ»zlarga egalik qoÊ»shimchalari -m, -ng, -si; -miz, -ngiz, -si (yoki -lari) shaklida tovush orttirmay qoÊ»shiladi: bobom, bobong, bobosi, bobomiz, bobongiz, bobosi (yoki bobolari); orzum, orzung, orzusi; orzumiz, orzungiz, orzusi kabi;Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olishb) parvo, obroÊ», mavqe, mavzu, avzo soÊ»zlariga I, II shaxs egalik qoÊ»shimchalari qoÊ»shilganda bir u tovushi qoÊ»shib aytiladi va shunday yoziladi: parvoyim, parvoying; parvoyimiz, parvoyingiz; obroÊ»yim, obroÊ»ying; obroÊ»yimiz, obroÊ»yingiz kabi; III shaxs egalik qoÊ»shimchasi parvo, avzo, obroÊ», mavqe soÊ»zlariga -yi shaklida, xudo, mavzu soÊ»zlariga esa -si shaklida qoÊ»shiladi: avzoyi, mavzusi kabi (dohiy kabi u undoshi bilan tugagan soÊ»zga xam III shaxsda -si qoÊ»shiladi: dohiysi kabi);Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish4) men, sen olmoshlariga -ni, -ning, -niki qoÊ»shimchalari qoÊ»shilganda qoÊ»shimchadagi n tovushi aytilmaydi va yozilmaydi: meni, mening, meniki; seni, sening, seniki kabi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish36. Quyidagi qoÊ»shimchalarning birinchi tovushi ikki xil aytilsa ham, bir xil yoziladi:Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish1) -bon, -boz qoÊ»shimchalari baÊ¼zan -von, -voz aytilsa ham, hamma vaqt -bon, -boz yoziladi darvozabon, masxaraboz kabi. Lekin -vachcha qoÊ»shimchasi hamma vaqt shunday aytiladi va yoziladi: amakivachcha, xolavachcha kabi;Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish2) oÊ»rin kelishigi va chiqish kelishigi qoÊ»shimchasining, oÊ»tgan zamon yasovchisi va III shaxs koÊ»rsatkichi -di qoÊ»shimchasining boshidagi undosh baÊ¼zan t aytilsa ham, hamma vaqt d yoziladi; ishda, misdan, ketdi, kelmabdi kabi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish37. Quyidagi qoÊ»shimchalarning bosh tovushi ikki yoki uch xil aytiladi va shunday yoziladi:Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish1) taqlid soÊ»zlardan feÊ¼l yasovchi -illa (chirilla, taqilla) qoÊ»shimchasi soÊ»z tarkibida v yoki u tovushi boÊ»lganda -ulla aytiladi va shunday yoziladi: shovulla, lovulla, gurulla kabi;Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish2) nisbat shaklini yasovchi -dir qoÊ»shimchasi jarangli undosh bilan tugagan bir boÊ»gÊ»inli soÊ»zlarga (kel soÊ»zidan boshqa), shuningdek, z undoshi bilan tugagan orttirma nisbat yasovchisidan keyin qoÊ»shiladi: quvdir, egdir, kuldir, yondir; oÊ»tkazdir, tomizdir kabi. Qolgan barcha hollarda bu qoÊ»shimcha -tir aytiladi va shunday yoziladi: tiktir, kestir, uyaltir, chaqirtir kabi;Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish3) joÊ»nalish kelishigi qoÊ»shimchasi -ga, chegara bildiruvchi -gacha, ravishdosh shaklini yasovchi -gach, -guncha, -gani, -gudek, sifatdosh shaklini yasovchi -gan, buyruq maylining ikkinchi shaxs koÊ»rsatkichi -gin, shuningdek -gina qoÊ»shimchasi uch xil aytiladi va shunday yoziladi:Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olisha) k undoshi bilan tugagan soÊ»zlarga qoÊ»shilganda bu qoÊ»shimchalarning bosh tovushi k aytiladi va shunday yoziladi: tokka, yoÊ»lakkacha, koÊ»nikkach, zerikkuncha, toÊ»kkani, kechikkudek, bukkan, ekkin, kichikkina kabi;Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish6) q undoshi bilan tugagan soÊ»zlarga qoÊ»shilganda bu qoÊ»shimchalarning bosh tovushi q aytiladi va shunday yoziladi: chopiqqa, qishloqqacha, yoqqach, chiqquncha, chiniqqani, qoÊ»rqqudek, achchiqqina kabi;Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olishv) qolgan barcha hollarda, soÊ»z qanday tovush bilan tugashidan va bu qoÊ»shimchalarning bosh tovushi k yoki q aytilishidan qatÊ¼i nazar, g yoziladi: bargga, pedagogga, bugÊ»ga, sogÊ»ga, ogÊ»gan, sigÊ»guncha kabi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olishQoÊ»shib yozishHujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish38. Xona, nota, poya, bop, xush, ham, baxsh, kam, umum, rang, mijoz, sifat, talab kabi soÊ»zlar yordamida yasalgan qoÊ»shma ot va qoÊ»shma sifatlar qoÊ»shib yoziladi: qabulxona, tabriknoma, taklifnoma, bedapoya, ommabop, xushxabar, hamsuhbat, orombaxsh, kamquvvat, bugÊ»doyrang, umumxalq, sovuqmijoz, devsifat, suvtalab kabi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish39. -(a)r (inkor shakli â -mas) qoÊ»shimchasi bilan tugaydigan qoÊ»shma ot va qoÊ»shma sifatlar qoÊ»shib yoziladi: oÊ»rinbosar, otboqar, choÊ»lquvar, ishyoqmas, qushqoÊ»nmas kabi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish40. Takror taqlid soÊ»zlarga qoÊ»shimcha qoÊ»shish bilan yasalgan ot va feÊ¼llar qoÊ»shib yoziladi: pirpirak (pir-pir+ak), bizbizak (biz-biz+ak), hayhayla (hay-hay+la), gijgijla (gij-gij+la) kabi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish41. Narsani (predmetni) boshqa biror narsaga nisbatlash (qiyoslash), oÊ»xshatish yoÊ»li bilan bildiruvchi qoÊ»shma ot va qoÊ»shma sifatlar qoÊ»shib yoziladi: karnaygul, qoÊ»ziqorin, otquloq, oybolta, devqomat, sheryurak, bodomqovoq, qirgÊ»iykoÊ»z kabi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish42. Narsani uning rangi, mazasi, oÊ»zidagi biror narsasi va shu kabi belgilari asosida bildiruvchi qoÊ»shma otlar qoÊ»shib yoziladi: olaqargÊ»a, qizilishton, achchiqtosh, mingoyoq kabi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish43. Narsaning biror maqsad, ish uchun moÊ»ljallanganligini bildiruvchi qoÊ»shma otlar qoÊ»shib yoziladi: kirsovun, qiymataxta, tokqaychi, oshrayhon, molqoÊ»ra, nosqovoq, koÊ»zoynak kabi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish44. Narsani joyga nisbat berish asosida bildiruvchi qoÊ»shma otlar qoÊ»shib yoziladi: togÊ»olcha, choÊ»lyalpiz, suvilon, qashqargul kabi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish45. Marosim, afsona kabilarni bildiruvchi qoÊ»shma otlar qoÊ»shib yoziladi: kiryuvdi, kelintushdi, qoryogÊ»di, UrtoÊ»qmoq, Ochildasturxon kabi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish46. Qaratuvchili birikmaning bir soÊ»zga aylanishi bilan yuzaga kelgan qoÊ»shma otlar qoÊ»shib yoziladi: mingboshi, soÊ»zboshi, olmaqoqi kabi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish47. Ikkinchi qismi turdosh ot bilan yoki obod soÊ»zi bilan ifodalangan joy nomlari qoÊ»shib yoziladi: YangiyoÊ»l, ToÊ»rtkoÊ»l, MirzachoÊ»l, Sirdaryo, Kosonsoy, Yangiobod, Xalqobod kabi. Lekin ikkinchi qismi atoqli ot boÊ»lgan joy nomlari ajratib yoziladi: OÊ»rta Osiyo, KoÊ»hna Urganch, OÊ»rta Chirchiq kabi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish48. Rus tilidan aynan oÊ»zlashtirilgan yoki soÊ»zma-soÊ»z tarjima qilish yoÊ»li bilan hosil qilingan qoÊ»shma soÊ»zlar qoÊ»shib yoziladi: kinoteatr, radiostansiya, fotoapparat, elektrotexnika; telekoÊ»rsatuv, yarimavtomat, bayramoldi, suvosti kabi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish49. Qisqartmalarning barcha turlari va ularga qoÊ»shiladigan qoÊ»shimchalar qoÊ»shib yoziladi: SamDU, ToshDUning kabi. Lekin yonma-yon kelgan ikki qisqartma ajratib yoziladi: OÊ»zXDP MK (OÊ»zbekiston Xalq demokratik partiyasi markaziy kengashi) kabi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish50. Bir tovush ikki va undan ortiq tovush tarzida aytilsa, bunday holat harfni takror yozish bilan koÊ»rsatiladi: yoÊ»oÊ»q, nimaa, himm, ufff kabi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olishChiziqcha bilan yozishHujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish51. Juft soÊ»z va takror soÊ»z qismlari chiziqcha bilan yoziladi: el-yurt, mehr-shafqat, qovun-tarvuz, omon-eson, kecha-kunduz, yozin-qishin, asta-sekin, uch-toÊ»rt, oÊ»n-oÊ»n beshta (10-15 ta), bilinar-bilinmas, bordi-keldi, kuydi-pishdi, don-dun, oz-moz, mayda-chuyda, aldab-suldab, oÊ»ylab-netib, soÊ»ramay-netmay, kiyim-kechak, adi-badi, ikir-chikir, duk-duk, taq-tuq, qop-qop, ming-ming (ming-minglab), bitta-bitta (bitta-bittalab), baland-baland, chopa-chopa, ishlay-ishlay, yaqin-yaqinlargacha, hamma-hammasi, uy-uyiga, ich-ichidan kabi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olishEslatma:Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish1) juft soÊ»zdan qoÊ»shimcha yordamida yasalgan soÊ»zlar ham chiziqcha bilan yoziladi: baxt-saodatli, xayr-xoÊ»shlashmoq kabi;Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish2) juft soÊ»z qismlari orasida -u (-yu) bogÊ»lovchisi kelsa, undan oldin chiziqcha qoÊ»yiladi va juft soÊ»z qismlari ajratib yoziladi: doÊ»st-u dushman (doÊ»st-dushman), kecha-yu kunduz (kecha-kunduz) kabi; Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish3) yetakchi va koÊ»makchi feÊ¼l bir xil shaklda boÊ»lsa, chiziqcha bilan yoziladi: yozdi-oldi, borasan-qoÊ»yasan, uxlabman-qolibman kabi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish52. Belgini kuchaytiruvchi qip-qizil, yam-yashil, dum-dumaloq, kuppa-kunduzi, toÊ»ppa-toÊ»gÊ»ri, bab-baravar kabi soÊ»z shakllari chiziqcha bilan yoziladi (lekin oppoq soÊ»zi qoÊ»shib yoziladi).Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish53. SoÊ»zning -ma, ba- yordamida birlashgan qismlari chiziqcha bilan yoziladi: koÊ»chama-koÊ»cha, uyma-uy, rang-barang, dam-badam kabi. Lekin mustaqil ishlatilmaydigan qism qatnashsa, bunday soÊ»zlar qoÊ»shib yoziladi. roÊ»baroÊ», darbadar kabi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish54. Rus tilidan aynan yoki soÊ»zma-soÊ»z tarjima qilish yoÊ»li bilan olingan soÊ»zlar asliga muvofiq chiziqcha bilan yoziladi: unter-ofitser, kilovatt-soat kabi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish55. -chi, -a (ya), -ku, -u (-yu), -da, -e, -ey (-yey) yuklamalari chiziqcha bilan yoziladi: sen-chi, boraylik-chi, sen-a, kutaman-a, bola-ya, mingta-ya, keldi-ku, kelgan-u, yaxshi-yu, yaxshi-da, qoÊ»y-e, yashang-e, oÊ»gÊ»lim-ey, keldi-yey kabi. Ammo -mi, -oq (-yoq), -ov (-yov), -gina (-kina, -qina) yuklamalari oÊ»zidan oldin kelgan soÊ»zga qoÊ»shib yoziladi: keldimi?, keliboq, oÊ»ziyoq, koÊ»rganov, koÊ»rdiyov, mengina, qoÊ»shiqqina kabi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish56. Tartib son arab raqamlari bilan yozilsa, -nchi qoÊ»shimchasi oÊ»rniga chiziqcha (-) qoÊ»yiladi: 7-sinf, 5-âAâ sinfi, 3-, 7-, 8-sinf oÊ»quvchilari, 60-yillar, 1991-yilning 1-sentabri kabi. Tartib sonni koÊ»rsatuvchi rim raqamlaridan keyin chiziqcha yozilmaydi: XX asr, X sinf kabi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olishAjratib yozishHujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish57. QoÊ»shma feÊ¼lning qismlari ajratib yoziladi: sarf qil, taÊ¼sir et, tamom boÊ»l, sotib ol, olib kel , olib chiq, miq etma kabi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish58. KoÊ»makchi feÊ¼l va toÊ»liqsiz feÊ¼l mustaqil feÊ¼ldan ajratib yoziladi: aytib ber, olib koÊ»r, soÊ»rab qoÊ»y, koÊ»ra qol, bera boshla, yiqila yozdi; ketgan edi, ketgan ekan, ketgan emish kabi. Lekin mustaqil feÊ¼l bilan yordamchi feÊ¼l orasida tovush oÊ»zgarishi boÊ»lsa, bunday qismlar qoÊ»shib yoziladi: aytaver (ayta ber), boroladi (bora oladi), bilarkan (bilar ekan) kabi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish59. KoÊ»makchilar ajratib yoziladi: shu bilan, soat sayin, borgan sari, bu qadar, kun boÊ»yi kabi Lekin bilan koÊ»makchining -la shakli, uchun qoÊ»shimchasining -chun shakli chiziqcha bilan yoziladi: sen-la, sen-chun kabi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish60. Hamma, har, hech, bir, qay, u, bu, shu, oÊ»sha soÊ»zlari oÊ»zidan keyingi yoki oldingi soÊ»zdan ajratib yoziladi: hamma vaqt, har kim, hech qaysi, qay kuni, u yerda, shu yoqdan, oÊ»sha yoqqa kabi. Lekin birpas, biroz, biratoÊ»la, birvarakayiga, birmuncha, buyon soÊ»zlari qoÊ»shib yoziladi. Shuningdek, qay soÊ»zi yoq, yer soÊ»zlari bilan ishlatilganda bir y tovushi tushsa, bu soÊ»zlar qoÊ»shib yoziladi: qayoqqa, qayerda kabi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish61. Sifat oldidan kelib, belgining ortiq yoki kamligini bildiradigan toÊ»q, jiqqa, tim, liq, lang, och kabi soÊ»zlar ajratib yoziladi: toÊ»q qizil, jiqqa hoÊ»l, tim qora, liq toÊ»la, lang ochiq, och sariq kabi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish62. Murakkab son qismlari ajratib yoziladi oÊ»n bir, besh yuz, qirq ming olti yuz bir, bir ming yetti yuz sakson beshinchi kabi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish63. Yildan yilga, tomdan tomga kabi birinchi qismi chiqish kelishigida, ikkinchi qismi joÊ»nalish kelishigida boÊ»lgan birikmalar ajratib yoziladi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish64. Belgining ortiq darajasini bildiruvchi koÊ»pdan koÊ»p, tekindan tekin, yangidan yangi, ochiqdan ochiq, qizigandan qizidi kabilar ajratib yoziladi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish65. Izofali birikmalar ajratib yoziladi. Bunda izofa undosh bilan tugagan soÊ»zlarga i shaklida, unli bilan tugagan soÊ»zlarga yi shaklida qoÊ»shiladi: dardi bedavo, nuqtayi nazar, tarjimayi hol kabi. Lekin izofa yozilmaydigan soÊ»zlar, shuningdek, qismlaridan biri yoki har ikkisi oÊ»zbek tilida mustaqil ishlatilmaydigan soÊ»zlar qoÊ»shib yoziladi: gulbeor (guli beor), dardisar kabi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olishBosh harflar imlosiHujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish66. Kishining ismi, ota ismi, familiyasi, taxallusi, ramziy atoqli oti bosh harf bilan boshlanadi: Dilbar, OÊ»rinova, Muhabbat Majidovna, Azamat Shuhrat oÊ»gÊ»li, Hamza Hakimzoda, Muhammadsharif SoÊ»fizoda, Mannon Otaboy, Navoiy, Furqat; YelpigÊ»ichxon, Salomjon Alikov kabi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish67. Joy nomlari bosh harf bilan boshlanadi: Andijon, YangiyoÊ»l (shaharlar), Naymancha, Buloqboshi (qishloqlar), Bodomzor, ChigÊ»atoy (mahallalar), Zavraq (dara), Yarqoq (yaylov), QoratogÊ», Pomir (togÊ»lar), Oqtepa, Uchtepa (tepalar), Zarafshon, Sirdaryo (daryolar), Yoyilma (kanal); Turkiya, Hindiston (mamlakatlar) kabi. Bunday atoqli ot tarkibidagi sifatlovchi ham bosh harf bilan yoziladi: Shimoliy Kavkaz, Markaziy Qizilqum kabi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish68. Yulduz va sayyoralar, boshqa xil osmon jismlarining atoqli oti bosh harf bilan boshlanadi: Hulkar, Qavs, Mirrix (yulduz va sayyoralar nomi), Tinchlik dengizi (Oydagi relyef nomi) kabi. Yer, quyosh, oy turdosh otlari sayyora nomi boÊ»lib kelgandagina bosh harf bilan yoziladi: Yer Quyosh atrofida, Oy Yer atrofida aylanadi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish69. Madaniy-maishiy va savdo korxonalariga, adabiyot va sanÊ¼at asarlariga, sanoat va oziq-ovqat mahsulotlariga, shuningdek, transport vositalari, sport inshootlariga qoÊ»yilgan nomlar bosh harf bilan boshlanadi: âTongâ (mehmonxona), âSaodatâ (firma), âNavroÊ»zâ (xayriya jamgÊ»armasi), âKamalakâ (matbaa birlashmasi), âGÊ»unchaâ (bogÊ»cha), âBotanikaâ (sanatoriy), âPaxtakorâ (stadion), âQutlugÊ» qonâ (roman), âDiloromâ (opera), âTanovarâ (kuy), âOzodlikâ (haykal), âJasoratâ (yodgorlik), âSinoâ (sovitgich) kabi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish70. Muhim tarixiy sana va bayramlarning nomlari tarkibidagi birinchi soÊ»z bosh harf bilan boshlanadi: Mustaqillik kuni, Xotira kuni, Ramazon hayiti, NavroÊ»z bayrami kabi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish71. Davlatlarning, davlat oliy tashkilotlari va mansablarining, xalqaro tashkilotlarning nomidagi har bir soÊ»z bosh harf bilan boshlanadi: OÊ»zbekiston Respublikasi, Rossiya Federatsiyasi, Misr Arab Respublikasi, OÊ»zbekiston Respublikasi Prezidenti, OÊ»zbekiston Respublikasi Oliy Majlisining Raisi, OÊ»zbekiston Respublikasi Oliy Sudining Raisi, Birlashgan Millatlar Tashkiloti, Jahon Tinchlik Kengashi kabi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olishBoshqa tarkibli nomlarda oliy mansabni bildiruvchi birinchi soÊ»zgina bosh harf bilan boshlanadi: Bosh vazirning oÊ»rinbosari, Mudofaa vaziri, Yozuvchilar uyushmasi, OÊ»zbekiston Milliy tiklanish demokratik partiyasi kabi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olishVazirliklar va idoralar, korxonalar va tashkilotlar nomi tarkibidagi birinchi soÊ»z bosh harf bilan boshlanadi: SogÊ»liqni saqlash vazirligi, Fan va texnika davlat qoÊ»mitasi, Fanlar akademiyasi, Tilshunoslik instituti kabi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish72. Davlatning oliy darajali mukofoti nomi tarkibidagi har bir soÊ»z bosh harf bilan boshlanadi: âOÊ»zbekiston Qahramoniâ (unvon), âOltin Yulduzâ (medal). Boshqa mukofotlar, faxriy unvonlar, nishonlar nomidagi birinchi soÊ»zgina bosh harf bilan boshlanadi: âSogÊ»lom avlod uchunâ (orden), âOÊ»zbekistonda xizmat koÊ»rsatgan fan arbobiâ (faxriy unvon), âMatbaa aÊ¼lochisiâ (nishon) kabi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish73. Gapning birinchi soÊ»zi bosh harf bilan boshlanadi. Yer tagidan Muqaddasga bir qarab oldim (O. Yoqubov).Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olishEslatma:Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish1) koÊ»chirma gapdan keyin kelgan muallif gapining birinchi soÊ»zi (agar u atoqli ot boÊ»lmasa) kichik harf bilan yoziladi: âBu menâ, â qoÊ»rqibgina javob berdi koÊ»laga (O.Yoqubov);Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish2) xatboshiga gapning sanaluvchi qismlari chiqarilganda bunday qismlar oldidan chiziq qoÊ»yiladi va ular kichik harf bilan yoziladi:Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olishMaÊ¼muriy huquqbuzarlik toÊ»gÊ»risidagi ishni koÊ»rishga tayyorlash vaqtida tegishli organ (mansabdor shaxs) quyidagi masalalarni:Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olishâ mazkur ishni koÊ»rib chiqish uning huquq doirasiga kirish-kirmasligini;Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olishâ maÊ¼muriy huquqbuzarlik toÊ»gÊ»risidagi protokol va ishga oid boshqa materiallar toÊ»gÊ»ri tuzilgan-tuzilmaganligini... hal qiladi;Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish3) gapning qismlari qavsli raqam yoki qavsli harf qoÊ»yib sanalsa, bunday qismlar ham kichik harf bilan yoziladi:Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olishHozirgi oÊ»zbek adabiy tilining lugÊ»at boyligi asosan besh manba negizida tarkib topgan: 1) umumturkiy soÊ»zlar, 2) oÊ»zbekcha soÊ»zlar, 3) tojik tilidan kirgan soÊ»zlar, 4) arab tilidan kirgan soÊ»zlar, 5) rus tilidan kirgan soÊ»zlar (âOÊ»zbek tiliâ darsligidan).Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish74. Tarkibli nomlarning bosh harfidan iborat qisqartmalar, atoqli ot boÊ»lmagan baÊ¼zi birikmalarning qisqartmalari bosh harf bilan yoziladi: AQSH (Amerika Qo'shma Shtatlari), BMT (Birlashgan Millatlar Tashkiloti), AES (atom elektr stansiyasi) kabi. Qisqartma tarkibida boÊ»gÊ»inga teng qism boÊ»lsa, uning birinchi harfigina bosh harf bilan yoziladi: ToshDTU (Toshkent davlat texnika universiteti) kabi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olishKoÊ»chirish qoidalariHujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish75. KoÊ»p boÊ»gÊ»inli soÊ»zning oldingi satrga sigÊ»may qolgan qismi keyingi satrga boÊ»gÊ»inlab koÊ»chiriladi toÊ»q-son, si-fatli, sifat-li, pax-takor, paxta-kor kabi. Tutuq belgisi oldingi boÊ»gÊ»inda qoldiriladi. vaÊ¼-da, maÊ¼-rifat, mashÊ¼-al, inÊ¼-om kabi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish76. SoÊ»zning bosh yoki oxirgi boÊ»gÊ»ini bir harfdan iborat boÊ»lsa, ular quyidagicha koÊ»chiriladi:Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish1) soÊ»z boshidagi bir harfdan iborat boÊ»gÊ»in yolgÊ»iz oÊ»zi oldingi satrda qoldirilmaydi: a-badiy emas, aba-diy, e-shikdan emas, yeshik-dan kabi;Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish2) soÊ»z oxiridagi bir harfdan iborat boÊ»gÊ»in yolgÊ»iz oÊ»zi keyingi satrga koÊ»chirilmaydi: mudofa-a emas, mudo-faa, matba-a emas, mat-baa kabi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish77. OÊ»zlashma soÊ»zlarning boÊ»gÊ»inlari chegarasida kelgan ikki yoki undan ortiq undosh quyidagicha koÊ»chiriladi:Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish1) ikki undosh kelsa, ular keyingi satrga birgalikda koÊ»chiriladi dia-gramma, mono-grafiya kabi;Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish2) uch undosh kelsa, birinchi undosh oldingi satrda qoldirilib, qolgan ikki undosh keyingi satrga koÊ»chiriladi: silin-drik kabi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish78. Bir tovushni koÊ»rsatuvchi harflar birikmasi (sh, ch, ng) birgalikda koÊ»chiriladi: pe-shayvon, pe-shona, mai-shat, pi-choq, bi-chiq-chi, si-ngil, de-ngiz kabi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish79. Bosh harflardan yoki boÊ»gÊ»inga teng qism va bosh harfdan iborat qisqartmalar, shuningdek koÊ»p xonali raqamlar satrdan satrga boÊ»lib koÊ»chirilmaydi. AQSH, BMT, ToshDU, 16, 245, 1994, XIX kabi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish80. Harfdan iborat shartli belgi oÊ»zi tegishli raqamdan ajratib koÊ»chirilmaydi: 5-âAâ sinfi, V âVâ guruhi, 110 gr, 15 ga, 105 m, 25 sm, 90 mm kabi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish81. Atoqli ot tarkibiga kiradigan raqam nomdan ajratilgan holda keyingi satrga koÊ»chirilmaydi: âNavroÊ»zâ92â (festival), âOÊ»qituvchiâ91â (koÊ»rik tanlov), âAndijonâ9â, âTermizâ16â (gÊ»oÊ»za navlari), âBoingâ767â (samolyot), âFotonâ774â (televizor) kabi.Hujjatga taklif yuborishAudioni tinglashHujjat elementidan havola olish82. A.J. Jabborov, A.D. Abduvaliyev kabilarda ismning va ota ismining birinchi harfiga teng qisqartmalar familiyadan ajratib koÊ»chirilmaydi. Shuningdek, v.b. (va boshqalar), sh.k. (shu kabilar) singari harfiy oldingi soÊ»zdan ajratib koÊ»chirilmaydi.
+                                            
+                                        
+                                    
+                                
+                                
+                                
+                            
+                        
+                    
+                
+            
+            
+            
+                
+
+<!--//<![CDATA[
+    var m3_u = (location.protocol == 'https:' ? 'https://rk.adolatmarkazi.uz/www/delivery/ajs.php' : 'http://rk.adolatmarkazi.uz/www/delivery/ajs.php');
+    var m3_r = Math.floor(Math.random() * 99999999999);
+    if (!document.MAX_used) document.MAX_used = ',';
+    document.write("<scr" + "ipt type='text/javascript' src='" + m3_u);
+    document.write("?zoneid=8");
+    document.write('&amp;cb=' + m3_r);
+    if (document.MAX_used != ',') document.write("&amp;exclude=" + document.MAX_used);
+    document.write(document.charset ? '&amp;charset=' + document.charset : (document.characterSet ? '&amp;charset=' + document.characterSet : ''));
+    document.write("&amp;loc=" + escape(window.location));
+    if (document.referrer) document.write("&amp;referer=" + escape(document.referrer));
+    if (document.context) document.write("&context=" + escape(document.context));
+    document.write("'><\/scr" + "ipt>");
+    //]]>-->
+
+            
+            
+        
+        
+            
+
+    
+    
+        
+            
+                
+                    Markaz haqida
+                
+                
+                    Sayt yangiliklari
+                
+                
+                    Saytda reklama
+                
+                
+                    RSS
+                
+            
+            
+            
+                
+                    
+                        
+                
+                
+                    
+                        
+                
+            
+            
+                
+                    
+                
+                
+                    
+                
+                
+                    
+                
+                
+                    
+                
+            
+            
+
+
+		<!--
+		top_js = "1.0"; top_r = "id=4079&r=" + escape(document.referrer) + "&pg=" + escape(window.location.href); document.cookie = "smart_top=1; path=/"; top_r += "&c=" + (document.cookie ? "Y" : "N")
+		//-->
+
+
+<!--
+		top_js = "1.1"; top_r += "&j=" + (navigator.javaEnabled() ? "Y" : "N")
+//-->
+
+
+<!--
+		top_js = "1.2"; top_r += "&wh=" + screen.width + 'x' + screen.height + "&px=" + (((navigator.appName.substring(0, 3) == "Mic")) ? screen.colorDepth : screen.pixelDepth)
+//-->
+
+
+<!--
+		top_js = "1.3";
+//-->
+
+
+		<!--
+		top_rat = "&col=0C57A6&t=ffffff&p=DD7900"; top_r += "&js=" + top_js + ""; document.write('<a href="https://www.uz/rus/toprating/cmd/stat/id/4079" target="_blank"><img src="https://www.uz/plugins/top_rating/count/cnt.png?' + top_r + top_rat + '" width=88 height=31 border=0 alt="Ð¢Ð¾Ð¿ ÑÐµÐ¹ÑÐ¸Ð½Ð³ www.uz"></a>')//-->
+
+
+		
+				
+		
+
+
+            
+        
+    
+    
+    
+        
+            
+            © Oâzbekiston Respublikasi Adliya vazirligi qoshidagi âAdolatâ milliy huquqiy axborot markazi davlat muassasasi
+            
+        
+    
+
+
+    
+        
+            
+        
+        
+            Yopish
+        
+    
+
+
+    
+        
+
+
+        
+        
+            
+                
+                    
+                        
+                            ×
+                        
+                        Hujjatga taklif yuborish
+                    
+                    
+                        
+                            
+                                Taklif turini tanlang
+                                Hujjatga taklif
+                                Texnik xatolik
+                            
+                        
+                        
+                            
+                        
+                        
+                            
+                                
+                            
+                            
+                                
+                            
+                        
+                        
+                            
+                        
+                        
+                            
+                                
+                                Qonunchilikka taklif berish qoidalari bilan tanishdim
+                            
+                        
+                    
+                    
+                        
+                        
+                        Joânatish
+                        Bekor qilish
+                    
+                
+            
+        
+        
+            
+                
+                    
+                        ×
+                    
+                    
+                        
+                    
+                
+            
+        
+        
+        4
+        
+        
+            function googleTranslateElementInit() {
+                new google.translate.TranslateElement({
+                    pageLanguage: 'uz',
+                    includedLanguages: 'sq,ar,hy,az,be,bn,bg,zh-CN,zh-TW,hr,cs,da,et,tl,fi,fr,ka,de,el,iw,hi,hu,is,id,it,ja,kk,ko,ky,lv,lt,ms,mn,no,ps,fa,pl,pt,ro,sr,sk,sl,es,sw,sv,tg,tt,th,tr,tk,uk,ur,ug,vi,en,ru',
+                    layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+                }, 'google_translate_element');
+            }
+        
+        
+        
+        
+            const htmldark = document.getElementsByTagName('html')[0];
+
+            if (localStorage.getItem("themes") === "light") {
+                htmldark.dataset.theme = 'light';
+            }
+            else if (localStorage.getItem("themes") === "grey") {
+                htmldark.dataset.theme = 'grey';
+            }
+            else if (localStorage.getItem("themes") === "dark") {
+                htmldark.dataset.theme = 'dark';
+            }
+            const toggleTheme = (theme) => {
+                htmldark.dataset.theme = theme;
+                localStorage.setItem("themes", theme);
+            }
+        
+                    
+            
+        
+        
+            
+            $("#docContent__sideBar-show").click(function () {
+                if ($("body").hasClass("sidebar-show")) {
+                    $("body").removeClass("sidebar-show")
+                }
+                else {
+                    $("body").addClass("sidebar-show")
+                }
+            })
+            
+        
+    
+    
+

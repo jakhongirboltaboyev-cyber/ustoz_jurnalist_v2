@@ -1,0 +1,22 @@
+{
+  "transliteration_regression_cases": 610,
+  "transliteration_failures": 0,
+  "spelling_regression_cases": 45,
+  "spelling_status_failures": 0,
+  "synthetic_typo_top3_hits": 15,
+  "synthetic_typo_total": 15,
+  "synthetic_typo_top3_rate": 1.0,
+  "holdout_correct_words": 14,
+  "holdout_source_verified": 14,
+  "holdout_covered": 0,
+  "holdout_coverage": 0.0,
+  "proposal_forms_changed": 139,
+  "proposal_collisions": 0,
+  "proposal_roundtrip": 497,
+  "proposal_roundtrip_total": 497,
+  "sqlite_integrity": "ok",
+  "sqlite_rows": 497,
+  "download_hash_failures": [],
+  "failures": [],
+  "warning": "Engineering regression and small synthetic fixtures, not unbiased linguistic accuracy; independent expert reviewed words=0"
+}

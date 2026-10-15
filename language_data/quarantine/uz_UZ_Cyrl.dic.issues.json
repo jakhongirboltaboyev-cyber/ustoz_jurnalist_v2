@@ -1,0 +1,457 @@
+[
+  {
+    "line": 2,
+    "raw": "Adobe/ABVIJKLMQS",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 3,
+    "raw": "Alcaftadine/-",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 4,
+    "raw": "Amazon/ABVIJKLMQS",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 5,
+    "raw": "Android/ABVIJKLMQS",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 6,
+    "raw": "Apple/ACVIJKLMQS",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 7,
+    "raw": "Artel/ABVIJKLMQS",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 8,
+    "raw": "Avibactam/-",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 9,
+    "raw": "Avtech/ABVIJKLMQS",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 10,
+    "raw": "B2B/ABVIJKLMQS",
+    "reason": "empty_digit_or_control"
+  },
+  {
+    "line": 11,
+    "raw": "B2G/ABVIJKLMQS",
+    "reason": "empty_digit_or_control"
+  },
+  {
+    "line": 12,
+    "raw": "BBC/ABVIJKLMQS",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 13,
+    "raw": "Beeline/ABVIJKLMQS",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 14,
+    "raw": "Bepotastine/-",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 15,
+    "raw": "Bloomberg/ABVIJKLMQS",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 16,
+    "raw": "Bluetooth/ABVIJKLMQS",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 17,
+    "raw": "Bromo-DragonFLY/-",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 18,
+    "raw": "Cefiderocol/-",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 19,
+    "raw": "Click/ABVIJKLMQS",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 20,
+    "raw": "CNN/ABVIJKLMQS",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 21,
+    "raw": "Cobalt/ABVIJKLMQS",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 22,
+    "raw": "COM/ABVIJKLMQS",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 23,
+    "raw": "CoV/ABVIJKLMQS",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 24,
+    "raw": "Covid/ABVIJKLMQS",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 25,
+    "raw": "Damas/ABVIJKLMQS",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 26,
+    "raw": "Dell/ABVIJKLMQS",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 27,
+    "raw": "D-Пантенол/-",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 28,
+    "raw": "Ekopen/ABVIJKLMQS",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 29,
+    "raw": "Facebook/ABVIJKLMQS",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 30,
+    "raw": "GeForce/ABVIJKLMQS",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 31,
+    "raw": "Google/ABVIJKLMQS",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 32,
+    "raw": "GPRS/ABVIJKLMQS",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 33,
+    "raw": "GPS/ABVIJKLMQS",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 34,
+    "raw": "GSM/ABVIJKLMQS",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 35,
+    "raw": "Humo/AFVIJKLMQS",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 36,
+    "raw": "IBM/ABVIJKLMQS",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 37,
+    "raw": "IBNtxA/-",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 38,
+    "raw": "IMEI/ABVIJKLMQS",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 39,
+    "raw": "INSAG/ABVIJKLMQS",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 40,
+    "raw": "Instagram/ABVIJKLMQS",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 41,
+    "raw": "Intel/ABVIJKLMQS",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 42,
+    "raw": "Korzinka/ABVIJKLMQS",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 43,
+    "raw": "Lenovo/ABVIJKLMQS",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 44,
+    "raw": "LG/ABVIJKLMQS",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 45,
+    "raw": "Lifitegrast/-",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 46,
+    "raw": "LPT/ABVIJKLMQS",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 47,
+    "raw": "Makro/ABVIJKLMQS",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 48,
+    "raw": "Malibu/AFVIJKLMQS",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 49,
+    "raw": "Matiz/ABVIJKLMQS",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 50,
+    "raw": "MDMA/-",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 51,
+    "raw": "MERS/ABVIJKLMQS",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 52,
+    "raw": "Microsoft/ABVIJKLMQS",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 53,
+    "raw": "MPPF/-",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 54,
+    "raw": "NASDAQ/ABVIJKLMQS",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 55,
+    "raw": "Nexia/ACVIJKLMQS",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 56,
+    "raw": "NVidia/ABVIJKLMQS",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 57,
+    "raw": "N-Метилтриптамин/-",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 58,
+    "raw": "N-Нитрозо-N-метилмочевина/-",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 59,
+    "raw": "Orlando/AFVIJKLMQS",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 60,
+    "raw": "O-дезметилтрамадол/-",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 61,
+    "raw": "P2P/ABVIJKLMQS",
+    "reason": "empty_digit_or_control"
+  },
+  {
+    "line": 62,
+    "raw": "PayGram/ABVIJKLMQS",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 63,
+    "raw": "PayMe/ACVIJKLMQS",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 64,
+    "raw": "Paynet/ABVIJKLMQS",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 65,
+    "raw": "PC/ABVIJKLMQS",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 66,
+    "raw": "Philips/ABVIJKLMQS",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 67,
+    "raw": "QR-код/ABVIJKLMQS",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 68,
+    "raw": "Redmi/ABVIJKLMQS",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 69,
+    "raw": "Reuters/ABVIJKLMQS",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 70,
+    "raw": "Samsung/ABVIJKLMQS",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 71,
+    "raw": "SARS/ABVIJKLMQS",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 72,
+    "raw": "Sony/ABVIJKLMQS",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 73,
+    "raw": "SPA/ABVIJKLMQS",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 74,
+    "raw": "Spark/ABVIJKLMQS",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 75,
+    "raw": "Sugammadex/-",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 76,
+    "raw": "Telegram/ABVIJKLMQS",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 77,
+    "raw": "Tico/AFVIJKLMQS",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 78,
+    "raw": "Toshiba/ABVIJKLMQS",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 79,
+    "raw": "T-ҳужайра/ACVIJKLMQS",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 80,
+    "raw": "USB/ABVIJKLMQS",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 81,
+    "raw": "UzCard/ABVIJKLMQS",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 82,
+    "raw": "UzMobile/ABVIJKLMQS",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 83,
+    "raw": "Vaborbactam/-",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 84,
+    "raw": "WhatsApp/ABVIJKLMQS",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 85,
+    "raw": "WiFi/ABVIJKLMQS",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 86,
+    "raw": "Wikimedia/ACVIJKLMQS",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 87,
+    "raw": "Windows/ABVIJKLMQS",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 88,
+    "raw": "x86/ABVIJKLMQS",
+    "reason": "empty_digit_or_control"
+  },
+  {
+    "line": 89,
+    "raw": "Xiaomi/ABVIJKLMQS",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 90,
+    "raw": "YouTube/ABVIJKLMQS",
+    "reason": "latin_in_cyrillic"
+  },
+  {
+    "line": 12119,
+    "raw": "боринг-э!/-",
+    "reason": "unsupported_character"
+  },
+  {
+    "line": 59170,
+    "raw": "Пенталгин-ICN/-",
+    "reason": "latin_in_cyrillic"
+  }
+]

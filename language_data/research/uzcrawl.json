@@ -1,0 +1,142 @@
+{
+  "_id": "653a42b5ff0158207aabe856",
+  "id": "tahrirchi/uz-crawl",
+  "author": "tahrirchi",
+  "sha": "8fff2d17bb2607c5d875199c8a7256a4a7ce7e39",
+  "lastModified": "2024-06-03T07:48:31.000Z",
+  "private": false,
+  "gated": false,
+  "disabled": false,
+  "tags": [
+    "task_categories:text-generation",
+    "task_categories:fill-mask",
+    "task_ids:language-modeling",
+    "task_ids:masked-language-modeling",
+    "annotations_creators:no-annotation",
+    "multilinguality:monolingual",
+    "language:uz",
+    "license:apache-2.0",
+    "size_categories:1M<n<10M",
+    "format:parquet",
+    "modality:text",
+    "library:datasets",
+    "library:dask",
+    "library:mlcroissant",
+    "library:polars",
+    "region:us",
+    "uz",
+    "crawl",
+    "telegram_blogs"
+  ],
+  "description": "\n\t\n\t\t\n\t\n\t\n\t\tDataset Card for UzCrawl\n\t\n\n\n\t\n\t\t\n\t\n\t\n\t\tDataset Summary\n\t\n\nIn an effort to democratize research on low-resource languages, we release UzCrawl dataset, a web and telegram crawl corpus consisting of materials from nearly 1.2 million unique sources in the Uzbek Language. \nPlease refer to our blogpost for further details.\nP.S. We updated the dataset with 2nd version that extends the scope to new topics as well as being up to date to March 2024.\nTo load and use dataset, run this script:… See the full description on the dataset page: https://huggingface.co/datasets/tahrirchi/uz-crawl.",
+  "downloads": 238,
+  "likes": 18,
+  "cardData": {
+    "annotations_creators": [
+      "no-annotation"
+    ],
+    "language": [
+      "uz"
+    ],
+    "license": "apache-2.0",
+    "multilinguality": [
+      "monolingual"
+    ],
+    "size_categories": [
+      "1M<n<10M"
+    ],
+    "task_categories": [
+      "text-generation",
+      "fill-mask"
+    ],
+    "task_ids": [
+      "language-modeling",
+      "masked-language-modeling"
+    ],
+    "pretty_name": "UzCrawl",
+    "configs": [
+      {
+        "config_name": "default",
+        "data_files": [
+          {
+            "split": "news",
+            "path": "data/news-*"
+          },
+          {
+            "split": "telegram_blogs",
+            "path": "data/telegram_blogs-*"
+          }
+        ]
+      }
+    ],
+    "dataset_info": {
+      "features": [
+        {
+          "name": "text",
+          "dtype": "string"
+        },
+        {
+          "name": "timestamp",
+          "dtype": "string"
+        },
+        {
+          "name": "source",
+          "dtype": "string"
+        }
+      ],
+      "splits": [
+        {
+          "name": "news",
+          "num_bytes": 3051717115,
+          "num_examples": 1250018
+        },
+        {
+          "name": "telegram_blogs",
+          "num_bytes": 367462330,
+          "num_examples": 368017
+        }
+      ],
+      "download_size": 1680419450,
+      "dataset_size": 3419179445
+    },
+    "tags": [
+      "uz",
+      "crawl",
+      "telegram_blogs"
+    ]
+  },
+  "siblings": [
+    {
+      "rfilename": ".gitattributes"
+    },
+    {
+      "rfilename": "README.md"
+    },
+    {
+      "rfilename": "data/news-00000-of-00007.parquet"
+    },
+    {
+      "rfilename": "data/news-00001-of-00007.parquet"
+    },
+    {
+      "rfilename": "data/news-00002-of-00007.parquet"
+    },
+    {
+      "rfilename": "data/news-00003-of-00007.parquet"
+    },
+    {
+      "rfilename": "data/news-00004-of-00007.parquet"
+    },
+    {
+      "rfilename": "data/news-00005-of-00007.parquet"
+    },
+    {
+      "rfilename": "data/news-00006-of-00007.parquet"
+    },
+    {
+      "rfilename": "data/telegram_blogs-00000-of-00001.parquet"
+    }
+  ],
+  "createdAt": "2023-10-26T10:43:01.000Z",
+  "usedStorage": 13914341924
+}

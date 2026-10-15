@@ -1,0 +1,187 @@
+import 'package:flutter/material.dart';
+
+import '../data/catalog.dart';
+import '../ui/design.dart';
+
+class CoursesPage extends StatelessWidget {
+  final DemoState state;
+  const CoursesPage({super.key, required this.state});
+  @override
+  Widget build(BuildContext context) => Content(
+    children: [
+      Text('Kurslar', style: Theme.of(context).textTheme.headlineMedium),
+      const Text('O‘rgan. Amalda qo‘lla. O‘z yo‘lingni boshla.'),
+      const SizedBox(height: 24),
+      for (final course in courses)
+        EditorialCard(
+          title: course.title,
+          subtitle: course.description,
+          label: course.free ? 'Bepul • boshlang‘ich' : 'Pullik • demo ko‘rish',
+          icon: course.icon,
+          color: course.color,
+          onTap: () =>
+              openPage(context, CoursePage(course: course, state: state)),
+        ),
+    ],
+  );
+}
+
+class CoursePage extends StatelessWidget {
+  final Course course;
+  final DemoState state;
+  const CoursePage({super.key, required this.course, required this.state});
+  @override
+  Widget build(BuildContext context) => DefaultTabController(
+    length: 3,
+    child: Scaffold(
+      appBar: AppBar(
+        title: Text(course.title),
+        bottom: const TabBar(
+          isScrollable: true,
+          tabs: [
+            Tab(text: 'Darslar'),
+            Tab(text: 'Ma’lumot'),
+            Tab(text: 'Sizning natijangiz'),
+          ],
+        ),
+      ),
+      body: TabBarView(
+        children: [
+          Content(
+            children: [
+              for (final module in course.modules)
+                EditorialCard(
+                  title: module,
+                  subtitle: '3 ta namunaviy dars • 20 daqiqa',
+                  label: 'Birinchi dars bepul',
+                  icon: course.icon,
+                  color: course.color,
+                  onTap: () => openPage(
+                    context,
+                    ModulePage(title: module, state: state),
+                  ),
+                ),
+            ],
+          ),
+          Content(
+            children: [
+              Text(
+                course.description,
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
+              const SizedBox(height: 16),
+              const Text(
+                'Bu demo kurs katalogi. Darslar va narxlar namunaviy. Haqiqiy xarid va video darslar keyingi bosqichda ulanadi.',
+              ),
+              if (!course.free) ...[
+                const SizedBox(height: 20),
+                PrimaryButton(
+                  'Pullik kurs haqida',
+                  onPressed: () =>
+                      notice(context, 'Demo: to‘lov tizimi ulanmagan.'),
+                ),
+              ],
+            ],
+          ),
+          ListenableBuilder(
+            listenable: state,
+            builder: (context, _) => Content(
+              children: [
+                Text(
+                  '${state.completed.where((e) => course.modules.any((m) => e.startsWith('$m:'))).length} ta dars yakunlandi',
+                  style: Theme.of(context).textTheme.titleLarge,
+                ),
+                const SizedBox(height: 16),
+                const Text('Natijalar faqat ushbu demo sessiyada saqlanadi.'),
+              ],
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
+class ModulePage extends StatelessWidget {
+  final String title;
+  final DemoState state;
+  const ModulePage({super.key, required this.title, required this.state});
+  @override
+  Widget build(BuildContext context) => PageFrame(
+    title: title,
+    children: [
+      for (final lesson in [
+        'Asosiy tushunchalar',
+        'Amaliy misol',
+        'Mustaqil mashq',
+      ])
+        ListenableBuilder(
+          listenable: state,
+          builder: (context, _) => Card(
+            child: ListTile(
+              contentPadding: const EdgeInsets.all(16),
+              leading: Icon(
+                state.completed.contains('$title:$lesson')
+                    ? Icons.check_circle
+                    : Icons.play_circle_outline,
+                color: Palette.blue,
+              ),
+              title: Text(lesson),
+              subtitle: const Text('Bepul demo • 7 daqiqa'),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => openPage(
+                context,
+                LessonPage(title: lesson, module: title, state: state),
+              ),
+            ),
+          ),
+        ),
+    ],
+  );
+}
+
+class LessonPage extends StatelessWidget {
+  final String title, module;
+  final DemoState state;
+  const LessonPage({
+    super.key,
+    required this.title,
+    required this.module,
+    required this.state,
+  });
+  @override
+  Widget build(BuildContext context) => PageFrame(
+    title: title,
+    children: [
+      EditorialCard(
+        title: module,
+        subtitle: 'Namunaviy o‘quv materiali',
+        icon: Icons.school_outlined,
+        onTap: () => notice(context, 'Bu matnli demo dars.'),
+      ),
+      const Section('Fakt va fikrni ajrating'),
+      const Text(
+        'Fakt — tekshirish mumkin bo‘lgan ma’lumot. Fikr — shaxsiy baho yoki mulohaza. Yangilik tayyorlashda manbani ko‘rsating va dalilni tekshiring.',
+      ),
+      const Section('Amaliy mashq'),
+      const Text(
+        '“Bugun kutubxona ochildi” va “Bu eng yaxshi kutubxona” jumlalarini solishtiring. Qaysi biri fakt, qaysi biri baho?',
+      ),
+      const SizedBox(height: 24),
+      ListenableBuilder(
+        listenable: state,
+        builder: (context, _) => PrimaryButton(
+          state.completed.contains('$module:$title')
+              ? 'Yakunlangan'
+              : 'Darsni yakunlash',
+          onPressed: state.completed.contains('$module:$title')
+              ? null
+              : () {
+                  state.complete('$module:$title');
+                  notice(context, 'Demo natijangiz yangilandi.');
+                },
+        ),
+      ),
+    ],
+  );
+}

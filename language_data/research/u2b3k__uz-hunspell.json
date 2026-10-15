@@ -1,0 +1,76 @@
+{
+  "repo": "u2b3k/uz-hunspell",
+  "url": "https://github.com/u2b3k/uz-hunspell",
+  "license": {
+    "key": "gpl-3.0",
+    "name": "GNU General Public License v3.0",
+    "spdx_id": "GPL-3.0",
+    "url": "https://api.github.com/licenses/gpl-3.0",
+    "node_id": "MDc6TGljZW5zZTk="
+  },
+  "pushed_at": "2025-09-25T15:01:05Z",
+  "commit": "a27cccf4f7dd06734b0bc66d56ce759f9fc28b61",
+  "commit_date": "2025-09-25T15:01:05Z",
+  "files": [
+    {
+      "path": ".envrc",
+      "size": 9
+    },
+    {
+      "path": ".gitignore",
+      "size": 14
+    },
+    {
+      "path": "LICENSE",
+      "size": 35148
+    },
+    {
+      "path": "README.md",
+      "size": 311
+    },
+    {
+      "path": "affixes.txt",
+      "size": 4381
+    },
+    {
+      "path": "default.nix",
+      "size": 1535
+    },
+    {
+      "path": "flake.lock",
+      "size": 1494
+    },
+    {
+      "path": "flake.nix",
+      "size": 846
+    },
+    {
+      "path": "install.sh",
+      "size": 1083
+    },
+    {
+      "path": "scripts/sort.sh",
+      "size": 607
+    },
+    {
+      "path": "shell.nix",
+      "size": 230
+    },
+    {
+      "path": "uz_UZ.aff",
+      "size": 546258
+    },
+    {
+      "path": "uz_UZ.dic",
+      "size": 1740877
+    },
+    {
+      "path": "uz_UZ_Cyrl.aff",
+      "size": 1088335
+    },
+    {
+      "path": "uz_UZ_Cyrl.dic",
+      "size": 2498597
+    }
+  ]
+}

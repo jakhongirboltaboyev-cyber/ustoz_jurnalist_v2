@@ -1,0 +1,174 @@
+{
+  "info": {
+    "author": "umid150708",
+    "author_email": null,
+    "bugtrack_url": null,
+    "classifiers": [
+      "Intended Audience :: Developers",
+      "Intended Audience :: Science/Research",
+      "Operating System :: OS Independent",
+      "Programming Language :: Python :: 3",
+      "Programming Language :: Python :: 3.10",
+      "Programming Language :: Python :: 3.11",
+      "Programming Language :: Python :: 3.8",
+      "Programming Language :: Python :: 3.9",
+      "Topic :: Text Processing :: Linguistic"
+    ],
+    "description": "# uzbek-text-tools\n\nA Python library for Uzbek natural language processing. It converts Uzbek text between Cyrillic and Latin scripts and spell-checks Latin-script Uzbek text against a 513,000-word frequency dictionary built from Uzbek Wikipedia.\n\n## Installation\n\n```bash\npip install uzbek-text-tools\n```\n\n## Usage\n\n### Transliterator\n\nConvert Uzbek text between Cyrillic and Latin scripts:\n\n```python\nfrom uzbek_text_tools import transliterate\n\nprint(transliterate(\"Салом, дўстлар!\"))\n# → Salom, doʻstlar!\n\nprint(transliterate(\"Ўзбекистон — буюк давлат.\"))\n# → Oʻzbekiston — buyuk davlat.\n```\n\nThe class-based interface:\n\n```python\nfrom uzbek_text_tools import Transliterator\n\nt = Transliterator()\nprint(t.cyrillic_to_latin(\"Шаҳар\"))   # → Shahar\nprint(t.latin_to_cyrillic(\"Salom\"))   # → Салом\n```\n\n**Edge case handled:** `Е/е` at the start of a word becomes `Ye/ye`; in the middle it becomes `E/e`.\n\n```python\ntransliterate(\"Европа метро\")\n# → Yevropa metro\n```\n\n### Spell Checker\n\nCheck and correct Latin-script Uzbek text:\n\n```python\nfrom uzbek_text_tools import UzbekSpellChecker\n\nsc = UzbekSpellChecker()\n\n# Single word\nsc.is_correct(\"kitob\")     # True\nsc.is_correct(\"kitoob\")    # False\nsc.suggest(\"kitoob\")       # ['kitob']\nsc.correct(\"kitoob\")       # 'kitob'\n\n# Full paragraph\nresult = sc.check_text(\"Bu kitoob juda yaxshi\")\nprint(result)\n# {\n#   'total_words': 4,\n#   'errors_found': 1,\n#   'errors': [{'word': 'kitoob', 'suggestions': ['kitob']}]\n# }\n```\n\nSuggestions are ranked by Levenshtein distance first, then by word frequency — so common Uzbek words rank above rare ones when equidistant.\n\n### Pipeline (transliterate + spellcheck in one call)\n\n```python\nfrom uzbek_text_tools import UzbekTextPipeline\n\npipe = UzbekTextPipeline()\n\n# Cyrillic input\nresult = pipe.process(\"Бу китооб жуда яхши\", script=\"cyrillic\")\nprint(result[\"converted\"])              # Bu kitoob juda yaxshi\nprint(result[\"spell_check\"][\"errors\"])  # [{'word': 'kitoob', 'suggestions': ['kitob']}]\n\n# Latin input (default)\nresult = pipe.process(\"Bu kitoob juda yaxshi\")\nprint(result[\"spell_check\"][\"errors_found\"])  # 1\n```\n\n## How it works\n\n| Component | Detail |\n|---|---|\n| Transliterator | Character-map based; handles all 33 Cyrillic letters + 4 Uzbek-specific letters (`Ғ`, `Қ`, `Ҳ`, `Ў`); word-boundary regex for the `Е→Ye` rule |\n| Dictionary | 513,409 words extracted from Uzbek Wikipedia (675 article batches), frequency ≥ 3 |\n| Spell checker | Levenshtein distance ≤ 2, with length-window pre-filter (±2 chars) for speed; frequency as tiebreaker |\n\n## Known limitations\n\n- **Formal vocabulary only.** The dictionary comes from Wikipedia — everyday slang, SMS language, and casual speech may be flagged as errors even when correct.\n- **Latin script only for spell-checking.** Run Cyrillic text through the transliterator first (or use the `Pipeline`).\n- **No morphological analysis.** Uzbek is an agglutinative language; word forms like `kitoblar` (books) and `kitoblarni` (books, accusative) are treated as independent entries. Rare inflected forms may not be in the dictionary.\n- **Speed.** Checking a long document takes a few seconds because each unknown word is compared against up to ~50,000 length-similar candidates. A BK-tree index is planned for v0.2.\n\n## Contributing\n\n1. Fork the repo on [GitHub](https://github.com/umid150708/uzbek-text-tools)\n2. Create a feature branch: `git checkout -b feature/my-improvement`\n3. Add or update tests in `tests/`\n4. Run the suite: `pytest tests/`\n5. Open a pull request\n\nIdeas welcome: broader corpus (social media, news), morphology-aware checking, Latin→Cyrillic spell-check, CLI tool.\n\n## License\n\nMIT\n",
+    "description_content_type": "text/markdown",
+    "docs_url": null,
+    "download_url": null,
+    "downloads": {
+      "last_day": -1,
+      "last_month": -1,
+      "last_week": -1
+    },
+    "dynamic": [
+      "Author",
+      "Classifier",
+      "Description",
+      "Description-Content-Type",
+      "Home-Page",
+      "Keywords",
+      "License-File",
+      "Requires-Dist",
+      "Requires-Python",
+      "Summary"
+    ],
+    "home_page": "https://github.com/umid150708/uzbek-text-tools",
+    "keywords": "uzbek nlp transliteration spellcheck cyrillic latin",
+    "license": null,
+    "license_expression": null,
+    "license_files": [
+      "LICENSE"
+    ],
+    "maintainer": null,
+    "maintainer_email": null,
+    "name": "uzbek-text-tools",
+    "package_url": "https://pypi.org/project/uzbek-text-tools/",
+    "platform": null,
+    "project_url": "https://pypi.org/project/uzbek-text-tools/",
+    "project_urls": {
+      "Homepage": "https://github.com/umid150708/uzbek-text-tools"
+    },
+    "provides_extra": null,
+    "release_url": "https://pypi.org/project/uzbek-text-tools/0.1.0/",
+    "requires_dist": [
+      "python-Levenshtein"
+    ],
+    "requires_python": ">=3.8",
+    "summary": "Uzbek Cyrillic-Latin transliterator and spell checker",
+    "version": "0.1.0",
+    "yanked": false,
+    "yanked_reason": null
+  },
+  "last_serial": 37113645,
+  "ownership": {
+    "organization": null,
+    "roles": [
+      {
+        "role": "Owner",
+        "user": "Umid._0708"
+      }
+    ]
+  },
+  "releases": {
+    "0.1.0": [
+      {
+        "comment_text": null,
+        "core-metadata": {
+          "sha256": "554f2f67cbbbdd77af0f22ac51fede0a7656bda4d9131bf818814069315356e5"
+        },
+        "digests": {
+          "blake2b_256": "d5ca39b40b8c49e5b5ff8d87a7465897a9f2238da9349be64fb472134bc4d1a2",
+          "md5": "59ad9aadbc9d88f2446c68f5f6cccbaa",
+          "sha256": "4905ea5ff470060500c5753df28de5aa53f9c12ac37e7a4cf6483281d0a5a13a"
+        },
+        "downloads": -1,
+        "filename": "uzbek_text_tools-0.1.0-py3-none-any.whl",
+        "has_sig": false,
+        "md5_digest": "59ad9aadbc9d88f2446c68f5f6cccbaa",
+        "packagetype": "bdist_wheel",
+        "python_version": "py3",
+        "requires_python": ">=3.8",
+        "size": 2894206,
+        "upload_time": "2026-05-16T17:27:16",
+        "upload_time_iso_8601": "2026-05-16T17:27:16.606628Z",
+        "url": "https://files.pythonhosted.org/packages/d5/ca/39b40b8c49e5b5ff8d87a7465897a9f2238da9349be64fb472134bc4d1a2/uzbek_text_tools-0.1.0-py3-none-any.whl",
+        "yanked": false,
+        "yanked_reason": null
+      },
+      {
+        "comment_text": null,
+        "core-metadata": false,
+        "digests": {
+          "blake2b_256": "9e5efa061d07752c70e9259ab721e65e9fc4f8265eb1070c034c46bf14359c9c",
+          "md5": "9bb6b80922c9f778f1de873906330fb5",
+          "sha256": "e98d537acee962bf331f06d15ec2db057f3502d2c3eeafbe037c49b4395b0014"
+        },
+        "downloads": -1,
+        "filename": "uzbek_text_tools-0.1.0.tar.gz",
+        "has_sig": false,
+        "md5_digest": "9bb6b80922c9f778f1de873906330fb5",
+        "packagetype": "sdist",
+        "python_version": "source",
+        "requires_python": ">=3.8",
+        "size": 2837929,
+        "upload_time": "2026-05-16T17:27:18",
+        "upload_time_iso_8601": "2026-05-16T17:27:18.987745Z",
+        "url": "https://files.pythonhosted.org/packages/9e/5e/fa061d07752c70e9259ab721e65e9fc4f8265eb1070c034c46bf14359c9c/uzbek_text_tools-0.1.0.tar.gz",
+        "yanked": false,
+        "yanked_reason": null
+      }
+    ]
+  },
+  "urls": [
+    {
+      "comment_text": null,
+      "core-metadata": {
+        "sha256": "554f2f67cbbbdd77af0f22ac51fede0a7656bda4d9131bf818814069315356e5"
+      },
+      "digests": {
+        "blake2b_256": "d5ca39b40b8c49e5b5ff8d87a7465897a9f2238da9349be64fb472134bc4d1a2",
+        "md5": "59ad9aadbc9d88f2446c68f5f6cccbaa",
+        "sha256": "4905ea5ff470060500c5753df28de5aa53f9c12ac37e7a4cf6483281d0a5a13a"
+      },
+      "downloads": -1,
+      "filename": "uzbek_text_tools-0.1.0-py3-none-any.whl",
+      "has_sig": false,
+      "md5_digest": "59ad9aadbc9d88f2446c68f5f6cccbaa",
+      "packagetype": "bdist_wheel",
+      "python_version": "py3",
+      "requires_python": ">=3.8",
+      "size": 2894206,
+      "upload_time": "2026-05-16T17:27:16",
+      "upload_time_iso_8601": "2026-05-16T17:27:16.606628Z",
+      "url": "https://files.pythonhosted.org/packages/d5/ca/39b40b8c49e5b5ff8d87a7465897a9f2238da9349be64fb472134bc4d1a2/uzbek_text_tools-0.1.0-py3-none-any.whl",
+      "yanked": false,
+      "yanked_reason": null
+    },
+    {
+      "comment_text": null,
+      "core-metadata": false,
+      "digests": {
+        "blake2b_256": "9e5efa061d07752c70e9259ab721e65e9fc4f8265eb1070c034c46bf14359c9c",
+        "md5": "9bb6b80922c9f778f1de873906330fb5",
+        "sha256": "e98d537acee962bf331f06d15ec2db057f3502d2c3eeafbe037c49b4395b0014"
+      },
+      "downloads": -1,
+      "filename": "uzbek_text_tools-0.1.0.tar.gz",
+      "has_sig": false,
+      "md5_digest": "9bb6b80922c9f778f1de873906330fb5",
+      "packagetype": "sdist",
+      "python_version": "source",
+      "requires_python": ">=3.8",
+      "size": 2837929,
+      "upload_time": "2026-05-16T17:27:18",
+      "upload_time_iso_8601": "2026-05-16T17:27:18.987745Z",
+      "url": "https://files.pythonhosted.org/packages/9e/5e/fa061d07752c70e9259ab721e65e9fc4f8265eb1070c034c46bf14359c9c/uzbek_text_tools-0.1.0.tar.gz",
+      "yanked": false,
+      "yanked_reason": null
+    }
+  ],
+  "vulnerabilities": []
+}

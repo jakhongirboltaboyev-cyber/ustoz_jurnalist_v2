@@ -1,0 +1,86 @@
+[
+  {
+    "word": "qabulxona",
+    "category": "official_rule_38_holdout",
+    "source": "https://lex.uz/uz/docs/-1625271",
+    "expected": "unknown_not_error"
+  },
+  {
+    "word": "tabriknoma",
+    "category": "official_rule_38_holdout",
+    "source": "https://lex.uz/uz/docs/-1625271",
+    "expected": "unknown_not_error"
+  },
+  {
+    "word": "taklifnoma",
+    "category": "official_rule_38_holdout",
+    "source": "https://lex.uz/uz/docs/-1625271",
+    "expected": "unknown_not_error"
+  },
+  {
+    "word": "bedapoya",
+    "category": "official_rule_38_holdout",
+    "source": "https://lex.uz/uz/docs/-1625271",
+    "expected": "unknown_not_error"
+  },
+  {
+    "word": "ommabop",
+    "category": "official_rule_38_holdout",
+    "source": "https://lex.uz/uz/docs/-1625271",
+    "expected": "unknown_not_error"
+  },
+  {
+    "word": "xushxabar",
+    "category": "official_rule_38_holdout",
+    "source": "https://lex.uz/uz/docs/-1625271",
+    "expected": "unknown_not_error"
+  },
+  {
+    "word": "hamsuhbat",
+    "category": "official_rule_38_holdout",
+    "source": "https://lex.uz/uz/docs/-1625271",
+    "expected": "unknown_not_error"
+  },
+  {
+    "word": "orombaxsh",
+    "category": "official_rule_38_holdout",
+    "source": "https://lex.uz/uz/docs/-1625271",
+    "expected": "unknown_not_error"
+  },
+  {
+    "word": "kamquvvat",
+    "category": "official_rule_38_holdout",
+    "source": "https://lex.uz/uz/docs/-1625271",
+    "expected": "unknown_not_error"
+  },
+  {
+    "word": "bugʻdoyrang",
+    "category": "official_rule_38_holdout",
+    "source": "https://lex.uz/uz/docs/-1625271",
+    "expected": "unknown_not_error"
+  },
+  {
+    "word": "umumxalq",
+    "category": "official_rule_38_holdout",
+    "source": "https://lex.uz/uz/docs/-1625271",
+    "expected": "unknown_not_error"
+  },
+  {
+    "word": "sovuqmijoz",
+    "category": "official_rule_38_holdout",
+    "source": "https://lex.uz/uz/docs/-1625271",
+    "expected": "unknown_not_error"
+  },
+  {
+    "word": "devsifat",
+    "category": "official_rule_38_holdout",
+    "source": "https://lex.uz/uz/docs/-1625271",
+    "expected": "unknown_not_error"
+  },
+  {
+    "word": "suvtalab",
+    "category": "official_rule_38_holdout",
+    "source": "https://lex.uz/uz/docs/-1625271",
+    "expected": "unknown_not_error"
+  }
+]

@@ -1,0 +1,276 @@
+{
+  "repo": "apertium/apertium-uzb",
+  "url": "https://github.com/apertium/apertium-uzb",
+  "license": {
+    "key": "gpl-3.0",
+    "name": "GNU General Public License v3.0",
+    "spdx_id": "GPL-3.0",
+    "url": "https://api.github.com/licenses/gpl-3.0",
+    "node_id": "MDc6TGljZW5zZTk="
+  },
+  "pushed_at": "2025-05-16T15:31:26Z",
+  "commit": "00522e3db9d7542b04853a3d1c2f29a66f7a9950",
+  "commit_date": "2025-05-16T15:31:19Z",
+  "files": [
+    {
+      "path": ".circleci/config.yml",
+      "size": 1476
+    },
+    {
+      "path": ".circleci/cov.sh",
+      "size": 1095
+    },
+    {
+      "path": ".gitattributes",
+      "size": 842
+    },
+    {
+      "path": ".gitignore",
+      "size": 304
+    },
+    {
+      "path": ".travis.yml",
+      "size": 701
+    },
+    {
+      "path": "AUTHORS",
+      "size": 249
+    },
+    {
+      "path": "COPYING",
+      "size": 35147
+    },
+    {
+      "path": "ChangeLog",
+      "size": 0
+    },
+    {
+      "path": "Makefile.am",
+      "size": 8269
+    },
+    {
+      "path": "NEWS",
+      "size": 0
+    },
+    {
+      "path": "README",
+      "size": 3242
+    },
+    {
+      "path": "README.md",
+      "size": 6
+    },
+    {
+      "path": "apertium-uzb.pc.in",
+      "size": 204
+    },
+    {
+      "path": "apertium-uzb.post-uzb.dix",
+      "size": 938
+    },
+    {
+      "path": "apertium-uzb.uzb.guesser",
+      "size": 222
+    },
+    {
+      "path": "apertium-uzb.uzb.lexc",
+      "size": 2826742
+    },
+    {
+      "path": "apertium-uzb.uzb.rest",
+      "size": 204
+    },
+    {
+      "path": "apertium-uzb.uzb.rlx",
+      "size": 7315
+    },
+    {
+      "path": "apertium-uzb.uzb.spellrelax",
+      "size": 135
+    },
+    {
+      "path": "apertium-uzb.uzb.twoc",
+      "size": 301
+    },
+    {
+      "path": "apertium-uzb.uzb.twol",
+      "size": 2914
+    },
+    {
+      "path": "autogen.sh",
+      "size": 973
+    },
+    {
+      "path": "configure.ac",
+      "size": 2435
+    },
+    {
+      "path": "dev/check-multichars.sh",
+      "size": 519
+    },
+    {
+      "path": "dev/countstems.sh",
+      "size": 734
+    },
+    {
+      "path": "dev/editdist.py",
+      "size": 16171
+    },
+    {
+      "path": "dev/lint.sh",
+      "size": 414
+    },
+    {
+      "path": "dev/ortho/Makefile",
+      "size": 740
+    },
+    {
+      "path": "dev/ortho/lat-cyr.lexc",
+      "size": 87293
+    },
+    {
+      "path": "dev/ortho/lat-cyr.twol",
+      "size": 1071
+    },
+    {
+      "path": "dev/spellrelax.twol",
+      "size": 151
+    },
+    {
+      "path": "eval/README",
+      "size": 995
+    },
+    {
+      "path": "eval/evaluate-morph.py",
+      "size": 41
+    },
+    {
+      "path": "eval/ref-raw.txt",
+      "size": 3889
+    },
+    {
+      "path": "eval/ref.txt",
+      "size": 21905
+    },
+    {
+      "path": "eval/test.txt",
+      "size": 5032
+    },
+    {
+      "path": "modes.xml",
+      "size": 2553
+    },
+    {
+      "path": "ozboutput",
+      "size": 8015
+    },
+    {
+      "path": "speller/editdist.default.txt",
+      "size": 549
+    },
+    {
+      "path": "speller/index.xml",
+      "size": 959
+    },
+    {
+      "path": "speller/strings.default.txt",
+      "size": 189
+    },
+    {
+      "path": "speller/words.default.txt",
+      "size": 99
+    },
+    {
+      "path": "test/analysis-input.txt",
+      "size": 43
+    },
+    {
+      "path": "test/analysis-morph-expected.txt",
+      "size": 233
+    },
+    {
+      "path": "test/tests.json",
+      "size": 83
+    },
+    {
+      "path": "tests/morphophonology/dorsalobstruents.yaml",
+      "size": 1008
+    },
+    {
+      "path": "tests/morphophonology/test.py",
+      "size": 2418
+    },
+    {
+      "path": "tests/morphotactics/Makefile",
+      "size": 1252
+    },
+    {
+      "path": "tests/morphotactics/prefixes/A1.prefix.dix",
+      "size": 280
+    },
+    {
+      "path": "tests/morphotactics/prefixes/ADV-ITG.prefix.dix",
+      "size": 253
+    },
+    {
+      "path": "tests/morphotactics/prefixes/ADV.prefix.dix",
+      "size": 275
+    },
+    {
+      "path": "tests/morphotactics/prefixes/CNJ.prefix.dix",
+      "size": 402
+    },
+    {
+      "path": "tests/morphotactics/prefixes/DET.prefix.dix",
+      "size": 259
+    },
+    {
+      "path": "tests/morphotactics/prefixes/N-COMPOUND-PX.prefix.dix",
+      "size": 278
+    },
+    {
+      "path": "tests/morphotactics/prefixes/N1-RUS.prefix.dix",
+      "size": 272
+    },
+    {
+      "path": "tests/morphotactics/prefixes/N1.prefix.dix",
+      "size": 270
+    },
+    {
+      "path": "tests/morphotactics/prefixes/NUM.prefix.dix",
+      "size": 260
+    },
+    {
+      "path": "tests/morphotactics/prefixes/POST.prefix.dix",
+      "size": 266
+    },
+    {
+      "path": "tests/morphotactics/prefixes/PRN.prefix.dix",
+      "size": 259
+    },
+    {
+      "path": "tests/morphotactics/prefixes/V-TV-IR.prefix.dix",
+      "size": 318
+    },
+    {
+      "path": "tests/morphotactics/prefixes/VAUX.prefix.dix",
+      "size": 315
+    },
+    {
+      "path": "tests/vocabulary/all.txt",
+      "size": 319892
+    },
+    {
+      "path": "tests/vocabulary/input.csv",
+      "size": 2103186
+    },
+    {
+      "path": "tests/vocabulary/output.txt",
+      "size": 2636
+    },
+    {
+      "path": "uzb.prob",
+      "size": 10472
+    }
+  ]
+}

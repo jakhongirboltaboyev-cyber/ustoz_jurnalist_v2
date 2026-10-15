@@ -1,0 +1,82 @@
+[
+  {
+    "id": "e_ye",
+    "examples": [
+      "ekin",
+      "poyezd"
+    ],
+    "rule": "е/э and e/ye depend on word position and lexeme; use exact mapping or return alternatives"
+  },
+  {
+    "id": "ts",
+    "examples": [
+      "цирк"
+    ],
+    "rule": "ц can map to s or ts in loans; no universal replacement"
+  },
+  {
+    "id": "soft_sign",
+    "examples": [
+      "сентябрь"
+    ],
+    "rule": "ь often drops but changes lexical spelling; exception dictionary required"
+  },
+  {
+    "id": "hard_sign_tutuq",
+    "examples": [
+      "sheʼr",
+      "sanʼat",
+      "Isʼhoq"
+    ],
+    "rule": "ъ and tutuq are not universal character inverses; sʼh prevents sh digraph"
+  },
+  {
+    "id": "missing_apostrophe",
+    "examples": [
+      "sher",
+      "sheʼr"
+    ],
+    "rule": "Missing tutuq can change meaning. Never insert automatically"
+  },
+  {
+    "id": "ng_boundary",
+    "examples": [
+      "tong",
+      "bargga"
+    ],
+    "rule": "Keep ng; distinguish nasal digraph versus morpheme boundary for analysis, not by deleting letters"
+  },
+  {
+    "id": "foreign_name",
+    "examples": [
+      "Chrome",
+      "Reuters"
+    ],
+    "rule": "Preserve foreign/proper unknown tokens; do not turn English sh/ch into Uzbek proposal letters"
+  },
+  {
+    "id": "mixed_script",
+    "examples": [
+      "shaҳar"
+    ],
+    "rule": "Warn with codepoint and UTF-16 offset; preserve original; no silent homoglyph conversion"
+  },
+  {
+    "id": "case_pattern",
+    "examples": [
+      "SHahar",
+      "SHAHAR",
+      "Shahar"
+    ],
+    "rule": "regular lower/title/upper preserved; unusual case abstains"
+  },
+  {
+    "id": "unicode_quotes",
+    "examples": [
+      "o'zbek",
+      "o‘zbek",
+      "oʻzbek"
+    ],
+    "rule": "Lookup normalization only; preserve original in diagnostics; U+02BC/U+02BB after o/g can be ambiguous"
+  }
+]

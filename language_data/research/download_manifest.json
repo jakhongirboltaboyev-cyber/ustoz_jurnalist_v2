@@ -1,0 +1,146 @@
+[
+  {
+    "source_id": "u2b3k/uz-hunspell",
+    "url": "https://raw.githubusercontent.com/u2b3k/uz-hunspell/a27cccf4f7dd06734b0bc66d56ce759f9fc28b61/LICENSE",
+    "path": "upstream/uz-hunspell/LICENSE",
+    "bytes": 35148,
+    "sha256": "8b1ba204bb69a0ade2bfcf65ef294a920f6bb361b317dba43c7ef29d96332b9b",
+    "license": "GPL-3.0; retain upstream notices",
+    "retrieved": "2026-10-15"
+  },
+  {
+    "source_id": "u2b3k/uz-hunspell",
+    "url": "https://raw.githubusercontent.com/u2b3k/uz-hunspell/a27cccf4f7dd06734b0bc66d56ce759f9fc28b61/README.md",
+    "path": "upstream/uz-hunspell/README.md",
+    "bytes": 311,
+    "sha256": "c0b75a4a4b96dec1111c144599ad30d0a4bc0209e75310a6599489e6ac88966e",
+    "license": "GPL-3.0; retain upstream notices",
+    "retrieved": "2026-10-15"
+  },
+  {
+    "source_id": "u2b3k/uz-hunspell",
+    "url": "https://raw.githubusercontent.com/u2b3k/uz-hunspell/a27cccf4f7dd06734b0bc66d56ce759f9fc28b61/uz_UZ.dic",
+    "path": "upstream/uz-hunspell/uz_UZ.dic",
+    "bytes": 1740877,
+    "sha256": "6ff0ae0c80286b93e826e4c7586378bca53316e84daba9caffa39507d6d1bc0b",
+    "license": "GPL-3.0; retain upstream notices",
+    "retrieved": "2026-10-15"
+  },
+  {
+    "source_id": "u2b3k/uz-hunspell",
+    "url": "https://raw.githubusercontent.com/u2b3k/uz-hunspell/a27cccf4f7dd06734b0bc66d56ce759f9fc28b61/uz_UZ.aff",
+    "path": "upstream/uz-hunspell/uz_UZ.aff",
+    "bytes": 546258,
+    "sha256": "511e80a3876772f8ed1764810b14ffed51bba552e8d541064279801520a04872",
+    "license": "GPL-3.0; retain upstream notices",
+    "retrieved": "2026-10-15"
+  },
+  {
+    "source_id": "u2b3k/uz-hunspell",
+    "url": "https://raw.githubusercontent.com/u2b3k/uz-hunspell/a27cccf4f7dd06734b0bc66d56ce759f9fc28b61/uz_UZ_Cyrl.dic",
+    "path": "upstream/uz-hunspell/uz_UZ_Cyrl.dic",
+    "bytes": 2498597,
+    "sha256": "516f086f9d2deb28890e13c733192cabeb39b694c18c1b484383d4a1dfbd11d0",
+    "license": "GPL-3.0; retain upstream notices",
+    "retrieved": "2026-10-15"
+  },
+  {
+    "source_id": "u2b3k/uz-hunspell",
+    "url": "https://raw.githubusercontent.com/u2b3k/uz-hunspell/a27cccf4f7dd06734b0bc66d56ce759f9fc28b61/uz_UZ_Cyrl.aff",
+    "path": "upstream/uz-hunspell/uz_UZ_Cyrl.aff",
+    "bytes": 1088335,
+    "sha256": "2c96735b96c84a284d9ed9f5b1985b75fc2e9a1d6742104349e017e02c75f597",
+    "license": "GPL-3.0; retain upstream notices",
+    "retrieved": "2026-10-15"
+  },
+  {
+    "source_id": "u2b3k/uz-hunspell",
+    "url": "https://raw.githubusercontent.com/u2b3k/uz-hunspell/a27cccf4f7dd06734b0bc66d56ce759f9fc28b61/affixes.txt",
+    "path": "upstream/uz-hunspell/affixes.txt",
+    "bytes": 4381,
+    "sha256": "08241f1d6876b449e542c36f1b9c70c3865282f930f5a47927177a7f76947183",
+    "license": "GPL-3.0; retain upstream notices",
+    "retrieved": "2026-10-15"
+  },
+  {
+    "source_id": "apertium/apertium-uzb",
+    "url": "https://raw.githubusercontent.com/apertium/apertium-uzb/00522e3db9d7542b04853a3d1c2f29a66f7a9950/COPYING",
+    "path": "upstream/apertium-uzb/COPYING",
+    "bytes": 35147,
+    "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+    "license": "GPL-3.0; retain upstream notices",
+    "retrieved": "2026-10-15"
+  },
+  {
+    "source_id": "apertium/apertium-uzb",
+    "url": "https://raw.githubusercontent.com/apertium/apertium-uzb/00522e3db9d7542b04853a3d1c2f29a66f7a9950/AUTHORS",
+    "path": "upstream/apertium-uzb/AUTHORS",
+    "bytes": 249,
+    "sha256": "2b4d4aae3e001a718113fbf2100d87f7fca2aa6900449dd3889f59c59a4e3ab4",
+    "license": "GPL-3.0; retain upstream notices",
+    "retrieved": "2026-10-15"
+  },
+  {
+    "source_id": "apertium/apertium-uzb",
+    "url": "https://raw.githubusercontent.com/apertium/apertium-uzb/00522e3db9d7542b04853a3d1c2f29a66f7a9950/README",
+    "path": "upstream/apertium-uzb/README",
+    "bytes": 3242,
+    "sha256": "243e9dc41b6caa8c398cad6421a46840acebc573bc691bc64f86ede7ba97e939",
+    "license": "GPL-3.0; retain upstream notices",
+    "retrieved": "2026-10-15"
+  },
+  {
+    "source_id": "apertium/apertium-uzb",
+    "url": "https://raw.githubusercontent.com/apertium/apertium-uzb/00522e3db9d7542b04853a3d1c2f29a66f7a9950/apertium-uzb.uzb.lexc",
+    "path": "upstream/apertium-uzb/apertium-uzb.uzb.lexc",
+    "bytes": 2826742,
+    "sha256": "dc8d4b4ee7eb50a9c1a0de16359673546efbe7a8c7735345d10769fdca00c6f9",
+    "license": "GPL-3.0; retain upstream notices",
+    "retrieved": "2026-10-15"
+  },
+  {
+    "source_id": "apertium/apertium-uzb",
+    "url": "https://raw.githubusercontent.com/apertium/apertium-uzb/00522e3db9d7542b04853a3d1c2f29a66f7a9950/apertium-uzb.uzb.twol",
+    "path": "upstream/apertium-uzb/apertium-uzb.uzb.twol",
+    "bytes": 2914,
+    "sha256": "a138b8f813417e433aac6cb354452a27a1435b4499beb9f86529e6c4de95dfa5",
+    "license": "GPL-3.0; retain upstream notices",
+    "retrieved": "2026-10-15"
+  },
+  {
+    "source_id": "apertium/apertium-uzb",
+    "url": "https://raw.githubusercontent.com/apertium/apertium-uzb/00522e3db9d7542b04853a3d1c2f29a66f7a9950/dev/ortho/lat-cyr.lexc",
+    "path": "upstream/apertium-uzb/dev/ortho/lat-cyr.lexc",
+    "bytes": 87293,
+    "sha256": "7b3dd103cd01039fe03b15284790f08bf23f992cfc5505decd934bb08e5fcfa3",
+    "license": "GPL-3.0; retain upstream notices",
+    "retrieved": "2026-10-15"
+  },
+  {
+    "source_id": "law_alphabet",
+    "url": "https://lex.uz/uz/docs/-112286",
+    "path": "research/law_alphabet.html",
+    "bytes": 89052,
+    "sha256": "9b243666cb0564c092bca25bd51815a417e74f256e87068901ba38f3063ce779",
+    "license": "Official document; copyright law article 8 exception; website layout excluded",
+    "retrieved": "2026-10-15"
+  },
+  {
+    "source_id": "law_orthography",
+    "url": "https://lex.uz/uz/docs/-1625271",
+    "path": "research/law_orthography.html",
+    "bytes": 177047,
+    "sha256": "baea4a5a5416f8638cf7a76a67b6300a34d62031dbba78b6194c3f1d667c7a9b",
+    "license": "Official document; copyright law article 8 exception; website layout excluded",
+    "retrieved": "2026-10-15"
+  },
+  {
+    "source_id": "law_copyright",
+    "url": "https://lex.uz/uz/docs/-1022944",
+    "path": "research/law_copyright.html",
+    "bytes": 457262,
+    "sha256": "40b200cd526b54180e000099e0530f2e96604a2f030691d3066fc47281f9de78",
+    "license": "Official document; copyright law article 8 exception; website layout excluded",
+    "retrieved": "2026-10-15"
+  }
+]

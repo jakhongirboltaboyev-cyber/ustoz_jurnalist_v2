@@ -1,0 +1,52 @@
+[
+  {
+    "line": 2181,
+    "raw": "Alkilsulfonatы/-",
+    "reason": "cyrillic_in_latin"
+  },
+  {
+    "line": 6966,
+    "raw": "B2B/ABVIJKLMQS",
+    "reason": "empty_digit_or_control"
+  },
+  {
+    "line": 6967,
+    "raw": "B2G/ABVIJKLMQS",
+    "reason": "empty_digit_or_control"
+  },
+  {
+    "line": 12552,
+    "raw": "boring-e!/-",
+    "reason": "unsupported_character"
+  },
+  {
+    "line": 14299,
+    "raw": "Bыstrumgel/-",
+    "reason": "cyrillic_in_latin"
+  },
+  {
+    "line": 22818,
+    "raw": "Exinokandinы/-",
+    "reason": "cyrillic_in_latin"
+  },
+  {
+    "line": 57499,
+    "raw": "P2P/ABVIJKLMQS",
+    "reason": "empty_digit_or_control"
+  },
+  {
+    "line": 84751,
+    "raw": "Tыkveol/-",
+    "reason": "cyrillic_in_latin"
+  },
+  {
+    "line": 88124,
+    "raw": "x86/ABVIJKLMQS",
+    "reason": "empty_digit_or_control"
+  },
+  {
+    "line": 89434,
+    "raw": "Xondroitinsulfatы/-",
+    "reason": "cyrillic_in_latin"
+  }
+]

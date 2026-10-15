@@ -1,0 +1,33 @@
+{
+  "core_unique": 497,
+  "selection_requests": 525,
+  "selection_rejected": 0,
+  "selection_duplicate_attestations": 28,
+  "source_presence_verified": 497,
+  "expert_reviewed": 0,
+  "corpus_words_promoted": 0,
+  "morphology_exact_examples": 10,
+  "upstream_audit": {
+    "uz_UZ.dic": {
+      "declared": 95108,
+      "actual_lines": 95108,
+      "unique_candidates": 93589,
+      "rejected": 10,
+      "duplicates": 1509,
+      "header_matches": true
+    },
+    "uz_UZ_Cyrl.dic": {
+      "declared": 95995,
+      "actual_lines": 95994,
+      "unique_candidates": 94162,
+      "rejected": 91,
+      "duplicates": 1741,
+      "header_matches": false
+    },
+    "apertium": {
+      "lines": 63145,
+      "continuation_lexicons": 156,
+      "note": "transducer source retained; not flattened as a correct-word list"
+    }
+  }
+}
