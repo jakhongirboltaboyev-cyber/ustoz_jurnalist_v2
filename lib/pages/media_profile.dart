@@ -3,6 +3,9 @@ import 'package:flutter/material.dart';
 import '../data/catalog.dart';
 import '../ui/design.dart';
 import 'tools.dart';
+import '../features/lego.dart';
+import '../features/learning.dart';
+import '../features/ranking.dart';
 
 const materialTitles = [
   'Manbani tekshirish: 5 muhim savol',
@@ -183,7 +186,7 @@ class ProfilePage extends StatelessWidget {
         ),
         for (final item in [
           ('Portfolio', Icons.folder_outlined, PortfolioPage(state: state)),
-          ('Reyting', Icons.bar_chart_rounded, const RatingPage()),
+          ('Reyting', Icons.bar_chart_rounded, RankingBoard(state: state)),
           ('Mening CV’im', Icons.description_outlined, CvPage(state: state)),
           (
             'Saqlangan materiallar',
@@ -199,11 +202,16 @@ class ProfilePage extends StatelessWidget {
               onTap: () => openPage(context, item.$3),
             ),
           ),
+        PersonalLego(state: state),
+        TextButton(
+          onPressed: () => openPage(context, ProgressPage(state: state)),
+          child: const Text('Rivojlanish tarixi'),
+        ),
         const Section('Mening natijam'),
         Text('${state.completed.length} ta demo dars yakunlangan'),
         const SizedBox(height: 12),
         const Text(
-          'Haqiqiy akkaunt ulanmagan. Ma’lumotlar ilova qayta ochilganda tiklanmaydi.',
+          'Haqiqiy server ulanmagan. Ma’lumotlar shu qurilmada lokal saqlanadi.',
         ),
       ],
     ),
@@ -303,60 +311,7 @@ class PortfolioPage extends StatelessWidget {
 class RatingPage extends StatelessWidget {
   const RatingPage({super.key});
   @override
-  Widget build(BuildContext context) => PageFrame(
-    title: 'Reyting',
-    children: [
-      Center(
-        child: SizedBox(
-          width: 150,
-          height: 150,
-          child: Stack(
-            alignment: Alignment.center,
-            children: [
-              const SizedBox.expand(
-                child: CircularProgressIndicator(
-                  value: .87,
-                  strokeWidth: 12,
-                  color: Palette.green,
-                  backgroundColor: Color(0xffE4EAF0),
-                ),
-              ),
-              Text('87 / 100', style: Theme.of(context).textTheme.titleLarge),
-            ],
-          ),
-        ),
-      ),
-      const Section('Namunaviy reyting tafsiloti'),
-      for (final item in [
-        ('Portfolio', 65, 75),
-        ('Ilovani ulashish', 10, 10),
-        ('Chet tili', 5, 5),
-        ('Oliy ma’lumot', 5, 5),
-        ('Ilmiy daraja', 2, 5),
-      ])
-        Padding(
-          padding: const EdgeInsets.only(bottom: 20),
-          child: Column(
-            children: [
-              Row(
-                children: [
-                  Expanded(child: Text(item.$1)),
-                  Text('${item.$2} / ${item.$3}'),
-                ],
-              ),
-              const SizedBox(height: 8),
-              LinearProgressIndicator(
-                value: item.$2 / item.$3,
-                color: Palette.green,
-              ),
-            ],
-          ),
-        ),
-      const Text(
-        'Bu ballar sizning haqiqiy natijangiz emas; reyting ko‘rinishining namunasi.',
-      ),
-    ],
-  );
+  Widget build(BuildContext context) => RankingBoard(state: DemoState());
 }
 
 class SavedPage extends StatelessWidget {

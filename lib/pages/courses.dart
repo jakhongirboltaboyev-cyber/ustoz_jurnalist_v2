@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../data/catalog.dart';
 import '../ui/design.dart';
+import '../features/learning.dart';
 
 class CoursesPage extends StatelessWidget {
   final DemoState state;
@@ -9,6 +10,13 @@ class CoursesPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Content(
     children: [
+      TextButton(
+        onPressed: () => openPage(
+          context,
+          MiniLessonPage(state: state, lessonId: 'lesson-source'),
+        ),
+        child: const Text('Testga mos bepul mini-darslar'),
+      ),
       Text('Kurslar', style: Theme.of(context).textTheme.headlineMedium),
       const Text('O‘rgan. Amalda qo‘lla. O‘z yo‘lingni boshla.'),
       const SizedBox(height: 24),
@@ -92,7 +100,14 @@ class CoursePage extends StatelessWidget {
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
                 const SizedBox(height: 16),
-                const Text('Natijalar faqat ushbu demo sessiyada saqlanadi.'),
+                const Text(
+                  'Lokal demo natijalar shu qurilmada saqlanadi. Server tasdig‘i yo‘q.',
+                ),
+                TextButton(
+                  onPressed: () =>
+                      openPage(context, ProgressPage(state: state)),
+                  child: const Text('Barcha o‘quv natijalari'),
+                ),
               ],
             ),
           ),

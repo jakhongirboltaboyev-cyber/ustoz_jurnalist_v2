@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../data/catalog.dart';
 import '../ui/design.dart';
+export '../features/cv_editor.dart' show CvPage;
 
 class AnalysisPage extends StatefulWidget {
   const AnalysisPage({super.key});
@@ -177,140 +177,6 @@ class _TranslationPageState extends State<TranslationPage> {
           ),
         ),
       ],
-    ],
-  );
-}
-
-class CvPage extends StatefulWidget {
-  final DemoState state;
-  const CvPage({super.key, required this.state});
-  @override
-  State<CvPage> createState() => _CvPageState();
-}
-
-class _CvPageState extends State<CvPage> {
-  final form = GlobalKey<FormState>();
-  late final name = TextEditingController(text: widget.state.name);
-  final role = TextEditingController(text: 'Jurnalist');
-  final about = TextEditingController();
-  final experience = TextEditingController();
-  final education = TextEditingController();
-  int step = 0;
-  @override
-  void dispose() {
-    for (final c in [name, role, about, experience, education]) {
-      c.dispose();
-    }
-    super.dispose();
-  }
-
-  Widget field(
-    String label,
-    TextEditingController c, {
-    bool required = false,
-  }) => Padding(
-    padding: const EdgeInsets.only(bottom: 16),
-    child: TextFormField(
-      controller: c,
-      minLines: label == 'Ism va familiya' || label == 'Kasb' ? 1 : 3,
-      maxLines: 5,
-      decoration: InputDecoration(labelText: label),
-      validator: required
-          ? (v) =>
-                v == null || v.trim().isEmpty ? 'Bu maydonni to‘ldiring' : null
-          : null,
-    ),
-  );
-  @override
-  Widget build(BuildContext context) => PageFrame(
-    title: 'CV yaratish',
-    children: [
-      Text(
-        'Professional hikoyangiz',
-        style: Theme.of(context).textTheme.headlineMedium,
-      ),
-      const Text('Ma’lumotlaringiz faqat shu demo sessiyada ishlatiladi.'),
-      const SizedBox(height: 20),
-      LinearProgressIndicator(value: (step + 1) / 3, color: Palette.blue),
-      const SizedBox(height: 12),
-      Text(
-        '${step + 1}/3 — ${['Shaxsiy ma’lumotlar', 'Tajriba va ta’lim', 'CV ko‘rish'][step]}',
-      ),
-      const SizedBox(height: 24),
-      Form(
-        key: form,
-        child: Column(
-          children: [
-            if (step == 0) ...[
-              field('Ism va familiya', name, required: true),
-              field('Kasb', role, required: true),
-              field('Haqimda', about),
-            ],
-            if (step == 1) ...[
-              field('Ish tajribasi', experience),
-              field('Ta’lim', education),
-            ],
-          ],
-        ),
-      ),
-      if (step == 2)
-        Card(
-          child: SizedBox(
-            width: double.infinity,
-            child: Padding(
-              padding: const EdgeInsets.all(24),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Icon(
-                    Icons.account_circle_outlined,
-                    color: Palette.blue,
-                    size: 56,
-                  ),
-                  const SizedBox(height: 16),
-                  Text(
-                    name.text.trim(),
-                    style: Theme.of(context).textTheme.headlineMedium,
-                  ),
-                  Text(role.text.trim()),
-                  for (final entry in [
-                    ('Haqimda', about.text),
-                    ('Tajriba', experience.text),
-                    ('Ta’lim', education.text),
-                  ]) ...[
-                    Section(entry.$1),
-                    Text(
-                      entry.$2.trim().isEmpty
-                          ? 'Ma’lumot kiritilmagan'
-                          : entry.$2,
-                    ),
-                  ],
-                ],
-              ),
-            ),
-          ),
-        ),
-      const SizedBox(height: 20),
-      if (step < 2)
-        PrimaryButton(
-          'Keyingi qadam',
-          onPressed: () {
-            if (form.currentState!.validate()) {
-              setState(() => step++);
-            }
-          },
-        ),
-      if (step == 2)
-        PrimaryButton(
-          'PDF yuklab olish — demo',
-          onPressed: () =>
-              notice(context, 'Demo: PDF eksporti hali ulanmagan.'),
-        ),
-      if (step > 0)
-        TextButton(
-          onPressed: () => setState(() => step--),
-          child: const Text('Oldingi qadam'),
-        ),
     ],
   );
 }

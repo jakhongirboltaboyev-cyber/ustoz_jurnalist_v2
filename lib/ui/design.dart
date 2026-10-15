@@ -107,20 +107,30 @@ class Brand extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Row(
     children: [
-      const Icon(Icons.auto_stories_rounded, color: Palette.red, size: 38),
-      const SizedBox(width: 10),
-      Expanded(
-        child: Text(
-          'Ustoz\njurnalist',
-          style: Theme.of(context).textTheme.titleLarge?.copyWith(height: 1.05),
-        ),
+      Image.asset(
+        'assets/brand/logo.png',
+        width: 46,
+        height: 54,
+        fit: BoxFit.contain,
       ),
-      Container(
-        width: 8,
-        height: 8,
-        decoration: const BoxDecoration(
-          color: Palette.red,
-          shape: BoxShape.circle,
+      const SizedBox(width: 8),
+      const Expanded(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'Ustoz jurnalist',
+              style: TextStyle(
+                color: Palette.ink,
+                fontSize: 20,
+                fontWeight: FontWeight.w800,
+              ),
+            ),
+            Text(
+              'Yana bir qadam.',
+              style: TextStyle(color: Palette.muted, fontSize: 13),
+            ),
+          ],
         ),
       ),
     ],

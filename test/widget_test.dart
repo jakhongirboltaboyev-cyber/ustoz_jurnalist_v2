@@ -21,7 +21,7 @@ void main() {
       (2, 'Media markazi'),
       (3, 'Birgalikda o‘rganamiz va tajriba almashamiz.'),
       (4, 'Profilni tahrirlash'),
-      (0, 'Bugun nima bilan shug‘ullanamiz?'),
+      (0, 'Yana bir qadam.'),
     ]) {
       await tester.tap(find.byType(NavigationDestination).at(entry.$1));
       await tester.pumpAndSettle();

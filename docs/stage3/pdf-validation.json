@@ -1,0 +1,92 @@
+[
+  {
+    "file": "cv-template-01.pdf",
+    "pages": 5,
+    "A4": true,
+    "latin": true,
+    "cyrillic": true,
+    "proposal_letters": true,
+    "text_characters": 7714
+  },
+  {
+    "file": "cv-template-02.pdf",
+    "pages": 4,
+    "A4": true,
+    "latin": true,
+    "cyrillic": true,
+    "proposal_letters": true,
+    "text_characters": 7682
+  },
+  {
+    "file": "cv-template-03.pdf",
+    "pages": 5,
+    "A4": true,
+    "latin": true,
+    "cyrillic": true,
+    "proposal_letters": true,
+    "text_characters": 7746
+  },
+  {
+    "file": "cv-template-04.pdf",
+    "pages": 5,
+    "A4": true,
+    "latin": true,
+    "cyrillic": true,
+    "proposal_letters": true,
+    "text_characters": 7723
+  },
+  {
+    "file": "cv-template-05.pdf",
+    "pages": 7,
+    "A4": true,
+    "latin": true,
+    "cyrillic": true,
+    "proposal_letters": true,
+    "text_characters": 7794
+  },
+  {
+    "file": "cv-template-06.pdf",
+    "pages": 5,
+    "A4": true,
+    "latin": true,
+    "cyrillic": true,
+    "proposal_letters": true,
+    "text_characters": 7759
+  },
+  {
+    "file": "cv-template-07.pdf",
+    "pages": 6,
+    "A4": true,
+    "latin": true,
+    "cyrillic": true,
+    "proposal_letters": true,
+    "text_characters": 7767
+  },
+  {
+    "file": "cv-template-08.pdf",
+    "pages": 5,
+    "A4": true,
+    "latin": true,
+    "cyrillic": true,
+    "proposal_letters": true,
+    "text_characters": 7751
+  },
+  {
+    "file": "cv-template-09.pdf",
+    "pages": 5,
+    "A4": true,
+    "latin": true,
+    "cyrillic": true,
+    "proposal_letters": true,
+    "text_characters": 7712
+  },
+  {
+    "file": "cv-template-10.pdf",
+    "pages": 5,
+    "A4": true,
+    "latin": true,
+    "cyrillic": true,
+    "proposal_letters": true,
+    "text_characters": 7727
+  }
+]
