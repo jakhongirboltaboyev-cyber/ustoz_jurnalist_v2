@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../data/catalog.dart';
 import '../ui/design.dart';
 import '../features/learning.dart';
+import '../domain/ecosystem.dart';
 
 class CoursesPage extends StatelessWidget {
   final DemoState state;
@@ -96,7 +97,7 @@ class CoursePage extends StatelessWidget {
             builder: (context, _) => Content(
               children: [
                 Text(
-                  '${state.completed.where((e) => course.modules.any((m) => e.startsWith('$m:'))).length} ta dars yakunlandi',
+                  '${state.completed.where((e) => course.modules.any((m) => e.startsWith('$m:')) || miniLessons.any((l) => l.id == e && l.courseId == course.id)).length} ta dars yakunlandi',
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
                 const SizedBox(height: 16),

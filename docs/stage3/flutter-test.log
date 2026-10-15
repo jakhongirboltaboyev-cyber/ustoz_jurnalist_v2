@@ -1,0 +1,42 @@
+Resolving dependencies...
+Downloading packages...
+  code_assets 1.2.1 (2.1.0 available)
+  cupertino_icons 1.0.9 (2.0.0 available)
+  hooks 2.0.2 (2.2.0 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  meta 1.18.3 (1.19.0 available)
+  objective_c 9.5.0 (9.6.2 available)
+  petitparser 7.0.2 (7.1.0 available)
+  qr 3.0.2 (4.0.0 available)
+  record_use 0.6.0 (1.1.1 available)
+  test_api 0.7.12 (0.7.15 available)
+  vector_math 2.4.0 (2.4.3 available)
+  vm_service 15.3.0 (15.4.0 available)
+  xml 7.0.1 (7.1.0 available)
+Got dependencies!
+13 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+00:00 +0: loading /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/ecosystem_navigation_test.dart
+00:00 +0: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/domain/ecosystem_test.dart: Five questions reference valid free lessons, topics and courses
+00:00 +1: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/domain/ecosystem_test.dart: Daily record and rating source are idempotent; practice never gives points
+00:00 +2: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/domain/ecosystem_test.dart: Partial and invalid attempts are rejected
+00:00 +3: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/domain/ecosystem_test.dart: Lesson and simulation events do not duplicate
+00:00 +4: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/domain/ecosystem_test.dart: CV, preferences, LEGO and progress survive repository restore
+00:00 +5: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/ecosystem_navigation_test.dart: Original brand, exact slogan and horizontal cards navigate
+00:00 +6: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/ecosystem_navigation_test.dart: Original brand, exact slogan and horizontal cards navigate
+00:00 +7: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/ecosystem_navigation_test.dart: Original brand, exact slogan and horizontal cards navigate
+00:00 +8: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/ecosystem_navigation_test.dart: Original brand, exact slogan and horizontal cards navigate
+00:01 +9: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/ecosystem_navigation_test.dart: Original brand, exact slogan and horizontal cards navigate
+00:03 +10: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/ecosystem_navigation_test.dart: Original brand, exact slogan and horizontal cards navigate
+00:04 +11: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/widget_test.dart: Course lesson completion updates demo state and back works
+00:04 +12: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/ecosystem_navigation_test.dart: Daily test result recommends free lesson and permits retest
+00:04 +13: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/widget_test.dart: Spelling scope is limited and stale results clear
+00:04 +14: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/ecosystem_navigation_test.dart: LEGO appears on own profile only
+00:05 +15: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/ecosystem_navigation_test.dart: LEGO appears on own profile only
+00:05 +16: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/widget_test.dart: Layouts fit compact phones, tablets and enlarged text
+00:06 +17: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/widget_test.dart: Layouts fit compact phones, tablets and enlarged text
+00:06 +18: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/widget_test.dart: Layouts fit compact phones, tablets and enlarged text
+00:07 +19: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/widget_test.dart: CV wizard previews entered data
+00:08 +20: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/widget_test.dart: Saved material can be added and removed
+00:08 +21: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/widget_test.dart: Home visual preview
+00:08 +22: All tests passed!

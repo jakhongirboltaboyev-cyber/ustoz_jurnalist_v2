@@ -290,7 +290,12 @@ class PortfolioPage extends StatelessWidget {
     title: 'Portfolio',
     children: [
       Text('Ijodiy ishlar', style: Theme.of(context).textTheme.headlineMedium),
-      const Text('Quyidagi ishlar va ko‘rishlar soni namunaviy.'),
+      if (state.cv.portfolio.isNotEmpty) ...[
+        const Section('Mening portfoliom'),
+        SelectableText(state.cv.portfolio),
+        const Text('Foydalanuvchi kiritgan • server tasdiqlamagan'),
+      ],
+      const Text('Quyidagi kartalar namunaviy materiallar.'),
       const SizedBox(height: 20),
       for (final item in [
         ('Telegram', 'Shahar transporti: yangi yo‘nalishlar'),

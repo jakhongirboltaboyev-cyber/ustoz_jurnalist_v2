@@ -100,12 +100,16 @@ class _CvPageState extends State<CvPage> {
     final exporter = await CvPdfExporter.fromAssets();
     return exporter.generate(
       draft(),
-      learningResults: widget.state.progress
-          .map(
-            (p) =>
-                '${miniLessons.where((l) => l.id == p.lessonId).firstOrNull?.title ?? p.lessonId} - ${p.completedAt.split('T').first}',
-          )
-          .toList(),
+      learningResults: [
+        ...widget.state.attempts.map(
+          (a) =>
+              '${a.day}: ${a.correct}/5 (${a.primary ? 'Kunlik test' : 'Mashq'}, lokal demo)',
+        ),
+        ...widget.state.progress.map(
+          (p) =>
+              '${miniLessons.where((l) => l.id == p.lessonId).firstOrNull?.title ?? p.lessonId} - ${p.completedAt.split('T').first}',
+        ),
+      ],
     );
   }
 
@@ -231,6 +235,15 @@ class _CvPageState extends State<CvPage> {
                   Text(
                     '${widget.state.completed.length} ta lokal dars. Server tasdiqlamagan.',
                   ),
+                  Text(
+                    '${widget.state.attempts.length} ta test/mashq natijasi lokal saqlangan.',
+                  ),
+                  for (final a in widget.state.attempts.take(5))
+                    Text(
+                      '${a.day}: ${a.correct}/5 • ${a.primary ? 'Kunlik natija' : 'Mashq'}',
+                    ),
+                  for (final a in widget.state.achievements)
+                    Text('${a.title} • lokal demo yutuq'),
                   const Text('Haqiqiy kasbiy ball: hisoblanmagan.'),
                 ],
               ),

@@ -209,7 +209,10 @@ class MiniLessonPage extends StatelessWidget {
         TextButton(
           onPressed: () => openPage(
             context,
-            CoursePage(course: courses.first, state: state),
+            CoursePage(
+              course: courses.firstWhere((c) => c.id == lesson.courseId),
+              state: state,
+            ),
           ),
           child: const Text('Tegishli to‘liq kursni ko‘rish'),
         ),

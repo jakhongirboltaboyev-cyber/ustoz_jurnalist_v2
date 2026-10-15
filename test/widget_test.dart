@@ -12,6 +12,7 @@ import 'package:ustoz_jurnalist/pages/tools.dart';
 import 'package:ustoz_jurnalist/pages/media_profile.dart';
 import 'package:ustoz_jurnalist/pages/media_profile.dart' as media;
 import 'package:ustoz_jurnalist/ui/design.dart';
+import 'package:ustoz_jurnalist/features/language_reference.dart';
 
 void main() {
   testWidgets('Five destinations open their matching pages', (tester) async {
@@ -49,25 +50,23 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Amaliy misol'), findsOneWidget);
   });
-  testWidgets('AI demo validates input and clears stale result', (
+  testWidgets('Spelling scope is limited and stale results clear', (
     tester,
   ) async {
     await tester.pumpWidget(
-      MaterialApp(theme: appTheme(), home: const AnalysisPage()),
+      MaterialApp(theme: appTheme(), home: AnalysisPage(reference:LanguageReference({'kitob'},[]))),
     );
-    await tester.tap(find.text('Tahlil qilish'));
     await tester.pumpAndSettle();
-    expect(find.text('Kamida 30 ta belgi kiriting.'), findsOneWidget);
-    await tester.enterText(
-      find.byType(TextField),
-      'Bugun yangi kutubxona ochildi. Ma’lumot rasmiy manbadan olindi.',
-    );
-    await tester.tap(find.text('Tahlil qilish'));
+    await tester.tap(find.text('Imlo tekshirish'));
     await tester.pumpAndSettle();
-    expect(find.text('Namunaviy tahlil'), findsOneWidget);
+    expect(find.text('Avval matn kiriting.'), findsOneWidget);
+    await tester.enterText(find.byType(TextField), 'kitob');
+    await tester.tap(find.text('Imlo tekshirish'));
+    await tester.pumpAndSettle();
+    expect(find.text('Cheklangan lug‘at natijasi'), findsOneWidget);
     await tester.enterText(find.byType(TextField), 'Yangi matn');
     await tester.pump();
-    expect(find.text('Namunaviy tahlil'), findsNothing);
+    expect(find.text('Cheklangan lug‘at natijasi'), findsNothing);
   });
   testWidgets('Profile rejects blank names', (tester) async {
     final state = DemoState();

@@ -343,5 +343,126 @@ class _EcosystemHomeState extends State<EcosystemHome> {
       ),
     ],
   );
-  Widget _hero(String tag,String title,String description,String action,Color color,IconData icon,VoidCallback onTap)=>Padding(padding:const EdgeInsets.only(left:12,right:2),child:Material(borderRadius:BorderRadius.circular(28),clipBehavior:Clip.antiAlias,color:color,child:InkWell(onTap:onTap,child:Padding(padding:const EdgeInsets.all(22),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Chip(label:Text(tag),backgroundColor:Colors.white54,side:BorderSide.none),const SizedBox(height:12),Expanded(child:SingleChildScrollView(child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Text(title,style:const TextStyle(fontSize:30,height:1.1,fontWeight:FontWeight.w900,color:Palette.ink)),const SizedBox(height:14),Text(description,style:const TextStyle(color:Palette.ink,fontSize:16,height:1.5)),const SizedBox(height:20),Align(alignment:Alignment.centerRight,child:tag=='Kunlik testlar'?Transform.rotate(angle:-.12,child:Container(width:135,height:145,padding:const EdgeInsets.all(15),decoration:BoxDecoration(color:const Color(0xff9CD7E8),borderRadius:BorderRadius.circular(5)),child:Column(children:[const Spacer(),const Text('ТЕТРАДЬ',style:TextStyle(color:Palette.ink,fontFamily:'serif',letterSpacing:2)),for(var i=0;i<3;i++)const Padding(padding:EdgeInsets.only(top:12),child:Divider(height:1,color:Palette.muted)),const Spacer()]))):Icon(icon,size:100,color:Palette.blue.withValues(alpha:.6)))]))),const SizedBox(height:10),const Text('←  Surib ko‘ring  →',style:TextStyle(fontSize:12,color:Palette.ink)),const SizedBox(height:12),FilledButton.icon(onPressed:onTap,style:FilledButton.styleFrom(backgroundColor:Palette.ink,padding:const EdgeInsets.symmetric(horizontal:20,vertical:16)),label:Text(action),icon:const Icon(Icons.arrow_forward))])))));
+  Widget _hero(
+    String tag,
+    String title,
+    String description,
+    String action,
+    Color color,
+    IconData icon,
+    VoidCallback onTap,
+  ) => Padding(
+    padding: const EdgeInsets.only(left: 12, right: 2),
+    child: Material(
+      borderRadius: BorderRadius.circular(28),
+      clipBehavior: Clip.antiAlias,
+      color: color,
+      child: InkWell(
+        onTap: onTap,
+        child: Padding(
+          padding: const EdgeInsets.all(22),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Chip(
+                label: Text(tag),
+                backgroundColor: Colors.white54,
+                side: BorderSide.none,
+              ),
+              const SizedBox(height: 12),
+              Expanded(
+                child: SingleChildScrollView(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        title,
+                        style: const TextStyle(
+                          fontSize: 30,
+                          height: 1.1,
+                          fontWeight: FontWeight.w900,
+                          color: Palette.ink,
+                        ),
+                      ),
+                      const SizedBox(height: 14),
+                      Text(
+                        description,
+                        style: const TextStyle(
+                          color: Palette.ink,
+                          fontSize: 16,
+                          height: 1.5,
+                        ),
+                      ),
+                      const SizedBox(height: 20),
+                      Align(
+                        alignment: Alignment.centerRight,
+                        child: tag == 'Kunlik testlar'
+                            ? Transform.rotate(
+                                angle: -.12,
+                                child: Container(
+                                  width: 135,
+                                  height: 145,
+                                  padding: const EdgeInsets.all(15),
+                                  decoration: BoxDecoration(
+                                    color: const Color(0xff9CD7E8),
+                                    borderRadius: BorderRadius.circular(5),
+                                  ),
+                                  child: Column(
+                                    children: [
+                                      const Spacer(),
+                                      const Text(
+                                        'ТЕТРАДЬ',
+                                        style: TextStyle(
+                                          color: Palette.ink,
+                                          fontFamily: 'serif',
+                                          letterSpacing: 2,
+                                        ),
+                                      ),
+                                      for (var i = 0; i < 3; i++)
+                                        const Padding(
+                                          padding: EdgeInsets.only(top: 12),
+                                          child: Divider(
+                                            height: 1,
+                                            color: Palette.muted,
+                                          ),
+                                        ),
+                                      const Spacer(),
+                                    ],
+                                  ),
+                                ),
+                              )
+                            : Icon(
+                                icon,
+                                size: 100,
+                                color: Palette.blue.withValues(alpha: .6),
+                              ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: 10),
+              const Text(
+                '←  Surib ko‘ring  →',
+                style: TextStyle(fontSize: 12, color: Palette.ink),
+              ),
+              const SizedBox(height: 12),
+              FilledButton.icon(
+                onPressed: onTap,
+                style: FilledButton.styleFrom(
+                  backgroundColor: Palette.ink,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 20,
+                    vertical: 16,
+                  ),
+                ),
+                label: Text(action),
+                icon: const Icon(Icons.arrow_forward),
+              ),
+            ],
+          ),
+        ),
+      ),
+    ),
+  );
 }

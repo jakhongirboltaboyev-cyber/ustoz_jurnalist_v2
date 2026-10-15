@@ -1,12 +1,21 @@
 [
   {
+    "file": "android-export.pdf",
+    "pages": 1,
+    "A4": true,
+    "latin": false,
+    "cyrillic": false,
+    "proposal_letters": false,
+    "text_characters": 61
+  },
+  {
     "file": "cv-template-01.pdf",
     "pages": 5,
     "A4": true,
     "latin": true,
     "cyrillic": true,
     "proposal_letters": true,
-    "text_characters": 7714
+    "text_characters": 7710
   },
   {
     "file": "cv-template-02.pdf",
@@ -15,7 +24,7 @@
     "latin": true,
     "cyrillic": true,
     "proposal_letters": true,
-    "text_characters": 7682
+    "text_characters": 7679
   },
   {
     "file": "cv-template-03.pdf",
@@ -24,7 +33,7 @@
     "latin": true,
     "cyrillic": true,
     "proposal_letters": true,
-    "text_characters": 7746
+    "text_characters": 7742
   },
   {
     "file": "cv-template-04.pdf",
@@ -33,7 +42,7 @@
     "latin": true,
     "cyrillic": true,
     "proposal_letters": true,
-    "text_characters": 7723
+    "text_characters": 7719
   },
   {
     "file": "cv-template-05.pdf",
@@ -42,7 +51,7 @@
     "latin": true,
     "cyrillic": true,
     "proposal_letters": true,
-    "text_characters": 7794
+    "text_characters": 7788
   },
   {
     "file": "cv-template-06.pdf",
@@ -51,7 +60,7 @@
     "latin": true,
     "cyrillic": true,
     "proposal_letters": true,
-    "text_characters": 7759
+    "text_characters": 7755
   },
   {
     "file": "cv-template-07.pdf",
@@ -60,7 +69,7 @@
     "latin": true,
     "cyrillic": true,
     "proposal_letters": true,
-    "text_characters": 7767
+    "text_characters": 7762
   },
   {
     "file": "cv-template-08.pdf",
@@ -69,7 +78,7 @@
     "latin": true,
     "cyrillic": true,
     "proposal_letters": true,
-    "text_characters": 7751
+    "text_characters": 7747
   },
   {
     "file": "cv-template-09.pdf",
@@ -78,7 +87,7 @@
     "latin": true,
     "cyrillic": true,
     "proposal_letters": true,
-    "text_characters": 7712
+    "text_characters": 7708
   },
   {
     "file": "cv-template-10.pdf",
@@ -87,6 +96,6 @@
     "latin": true,
     "cyrillic": true,
     "proposal_letters": true,
-    "text_characters": 7727
+    "text_characters": 7723
   }
 ]

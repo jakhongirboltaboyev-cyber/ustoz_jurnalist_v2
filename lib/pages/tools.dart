@@ -1,17 +1,41 @@
 import 'package:flutter/material.dart';
 
+import '../features/language_reference.dart';
 import '../ui/design.dart';
 export '../features/cv_editor.dart' show CvPage;
 
 class AnalysisPage extends StatefulWidget {
-  const AnalysisPage({super.key});
+  final LanguageReference? reference;
+  const AnalysisPage({super.key, this.reference});
   @override
   State<AnalysisPage> createState() => _AnalysisPageState();
 }
 
 class _AnalysisPageState extends State<AnalysisPage> {
   final controller = TextEditingController();
-  bool result = false;
+  LanguageReference? reference;
+  List<String>? unknown;
+  bool failed = false;
+  @override
+  void initState() {
+    super.initState();
+    if (widget.reference != null) {
+      reference = widget.reference;
+      return;
+    }
+    LanguageReference.load()
+        .then((r) {
+          if (mounted) {
+            setState(() => reference = r);
+          }
+        })
+        .catchError((Object _) {
+          if (mounted) {
+            setState(() => failed = true);
+          }
+        });
+  }
+
   @override
   void dispose() {
     controller.dispose();
@@ -20,59 +44,53 @@ class _AnalysisPageState extends State<AnalysisPage> {
 
   @override
   Widget build(BuildContext context) => PageFrame(
-    title: 'AI tahlilchi',
+    title: 'Tahlilchi — faqat imlo',
     children: [
       Text(
-        'Matningizni tekshiring',
+        'Imlo tekshiruvi',
         style: Theme.of(context).textTheme.headlineMedium,
       ),
-      const Text('Jurnalistik mezonlar bo‘yicha tahlil interfeysi.'),
-      const SizedBox(height: 24),
+      const Text(
+        'Cheklangan offline baza: 497 ta manbali shakl. Lug‘atda yo‘qligi so‘z xato degani emas. Mazmun tahlili va faktcheking bajarilmaydi.',
+      ),
+      const SizedBox(height: 20),
       TextField(
         controller: controller,
-        minLines: 7,
+        minLines: 6,
         maxLines: 12,
         maxLength: 5000,
-        decoration: const InputDecoration(
-          labelText: 'Tahlil uchun matn',
-          hintText: 'Xabar yoki maqola matnini kiriting…',
-        ),
-        onChanged: (_) {
-          if (result) {
-            setState(() => result = false);
-          }
-        },
+        decoration: const InputDecoration(labelText: 'Imlo uchun matn'),
+        onChanged: (_) => setState(() => unknown = null),
       ),
       const SizedBox(height: 16),
       PrimaryButton(
-        'Tahlil qilish',
-        onPressed: () {
-          if (controller.text.trim().length < 30) {
-            notice(context, 'Kamida 30 ta belgi kiriting.');
-            return;
-          }
-          setState(() => result = true);
-        },
+        failed
+            ? 'Baza ochilmadi'
+            : reference == null
+            ? 'Baza yuklanmoqda…'
+            : 'Imlo tekshirish',
+        onPressed: reference == null
+            ? null
+            : () {
+                if (controller.text.trim().isEmpty) {
+                  notice(context, 'Avval matn kiriting.');
+                  return;
+                }
+                setState(() => unknown = reference!.unknown(controller.text));
+              },
       ),
-      if (result) ...[
-        const Section('Namunaviy tahlil'),
-        const Text(
-          'Haqiqiy AI tahlili bajarilmadi. Quyidagi kartalar natija ko‘rinishini namoyish etadi.',
-        ),
-        const SizedBox(height: 16),
-        for (final item in [
-          ('Sarlavha', 'Asosiy yangilikni aniq ifodalang.'),
-          ('Manba', 'Dalilning manbasi va sanasini ko‘rsating.'),
-          ('Fakt va fikr', 'Baholovchi fikrlarni faktlardan ajrating.'),
-        ])
-          Card(
-            child: ListTile(
-              title: Text(item.$1),
-              subtitle: Text(item.$2),
-              leading: const Icon(
-                Icons.fact_check_outlined,
-                color: Palette.blue,
-              ),
+      if (unknown != null) ...[
+        const Section('Cheklangan lug‘at natijasi'),
+        if (unknown!.isEmpty)
+          const Text(
+            'Barcha tokenlar kichik bazada topildi. Bu to‘liq imloviy kafolat emas.',
+          ),
+        for (final word in unknown!)
+          ListTile(
+            leading: const Icon(Icons.help_outline, color: Palette.muted),
+            title: Text(word),
+            subtitle: const Text(
+              'Bazadan topilmadi • nom, termin yoki to‘g‘ri yangi shakl bo‘lishi mumkin. Avtomatik tuzatilmaydi.',
             ),
           ),
       ],
@@ -88,8 +106,25 @@ class TranslationPage extends StatefulWidget {
 
 class _TranslationPageState extends State<TranslationPage> {
   final controller = TextEditingController();
-  String from = 'O‘zbek', to = 'Ingliz';
-  bool result = false;
+  LanguageReference? reference;
+  bool toCyrillic = false, failed = false;
+  ({String text, List<String> unknown})? result;
+  @override
+  void initState() {
+    super.initState();
+    LanguageReference.load()
+        .then((r) {
+          if (mounted) {
+            setState(() => reference = r);
+          }
+        })
+        .catchError((Object _) {
+          if (mounted) {
+            setState(() => failed = true);
+          }
+        });
+  }
+
   @override
   void dispose() {
     controller.dispose();
@@ -98,38 +133,28 @@ class _TranslationPageState extends State<TranslationPage> {
 
   @override
   Widget build(BuildContext context) => PageFrame(
-    title: 'O‘girish',
+    title: 'O‘girish — yozuv konvertatsiyasi',
     children: [
-      Text('Matn tarjimasi', style: Theme.of(context).textTheme.headlineMedium),
-      const Text('Tarjima xizmatining demo interfeysi.'),
+      Text('Kirill ↔ lotin', style: Theme.of(context).textTheme.headlineMedium),
+      const Text(
+        '50 ta nazorat juftiga asoslangan cheklangan offline namuna. Bu tarjima emas. Tanilmagan so‘zlar o‘zgartirilmaydi. Yangi alifbo majburiy profil sifatida yoqilmagan.',
+      ),
       const SizedBox(height: 20),
-      Wrap(
-        spacing: 12,
-        runSpacing: 12,
-        children: [
-          for (final source in [true, false])
-            SizedBox(
-              width: 180,
-              child: DropdownButtonFormField<String>(
-                initialValue: source ? from : to,
-                isExpanded: true,
-                decoration: InputDecoration(
-                  labelText: source ? 'Asl til' : 'Tarjima tili',
-                ),
-                items: ['O‘zbek', 'Ingliz', 'Rus']
-                    .map((e) => DropdownMenuItem(value: e, child: Text(e)))
-                    .toList(),
-                onChanged: (value) => setState(() {
-                  if (source) {
-                    from = value!;
-                  } else {
-                    to = value!;
-                  }
-                  result = false;
-                }),
-              ),
-            ),
+      DropdownButtonFormField<bool>(
+        initialValue: toCyrillic,
+        isExpanded: true,
+        decoration: const InputDecoration(labelText: 'Yo‘nalish'),
+        items: const [
+          DropdownMenuItem(
+            value: false,
+            child: Text('Kirill → amaldagi lotin'),
+          ),
+          DropdownMenuItem(value: true, child: Text('Amaldagi lotin → kirill')),
         ],
+        onChanged: (value) => setState(() {
+          toCyrillic = value!;
+          result = null;
+        }),
       ),
       const SizedBox(height: 20),
       TextField(
@@ -137,45 +162,40 @@ class _TranslationPageState extends State<TranslationPage> {
         minLines: 6,
         maxLines: 12,
         maxLength: 5000,
-        decoration: const InputDecoration(labelText: 'Tarjima uchun matn'),
-        onChanged: (_) {
-          if (result) {
-            setState(() => result = false);
-          }
-        },
+        decoration: const InputDecoration(labelText: 'O‘girish uchun matn'),
+        onChanged: (_) => setState(() => result = null),
       ),
       const SizedBox(height: 16),
       PrimaryButton(
-        'Tarjima qilish',
-        onPressed: () {
-          if (controller.text.trim().isEmpty) {
-            notice(context, 'Avval matn kiriting.');
-            return;
-          }
-          if (from == to) {
-            notice(context, 'Ikki xil tilni tanlang.');
-            return;
-          }
-          setState(() => result = true);
-        },
+        failed
+            ? 'Baza ochilmadi'
+            : reference == null
+            ? 'Baza yuklanmoqda…'
+            : 'Yozuvni o‘girish',
+        onPressed: reference == null
+            ? null
+            : () {
+                if (controller.text.trim().isEmpty) {
+                  notice(context, 'Avval matn kiriting.');
+                  return;
+                }
+                setState(
+                  () => result = reference!.convert(
+                    controller.text,
+                    toCyrillic: toCyrillic,
+                  ),
+                );
+              },
       ),
-      if (result) ...[
-        const Section('Demo natija'),
-        const Text(
-          'Haqiqiy tarjima bajarilmadi. Misol: “Haqiqatni izlash — mening kasbim.”',
-        ),
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.all(20),
-            child: SelectableText(
-              to == 'Ingliz'
-                  ? 'Seeking the truth is my profession.'
-                  : to == 'Rus'
-                  ? 'Искать правду — моя профессия.'
-                  : 'Haqiqatni izlash — mening kasbim.',
-            ),
+      if (result != null) ...[
+        const Section('Natija'),
+        SelectableText(result!.text),
+        if (result!.unknown.isNotEmpty) ...[
+          const SizedBox(height: 16),
+          Text(
+            'O‘zgartirilmagan / tekshirish kerak: ${result!.unknown.join(', ')}',
           ),
-        ),
+        ],
       ],
     ],
   );

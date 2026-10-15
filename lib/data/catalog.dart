@@ -10,6 +10,11 @@ class Course {
   final IconData icon;
   final List<String> modules;
   final bool free;
+  String get id => switch (title) {
+    'Jurnalistika — ilk qadam' => 'course-journalism',
+    'Abituriyent jurnalist' => 'course-applicant',
+    _ => 'course-media',
+  };
   const Course(
     this.title,
     this.description,
@@ -101,6 +106,24 @@ class DemoState extends ChangeNotifier {
             (x) => Map<String, dynamic>.from(x as Map),
           ),
         );
+        state.achievements.addAll(
+          (j['achievements'] as List? ?? []).map(
+            (x) => Achievement(
+              x['id'] as String,
+              x['userId'] as String,
+              x['title'] as String,
+            ),
+          ),
+        );
+        state.portfolioItems.addAll(
+          (j['portfolioItems'] as List? ?? []).map(
+            (x) => PortfolioItem(
+              x['id'] as String,
+              x['userId'] as String,
+              x['title'] as String,
+            ),
+          ),
+        );
         final pref = j['preferences'] as Map;
         state.preferences = UserPreferences(
           publicRanking: pref['publicRanking'] as bool,
@@ -139,8 +162,29 @@ class DemoState extends ChangeNotifier {
             ),
           ),
         );
+        if (state.cv.template < 0 ||
+            state.cv.template > 9 ||
+            state.attempts.any((a) => a.userId != state.userId) ||
+            state.progress.any((p) => p.userId != state.userId) ||
+            state.ratingEvents.any((e) => e.userId != state.userId) ||
+            state.achievements.any((a) => a.userId != state.userId) ||
+            state.portfolioItems.any((p) => p.userId != state.userId)) {
+          throw const FormatException('Invalid local identity');
+        }
       }
     } catch (_) {
+      state.user = User();
+      state.cv = CVProfile();
+      state.preferences = UserPreferences();
+      state.lego = LegoProfile();
+      state.completed.clear();
+      state.saved.clear();
+      state.attempts.clear();
+      state.progress.clear();
+      state.ratingEvents.clear();
+      state.simulations.clear();
+      state.achievements.clear();
+      state.portfolioItems.clear();
       state.readOnly = true;
       state.saveError = 'Lokal ma’lumotni o‘qib bo‘lmadi. Asl fayl saqlandi; yozish o‘chirilgan.';
     }
@@ -157,7 +201,29 @@ class DemoState extends ChangeNotifier {
     'saved': saved.toList(),
     'attempts': attempts.map((x) => x.toJson()).toList(),
     'progress': progress.map((x) => x.toJson()).toList(),
-    'simulations': simulations,
+    'simulations': simulations
+        .map((s) => Map<String, dynamic>.from(s))
+        .toList(),
+    'achievements': achievements
+        .map(
+          (a) => {
+            'id': a.id,
+            'userId': a.userId,
+            'title': a.title,
+            'serverVerified': false,
+          },
+        )
+        .toList(),
+    'portfolioItems': portfolioItems
+        .map(
+          (p) => {
+            'id': p.id,
+            'userId': p.userId,
+            'title': p.title,
+            'serverVerified': false,
+          },
+        )
+        .toList(),
     'ratingEvents': ratingEvents.map((x) => x.toJson()).toList(),
   };
   void changed() {
@@ -248,6 +314,13 @@ class DemoState extends ChangeNotifier {
       completedAt: date.toIso8601String(),
     );
     attempts.add(attempt);
+    if (primary &&
+        attempt.correct == 5 &&
+        !achievements.any((a) => a.id == 'first-perfect-demo')) {
+      achievements.add(
+        Achievement('first-perfect-demo', userId, 'Demo test: 5/5'),
+      );
+    }
     if (primary) {
       event('daily:$userId:$dateKey', attempt.id, 'daily_completed');
     }
@@ -286,8 +359,20 @@ class DemoState extends ChangeNotifier {
   }
 
   void updateCv(CVProfile value) {
+    if (value.fullName.trim().isEmpty ||
+        value.profession.trim().isEmpty ||
+        value.template < 0 ||
+        value.template > 9) {
+      throw ArgumentError('Invalid CV');
+    }
     if (value.userId != userId) {
       throw ArgumentError('CV owner mismatch');
+    }
+    portfolioItems.removeWhere((p) => p.id == '$userId:cv-portfolio');
+    if (value.portfolio.trim().isNotEmpty) {
+      portfolioItems.add(
+        PortfolioItem('$userId:cv-portfolio', userId, value.portfolio),
+      );
     }
     cv = value;
     user.name = value.fullName;
