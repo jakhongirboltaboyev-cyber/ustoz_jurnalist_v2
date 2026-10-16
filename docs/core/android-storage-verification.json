@@ -1,0 +1,36 @@
+{
+  "before": {
+    "snapshotBytes": 4136,
+    "coreJsonBytes": 2227,
+    "events": 6,
+    "decisions": 1,
+    "feedback": 0,
+    "completedLessons": 1,
+    "eventIdsUnique": true
+  },
+  "after": {
+    "snapshotBytes": 6652,
+    "coreJsonBytes": 4406,
+    "events": 11,
+    "decisions": 3,
+    "feedback": 3,
+    "completedLessons": 2,
+    "eventIdsUnique": true
+  },
+  "reopened": {
+    "snapshotBytes": 7784,
+    "coreJsonBytes": 5538,
+    "events": 15,
+    "decisions": 4,
+    "feedback": 3,
+    "completedLessons": 2,
+    "eventIdsUnique": true
+  },
+  "checks": {
+    "lessonEthicsPersisted": true,
+    "feedbackPersisted": true,
+    "cvUnchanged": true,
+    "hasAcceptedAndCompletedRecommendation": true,
+    "hasDismissedRecommendation": true
+  }
+}

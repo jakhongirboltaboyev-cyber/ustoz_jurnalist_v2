@@ -56,6 +56,6 @@ class CoreAnalysis {
     final starts = memory.events.values
         .where((e) => e.type == CoreEventType.started)
         .length;
-    return starts < 3 ? 0 : memory.pending.length / starts;
+    return starts < 3 ? 0 : memory.unfinishedStarts.length / starts;
   }
 }

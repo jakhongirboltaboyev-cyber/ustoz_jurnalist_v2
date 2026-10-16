@@ -1,0 +1,7 @@
+Starting: Intent { cmp=com.example.ustoz_jurnalist/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.example.ustoz_jurnalist/.MainActivity
+TotalTime: 7012
+WaitTime: 7014
+Complete

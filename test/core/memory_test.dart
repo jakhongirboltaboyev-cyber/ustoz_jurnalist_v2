@@ -71,4 +71,62 @@ void main() {
       throwsFormatException,
     );
   });
+  test('Later completion resolves earlier pending; one completion credits latest acceptance only', () {
+    final m = CoreMemory();
+    final now = DateTime(2026, 10, 16);
+    m.record(
+      event('old-start', now, type: CoreEventType.started, session: 'old'),
+    );
+    m.record(
+      event(
+        'new-start',
+        now.add(const Duration(minutes: 2)),
+        type: CoreEventType.started,
+        session: 'new',
+      ),
+    );
+    for (final id in ['d1', 'd2']) {
+      final d = RecommendationDecision(
+        id: id,
+        contentId: 'daily',
+        day: localDay(now),
+        reason: 'test',
+        score: 1,
+        evidence: [],
+        factors: {},
+      );
+      m.decisions[id] = d;
+      m.respond(d, FeedbackKind.accepted, now);
+    }
+    m.record(
+      event(
+        'end',
+        now.add(const Duration(minutes: 3)),
+        type: CoreEventType.completed,
+        session: 'new',
+      ),
+    );
+    expect(m.pending, isEmpty);
+    expect(m.unfinishedStarts.length, 1);
+    expect(m.feedback.containsKey('d2:completed'), true);
+    expect(m.feedback.containsKey('d1:completed'), false);
+    m.record(
+      event(
+        'second-end',
+        now.add(const Duration(minutes: 4)),
+        type: CoreEventType.completed,
+        session: 'new',
+      ),
+    );
+    expect(m.feedback.containsKey('d1:completed'), false);
+  });
+  test('Ninety day evidence pruning and offset boundary preserve calendar semantics', () {
+    final m = CoreMemory();
+    m.record(event('old', DateTime(2026, 1, 1)));
+    m.record(event('today', DateTime(2026, 10, 16, 23, 59)));
+    m.prune(DateTime(2026, 10, 17));
+    expect(m.events.containsKey('old'), false);
+    expect(m.events.containsKey('today'), true);
+    expect(dayDistance('2026-10-16', '2026-10-17'), 1);
+  });
 }

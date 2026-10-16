@@ -25,11 +25,21 @@ enum FeedbackKind { accepted, dismissed, completed }
 
 String localDay(DateTime t) =>
     '${t.year}-${t.month.toString().padLeft(2, '0')}-${t.day.toString().padLeft(2, '0')}';
-DateTime calendarDay(String day) => DateTime.utc(
-  int.parse(day.substring(0, 4)),
-  int.parse(day.substring(5, 7)),
-  int.parse(day.substring(8, 10)),
-);
+DateTime calendarDay(String day) {
+  if (!RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(day)) {
+    throw const FormatException('Invalid day');
+  }
+  final date = DateTime.utc(
+    int.parse(day.substring(0, 4)),
+    int.parse(day.substring(5, 7)),
+    int.parse(day.substring(8, 10)),
+  );
+  if (localDay(date) != day) {
+    throw const FormatException('Invalid calendar day');
+  }
+  return date;
+}
+
 int dayDistance(String earlier, String later) =>
     calendarDay(later).difference(calendarDay(earlier)).inDays;
 

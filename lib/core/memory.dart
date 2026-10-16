@@ -17,20 +17,21 @@ class CoreMemory implements CoreEventSink {
     calendarDay(e.day); // Fail closed for malformed calendar dates.
     events[e.id] = e;
     if (e.type == CoreEventType.completed) {
-      for (final d in decisions.values) {
-        if (d.contentId == e.contentId &&
-            feedback.containsKey('${d.id}:accepted')) {
-          final key = '${d.id}:completed';
-          feedback.putIfAbsent(
-            key,
-            () => RecommendationFeedback(
-              key,
-              d.id,
-              e.day,
-              FeedbackKind.completed,
-            ),
-          );
-        }
+      final eligible = decisions.values
+          .where(
+            (d) =>
+                d.contentId == e.contentId &&
+                feedback.containsKey('${d.id}:accepted'),
+          )
+          .toList();
+      if (eligible.isNotEmpty) {
+        final d = eligible.last;
+        final key = '${d.id}:completed';
+        feedback.putIfAbsent(
+          key,
+          () =>
+              RecommendationFeedback(key, d.id, e.day, FeedbackKind.completed),
+        );
       }
     }
     return true;
@@ -55,7 +56,7 @@ class CoreMemory implements CoreEventSink {
   bool completed(String id) => events.values.any(
     (e) => e.contentId == id && e.type == CoreEventType.completed,
   );
-  List<ActivityEvent> get pending {
+  List<ActivityEvent> get unfinishedStarts {
     final ended = events.values
         .where((e) => e.type == CoreEventType.completed)
         .map((e) => '${e.sessionId}:${e.contentId}')
@@ -65,6 +66,31 @@ class CoreMemory implements CoreEventSink {
           (e) =>
               e.type == CoreEventType.started &&
               !ended.contains('${e.sessionId}:${e.contentId}'),
+        )
+        .toList();
+  }
+
+  List<ActivityEvent> get pending {
+    final latest = <String, ActivityEvent>{};
+    for (final e in events.values.where(
+      (e) => e.type == CoreEventType.started,
+    )) {
+      if (!latest.containsKey(e.contentId) ||
+          latest[e.contentId]!.at.isBefore(e.at)) {
+        latest[e.contentId] = e;
+      }
+    }
+    final ends = <String, DateTime>{};
+    for (final e in events.values.where(
+      (e) => e.type == CoreEventType.completed,
+    )) {
+      if (!ends.containsKey(e.contentId) || ends[e.contentId]!.isBefore(e.at)) {
+        ends[e.contentId] = e.at;
+      }
+    }
+    return latest.values
+        .where(
+          (e) => ends[e.contentId] == null || ends[e.contentId]!.isBefore(e.at),
         )
         .toList();
   }

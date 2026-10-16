@@ -1,0 +1,322 @@
+[
+  {
+    "path": "data/uzbek_language/README.md",
+    "unchanged": true
+  },
+  {
+    "path": "data/uzbek_language/licensed/README.md",
+    "unchanged": true
+  },
+  {
+    "path": "data/uzbek_language/licensed/copyleft/UniversalDependencies__UD_Uzbek-UT/LICENSE.txt",
+    "unchanged": true
+  },
+  {
+    "path": "data/uzbek_language/licensed/copyleft/UniversalDependencies__UD_Uzbek-UT/README.md",
+    "unchanged": true
+  },
+  {
+    "path": "data/uzbek_language/licensed/copyleft/UniversalDependencies__UD_Uzbek-UT/uz_ut-ud-test.conllu",
+    "unchanged": true
+  },
+  {
+    "path": "data/uzbek_language/licensed/copyleft/apertium-uzb/AUTHORS",
+    "unchanged": true
+  },
+  {
+    "path": "data/uzbek_language/licensed/copyleft/apertium-uzb/COPYING",
+    "unchanged": true
+  },
+  {
+    "path": "data/uzbek_language/licensed/copyleft/apertium-uzb/README",
+    "unchanged": true
+  },
+  {
+    "path": "data/uzbek_language/licensed/copyleft/apertium-uzb/apertium-uzb.uzb.lexc",
+    "unchanged": true
+  },
+  {
+    "path": "data/uzbek_language/licensed/copyleft/apertium-uzb/apertium-uzb.uzb.twol",
+    "unchanged": true
+  },
+  {
+    "path": "data/uzbek_language/licensed/copyleft/apertium-uzb/dev/ortho/lat-cyr.lexc",
+    "unchanged": true
+  },
+  {
+    "path": "data/uzbek_language/licensed/copyleft/kmashrab__uzbek-wordlist/COPYING",
+    "unchanged": true
+  },
+  {
+    "path": "data/uzbek_language/licensed/copyleft/kmashrab__uzbek-wordlist/Copyright",
+    "unchanged": true
+  },
+  {
+    "path": "data/uzbek_language/licensed/copyleft/kmashrab__uzbek-wordlist/README.md",
+    "unchanged": true
+  },
+  {
+    "path": "data/uzbek_language/licensed/copyleft/kmashrab__uzbek-wordlist/aspell/COPYING",
+    "unchanged": true
+  },
+  {
+    "path": "data/uzbek_language/licensed/copyleft/kmashrab__uzbek-wordlist/aspell/Copyright",
+    "unchanged": true
+  },
+  {
+    "path": "data/uzbek_language/licensed/copyleft/kmashrab__uzbek-wordlist/aspell/README",
+    "unchanged": true
+  },
+  {
+    "path": "data/uzbek_language/licensed/copyleft/kmashrab__uzbek-wordlist/aspell/doc/README",
+    "unchanged": true
+  },
+  {
+    "path": "data/uzbek_language/licensed/copyleft/uz-hunspell/LICENSE",
+    "unchanged": true
+  },
+  {
+    "path": "data/uzbek_language/licensed/copyleft/uz-hunspell/README.md",
+    "unchanged": true
+  },
+  {
+    "path": "data/uzbek_language/licensed/copyleft/uz-hunspell/affixes.txt",
+    "unchanged": true
+  },
+  {
+    "path": "data/uzbek_language/licensed/copyleft/uz-hunspell/uz_UZ.aff",
+    "unchanged": true
+  },
+  {
+    "path": "data/uzbek_language/licensed/copyleft/uz-hunspell/uz_UZ.dic",
+    "unchanged": true
+  },
+  {
+    "path": "data/uzbek_language/licensed/copyleft/uz-hunspell/uz_UZ_Cyrl.aff",
+    "unchanged": true
+  },
+  {
+    "path": "data/uzbek_language/licensed/copyleft/uz-hunspell/uz_UZ_Cyrl.dic",
+    "unchanged": true
+  },
+  {
+    "path": "data/uzbek_language/licensed/official_examples/NOTICE.md",
+    "unchanged": true
+  },
+  {
+    "path": "data/uzbek_language/licensed/official_examples/forms.json",
+    "unchanged": true
+  },
+  {
+    "path": "data/uzbek_language/quarantine/README.md",
+    "unchanged": true
+  },
+  {
+    "path": "data/uzbek_language/quarantine/ambiguities.json",
+    "unchanged": true
+  },
+  {
+    "path": "data/uzbek_language/quarantine/error_examples.json",
+    "unchanged": true
+  },
+  {
+    "path": "data/uzbek_language/quarantine/lexemes.json",
+    "unchanged": true
+  },
+  {
+    "path": "data/uzbek_language/quarantine/morphology.json",
+    "unchanged": true
+  },
+  {
+    "path": "data/uzbek_language/quarantine/script_equivalents.json",
+    "unchanged": true
+  },
+  {
+    "path": "data/uzbek_language/quarantine/script_profiles.json",
+    "unchanged": true
+  },
+  {
+    "path": "data/uzbek_language/quarantine/source_notices/UlugbekSalaev__UzMorphAnalyser/LICENSE",
+    "unchanged": true
+  },
+  {
+    "path": "data/uzbek_language/quarantine/source_notices/UlugbekSalaev__UzMorphAnalyser/README.md",
+    "unchanged": true
+  },
+  {
+    "path": "data/uzbek_language/quarantine/source_notices/uzbek-spell__spellchecker/evaluation/readme.md",
+    "unchanged": true
+  },
+  {
+    "path": "data/uzbek_language/reports/INTEGRATION.md",
+    "unchanged": true
+  },
+  {
+    "path": "data/uzbek_language/reports/MATN_UZ.md",
+    "unchanged": true
+  },
+  {
+    "path": "data/uzbek_language/reports/REPORT.md",
+    "unchanged": true
+  },
+  {
+    "path": "data/uzbek_language/reports/SHA256SUMS",
+    "unchanged": true
+  },
+  {
+    "path": "data/uzbek_language/reports/android_smoke.xml",
+    "unchanged": true
+  },
+  {
+    "path": "data/uzbek_language/reports/baseline.json",
+    "unchanged": true
+  },
+  {
+    "path": "data/uzbek_language/reports/coverage.json",
+    "unchanged": true
+  },
+  {
+    "path": "data/uzbek_language/reports/highlight_backup/language_integration_test.dart.before",
+    "unchanged": true
+  },
+  {
+    "path": "data/uzbek_language/reports/highlight_backup/tools.dart.before",
+    "unchanged": true
+  },
+  {
+    "path": "data/uzbek_language/reports/highlight_verification.json",
+    "unchanged": true
+  },
+  {
+    "path": "data/uzbek_language/reports/integration_backup/language_reference.dart.before",
+    "unchanged": true
+  },
+  {
+    "path": "data/uzbek_language/reports/integration_backup/pubspec.yaml.before",
+    "unchanged": true
+  },
+  {
+    "path": "data/uzbek_language/reports/integration_backup/tools.dart.before",
+    "unchanged": true
+  },
+  {
+    "path": "data/uzbek_language/reports/integration_verification.json",
+    "unchanged": true
+  },
+  {
+    "path": "data/uzbek_language/reports/retrieval.json",
+    "unchanged": true
+  },
+  {
+    "path": "data/uzbek_language/reports/spelling-highlight-preview.png",
+    "unchanged": true
+  },
+  {
+    "path": "data/uzbek_language/reports/verification.json",
+    "unchanged": true
+  },
+  {
+    "path": "data/uzbek_language/rules/POLICY.md",
+    "unchanged": true
+  },
+  {
+    "path": "data/uzbek_language/rules/official_339_archived_text.txt",
+    "unchanged": true
+  },
+  {
+    "path": "data/uzbek_language/rules/proposed_latin.json",
+    "unchanged": true
+  },
+  {
+    "path": "data/uzbek_language/sources/UlugbekSalaev__UzMorphAnalyser.json",
+    "unchanged": true
+  },
+  {
+    "path": "data/uzbek_language/sources/UniversalDependencies__UD_Uzbek-UT.json",
+    "unchanged": true
+  },
+  {
+    "path": "data/uzbek_language/sources/archived_official/law_alphabet.html",
+    "unchanged": true
+  },
+  {
+    "path": "data/uzbek_language/sources/archived_official/law_copyright.html",
+    "unchanged": true
+  },
+  {
+    "path": "data/uzbek_language/sources/archived_official/law_orthography.html",
+    "unchanged": true
+  },
+  {
+    "path": "data/uzbek_language/sources/files_manifest.json",
+    "unchanged": true
+  },
+  {
+    "path": "data/uzbek_language/sources/fresh_official/alphabet.html",
+    "unchanged": true
+  },
+  {
+    "path": "data/uzbek_language/sources/fresh_official/copyright.html",
+    "unchanged": true
+  },
+  {
+    "path": "data/uzbek_language/sources/fresh_official/orthography.html",
+    "unchanged": true
+  },
+  {
+    "path": "data/uzbek_language/sources/kmashrab__uzbek-wordlist.json",
+    "unchanged": true
+  },
+  {
+    "path": "data/uzbek_language/sources/previous_source_register.json",
+    "unchanged": true
+  },
+  {
+    "path": "data/uzbek_language/sources/uzbek-spell__spellchecker.json",
+    "unchanged": true
+  },
+  {
+    "path": "data/uzbek_language/tests/README.md",
+    "unchanged": true
+  },
+  {
+    "path": "data/uzbek_language/tests/coverage_holdout.json",
+    "unchanged": true
+  },
+  {
+    "path": "data/uzbek_language/tests/spelling_cases.json",
+    "unchanged": true
+  },
+  {
+    "path": "data/uzbek_language/tests/transliteration_cases.json",
+    "unchanged": true
+  },
+  {
+    "path": "lib/features/language_reference.dart",
+    "unchanged": true
+  },
+  {
+    "path": "lib/features/spelling_editor.dart",
+    "unchanged": true
+  },
+  {
+    "path": "lib/pages/tools.dart",
+    "unchanged": true
+  },
+  {
+    "path": "pubspec.yaml",
+    "unchanged": true
+  },
+  {
+    "path": "test/language_integration_test.dart",
+    "unchanged": true
+  },
+  {
+    "path": "test/spelling_highlight_test.dart",
+    "unchanged": true
+  },
+  {
+    "path": "test/widget_test.dart",
+    "unchanged": true
+  }
+]

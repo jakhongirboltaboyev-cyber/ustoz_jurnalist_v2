@@ -1,0 +1,37 @@
+{
+  "runtime": "3.13.2 (stable) (Tue Aug 25 01:01:12 2026 -0700) on \"macos_x64\"",
+  "scope": "Dart CLI JIT on this Mac; not a 4GB phone or release benchmark",
+  "runsPerCase": 50,
+  "results": [
+    {
+      "events": 0,
+      "jsonBytes": 177,
+      "constructEncodeDecodeMicros": 15390,
+      "rankMedianMicros": 308,
+      "rankP95Micros": 573,
+      "rankMaxMicros": 905,
+      "processRssBeforeBytes": 238628864,
+      "processRssAfterBytes": 185581568
+    },
+    {
+      "events": 500,
+      "jsonBytes": 97081,
+      "constructEncodeDecodeMicros": 42442,
+      "rankMedianMicros": 2648,
+      "rankP95Micros": 4327,
+      "rankMaxMicros": 5333,
+      "processRssBeforeBytes": 185581568,
+      "processRssAfterBytes": 186724352
+    },
+    {
+      "events": 2000,
+      "jsonBytes": 390456,
+      "constructEncodeDecodeMicros": 50692,
+      "rankMedianMicros": 10380,
+      "rankP95Micros": 11981,
+      "rankMaxMicros": 12380,
+      "processRssBeforeBytes": 186724352,
+      "processRssAfterBytes": 206835712
+    }
+  ]
+}

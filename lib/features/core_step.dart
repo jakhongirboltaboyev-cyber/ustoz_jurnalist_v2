@@ -153,7 +153,7 @@ class CoreHistoryPage extends StatelessWidget {
         title: 'Tavsiyalar va lokal tarix',
         children: [
           const Text(
-            'Bu qurilmadagi 90 kunlik mahalliy ko‘rsatkichlar. Umumiy auditoriya statistikasi yoki xaridlar soni emas. Seriya uzilgani uchun jazo yo‘q.',
+            'Bu qurilmadagi 90 kunlik mahalliy ko‘rsatkichlar. Oldingi dars/test natijalari ham hisobga olinadi. Umumiy auditoriya statistikasi yoki xaridlar soni emas. Seriya uzilgani uchun jazo yo‘q.',
           ),
           SwitchListTile(
             title: const Text('Lokal shaxsiylashtirish'),

@@ -309,7 +309,19 @@ class DemoState extends ChangeNotifier {
   }
 
   bool recordCoreEvent(ActivityEvent event) {
-    if (readOnly || !recommendationCatalog.any((c) => c.id == event.contentId)) {
+    if (readOnly ||
+        !recommendationCatalog.any((c) => c.id == event.contentId)) {
+      return false;
+    }
+    final metadata = recommendationCatalog.firstWhere(
+      (c) => c.id == event.contentId,
+    );
+    final knownTopics = {
+      ...demoTopics.map((t) => t.id),
+      ...recommendationCatalog.expand((c) => c.topics),
+    };
+    if (event.kind != metadata.kind ||
+        event.outcomes.keys.any((k) => !knownTopics.contains(k))) {
       return false;
     }
     final added = core.record(event);
@@ -332,7 +344,8 @@ class DemoState extends ChangeNotifier {
         day: localDay(at),
         at: at,
         type:
-            c.kind == ActivityKind.course ||
+            (c.kind == ActivityKind.lesson && core.completed(contentId)) ||
+                c.kind == ActivityKind.course ||
                 c.kind == ActivityKind.media ||
                 [
                   ActivityKind.lego,
