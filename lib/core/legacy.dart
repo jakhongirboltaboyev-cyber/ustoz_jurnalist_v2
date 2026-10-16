@@ -32,8 +32,9 @@ CoreMemory migrateLegacyCore(Map<String, dynamic> snapshot) {
     final results = <String, bool>{};
     for (var i = 0; i < a.questionIds.length && i < a.answers.length; i++) {
       final qs = dailyQuestions.where((q) => q.id == a.questionIds[i]);
-      if (qs.isNotEmpty)
+      if (qs.isNotEmpty) {
         results[qs.first.topicId] = a.answers[i] == qs.first.correct;
+      }
     }
     add(
       a.id,

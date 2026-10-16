@@ -1,3 +1,5 @@
+import 'core_step.dart';
+
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
@@ -95,7 +97,12 @@ class _EcosystemHomeState extends State<EcosystemHome> {
                                   'Faqat o‘zbekcha imlo tekshiruvi',
                                   Icons.bar_chart_rounded,
                                   Palette.red,
-                                  () => openPage(context, const AnalysisPage()),
+                                  () {
+                                    widget.state.beginCoreActivity(
+                                      'service-spelling',
+                                    );
+                                    openPage(context, const AnalysisPage());
+                                  },
                                 ),
                                 (
                                   'CV',
@@ -181,8 +188,10 @@ class _EcosystemHomeState extends State<EcosystemHome> {
                     child: Align(
                       alignment: Alignment.centerRight,
                       child: TextButton.icon(
-                        onPressed: () =>
-                            openPage(context, const TranslationPage()),
+                        onPressed: () {
+                          widget.state.beginCoreActivity('service-script');
+                          openPage(context, const TranslationPage());
+                        },
                         icon: const Icon(Icons.translate, size: 18),
                         label: const Text('O‘girish • kirill ↔ lotin'),
                       ),
@@ -281,18 +290,7 @@ class _EcosystemHomeState extends State<EcosystemHome> {
                         children: [
                           const DemoLabel(),
                           const SizedBox(height: 12),
-                          EditorialCard(
-                            title: 'Bugungi rivojlanish',
-                            subtitle:
-                                '${widget.state.completed.length} ta dars • ${widget.state.attempts.length} ta test yoki mashq\nCV reyting: formula tasdiqlanishi kutilmoqda.',
-                            label: 'YANA BIR QADAM',
-                            icon: Icons.insights,
-                            color: Palette.blue,
-                            onTap: () => openPage(
-                              context,
-                              ProgressPage(state: widget.state),
-                            ),
-                          ),
+                          TodayStep(state: widget.state),
                           const Section('TOP-5 • namunaviy reyting'),
                           const Text(
                             'Bu namuna akkauntlar. Haqiqiy server reytingi yo‘q.',

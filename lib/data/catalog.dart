@@ -309,8 +309,9 @@ class DemoState extends ChangeNotifier {
   }
 
   bool recordCoreEvent(ActivityEvent event) {
-    if (readOnly || !recommendationCatalog.any((c) => c.id == event.contentId))
+    if (readOnly || !recommendationCatalog.any((c) => c.id == event.contentId)) {
       return false;
+    }
     final added = core.record(event);
     if (added) changed();
     return added;
@@ -373,8 +374,9 @@ class DemoState extends ChangeNotifier {
 
   void acceptStep(RecommendationDecision decision, {DateTime? now}) {
     if (readOnly) return;
-    if (core.respond(decision, FeedbackKind.accepted, now ?? DateTime.now()))
+    if (core.respond(decision, FeedbackKind.accepted, now ?? DateTime.now())) {
       changed();
+    }
   }
 
   void dismissStep({DateTime? now}) {
@@ -387,8 +389,9 @@ class DemoState extends ChangeNotifier {
     if (readOnly ||
         !recommendationCatalog.any(
           (c) => c.id == id && c.kind == ActivityKind.course,
-        ))
+        )) {
       return;
+    }
     final at = DateTime.now();
     recordCoreEvent(
       ActivityEvent(
@@ -407,10 +410,11 @@ class DemoState extends ChangeNotifier {
     if (readOnly) return;
     core.preferences.enabled = value;
     core.currentDecisionId = null;
-    if (value)
+    if (value) {
       refreshCore();
-    else
+    } else {
       changed();
+    }
   }
 
   Future<void> clearPersonalization() async {

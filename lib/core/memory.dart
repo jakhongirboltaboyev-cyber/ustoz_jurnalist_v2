@@ -42,8 +42,9 @@ class CoreMemory implements CoreEventSink {
         ? FeedbackKind.dismissed
         : FeedbackKind.accepted;
     if (kind != FeedbackKind.completed &&
-        feedback.containsKey('${d.id}:${other.name}'))
+        feedback.containsKey('${d.id}:${other.name}')) {
       return false;
+    }
     final id = '${d.id}:${kind.name}';
     if (feedback.containsKey(id)) return false;
     feedback[id] = RecommendationFeedback(id, d.id, localDay(now), kind);
@@ -110,8 +111,9 @@ class CoreMemory implements CoreEventSink {
         .length;
     var streak = 0;
     var cursor = calendarDay(today);
-    if (!visits.contains(today))
+    if (!visits.contains(today)) {
       cursor = cursor.subtract(const Duration(days: 1));
+    }
     while (visits.contains(localDay(cursor))) {
       streak++;
       cursor = cursor.subtract(const Duration(days: 1));
@@ -179,8 +181,9 @@ class CoreMemory implements CoreEventSink {
     'feedback': feedback.values.map((e) => e.toJson()).toList(),
   };
   factory CoreMemory.fromJson(Map<String, dynamic> j) {
-    if (j['coreVersion'] != 1)
+    if (j['coreVersion'] != 1) {
       throw const FormatException('Unsupported core version');
+    }
     final m = CoreMemory();
     m.sequence = j['sequence'] as int;
     m.migrated = j['migrated'] as bool;
@@ -194,8 +197,9 @@ class CoreMemory implements CoreEventSink {
     for (final x in j['events'] as List) {
       final e = ActivityEvent.fromJson(Map<String, dynamic>.from(x as Map));
       calendarDay(e.day);
-      if (m.events.containsKey(e.id))
+      if (m.events.containsKey(e.id)) {
         throw const FormatException('Duplicate event');
+      }
       m.events[e.id] = e;
     }
     for (final x in j['decisions'] as List) {
@@ -209,8 +213,9 @@ class CoreMemory implements CoreEventSink {
       final f = RecommendationFeedback.fromJson(
         Map<String, dynamic>.from(x as Map),
       );
-      if (!m.decisions.containsKey(f.decisionId))
+      if (!m.decisions.containsKey(f.decisionId)) {
         throw const FormatException('Orphan feedback');
+      }
       m.feedback[f.id] = f;
     }
     return m;

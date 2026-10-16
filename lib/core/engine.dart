@@ -26,20 +26,23 @@ class RecommendationEngine implements LocalRecommendationStrategy {
             ActivityKind.transliteration,
             ActivityKind.lego,
             ActivityKind.media,
-          ].contains(c.kind))
+          ].contains(c.kind)) {
         continue;
+      }
       if (c.kind == ActivityKind.lesson && memory.completed(c.id)) continue;
       if (c.kind == ActivityKind.cv && memory.completed(c.id)) continue;
-      if (c.kind == ActivityKind.fakeNews && memory.completed(c.id))
+      if (c.kind == ActivityKind.fakeNews && memory.completed(c.id)) {
         continue; // Only one real demo case exists.
+      }
       if (c.kind == ActivityKind.dailyTest &&
           memory.events.values.any(
             (e) =>
                 e.contentId == c.id &&
                 e.type == CoreEventType.completed &&
                 e.day == today,
-          ))
+          )) {
         continue;
+      }
       final related = memory.decisions.values
           .where((d) => d.contentId == c.id)
           .toList();
@@ -56,23 +59,27 @@ class RecommendationEngine implements LocalRecommendationStrategy {
             (c.free
                 ? config.dismissCooldownDays
                 : config.paidDismissCooldownDays);
-      }))
+      })) {
         continue;
+      }
       if (related.where((d) => d.day == today).length >=
               config.maxShowsPerDay &&
           !(memory.current?.contentId == c.id &&
-              !memory.hasResponse(memory.current!.id)))
+              !memory.hasResponse(memory.current!.id))) {
         continue;
+      }
       // A paid catalog description is eligible only after genuine free value and repeated matching interest.
       if (!c.free) {
         if (c.prerequisiteLessonIds.isEmpty ||
-            !c.prerequisiteLessonIds.any(memory.completed))
+            !c.prerequisiteLessonIds.any(memory.completed)) {
           continue;
+        }
         final es = c.topics.expand(a.evidenceFor).toList();
         if (es.map((e) => e.sessionId).toSet().length <
                 config.minimumPaidSessions ||
-            es.map((e) => e.day).toSet().length < config.minimumPaidDays)
+            es.map((e) => e.day).toSet().length < config.minimumPaidDays) {
           continue;
+        }
       }
       final topicProgress = c.topics.map(a.progress).toList();
       final weakest = topicProgress.isEmpty
@@ -148,8 +155,9 @@ class RecommendationEngine implements LocalRecommendationStrategy {
         reason = 'Oldingi faoliyatingizga mos bepul keyingi qadam.';
         evidence.addAll(c.topics.expand(a.evidenceFor).map((e) => e.id));
       }
-      if (evidence.isEmpty && reason.startsWith('Oldingi'))
+      if (evidence.isEmpty && reason.startsWith('Oldingi')) {
         reason = 'Mavjud bepul faoliyatdan qisqa qadam bilan boshlang.';
+      }
       result.add(
         RecommendationCandidate(
           c,
@@ -175,8 +183,9 @@ class RecommendationEngine implements LocalRecommendationStrategy {
         old.day == localDay(now) &&
         !memory.hasResponse(old.id) &&
         ranked.isNotEmpty &&
-        ranked.first.content.id == old.contentId)
+        ranked.first.content.id == old.contentId) {
       return old;
+    }
     if (ranked.isEmpty) {
       memory.currentDecisionId = null;
       return null;
