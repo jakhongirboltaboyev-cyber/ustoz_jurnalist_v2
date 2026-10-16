@@ -1,3 +1,6 @@
+import '../core/memory.dart';
+import '../core/legacy.dart';
+
 import 'package:flutter/material.dart';
 
 import '../ui/design.dart';
@@ -60,6 +63,7 @@ const courses = [
 
 class DemoState extends ChangeNotifier {
   final LocalRepository repository;
+  CoreMemory core = CoreMemory();
   User user = User();
   UserPreferences preferences = UserPreferences();
   CVProfile cv = CVProfile();
@@ -171,8 +175,12 @@ class DemoState extends ChangeNotifier {
             state.portfolioItems.any((p) => p.userId != state.userId)) {
           throw const FormatException('Invalid local identity');
         }
+        state.core = j['core'] == null
+            ? migrateLegacyCore(j)
+            : CoreMemory.fromJson(Map<String, dynamic>.from(j['core'] as Map));
       }
     } catch (_) {
+      state.core = CoreMemory();
       state.user = User();
       state.cv = CVProfile();
       state.preferences = UserPreferences();
@@ -193,6 +201,7 @@ class DemoState extends ChangeNotifier {
 
   Map<String, dynamic> toJson() => {
     'schemaVersion': 1,
+    'core': core.toJson(),
     'user': user.toJson(),
     'cv': cv.toJson(),
     'preferences': preferences.toJson(),
