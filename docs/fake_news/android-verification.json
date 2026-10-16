@@ -1,0 +1,40 @@
+{
+  "roundCount": 3,
+  "rounds": [
+    {
+      "role": "muhbir",
+      "scenario": "water",
+      "score": 100,
+      "checks": [
+        "official"
+      ],
+      "decision": "fake"
+    },
+    {
+      "role": "tahlilchi",
+      "scenario": "water",
+      "score": 100,
+      "checks": [
+        "official",
+        "agency"
+      ],
+      "decision": "fake"
+    },
+    {
+      "role": "troll",
+      "scenario": "water",
+      "score": 100,
+      "checks": [],
+      "decision": "official"
+    }
+  ],
+  "checks": {
+    "threeRolesCompleted": true,
+    "roundsPersisted": true,
+    "uniqueRoundIds": true,
+    "coreDetailsPersisted": true,
+    "cvUnchangedAcrossRestart": true,
+    "ratingUnchangedAcrossRestart": true,
+    "replayOpenedDifferentCase": true
+  }
+}

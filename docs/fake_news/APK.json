@@ -1,0 +1,13 @@
+{
+  "file": "/Users/macbookpro/Documents/Codex/2026-10-14/sa/outputs/fake-news-20261017/ustoz-jurnalist-fake-news-debug.apk",
+  "bytes": 190851333,
+  "sha256": "4829a980cf0ca4087bc1f7b620d997989a4b6eaaddadaf7db119270a5d4aa7ad",
+  "flutterEngines": [
+    "lib/arm64-v8a/libflutter.so",
+    "lib/x86_64/libflutter.so"
+  ],
+  "minimumAndroidApi": 24,
+  "mode": "debug",
+  "testedRuntimeCommit": "6fb85a7",
+  "package": "com.example.ustoz_jurnalist"
+}

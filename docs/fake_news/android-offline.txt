@@ -1,0 +1,4 @@
+connect: Network is unreachable
+
+Active default network: none
+Airplane=1, Wi-Fi=0, mobile data=0 during gameplay.
