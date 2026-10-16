@@ -54,18 +54,20 @@ class CoreMemory implements CoreEventSink {
   bool completed(String id) => events.values.any(
     (e) => e.contentId == id && e.type == CoreEventType.completed,
   );
-  List<ActivityEvent> get pending => events.values
-      .where(
-        (e) =>
-            e.type == CoreEventType.started &&
-            !events.values.any(
-              (x) =>
-                  x.sessionId == e.sessionId &&
-                  x.contentId == e.contentId &&
-                  x.type == CoreEventType.completed,
-            ),
-      )
-      .toList();
+  List<ActivityEvent> get pending {
+    final ended = events.values
+        .where((e) => e.type == CoreEventType.completed)
+        .map((e) => '${e.sessionId}:${e.contentId}')
+        .toSet();
+    return events.values
+        .where(
+          (e) =>
+              e.type == CoreEventType.started &&
+              !ended.contains('${e.sessionId}:${e.contentId}'),
+        )
+        .toList();
+  }
+
   void prune(DateTime now) {
     final today = localDay(now);
     events.removeWhere((_, e) => dayDistance(e.day, today) > 90);
