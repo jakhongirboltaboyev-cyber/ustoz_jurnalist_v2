@@ -24,6 +24,32 @@ List<ContentMetadata> coreCatalog({bool cvIncomplete = true}) => [
       topics: {l.topicId},
       minutes: 2,
     ),
+  // Legacy demo lesson bodies all teach fact/opinion regardless module label.
+  // Track their actual content but do not recommend duplicate demo bodies.
+  for (final module in [
+    'Jurnalistik darslar',
+    'Notiqlik',
+    'Reportyorlik',
+    'Maqola yozish',
+    'Intervyu',
+    'Esse',
+    'Suhbat',
+    'Ishonchli gapirish',
+    'Kamera bilan ishlash',
+  ])
+    for (final lesson in [
+      'Asosiy tushunchalar',
+      'Amaliy misol',
+      'Mustaqil mashq',
+    ])
+      ContentMetadata(
+        id: '$module:$lesson',
+        title: '$module — $lesson',
+        kind: ActivityKind.lesson,
+        topics: {'facts'},
+        minutes: 7,
+        available: false,
+      ),
   ContentMetadata(
     id: 'cv-profile',
     title: 'CV bo‘limlarini davom ettiring',

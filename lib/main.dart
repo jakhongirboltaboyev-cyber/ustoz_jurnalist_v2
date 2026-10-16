@@ -44,6 +44,12 @@ class _AppShellState extends State<AppShell> {
   late final state = widget.state ?? DemoState();
   int index = 0;
   @override
+  void initState() {
+    super.initState();
+    state.startCoreSession();
+  }
+
+  @override
   void dispose() {
     if (widget.state == null) {
       state.dispose();

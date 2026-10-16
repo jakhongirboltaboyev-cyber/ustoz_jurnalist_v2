@@ -1,3 +1,5 @@
+import '../core/activity_boundary.dart';
+
 import 'package:flutter/material.dart';
 
 import '../data/catalog.dart';
@@ -113,7 +115,12 @@ class _LegoEditPageState extends State<LegoEditPage> {
   }
 
   @override
-  Widget build(BuildContext context) => PageFrame(
+  Widget build(BuildContext context) => CoreActivity(
+    state: widget.state,
+    contentId: 'service-lego',
+    child: _buildContent(context),
+  );
+  Widget _buildContent(BuildContext context) => PageFrame(
     title: 'LEGO qismini tahrirlash',
     children: [
       TextField(

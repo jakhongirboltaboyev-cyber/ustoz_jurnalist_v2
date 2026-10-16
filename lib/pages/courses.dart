@@ -1,3 +1,5 @@
+import '../core/activity_boundary.dart';
+
 import 'package:flutter/material.dart';
 
 import '../data/catalog.dart';
@@ -40,7 +42,12 @@ class CoursePage extends StatelessWidget {
   final DemoState state;
   const CoursePage({super.key, required this.course, required this.state});
   @override
-  Widget build(BuildContext context) => DefaultTabController(
+  Widget build(BuildContext context) => CoreActivity(
+    state: state,
+    contentId: course.id,
+    child: _buildContent(context),
+  );
+  Widget _buildContent(BuildContext context) => DefaultTabController(
     length: 3,
     child: Scaffold(
       appBar: AppBar(
@@ -83,11 +90,24 @@ class CoursePage extends StatelessWidget {
                 'Bu demo kurs katalogi. Darslar va narxlar namunaviy. Haqiqiy xarid va video darslar keyingi bosqichda ulanadi.',
               ),
               if (!course.free) ...[
+                TextButton.icon(
+                  icon: const Icon(Icons.bookmark_add_outlined),
+                  label: const Text('Kursga qiziqish bildirish'),
+                  onPressed: () {
+                    state.courseInterest(course.id);
+                    notice(
+                      context,
+                      'Qiziqish faqat shu qurilmada saqlandi. Xarid bajarilmadi.',
+                    );
+                  },
+                ),
                 const SizedBox(height: 20),
                 PrimaryButton(
                   'Pullik kurs haqida',
-                  onPressed: () =>
-                      notice(context, 'Demo: to‘lov tizimi ulanmagan.'),
+                  onPressed: () => notice(
+                    context,
+                    'Lokal demo tavsif. Haqiqiy xarid uchun internet va to‘lov tizimi kerak; hozir ulanmagan.',
+                  ),
                 ),
               ],
             ],
@@ -166,7 +186,12 @@ class LessonPage extends StatelessWidget {
     required this.state,
   });
   @override
-  Widget build(BuildContext context) => PageFrame(
+  Widget build(BuildContext context) => CoreActivity(
+    state: state,
+    contentId: '$module:$title',
+    child: _buildContent(context),
+  );
+  Widget _buildContent(BuildContext context) => PageFrame(
     title: title,
     children: [
       EditorialCard(

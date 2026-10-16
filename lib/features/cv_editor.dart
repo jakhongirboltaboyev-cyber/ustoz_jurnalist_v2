@@ -1,3 +1,5 @@
+import '../core/activity_boundary.dart';
+
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -151,7 +153,12 @@ class _CvPageState extends State<CvPage> {
   }
 
   @override
-  Widget build(BuildContext context) => PageFrame(
+  Widget build(BuildContext context) => CoreActivity(
+    state: widget.state,
+    contentId: 'cv-profile',
+    child: _buildContent(context),
+  );
+  Widget _buildContent(BuildContext context) => PageFrame(
     title: 'CV yaratish',
     children: [
       Text(

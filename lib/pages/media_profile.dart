@@ -1,3 +1,5 @@
+import '../core/activity_boundary.dart';
+
 import 'package:flutter/material.dart';
 
 import '../data/catalog.dart';
@@ -39,7 +41,18 @@ class MaterialPage extends StatelessWidget {
   final DemoState state;
   const MaterialPage({super.key, required this.title, required this.state});
   @override
-  Widget build(BuildContext context) => PageFrame(
+  Widget build(BuildContext context) => CoreActivity(
+    state: state,
+    contentId:
+        const {
+          'Manbani tekshirish: 5 muhim savol': 'media-source',
+          'Reportaj tayyorlash uchun qo‘llanma': 'media-report',
+          'Media etikasi va mas’uliyat': 'media-ethics',
+        }[title] ??
+        'unknown',
+    child: _buildContent(context),
+  );
+  Widget _buildContent(BuildContext context) => PageFrame(
     title: 'Media material',
     children: [
       Text(title, style: Theme.of(context).textTheme.headlineMedium),

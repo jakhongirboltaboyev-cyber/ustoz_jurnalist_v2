@@ -1,3 +1,6 @@
+import '../core/models.dart';
+import '../core/engine.dart';
+import '../core/content_catalog.dart';
 import '../core/memory.dart';
 import '../core/legacy.dart';
 
@@ -268,7 +271,161 @@ class DemoState extends ChangeNotifier {
     }
   }
 
+  String _coreSession = '';
+  final Map<String, String> _coreActivities = {};
+  List<ContentMetadata> get recommendationCatalog => coreCatalog(
+    cvIncomplete: [
+      cv.about,
+      cv.experience,
+      cv.education,
+      cv.skills,
+    ].any((x) => x.trim().isEmpty),
+  );
+  RecommendationDecision? get todayStep => core.current;
+  void startCoreSession({DateTime? now}) {
+    if (_coreSession.isNotEmpty || readOnly) return;
+    final at = now ?? DateTime.now();
+    _coreSession =
+        'session:${at.microsecondsSinceEpoch}:${core.nextId('launch')}';
+    core.record(
+      ActivityEvent(
+        id: _coreSession,
+        contentId: 'app',
+        sessionId: _coreSession,
+        day: localDay(at),
+        at: at,
+        type: CoreEventType.visit,
+        kind: ActivityKind.dailyTest,
+      ),
+    );
+    refreshCore(now: at);
+  }
+
+  void refreshCore({DateTime? now}) {
+    if (readOnly) return;
+    RecommendationEngine(core)
+        .decide(recommendationCatalog, now ?? DateTime.now());
+    changed();
+  }
+
+  bool recordCoreEvent(ActivityEvent event) {
+    if (readOnly || !recommendationCatalog.any((c) => c.id == event.contentId))
+      return false;
+    final added = core.record(event);
+    if (added) changed();
+    return added;
+  }
+
+  String beginCoreActivity(String contentId, {DateTime? now}) {
+    final at = now ?? DateTime.now();
+    final content = recommendationCatalog.where((c) => c.id == contentId);
+    if (readOnly || content.isEmpty || !core.preferences.enabled) return '';
+    final session = core.nextId('activity');
+    _coreActivities[contentId] = session;
+    final c = content.first;
+    recordCoreEvent(
+      ActivityEvent(
+        id: '$session:start',
+        contentId: contentId,
+        sessionId: session,
+        day: localDay(at),
+        at: at,
+        type:
+            c.kind == ActivityKind.course ||
+                c.kind == ActivityKind.media ||
+                [
+                  ActivityKind.lego,
+                  ActivityKind.spelling,
+                  ActivityKind.transliteration,
+                ].contains(c.kind)
+            ? CoreEventType.opened
+            : CoreEventType.started,
+        kind: c.kind,
+      ),
+    );
+    return session;
+  }
+
+  void _finishCore(
+    String contentId, {
+    String? id,
+    DateTime? now,
+    Map<String, bool> outcomes = const {},
+  }) {
+    final c = recommendationCatalog.where((x) => x.id == contentId);
+    if (c.isEmpty) return;
+    final at = now ?? DateTime.now();
+    final session = _coreActivities.remove(contentId) ?? core.nextId('direct');
+    recordCoreEvent(
+      ActivityEvent(
+        id: id ?? '$session:end',
+        contentId: contentId,
+        sessionId: session,
+        day: localDay(at),
+        at: at,
+        type: CoreEventType.completed,
+        kind: c.first.kind,
+        outcomes: outcomes,
+      ),
+    );
+    refreshCore(now: at);
+  }
+
+  void acceptStep(RecommendationDecision decision, {DateTime? now}) {
+    if (readOnly) return;
+    if (core.respond(decision, FeedbackKind.accepted, now ?? DateTime.now()))
+      changed();
+  }
+
+  void dismissStep({DateTime? now}) {
+    if (readOnly || core.current == null) return;
+    core.respond(core.current!, FeedbackKind.dismissed, now ?? DateTime.now());
+    refreshCore(now: now);
+  }
+
+  void courseInterest(String id) {
+    if (readOnly ||
+        !recommendationCatalog.any(
+          (c) => c.id == id && c.kind == ActivityKind.course,
+        ))
+      return;
+    final at = DateTime.now();
+    recordCoreEvent(
+      ActivityEvent(
+        id: 'interest:$id:${localDay(at)}',
+        contentId: id,
+        sessionId: _coreActivities[id] ?? core.nextId('interest'),
+        day: localDay(at),
+        at: at,
+        type: CoreEventType.interest,
+        kind: ActivityKind.course,
+      ),
+    );
+  }
+
+  void setCoreEnabled(bool value) {
+    if (readOnly) return;
+    core.preferences.enabled = value;
+    core.currentDecisionId = null;
+    if (value)
+      refreshCore();
+    else
+      changed();
+  }
+
+  Future<void> clearPersonalization() async {
+    if (readOnly) throw StateError('Read-only snapshot');
+    core.clear(DateTime.now());
+    _coreActivities.clear();
+    // Two snapshots remove old personalization from .previous as well.
+    changed();
+    await flush();
+    changed();
+    await flush();
+  }
+
   void retrySave() => changed();
+
   void event(String id, String source, String kind) {
     if (ratingEvents.any((x) => x.id == id)) {
       return;
@@ -286,6 +443,7 @@ class DemoState extends ChangeNotifier {
       LearningProgress(userId, lesson, DateTime.now().toIso8601String()),
     );
     event('lesson:$userId:$lesson', lesson, 'lesson_completed');
+    _finishCore(lesson, id: 'lesson:$lesson');
     changed();
   }
 
@@ -323,6 +481,15 @@ class DemoState extends ChangeNotifier {
       completedAt: date.toIso8601String(),
     );
     attempts.add(attempt);
+    _finishCore(
+      'daily-v1',
+      id: 'attempt:${attempt.id}',
+      now: date,
+      outcomes: {
+        for (var i = 0; i < dailyQuestions.length; i++)
+          dailyQuestions[i].topicId: answers[i] == dailyQuestions[i].correct,
+      },
+    );
     if (primary &&
         attempt.correct == 5 &&
         !achievements.any((a) => a.id == 'first-perfect-demo')) {
@@ -344,12 +511,35 @@ class DemoState extends ChangeNotifier {
       'completedAt': DateTime.now().toIso8601String(),
     });
     event('simulation:$userId:source-v1', 'source-v1', 'simulation_completed');
+    _finishCore('source-v1', outcomes: {'source': correct});
     changed();
   }
 
   void toggleSave(String title) {
     if (!saved.add(title)) {
       saved.remove(title);
+    }
+    final ids = {
+      'Manbani tekshirish: 5 muhim savol': 'media-source',
+      'Reportaj tayyorlash uchun qo‘llanma': 'media-report',
+      'Media etikasi va mas’uliyat': 'media-ethics',
+    };
+    final id = ids[title];
+    if (id != null) {
+      final at = DateTime.now();
+      recordCoreEvent(
+        ActivityEvent(
+          id: core.nextId('save'),
+          contentId: id,
+          sessionId: _coreActivities[id] ?? 'saved',
+          day: localDay(at),
+          at: at,
+          type: saved.contains(title)
+              ? CoreEventType.saved
+              : CoreEventType.unsaved,
+          kind: ActivityKind.media,
+        ),
+      );
     }
     changed();
   }
@@ -383,7 +573,20 @@ class DemoState extends ChangeNotifier {
         PortfolioItem('$userId:cv-portfolio', userId, value.portfolio),
       );
     }
+    final wasComplete = [
+      cv.about,
+      cv.experience,
+      cv.education,
+      cv.skills,
+    ].every((s) => s.trim().isNotEmpty);
     cv = value;
+    final isComplete = [
+      cv.about,
+      cv.experience,
+      cv.education,
+      cv.skills,
+    ].every((s) => s.trim().isNotEmpty);
+    if (isComplete && !wasComplete) _finishCore('cv-profile');
     user.name = value.fullName;
     user.profession = value.profession;
     user.city = value.city;

@@ -203,7 +203,7 @@ void main() {
       final actual = coreCatalog();
       expect(
         actual
-            .where((x) => x.kind == ActivityKind.lesson)
+            .where((x) => x.kind == ActivityKind.lesson && x.available)
             .every((x) => miniLessons.any((l) => l.id == x.id)),
         true,
       );

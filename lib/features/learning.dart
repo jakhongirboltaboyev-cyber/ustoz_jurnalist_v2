@@ -1,3 +1,5 @@
+import '../core/activity_boundary.dart';
+
 import 'package:flutter/material.dart';
 
 import '../data/catalog.dart';
@@ -18,7 +20,12 @@ class _DailyTestPageState extends State<DailyTestPage> {
   int index = 0;
   bool submitted = false;
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => CoreActivity(
+    state: widget.state,
+    contentId: 'daily-v1',
+    child: _buildContent(context),
+  );
+  Widget _buildContent(BuildContext context) {
     final q = dailyQuestions[index];
     return PageFrame(
       title: widget.practice ? 'Qayta sinov' : 'Kunlik test',
@@ -180,7 +187,12 @@ class MiniLessonPage extends StatelessWidget {
     required this.lessonId,
   });
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => CoreActivity(
+    state: state,
+    contentId: lessonId,
+    child: _buildContent(context),
+  );
+  Widget _buildContent(BuildContext context) {
     final lesson = miniLessons.firstWhere((x) => x.id == lessonId);
     return PageFrame(
       title: lesson.title,
@@ -279,7 +291,12 @@ class FakeNewsPage extends StatefulWidget {
 class _FakeNewsPageState extends State<FakeNewsPage> {
   int? selected;
   @override
-  Widget build(BuildContext context) => PageFrame(
+  Widget build(BuildContext context) => CoreActivity(
+    state: widget.state,
+    contentId: 'source-v1',
+    child: _buildContent(context),
+  );
+  Widget _buildContent(BuildContext context) => PageFrame(
     title: 'Fake News',
     children: [
       const Text(
