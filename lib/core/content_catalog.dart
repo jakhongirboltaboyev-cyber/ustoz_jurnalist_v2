@@ -1,3 +1,4 @@
+import '../features/fake_news/scenarios.dart';
 import '../domain/ecosystem.dart';
 import 'models.dart';
 
@@ -11,11 +12,20 @@ List<ContentMetadata> coreCatalog({bool cvIncomplete = true}) => [
   ),
   const ContentMetadata(
     id: 'source-v1',
-    title: 'Fake News: mavjud demo vaziyat',
+    title: 'Fake News: oldingi demo',
+    available: false,
     kind: ActivityKind.fakeNews,
     topics: {'source'},
     minutes: 2,
   ),
+  for (final scenario in ScenarioRepository.scenarios)
+    ContentMetadata(
+      id: 'fake-news:${scenario.id}',
+      title: 'Fake News: ${scenario.topic}',
+      kind: ActivityKind.fakeNews,
+      topics: {'source'},
+      minutes: 3,
+    ),
   for (final l in miniLessons)
     ContentMetadata(
       id: l.id,

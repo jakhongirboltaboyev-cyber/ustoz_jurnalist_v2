@@ -1,3 +1,5 @@
+import '../features/fake_news/engine.dart';
+import '../features/fake_news/scenarios.dart';
 import '../core/models.dart';
 import '../core/engine.dart';
 import '../core/content_catalog.dart';
@@ -74,6 +76,7 @@ class DemoState extends ChangeNotifier {
   final Set<String> completed = {};
   final Set<String> saved = {};
   final List<TestAttempt> attempts = [];
+  final List<FakeRoundResult> fakeNewsRounds = [];
   final List<LearningProgress> progress = [];
   final List<RatingEvent> ratingEvents = [];
   final List<Achievement> achievements = [];
@@ -107,6 +110,16 @@ class DemoState extends ChangeNotifier {
         if (state.cv.userId != state.user.id ||
             state.user.name.trim().isEmpty) {
           throw const FormatException('Invalid user identity');
+        }
+        for (final x in j['fakeNewsRounds'] as List? ?? []) {
+          final r = FakeRoundResult.fromJson(
+            Map<String, dynamic>.from(x as Map),
+          );
+          validateResult(r, ScenarioRepository.byId(r.scenarioId));
+          if (state.fakeNewsRounds.any((x) => x.id == r.id)) {
+            throw const FormatException('Duplicate game result');
+          }
+          state.fakeNewsRounds.add(r);
         }
         state.simulations.addAll(
           (j['simulations'] as List? ?? []).map(
@@ -194,6 +207,7 @@ class DemoState extends ChangeNotifier {
       state.progress.clear();
       state.ratingEvents.clear();
       state.simulations.clear();
+      state.fakeNewsRounds.clear();
       state.achievements.clear();
       state.portfolioItems.clear();
       state.readOnly = true;
@@ -205,6 +219,7 @@ class DemoState extends ChangeNotifier {
   Map<String, dynamic> toJson() => {
     'schemaVersion': 1,
     'core': core.toJson(),
+    'fakeNewsRounds': fakeNewsRounds.map((r) => r.toJson()).toList(),
     'user': user.toJson(),
     'cv': cv.toJson(),
     'preferences': preferences.toJson(),
@@ -365,6 +380,7 @@ class DemoState extends ChangeNotifier {
     String? id,
     DateTime? now,
     Map<String, bool> outcomes = const {},
+    FictionalGameDetails? game,
   }) {
     final c = recommendationCatalog.where((x) => x.id == contentId);
     if (c.isEmpty) return;
@@ -380,6 +396,7 @@ class DemoState extends ChangeNotifier {
         type: CoreEventType.completed,
         kind: c.first.kind,
         outcomes: outcomes,
+        game: game,
       ),
     );
     refreshCore(now: at);
@@ -519,6 +536,34 @@ class DemoState extends ChangeNotifier {
     }
     changed();
     return attempt;
+  }
+
+  bool saveFakeNewsRound(FakeRoundResult result) {
+    validateResult(result, ScenarioRepository.byId(result.scenarioId));
+    if (readOnly) throw StateError('Local snapshot is read-only');
+    if (fakeNewsRounds.any((r) => r.id == result.id)) return false;
+    fakeNewsRounds.add(result);
+    _finishCore(
+      'fake-news:${result.scenarioId}',
+      id: 'game:${result.id}',
+      now: DateTime.parse(result.completedAt),
+      outcomes: {
+        'source':
+            result.correct && !result.errors.contains('unsupported-source'),
+      },
+      game: FictionalGameDetails(
+        role: result.role.name,
+        scenarioId: result.scenarioId,
+        decision: result.decision,
+        checks: result.checks,
+        mistakes: result.errors,
+        gameScore: result.score,
+        impression: result.impression,
+        tactic: result.tactic,
+      ),
+    );
+    changed();
+    return true;
   }
 
   void recordSimulation(bool correct) {

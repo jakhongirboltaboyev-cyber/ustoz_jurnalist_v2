@@ -118,8 +118,9 @@ class FakeRound {
   final List<String> _checks = [];
   FakeRoundResult? _result;
   FakeRound(this.role, this.scenario) {
-    if (!scenario.supports(role))
+    if (!scenario.supports(role)) {
       throw ArgumentError('Troll uses only fictional deceptive cases');
+    }
   }
   RoundStage get stage => _stage;
   String? get impression => _impression;
@@ -137,22 +138,25 @@ class FakeRound {
   void chooseImpression(String value) {
     if (_stage != RoundStage.situation ||
         role == FakeRole.troll ||
-        !['trust', 'doubt'].contains(value))
+        !['trust', 'doubt'].contains(value)) {
       throw StateError('Invalid impression');
+    }
     _impression = value;
   }
 
   void chooseTactic(String value) {
     if (_stage != RoundStage.situation ||
         role != FakeRole.troll ||
-        !tactics.containsKey(value))
+        !tactics.containsKey(value)) {
       throw StateError('Invalid tactic');
+    }
     _tactic = value;
   }
 
   bool inspect(String id) {
-    if (_stage != RoundStage.evidence || role == FakeRole.troll)
+    if (_stage != RoundStage.evidence || role == FakeRole.troll) {
       throw StateError('Not an evidence turn');
+    }
     scenario.check(id);
     if (_checks.contains(id) || _checks.length >= role.checkLimit) return false;
     _checks.add(id);
@@ -163,21 +167,24 @@ class FakeRound {
     if (_stage != RoundStage.decision ||
         !(role == FakeRole.troll
             ? scenario.evidence.any((e) => e.id == value)
-            : classifications.containsKey(value)))
+            : classifications.containsKey(value))) {
       throw StateError('Invalid decision');
+    }
     _decision = value;
   }
 
   void next() {
-    if (!canContinue || _stage == RoundStage.decision)
+    if (!canContinue || _stage == RoundStage.decision) {
       throw StateError('Finish decisions separately');
+    }
     _stage = RoundStage.values[_stage.index + 1];
   }
 
   FakeRoundResult finish(String id, DateTime now) {
     if (_result != null) return _result!;
-    if (_stage != RoundStage.decision || !canContinue)
+    if (_stage != RoundStage.decision || !canContinue) {
       throw StateError('Incomplete round');
+    }
     final correct = role == FakeRole.troll
         ? scenario.check(_decision!).strength == 2
         : _decision == scenario.truth;
@@ -191,20 +198,24 @@ class FakeRound {
               min(role == FakeRole.muhbir ? 20 : 30, quality * 10) +
               (_impression == 'doubt' ? 10 : 0);
     final errors = <String>[];
-    if (!correct)
+    if (!correct) {
       errors.add(
         role == FakeRole.troll
             ? 'missed-debunk-source'
             : 'wrong-classification',
       );
-    if (role != FakeRole.troll && quality == 0)
+    }
+    if (role != FakeRole.troll && quality == 0) {
       errors.add('unsupported-source');
+    }
     if (role != FakeRole.troll &&
         _impression == 'trust' &&
-        scenario.truth != 'real')
+        scenario.truth != 'real') {
       errors.add('initial-unverified-trust');
-    if (role == FakeRole.troll && _tactic != scenario.kind)
+    }
+    if (role == FakeRole.troll && _tactic != scenario.kind) {
       errors.add('tactic-mismatch');
+    }
     _result = FakeRoundResult(
       id,
       role,
@@ -272,8 +283,9 @@ class FakeRoundResult {
       List<String>.from(j['errors'] as List),
       j['completedAt'] as String,
     );
-    if (r.id.isEmpty || r.score < 0 || r.score > 100)
+    if (r.id.isEmpty || r.score < 0 || r.score > 100) {
       throw const FormatException('Invalid game result');
+    }
     DateTime.parse(r.completedAt);
     return r;
   }
@@ -291,4 +303,28 @@ FakeScenario chooseScenario(
   final fresh = eligible.where((s) => !recentFour.contains(s.id)).toList();
   final pool = fresh.isEmpty ? eligible : fresh;
   return pool[random.nextInt(pool.length)];
+}
+
+/// Recompute stored/adapter input: local game points are not trusted as CV points.
+void validateResult(FakeRoundResult r, FakeScenario s) {
+  final g = FakeRound(r.role, s);
+  if (r.role == FakeRole.troll) {
+    g.chooseTactic(r.tactic!);
+  } else {
+    g.chooseImpression(r.impression!);
+  }
+  g.next();
+  for (final check in r.checks) {
+    if (!g.inspect(check)) {
+      throw const FormatException('Invalid checked evidence');
+    }
+  }
+  g.next();
+  g.chooseDecision(r.decision);
+  final expected = g.finish(r.id, DateTime.parse(r.completedAt));
+  if (expected.score != r.score ||
+      expected.correct != r.correct ||
+      expected.errors.join('|') != r.errors.join('|')) {
+    throw const FormatException('Game result mismatch');
+  }
 }

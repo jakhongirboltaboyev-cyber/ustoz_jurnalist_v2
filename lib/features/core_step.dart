@@ -26,7 +26,12 @@ Future<void> openRecommendedStep(
     case ActivityKind.dailyTest:
       page = DailyTestPage(state: state);
     case ActivityKind.fakeNews:
-      page = FakeNewsPage(state: state);
+      page = FakeNewsPage(
+        state: state,
+        initialScenarioId: content.id.startsWith('fake-news:')
+            ? content.id.substring(10)
+            : null,
+      );
     case ActivityKind.cv:
       page = CvPage(state: state);
     case ActivityKind.lesson:

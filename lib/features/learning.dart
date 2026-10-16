@@ -1,3 +1,4 @@
+import 'fake_news/screen.dart';
 import '../core/activity_boundary.dart';
 
 import 'package:flutter/material.dart';
@@ -281,67 +282,12 @@ class ProgressPage extends StatelessWidget {
   );
 }
 
-class FakeNewsPage extends StatefulWidget {
+/// Existing route retained; implementation is now the native nine-case game.
+class FakeNewsPage extends StatelessWidget {
   final DemoState state;
-  const FakeNewsPage({super.key, required this.state});
+  final String? initialScenarioId;
+  const FakeNewsPage({super.key, required this.state, this.initialScenarioId});
   @override
-  State<FakeNewsPage> createState() => _FakeNewsPageState();
-}
-
-class _FakeNewsPageState extends State<FakeNewsPage> {
-  int? selected;
-  @override
-  Widget build(BuildContext context) => CoreActivity(
-    state: widget.state,
-    contentId: 'source-v1',
-    child: _buildContent(context),
-  );
-  Widget _buildContent(BuildContext context) => PageFrame(
-    title: 'Fake News',
-    children: [
-      const Text(
-        'O‘QUV SIMULYATSIYASI • real yangilik emas',
-        style: TextStyle(color: Palette.red, fontWeight: FontWeight.bold),
-      ),
-      const Section('Dalilni toping'),
-      const Text(
-        'Tasavvur qiling: anonim post “ertadan barcha kutubxonalar yopiladi” deydi. Postda sana va rasmiy manba yo‘q. Eng asosli qadam qaysi?',
-      ),
-      const SizedBox(height: 20),
-      for (final option in [
-        'Darhol haqiqat deb ulashish',
-        'Dalil yetarli emas: rasmiy manba va sanani tekshirish',
-        'Darhol yolg‘on deb e’lon qilish',
-      ].indexed)
-        Padding(
-          padding: const EdgeInsets.only(bottom: 12),
-          child: PrimaryButton(
-            option.$2,
-            onPressed: selected == null
-                ? () {
-                    setState(() => selected = option.$1);
-                    widget.state.recordSimulation(option.$1 == 1);
-                  }
-                : null,
-          ),
-        ),
-      if (selected != null) ...[
-        Section(selected == 1 ? 'To‘g‘ri yondashuv' : 'Dalil yetarli emas'),
-        const Text(
-          'Manba bo‘lmagani xabarning yolg‘onligini o‘z-o‘zidan isbotlamaydi. Avval dalillarni tekshirish kerak. Natija lokal rivojlanish tarixiga qo‘shildi; ball berilmadi.',
-        ),
-        TextButton(
-          onPressed: () => openPage(
-            context,
-            MiniLessonPage(state: widget.state, lessonId: 'lesson-source'),
-          ),
-          child: const Text('Faktcheking bo‘yicha bepul dars'),
-        ),
-        TextButton(
-          onPressed: () => setState(() => selected = null),
-          child: const Text('Simulyatsiyani takrorlash'),
-        ),
-      ],
-    ],
-  );
+  Widget build(BuildContext context) =>
+      FakeNewsScreen(state: state, initialScenarioId: initialScenarioId);
 }

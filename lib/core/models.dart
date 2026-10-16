@@ -43,6 +43,45 @@ DateTime calendarDay(String day) {
 int dayDistance(String earlier, String later) =>
     calendarDay(later).difference(calendarDay(earlier)).inDays;
 
+/// Fixed-choice fictional game data only; never arbitrary input text.
+class FictionalGameDetails {
+  final String role, scenarioId, decision;
+  final String? impression, tactic;
+  final List<String> checks, mistakes;
+  final int gameScore;
+  const FictionalGameDetails({
+    required this.role,
+    required this.scenarioId,
+    required this.decision,
+    required this.checks,
+    required this.mistakes,
+    required this.gameScore,
+    this.impression,
+    this.tactic,
+  });
+  Map<String, dynamic> toJson() => {
+    'role': role,
+    'scenarioId': scenarioId,
+    'decision': decision,
+    'checks': checks,
+    'mistakes': mistakes,
+    'gameScore': gameScore,
+    'impression': impression,
+    'tactic': tactic,
+  };
+  factory FictionalGameDetails.fromJson(Map<String, dynamic> j) =>
+      FictionalGameDetails(
+        role: j['role'] as String,
+        scenarioId: j['scenarioId'] as String,
+        decision: j['decision'] as String,
+        checks: List<String>.from(j['checks'] as List),
+        mistakes: List<String>.from(j['mistakes'] as List),
+        gameScore: j['gameScore'] as int,
+        impression: j['impression'] as String?,
+        tactic: j['tactic'] as String?,
+      );
+}
+
 class ActivityEvent {
   final String id, contentId, sessionId, day;
   final DateTime at;
@@ -51,6 +90,7 @@ class ActivityEvent {
 
   /// Topic IDs and correct/incorrect flags only. Never input text or answers.
   final Map<String, bool> outcomes;
+  final FictionalGameDetails? game;
   const ActivityEvent({
     required this.id,
     required this.contentId,
@@ -60,6 +100,7 @@ class ActivityEvent {
     required this.type,
     required this.kind,
     this.outcomes = const {},
+    this.game,
   });
   Map<String, dynamic> toJson() => {
     'id': id,
@@ -70,6 +111,7 @@ class ActivityEvent {
     'type': type.name,
     'kind': kind.name,
     'outcomes': outcomes,
+    if (game != null) 'game': game!.toJson(),
   };
   factory ActivityEvent.fromJson(Map<String, dynamic> j) => ActivityEvent(
     id: j['id'] as String,
@@ -80,6 +122,11 @@ class ActivityEvent {
     type: CoreEventType.values.byName(j['type'] as String),
     kind: ActivityKind.values.byName(j['kind'] as String),
     outcomes: Map<String, bool>.from(j['outcomes'] as Map? ?? {}),
+    game: j['game'] == null
+        ? null
+        : FictionalGameDetails.fromJson(
+            Map<String, dynamic>.from(j['game'] as Map),
+          ),
   );
 }
 

@@ -63,8 +63,9 @@ void main() {
       final m = CoreMemory();
       outcome(m, 'good', now, {for (final t in demoTopics) t.id: true});
       final c = RecommendationEngine(m).rank(coreCatalog(), now).first;
-      expect(c.content.id, 'source-v1');
-      expect(c.content.title, contains('mavjud'));
+      expect(c.content.kind, ActivityKind.fakeNews);
+      expect(c.content.id, startsWith('fake-news:'));
+      expect(c.content.title, contains('Fake News'));
     },
   );
   test('4 game interest increases source interest; completed one-case game not advertised as new', () {
