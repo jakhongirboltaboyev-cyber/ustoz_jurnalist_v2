@@ -1,0 +1,952 @@
+[
+  {
+    "old_latin": "kitob",
+    "proposed_latin": "kitob",
+    "cyrillic": "китоб",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 8,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625344"
+      },
+      {
+        "source_id": "law_alphabet",
+        "url": "https://lex.uz/uz/docs/-112286"
+      }
+    ],
+    "status": "engineering_reviewed_case; cyrillic_not_independently_lexicographically_certified",
+    "license": "official-rule derivation; no GPL text copied"
+  },
+  {
+    "old_latin": "xabar",
+    "proposed_latin": "xabar",
+    "cyrillic": "хабар",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 29,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625392"
+      },
+      {
+        "source_id": "law_alphabet",
+        "url": "https://lex.uz/uz/docs/-112286"
+      }
+    ],
+    "status": "engineering_reviewed_case; cyrillic_not_independently_lexicographically_certified",
+    "license": "official-rule derivation; no GPL text copied"
+  },
+  {
+    "old_latin": "axborot",
+    "proposed_latin": "axborot",
+    "cyrillic": "ахборот",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 29,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625392"
+      },
+      {
+        "source_id": "law_alphabet",
+        "url": "https://lex.uz/uz/docs/-112286"
+      }
+    ],
+    "status": "engineering_reviewed_case; cyrillic_not_independently_lexicographically_certified",
+    "license": "official-rule derivation; no GPL text copied"
+  },
+  {
+    "old_latin": "matbuot",
+    "proposed_latin": "matbuot",
+    "cyrillic": "матбуот",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 7,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625340"
+      },
+      {
+        "source_id": "law_alphabet",
+        "url": "https://lex.uz/uz/docs/-112286"
+      }
+    ],
+    "status": "engineering_reviewed_case; cyrillic_not_independently_lexicographically_certified",
+    "license": "official-rule derivation; no GPL text copied"
+  },
+  {
+    "old_latin": "jurnal",
+    "proposed_latin": "jurnal",
+    "cyrillic": "журнал",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 18,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625372"
+      },
+      {
+        "source_id": "law_alphabet",
+        "url": "https://lex.uz/uz/docs/-112286"
+      }
+    ],
+    "status": "engineering_reviewed_case; cyrillic_not_independently_lexicographically_certified",
+    "license": "official-rule derivation; no GPL text copied"
+  },
+  {
+    "old_latin": "tiraj",
+    "proposed_latin": "tiraj",
+    "cyrillic": "тираж",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 18,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625372"
+      },
+      {
+        "source_id": "law_alphabet",
+        "url": "https://lex.uz/uz/docs/-112286"
+      }
+    ],
+    "status": "engineering_reviewed_case; cyrillic_not_independently_lexicographically_certified",
+    "license": "official-rule derivation; no GPL text copied"
+  },
+  {
+    "old_latin": "shoir",
+    "proposed_latin": "şoir",
+    "cyrillic": "шоир",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 7,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625337"
+      },
+      {
+        "source_id": "law_alphabet",
+        "url": "https://lex.uz/uz/docs/-112286"
+      }
+    ],
+    "status": "engineering_reviewed_case; cyrillic_not_independently_lexicographically_certified",
+    "license": "official-rule derivation; no GPL text copied"
+  },
+  {
+    "old_latin": "radio",
+    "proposed_latin": "radio",
+    "cyrillic": "радио",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 7,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625335"
+      },
+      {
+        "source_id": "law_alphabet",
+        "url": "https://lex.uz/uz/docs/-112286"
+      }
+    ],
+    "status": "engineering_reviewed_case; cyrillic_not_independently_lexicographically_certified",
+    "license": "official-rule derivation; no GPL text copied"
+  },
+  {
+    "old_latin": "eʼlon",
+    "proposed_latin": "eʼlon",
+    "cyrillic": "эълон",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 6,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625331"
+      },
+      {
+        "source_id": "law_orthography",
+        "rule": 32,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625405"
+      },
+      {
+        "source_id": "law_alphabet",
+        "url": "https://lex.uz/uz/docs/-112286"
+      }
+    ],
+    "status": "engineering_reviewed_case; cyrillic_not_independently_lexicographically_certified",
+    "license": "official-rule derivation; no GPL text copied"
+  },
+  {
+    "old_latin": "eʼtibor",
+    "proposed_latin": "eʼtibor",
+    "cyrillic": "эътибор",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 32,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625405"
+      },
+      {
+        "source_id": "law_alphabet",
+        "url": "https://lex.uz/uz/docs/-112286"
+      }
+    ],
+    "status": "engineering_reviewed_case; cyrillic_not_independently_lexicographically_certified",
+    "license": "official-rule derivation; no GPL text copied"
+  },
+  {
+    "old_latin": "sanʼat",
+    "proposed_latin": "sanʼat",
+    "cyrillic": "санъат",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 32,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625406"
+      },
+      {
+        "source_id": "law_alphabet",
+        "url": "https://lex.uz/uz/docs/-112286"
+      }
+    ],
+    "status": "engineering_reviewed_case; cyrillic_not_independently_lexicographically_certified",
+    "license": "official-rule derivation; no GPL text copied"
+  },
+  {
+    "old_latin": "masʼul",
+    "proposed_latin": "masʼul",
+    "cyrillic": "масъул",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 32,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625406"
+      },
+      {
+        "source_id": "law_alphabet",
+        "url": "https://lex.uz/uz/docs/-112286"
+      }
+    ],
+    "status": "engineering_reviewed_case; cyrillic_not_independently_lexicographically_certified",
+    "license": "official-rule derivation; no GPL text copied"
+  },
+  {
+    "old_latin": "qatʼiy",
+    "proposed_latin": "qatʼiy",
+    "cyrillic": "қатъий",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 32,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625406"
+      },
+      {
+        "source_id": "law_alphabet",
+        "url": "https://lex.uz/uz/docs/-112286"
+      }
+    ],
+    "status": "engineering_reviewed_case; cyrillic_not_independently_lexicographically_certified",
+    "license": "official-rule derivation; no GPL text copied"
+  },
+  {
+    "old_latin": "sheʼr",
+    "proposed_latin": "şeʼr",
+    "cyrillic": "шеър",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 6,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625331"
+      },
+      {
+        "source_id": "law_orthography",
+        "rule": 32,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625405"
+      },
+      {
+        "source_id": "law_alphabet",
+        "url": "https://lex.uz/uz/docs/-112286"
+      }
+    ],
+    "status": "engineering_reviewed_case; cyrillic_not_independently_lexicographically_certified",
+    "license": "official-rule derivation; no GPL text copied"
+  },
+  {
+    "old_latin": "feʼl",
+    "proposed_latin": "feʼl",
+    "cyrillic": "феъл",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 11,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625354"
+      },
+      {
+        "source_id": "law_orthography",
+        "rule": 32,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625405"
+      },
+      {
+        "source_id": "law_alphabet",
+        "url": "https://lex.uz/uz/docs/-112286"
+      }
+    ],
+    "status": "engineering_reviewed_case; cyrillic_not_independently_lexicographically_certified",
+    "license": "official-rule derivation; no GPL text copied"
+  },
+  {
+    "old_latin": "maʼyus",
+    "proposed_latin": "maʼyus",
+    "cyrillic": "маъюс",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 32,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625405"
+      },
+      {
+        "source_id": "law_alphabet",
+        "url": "https://lex.uz/uz/docs/-112286"
+      }
+    ],
+    "status": "engineering_reviewed_case; cyrillic_not_independently_lexicographically_certified",
+    "license": "official-rule derivation; no GPL text copied"
+  },
+  {
+    "old_latin": "moʻjiza",
+    "proposed_latin": "möjiza",
+    "cyrillic": "мўжиза",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 32,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625405"
+      },
+      {
+        "source_id": "law_alphabet",
+        "url": "https://lex.uz/uz/docs/-112286"
+      }
+    ],
+    "status": "engineering_reviewed_case; cyrillic_not_independently_lexicographically_certified",
+    "license": "official-rule derivation; no GPL text copied"
+  },
+  {
+    "old_latin": "oʻzbek",
+    "proposed_latin": "özbek",
+    "cyrillic": "ўзбек",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 5,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625330"
+      },
+      {
+        "source_id": "law_orthography",
+        "rule": 15,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625364"
+      },
+      {
+        "source_id": "law_alphabet",
+        "url": "https://lex.uz/uz/docs/-112286"
+      }
+    ],
+    "status": "engineering_reviewed_case; cyrillic_not_independently_lexicographically_certified",
+    "license": "official-rule derivation; no GPL text copied"
+  },
+  {
+    "old_latin": "gʻoz",
+    "proposed_latin": "ğoz",
+    "cyrillic": "ғоз",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 15,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625364"
+      },
+      {
+        "source_id": "law_orthography",
+        "rule": 28,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625391"
+      },
+      {
+        "source_id": "law_alphabet",
+        "url": "https://lex.uz/uz/docs/-112286"
+      }
+    ],
+    "status": "engineering_reviewed_case; cyrillic_not_independently_lexicographically_certified",
+    "license": "official-rule derivation; no GPL text copied"
+  },
+  {
+    "old_latin": "togʻ",
+    "proposed_latin": "toğ",
+    "cyrillic": "тоғ",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 28,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625391"
+      },
+      {
+        "source_id": "law_alphabet",
+        "url": "https://lex.uz/uz/docs/-112286"
+      }
+    ],
+    "status": "engineering_reviewed_case; cyrillic_not_independently_lexicographically_certified",
+    "license": "official-rule derivation; no GPL text copied"
+  },
+  {
+    "old_latin": "koʻngil",
+    "proposed_latin": "köngil",
+    "cyrillic": "кўнгил",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 26,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625385"
+      },
+      {
+        "source_id": "law_orthography",
+        "rule": 35,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625422"
+      },
+      {
+        "source_id": "law_alphabet",
+        "url": "https://lex.uz/uz/docs/-112286"
+      }
+    ],
+    "status": "engineering_reviewed_case; cyrillic_not_independently_lexicographically_certified",
+    "license": "official-rule derivation; no GPL text copied"
+  },
+  {
+    "old_latin": "yangi",
+    "proposed_latin": "yangi",
+    "cyrillic": "янги",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 26,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625385"
+      },
+      {
+        "source_id": "law_alphabet",
+        "url": "https://lex.uz/uz/docs/-112286"
+      }
+    ],
+    "status": "engineering_reviewed_case; cyrillic_not_independently_lexicographically_certified",
+    "license": "official-rule derivation; no GPL text copied"
+  },
+  {
+    "old_latin": "dengiz",
+    "proposed_latin": "dengiz",
+    "cyrillic": "денгиз",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 26,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625385"
+      },
+      {
+        "source_id": "law_alphabet",
+        "url": "https://lex.uz/uz/docs/-112286"
+      }
+    ],
+    "status": "engineering_reviewed_case; cyrillic_not_independently_lexicographically_certified",
+    "license": "official-rule derivation; no GPL text copied"
+  },
+  {
+    "old_latin": "shahar",
+    "proposed_latin": "şahar",
+    "cyrillic": "шаҳар",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 17,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625368"
+      },
+      {
+        "source_id": "law_alphabet",
+        "url": "https://lex.uz/uz/docs/-112286"
+      }
+    ],
+    "status": "engineering_reviewed_case; cyrillic_not_independently_lexicographically_certified",
+    "license": "official-rule derivation; no GPL text copied"
+  },
+  {
+    "old_latin": "choy",
+    "proposed_latin": "çoy",
+    "cyrillic": "чой",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 19,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625373"
+      },
+      {
+        "source_id": "law_alphabet",
+        "url": "https://lex.uz/uz/docs/-112286"
+      }
+    ],
+    "status": "engineering_reviewed_case; cyrillic_not_independently_lexicographically_certified",
+    "license": "official-rule derivation; no GPL text copied"
+  },
+  {
+    "old_latin": "chiroq",
+    "proposed_latin": "çiroq",
+    "cyrillic": "чироқ",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 3,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625324"
+      },
+      {
+        "source_id": "law_alphabet",
+        "url": "https://lex.uz/uz/docs/-112286"
+      }
+    ],
+    "status": "engineering_reviewed_case; cyrillic_not_independently_lexicographically_certified",
+    "license": "official-rule derivation; no GPL text copied"
+  },
+  {
+    "old_latin": "Isʼhoq",
+    "proposed_latin": "Isʼhoq",
+    "cyrillic": "Исҳоқ",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 17,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625369"
+      },
+      {
+        "source_id": "law_alphabet",
+        "url": "https://lex.uz/uz/docs/-112286"
+      }
+    ],
+    "status": "engineering_reviewed_case; cyrillic_not_independently_lexicographically_certified",
+    "license": "official-rule derivation; no GPL text copied"
+  },
+  {
+    "old_latin": "Buxoro",
+    "proposed_latin": "Buxoro",
+    "cyrillic": "Бухоро",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 4,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625327"
+      },
+      {
+        "source_id": "law_alphabet",
+        "url": "https://lex.uz/uz/docs/-112286"
+      }
+    ],
+    "status": "engineering_reviewed_case; cyrillic_not_independently_lexicographically_certified",
+    "license": "official-rule derivation; no GPL text copied"
+  },
+  {
+    "old_latin": "Samarqand",
+    "proposed_latin": "Samarqand",
+    "cyrillic": "Самарқанд",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 31,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625402"
+      },
+      {
+        "source_id": "law_alphabet",
+        "url": "https://lex.uz/uz/docs/-112286"
+      }
+    ],
+    "status": "engineering_reviewed_case; cyrillic_not_independently_lexicographically_certified",
+    "license": "official-rule derivation; no GPL text copied"
+  },
+  {
+    "old_latin": "Fotima",
+    "proposed_latin": "Fotima",
+    "cyrillic": "Фотима",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 11,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625355"
+      },
+      {
+        "source_id": "law_alphabet",
+        "url": "https://lex.uz/uz/docs/-112286"
+      }
+    ],
+    "status": "engineering_reviewed_case; cyrillic_not_independently_lexicographically_certified",
+    "license": "official-rule derivation; no GPL text copied"
+  },
+  {
+    "old_latin": "Nuʼmon",
+    "proposed_latin": "Nuʼmon",
+    "cyrillic": "Нуъмон",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 32,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625405"
+      },
+      {
+        "source_id": "law_alphabet",
+        "url": "https://lex.uz/uz/docs/-112286"
+      }
+    ],
+    "status": "engineering_reviewed_case; cyrillic_not_independently_lexicographically_certified",
+    "license": "official-rule derivation; no GPL text copied"
+  },
+  {
+    "old_latin": "Yangiyoʻl",
+    "proposed_latin": "Yangiyöl",
+    "cyrillic": "Янгийўл",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 47,
+        "url": "https://lex.uz/uz/docs/-1625271#-1626082"
+      },
+      {
+        "source_id": "law_alphabet",
+        "url": "https://lex.uz/uz/docs/-112286"
+      }
+    ],
+    "status": "engineering_reviewed_case; cyrillic_not_independently_lexicographically_certified",
+    "license": "official-rule derivation; no GPL text copied"
+  },
+  {
+    "old_latin": "Sirdaryo",
+    "proposed_latin": "Sirdaryo",
+    "cyrillic": "Сирдарё",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 47,
+        "url": "https://lex.uz/uz/docs/-1625271#-1626082"
+      },
+      {
+        "source_id": "law_alphabet",
+        "url": "https://lex.uz/uz/docs/-112286"
+      }
+    ],
+    "status": "engineering_reviewed_case; cyrillic_not_independently_lexicographically_certified",
+    "license": "official-rule derivation; no GPL text copied"
+  },
+  {
+    "old_latin": "yurak",
+    "proposed_latin": "yurak",
+    "cyrillic": "юрак",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 34,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625419"
+      },
+      {
+        "source_id": "law_alphabet",
+        "url": "https://lex.uz/uz/docs/-112286"
+      }
+    ],
+    "status": "engineering_reviewed_case; cyrillic_not_independently_lexicographically_certified",
+    "license": "official-rule derivation; no GPL text copied"
+  },
+  {
+    "old_latin": "yuragim",
+    "proposed_latin": "yuragim",
+    "cyrillic": "юрагим",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 34,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625419"
+      },
+      {
+        "source_id": "law_alphabet",
+        "url": "https://lex.uz/uz/docs/-112286"
+      }
+    ],
+    "status": "engineering_reviewed_case; cyrillic_not_independently_lexicographically_certified",
+    "license": "official-rule derivation; no GPL text copied"
+  },
+  {
+    "old_latin": "huquq",
+    "proposed_latin": "huquq",
+    "cyrillic": "ҳуқуқ",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 34,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625419"
+      },
+      {
+        "source_id": "law_alphabet",
+        "url": "https://lex.uz/uz/docs/-112286"
+      }
+    ],
+    "status": "engineering_reviewed_case; cyrillic_not_independently_lexicographically_certified",
+    "license": "official-rule derivation; no GPL text copied"
+  },
+  {
+    "old_latin": "huquqim",
+    "proposed_latin": "huquqim",
+    "cyrillic": "ҳуқуқим",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 34,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625419"
+      },
+      {
+        "source_id": "law_alphabet",
+        "url": "https://lex.uz/uz/docs/-112286"
+      }
+    ],
+    "status": "engineering_reviewed_case; cyrillic_not_independently_lexicographically_certified",
+    "license": "official-rule derivation; no GPL text copied"
+  },
+  {
+    "old_latin": "qishloq",
+    "proposed_latin": "qişloq",
+    "cyrillic": "қишлоқ",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 3,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625324"
+      },
+      {
+        "source_id": "law_alphabet",
+        "url": "https://lex.uz/uz/docs/-112286"
+      }
+    ],
+    "status": "engineering_reviewed_case; cyrillic_not_independently_lexicographically_certified",
+    "license": "official-rule derivation; no GPL text copied"
+  },
+  {
+    "old_latin": "qishloqqacha",
+    "proposed_latin": "qişloqqaça",
+    "cyrillic": "қишлоққача",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 37,
+        "url": "https://lex.uz/uz/docs/-1625271#-1626060"
+      },
+      {
+        "source_id": "law_alphabet",
+        "url": "https://lex.uz/uz/docs/-112286"
+      }
+    ],
+    "status": "engineering_reviewed_case; cyrillic_not_independently_lexicographically_certified",
+    "license": "official-rule derivation; no GPL text copied"
+  },
+  {
+    "old_latin": "koʻngli",
+    "proposed_latin": "köngli",
+    "cyrillic": "кўнгли",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 35,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625422"
+      },
+      {
+        "source_id": "law_alphabet",
+        "url": "https://lex.uz/uz/docs/-112286"
+      }
+    ],
+    "status": "engineering_reviewed_case; cyrillic_not_independently_lexicographically_certified",
+    "license": "official-rule derivation; no GPL text copied"
+  },
+  {
+    "old_latin": "poyezd",
+    "proposed_latin": "poyezd",
+    "cyrillic": "поезд",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 2,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625322"
+      },
+      {
+        "source_id": "law_orthography",
+        "rule": 6,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625331"
+      },
+      {
+        "source_id": "law_orthography",
+        "rule": 31,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625402"
+      },
+      {
+        "source_id": "law_alphabet",
+        "url": "https://lex.uz/uz/docs/-112286"
+      }
+    ],
+    "status": "engineering_reviewed_case; cyrillic_not_independently_lexicographically_certified",
+    "license": "official-rule derivation; no GPL text copied"
+  },
+  {
+    "old_latin": "ekran",
+    "proposed_latin": "ekran",
+    "cyrillic": "экран",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 6,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625331"
+      },
+      {
+        "source_id": "law_alphabet",
+        "url": "https://lex.uz/uz/docs/-112286"
+      }
+    ],
+    "status": "engineering_reviewed_case; cyrillic_not_independently_lexicographically_certified",
+    "license": "official-rule derivation; no GPL text copied"
+  },
+  {
+    "old_latin": "teatr",
+    "proposed_latin": "teatr",
+    "cyrillic": "театр",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 6,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625331"
+      },
+      {
+        "source_id": "law_orthography",
+        "rule": 7,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625338"
+      },
+      {
+        "source_id": "law_alphabet",
+        "url": "https://lex.uz/uz/docs/-112286"
+      }
+    ],
+    "status": "engineering_reviewed_case; cyrillic_not_independently_lexicographically_certified",
+    "license": "official-rule derivation; no GPL text copied"
+  },
+  {
+    "old_latin": "bargga",
+    "proposed_latin": "bargga",
+    "cyrillic": "баргга",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 37,
+        "url": "https://lex.uz/uz/docs/-1625271#-1626062"
+      },
+      {
+        "source_id": "law_alphabet",
+        "url": "https://lex.uz/uz/docs/-112286"
+      }
+    ],
+    "status": "engineering_reviewed_case; cyrillic_not_independently_lexicographically_certified",
+    "license": "official-rule derivation; no GPL text copied"
+  },
+  {
+    "old_latin": "tokka",
+    "proposed_latin": "tokka",
+    "cyrillic": "токка",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 37,
+        "url": "https://lex.uz/uz/docs/-1625271#-1626059"
+      },
+      {
+        "source_id": "law_alphabet",
+        "url": "https://lex.uz/uz/docs/-112286"
+      }
+    ],
+    "status": "engineering_reviewed_case; cyrillic_not_independently_lexicographically_certified",
+    "license": "official-rule derivation; no GPL text copied"
+  },
+  {
+    "old_latin": "metallar",
+    "proposed_latin": "metallar",
+    "cyrillic": "металлар",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 31,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625403"
+      },
+      {
+        "source_id": "law_alphabet",
+        "url": "https://lex.uz/uz/docs/-112286"
+      }
+    ],
+    "status": "engineering_reviewed_case; cyrillic_not_independently_lexicographically_certified",
+    "license": "official-rule derivation; no GPL text copied"
+  },
+  {
+    "old_latin": "saylov",
+    "proposed_latin": "saylov",
+    "cyrillic": "сайлов",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 33,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625409"
+      },
+      {
+        "source_id": "law_alphabet",
+        "url": "https://lex.uz/uz/docs/-112286"
+      }
+    ],
+    "status": "engineering_reviewed_case; cyrillic_not_independently_lexicographically_certified",
+    "license": "official-rule derivation; no GPL text copied"
+  },
+  {
+    "old_latin": "oʻquvchi",
+    "proposed_latin": "öquvçi",
+    "cyrillic": "ўқувчи",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 33,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625410"
+      },
+      {
+        "source_id": "law_alphabet",
+        "url": "https://lex.uz/uz/docs/-112286"
+      }
+    ],
+    "status": "engineering_reviewed_case; cyrillic_not_independently_lexicographically_certified",
+    "license": "official-rule derivation; no GPL text copied"
+  },
+  {
+    "old_latin": "achchiq",
+    "proposed_latin": "aççiq",
+    "cyrillic": "аччиқ",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 19,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625373"
+      },
+      {
+        "source_id": "law_alphabet",
+        "url": "https://lex.uz/uz/docs/-112286"
+      }
+    ],
+    "status": "engineering_reviewed_case; cyrillic_not_independently_lexicographically_certified",
+    "license": "official-rule derivation; no GPL text copied"
+  },
+  {
+    "old_latin": "tong",
+    "proposed_latin": "tong",
+    "cyrillic": "тонг",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 14,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625362"
+      },
+      {
+        "source_id": "law_orthography",
+        "rule": 26,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625385"
+      },
+      {
+        "source_id": "law_alphabet",
+        "url": "https://lex.uz/uz/docs/-112286"
+      }
+    ],
+    "status": "engineering_reviewed_case; cyrillic_not_independently_lexicographically_certified",
+    "license": "official-rule derivation; no GPL text copied"
+  }
+]

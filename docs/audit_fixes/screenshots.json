@@ -1,0 +1,30 @@
+[
+  {
+    "file": "01-fixed-lobby.png",
+    "sha256": "dfc1c773dba99a4f2c58ab3508b217969893a2f67c4cdaf3903b9e3d72a85912"
+  },
+  {
+    "file": "02-no-role-phrase-leak.png",
+    "sha256": "a6cc457deb3db715454840124e8f986a988b1dc22c1ba5eb47188c7c5b8c02fb"
+  },
+  {
+    "file": "03-troll-before-restart.png",
+    "sha256": "01cb4de5309342f6501a024f1d7d361a684713dfce803c3e12571bba3667c629"
+  },
+  {
+    "file": "04-troll-restored.png",
+    "sha256": "0a42d8da8ab25a277dfc94feed9ceac0db5826f4e5ba0d975e4a71daadaa46b4"
+  },
+  {
+    "file": "05-personal-result.png",
+    "sha256": "6a060c745ec89758d624b2f1695f3a81ef2434f3bdb64d6d7d020a0ba8765352"
+  },
+  {
+    "file": "06-replay-still-troll.png",
+    "sha256": "9807c6f63d6bf3baacfa3336a9897891869648dcefed4c23d3328221c8aef9f4"
+  },
+  {
+    "file": "07-cv-view.png",
+    "sha256": "7e6b859d4bea3cd4f14485b5eeed00b5c5cf12d95110c6aea3180c8bbf5f5f5e"
+  }
+]

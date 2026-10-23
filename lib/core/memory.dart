@@ -65,7 +65,14 @@ class CoreMemory implements CoreEventSink {
         .where(
           (e) =>
               e.type == CoreEventType.started &&
-              !ended.contains('${e.sessionId}:${e.contentId}'),
+              !ended.contains('${e.sessionId}:${e.contentId}') &&
+              !events.values.any(
+                (done) =>
+                    done.type == CoreEventType.completed &&
+                    done.sessionId.startsWith('direct:') &&
+                    done.contentId == e.contentId &&
+                    !done.at.isBefore(e.at),
+              ),
         )
         .toList();
   }

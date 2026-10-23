@@ -1,0 +1,537 @@
+[
+  {
+    "input": "kitob",
+    "expected_status": "attested",
+    "category": "source_present_smoke",
+    "provenance": [
+      {
+        "source_id": "law_orthography",
+        "rule": 8,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625344"
+      }
+    ]
+  },
+  {
+    "input": "xabar",
+    "expected_status": "attested",
+    "category": "source_present_smoke",
+    "provenance": [
+      {
+        "source_id": "law_orthography",
+        "rule": 29,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625392"
+      }
+    ]
+  },
+  {
+    "input": "axborot",
+    "expected_status": "attested",
+    "category": "source_present_smoke",
+    "provenance": [
+      {
+        "source_id": "law_orthography",
+        "rule": 29,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625392"
+      }
+    ]
+  },
+  {
+    "input": "matbuot",
+    "expected_status": "attested",
+    "category": "source_present_smoke",
+    "provenance": [
+      {
+        "source_id": "law_orthography",
+        "rule": 7,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625340"
+      }
+    ]
+  },
+  {
+    "input": "jurnal",
+    "expected_status": "attested",
+    "category": "source_present_smoke",
+    "provenance": [
+      {
+        "source_id": "law_orthography",
+        "rule": 18,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625372"
+      }
+    ]
+  },
+  {
+    "input": "sheʼr",
+    "expected_status": "attested",
+    "category": "source_present_smoke",
+    "provenance": [
+      {
+        "source_id": "law_orthography",
+        "rule": 6,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625331"
+      },
+      {
+        "source_id": "law_orthography",
+        "rule": 32,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625405"
+      }
+    ]
+  },
+  {
+    "input": "sanʼat",
+    "expected_status": "attested",
+    "category": "source_present_smoke",
+    "provenance": [
+      {
+        "source_id": "law_orthography",
+        "rule": 32,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625406"
+      }
+    ]
+  },
+  {
+    "input": "masʼul",
+    "expected_status": "attested",
+    "category": "source_present_smoke",
+    "provenance": [
+      {
+        "source_id": "law_orthography",
+        "rule": 32,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625406"
+      }
+    ]
+  },
+  {
+    "input": "qatʼiy",
+    "expected_status": "attested",
+    "category": "source_present_smoke",
+    "provenance": [
+      {
+        "source_id": "law_orthography",
+        "rule": 32,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625406"
+      }
+    ]
+  },
+  {
+    "input": "Isʼhoq",
+    "expected_status": "attested",
+    "category": "source_present_smoke",
+    "provenance": [
+      {
+        "source_id": "law_orthography",
+        "rule": 17,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625369"
+      }
+    ]
+  },
+  {
+    "input": "Buxoro",
+    "expected_status": "attested",
+    "category": "source_present_smoke",
+    "provenance": [
+      {
+        "source_id": "law_orthography",
+        "rule": 4,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625327"
+      }
+    ]
+  },
+  {
+    "input": "Samarqand",
+    "expected_status": "attested",
+    "category": "source_present_smoke",
+    "provenance": [
+      {
+        "source_id": "law_orthography",
+        "rule": 31,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625402"
+      }
+    ]
+  },
+  {
+    "input": "Fotima",
+    "expected_status": "attested",
+    "category": "source_present_smoke",
+    "provenance": [
+      {
+        "source_id": "law_orthography",
+        "rule": 11,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625355"
+      }
+    ]
+  },
+  {
+    "input": "Nuʼmon",
+    "expected_status": "attested",
+    "category": "source_present_smoke",
+    "provenance": [
+      {
+        "source_id": "law_orthography",
+        "rule": 32,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625405"
+      }
+    ]
+  },
+  {
+    "input": "yuragim",
+    "expected_status": "attested",
+    "category": "source_present_smoke",
+    "provenance": [
+      {
+        "source_id": "law_orthography",
+        "rule": 34,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625419"
+      }
+    ]
+  },
+  {
+    "input": "huquqim",
+    "expected_status": "attested",
+    "category": "source_present_smoke",
+    "provenance": [
+      {
+        "source_id": "law_orthography",
+        "rule": 34,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625419"
+      }
+    ]
+  },
+  {
+    "input": "qishloqqacha",
+    "expected_status": "attested",
+    "category": "source_present_smoke",
+    "provenance": [
+      {
+        "source_id": "law_orthography",
+        "rule": 37,
+        "url": "https://lex.uz/uz/docs/-1625271#-1626060"
+      }
+    ]
+  },
+  {
+    "input": "koʻngli",
+    "expected_status": "attested",
+    "category": "source_present_smoke",
+    "provenance": [
+      {
+        "source_id": "law_orthography",
+        "rule": 35,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625422"
+      }
+    ]
+  },
+  {
+    "input": "metallar",
+    "expected_status": "attested",
+    "category": "source_present_smoke",
+    "provenance": [
+      {
+        "source_id": "law_orthography",
+        "rule": 31,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625403"
+      }
+    ]
+  },
+  {
+    "input": "bargga",
+    "expected_status": "attested",
+    "category": "source_present_smoke",
+    "provenance": [
+      {
+        "source_id": "law_orthography",
+        "rule": 37,
+        "url": "https://lex.uz/uz/docs/-1625271#-1626062"
+      }
+    ]
+  },
+  {
+    "input": "tokka",
+    "expected_status": "attested",
+    "category": "source_present_smoke",
+    "provenance": [
+      {
+        "source_id": "law_orthography",
+        "rule": 37,
+        "url": "https://lex.uz/uz/docs/-1625271#-1626059"
+      }
+    ]
+  },
+  {
+    "input": "oʻquvchi",
+    "expected_status": "attested",
+    "category": "source_present_smoke",
+    "provenance": [
+      {
+        "source_id": "law_orthography",
+        "rule": 33,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625410"
+      }
+    ]
+  },
+  {
+    "input": "tong",
+    "expected_status": "attested",
+    "category": "source_present_smoke",
+    "provenance": [
+      {
+        "source_id": "law_orthography",
+        "rule": 14,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625362"
+      },
+      {
+        "source_id": "law_orthography",
+        "rule": 26,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625385"
+      }
+    ]
+  },
+  {
+    "input": "dengiz",
+    "expected_status": "attested",
+    "category": "source_present_smoke",
+    "provenance": [
+      {
+        "source_id": "law_orthography",
+        "rule": 26,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625385"
+      }
+    ]
+  },
+  {
+    "input": "shahar",
+    "expected_status": "attested",
+    "category": "source_present_smoke",
+    "provenance": [
+      {
+        "source_id": "law_orthography",
+        "rule": 17,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625368"
+      }
+    ]
+  },
+  {
+    "input": "kitop",
+    "expected_status": "unknown_review",
+    "expected_suggestion": "kitob",
+    "category": "synthetic_typo_not_observed_error",
+    "provenance": [
+      {
+        "source_id": "law_orthography",
+        "rule": 8,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625344"
+      }
+    ]
+  },
+  {
+    "input": "habar",
+    "expected_status": "unknown_review",
+    "expected_suggestion": "xabar",
+    "category": "synthetic_typo_not_observed_error",
+    "provenance": [
+      {
+        "source_id": "law_orthography",
+        "rule": 29,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625392"
+      }
+    ]
+  },
+  {
+    "input": "ahborot",
+    "expected_status": "unknown_review",
+    "expected_suggestion": "axborot",
+    "category": "synthetic_typo_not_observed_error",
+    "provenance": [
+      {
+        "source_id": "law_orthography",
+        "rule": 29,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625392"
+      }
+    ]
+  },
+  {
+    "input": "matbuoot",
+    "expected_status": "unknown_review",
+    "expected_suggestion": "matbuot",
+    "category": "synthetic_typo_not_observed_error",
+    "provenance": [
+      {
+        "source_id": "law_orthography",
+        "rule": 7,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625340"
+      }
+    ]
+  },
+  {
+    "input": "jurnall",
+    "expected_status": "unknown_review",
+    "expected_suggestion": "jurnal",
+    "category": "synthetic_typo_not_observed_error",
+    "provenance": [
+      {
+        "source_id": "law_orthography",
+        "rule": 18,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625372"
+      }
+    ]
+  },
+  {
+    "input": "sheʼrr",
+    "expected_status": "unknown_review",
+    "expected_suggestion": "sheʼr",
+    "category": "synthetic_typo_not_observed_error",
+    "provenance": [
+      {
+        "source_id": "law_orthography",
+        "rule": 6,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625331"
+      },
+      {
+        "source_id": "law_orthography",
+        "rule": 32,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625405"
+      }
+    ]
+  },
+  {
+    "input": "sanat",
+    "expected_status": "unknown_review",
+    "expected_suggestion": "sanʼat",
+    "category": "synthetic_typo_not_observed_error",
+    "provenance": [
+      {
+        "source_id": "law_orthography",
+        "rule": 32,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625406"
+      }
+    ]
+  },
+  {
+    "input": "masul",
+    "expected_status": "unknown_review",
+    "expected_suggestion": "masʼul",
+    "category": "synthetic_typo_not_observed_error",
+    "provenance": [
+      {
+        "source_id": "law_orthography",
+        "rule": 32,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625406"
+      }
+    ]
+  },
+  {
+    "input": "qatiy",
+    "expected_status": "unknown_review",
+    "expected_suggestion": "qatʼiy",
+    "category": "synthetic_typo_not_observed_error",
+    "provenance": [
+      {
+        "source_id": "law_orthography",
+        "rule": 32,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625406"
+      }
+    ]
+  },
+  {
+    "input": "yurakim",
+    "expected_status": "unknown_review",
+    "expected_suggestion": "yuragim",
+    "category": "synthetic_typo_not_observed_error",
+    "provenance": [
+      {
+        "source_id": "law_orthography",
+        "rule": 34,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625419"
+      }
+    ]
+  },
+  {
+    "input": "huqugim",
+    "expected_status": "unknown_review",
+    "expected_suggestion": "huquqim",
+    "category": "synthetic_typo_not_observed_error",
+    "provenance": [
+      {
+        "source_id": "law_orthography",
+        "rule": 34,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625419"
+      }
+    ]
+  },
+  {
+    "input": "qishloqgacha",
+    "expected_status": "unknown_review",
+    "expected_suggestion": "qishloqqacha",
+    "category": "synthetic_typo_not_observed_error",
+    "provenance": [
+      {
+        "source_id": "law_orthography",
+        "rule": 37,
+        "url": "https://lex.uz/uz/docs/-1625271#-1626060"
+      }
+    ]
+  },
+  {
+    "input": "metalllar",
+    "expected_status": "unknown_review",
+    "expected_suggestion": "metallar",
+    "category": "synthetic_typo_not_observed_error",
+    "provenance": [
+      {
+        "source_id": "law_orthography",
+        "rule": 31,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625403"
+      }
+    ]
+  },
+  {
+    "input": "barqqa",
+    "expected_status": "unknown_review",
+    "expected_suggestion": "bargga",
+    "category": "synthetic_typo_not_observed_error",
+    "provenance": [
+      {
+        "source_id": "law_orthography",
+        "rule": 37,
+        "url": "https://lex.uz/uz/docs/-1625271#-1626062"
+      }
+    ]
+  },
+  {
+    "input": "tokga",
+    "expected_status": "unknown_review",
+    "expected_suggestion": "tokka",
+    "category": "synthetic_typo_not_observed_error",
+    "provenance": [
+      {
+        "source_id": "law_orthography",
+        "rule": 37,
+        "url": "https://lex.uz/uz/docs/-1625271#-1626059"
+      }
+    ]
+  },
+  {
+    "input": "Jahongir",
+    "expected_status": "protected_unknown",
+    "category": "unknown_entity_no_autocorrection"
+  },
+  {
+    "input": "Nukus",
+    "expected_status": "protected_unknown",
+    "category": "unknown_entity_no_autocorrection"
+  },
+  {
+    "input": "Reuters",
+    "expected_status": "protected_unknown",
+    "category": "unknown_entity_no_autocorrection"
+  },
+  {
+    "input": "OpenAI",
+    "expected_status": "protected_unknown",
+    "category": "unknown_entity_no_autocorrection"
+  },
+  {
+    "input": "shaҳar",
+    "expected_status": "mixed_script_review",
+    "category": "mixed_script"
+  }
+]

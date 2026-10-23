@@ -1,0 +1,1 @@
+Manba: VM 339, 24.08.1995, https://lex.uz/uz/docs/-1625271 . Faqat rasmiy matndagi misollar; mustaqil lug‘at emas. O‘RQ-42, 8-modda rasmiy hujjatlar istisnosi: https://lex.uz/uz/docs/-1022944 . Sayt dizayni va xususiy lug‘atlar huquqi bundan kelib chiqmaydi. Apostrof ekvivalentlari tekshiruv siyosati, huquqiy Unicode normasi emas.

@@ -1,0 +1,37 @@
+{
+  "date": "2026-10-16",
+  "timezone": "Asia/Tashkent",
+  "tests_passed": 32,
+  "analyze": "No issues found",
+  "build": "Android debug APK success",
+  "baseline_files_checked": 227,
+  "changed_baseline_files": [
+    "pubspec.yaml",
+    "test/widget_test.dart",
+    "lib/features/language_reference.dart",
+    "lib/pages/tools.dart"
+  ],
+  "generated_gradle_cache_files_changed": [
+    "android/.gradle/buildOutputCleanup/outputFiles.bin",
+    "android/.gradle/buildOutputCleanup/buildOutputCleanup.lock",
+    "android/.gradle/9.3.1/executionHistory/executionHistory.lock",
+    "android/.gradle/9.3.1/executionHistory/executionHistory.bin",
+    "android/.gradle/9.3.1/fileHashes/fileHashes.lock",
+    "android/.gradle/9.3.1/fileHashes/fileHashes.bin"
+  ],
+  "apk_sha256": "03b4db06fdcedd959e0122abe78423a098ddeb4acc30258b0a7aa1fa804de083",
+  "language_assets": [
+    "assets/flutter_assets/data/uzbek_language/licensed/official_examples/NOTICE.md",
+    "assets/flutter_assets/data/uzbek_language/licensed/official_examples/forms.json"
+  ],
+  "gpl_or_quarantine_assets_in_apk": false,
+  "code_uploaded": false,
+  "git_commit_created": false,
+  "android_smoke": {
+    "device": "emulator-5554 Android16 API36",
+    "install": "success, existing data preserved",
+    "analysis_input": "kitb",
+    "draft": "kitob",
+    "original_preserved": true
+  }
+}

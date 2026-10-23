@@ -1,0 +1,255 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+
+import '../features/language_reference.dart';
+import '../ui/design.dart';
+export '../features/cv_editor.dart' show CvPage;
+
+class AnalysisPage extends StatefulWidget {
+  final LanguageReference? reference;
+  const AnalysisPage({super.key, this.reference});
+  @override
+  State<AnalysisPage> createState() => _AnalysisPageState();
+}
+
+class _AnalysisPageState extends State<AnalysisPage> {
+  final controller = TextEditingController();
+  LanguageReference? reference;
+  ({String text, int changed, int unresolved})? result;
+  bool failed = false;
+  @override
+  void initState() {
+    super.initState();
+    reference = widget.reference;
+    if (reference == null) {
+      _load();
+    }
+  }
+
+  Future<void> _load() async {
+    setState(() => failed = false);
+    try {
+      final r = await LanguageReference.load();
+      if (mounted) {
+        setState(() => reference = r);
+      }
+    } catch (_) {
+      if (mounted) {
+        setState(() => failed = true);
+      }
+    }
+  }
+
+  @override
+  void dispose() {
+    controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => PageFrame(
+    title: 'Tahlilchi — faqat imlo',
+    children: [
+      Text(
+        'Taxminiy tuzatilgan matn',
+        style: Theme.of(context).textTheme.headlineMedium,
+      ),
+      Text(
+        'Faqat imlo bo‘yicha matn taklifi. ${reference?.words.length ?? 398} ta manbali shakldan iborat cheklangan baza; taklifni o‘qib tekshiring. Asl matningiz o‘zgarmaydi.',
+      ),
+      const SizedBox(height: 20),
+      TextField(
+        controller: controller,
+        minLines: 6,
+        maxLines: 12,
+        maxLength: 5000,
+        decoration: const InputDecoration(labelText: 'Imlo uchun matn'),
+        onChanged: (_) => setState(() => result = null),
+      ),
+      const SizedBox(height: 16),
+      PrimaryButton(
+        failed
+            ? 'Qayta yuklash'
+            : reference == null
+            ? 'Baza yuklanmoqda…'
+            : 'Imlo tekshirish',
+        onPressed: failed
+            ? _load
+            : reference == null
+            ? null
+            : () {
+                if (controller.text.trim().isEmpty) {
+                  notice(context, 'Avval matn kiriting.');
+                  return;
+                }
+                setState(() => result = reference!.draft(controller.text));
+              },
+      ),
+      if (result != null) ...[
+        const Section('Taxminiy matn'),
+        SelectableText(result!.text),
+        const SizedBox(height: 12),
+        Text(
+          result!.changed == 0
+              ? 'Aniq taklif topilmadi. Matn asl holida qoldirildi; bu xatosizligi tasdig‘i emas.'
+              : '${result!.changed} ta taxminiy almashtirish. Bu yakuniy imlo xulosasi emas.',
+        ),
+        if (result!.unresolved > 0)
+          const Text('Tasdiqlanmagan so‘zlar o‘zgartirilmay qoldirildi.'),
+        TextButton.icon(
+          icon: const Icon(Icons.copy),
+          label: const Text('Matnni nusxalash'),
+          onPressed: () async {
+            await Clipboard.setData(ClipboardData(text: result!.text));
+            if (context.mounted) {
+              notice(context, 'Matn nusxalandi.');
+            }
+          },
+        ),
+      ],
+    ],
+  );
+}
+
+class TranslationPage extends StatefulWidget {
+  const TranslationPage({super.key});
+  @override
+  State<TranslationPage> createState() => _TranslationPageState();
+}
+
+class _TranslationPageState extends State<TranslationPage> {
+  final controller = TextEditingController();
+  LanguageReference? reference;
+  bool failed = false, convertUnknown = true;
+  int direction = 0;
+  ({String text, List<String> unknown})? result;
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    setState(() => failed = false);
+    try {
+      final r = await LanguageReference.load();
+      if (mounted) {
+        setState(() => reference = r);
+      }
+    } catch (_) {
+      if (mounted) {
+        setState(() => failed = true);
+      }
+    }
+  }
+
+  @override
+  void dispose() {
+    controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => PageFrame(
+    title: 'O‘girish — yozuv konvertatsiyasi',
+    children: [
+      Text('Kirill ↔ lotin', style: Theme.of(context).textTheme.headlineMedium),
+      const Text(
+        'Matn internetga yuborilmaydi. Ismlar, chet so‘zlar va noaniq yozuvlarni natijada tekshiring.',
+      ),
+      const SizedBox(height: 20),
+      DropdownButtonFormField<int>(
+        initialValue: direction,
+        isExpanded: true,
+        decoration: const InputDecoration(labelText: 'Yo‘nalish'),
+        items: const [
+          DropdownMenuItem(value: 0, child: Text('Kirill → amaldagi lotin')),
+          DropdownMenuItem(value: 1, child: Text('Amaldagi lotin → kirill')),
+          DropdownMenuItem(
+            value: 2,
+            child: Text('Kirill → yangi lotin taklifi'),
+          ),
+        ],
+        onChanged: (v) => setState(() {
+          direction = v!;
+          result = null;
+        }),
+      ),
+      if (direction == 2)
+        const Padding(
+          padding: EdgeInsets.only(top: 12),
+          child: Text(
+            'Taklif profili: kuchga kirgan norma sifatida tasdiqlanmagan. Ö, Ğ, Ş, Ç ishlatiladi.',
+          ),
+        ),
+      SwitchListTile(
+        contentPadding: EdgeInsets.zero,
+        title: const Text('Lug‘atda yo‘q so‘zlarni ham o‘girish'),
+        subtitle: const Text(
+          'O‘chirilsa, tanilmagan so‘zlar asl holida qoladi.',
+        ),
+        value: convertUnknown,
+        onChanged: (v) => setState(() {
+          convertUnknown = v;
+          result = null;
+        }),
+      ),
+      const SizedBox(height: 12),
+      TextField(
+        controller: controller,
+        minLines: 6,
+        maxLines: 12,
+        maxLength: 5000,
+        decoration: const InputDecoration(labelText: 'O‘girish uchun matn'),
+        onChanged: (_) => setState(() => result = null),
+      ),
+      const SizedBox(height: 16),
+      PrimaryButton(
+        failed
+            ? 'Qayta yuklash'
+            : reference == null
+            ? 'Baza yuklanmoqda…'
+            : 'Yozuvni o‘girish',
+        onPressed: failed
+            ? _load
+            : reference == null
+            ? null
+            : () {
+                if (controller.text.trim().isEmpty) {
+                  notice(context, 'Avval matn kiriting.');
+                  return;
+                }
+                setState(
+                  () => result = reference!.convert(
+                    controller.text,
+                    toCyrillic: direction == 1,
+                    convertUnknown: convertUnknown,
+                    proposedLatin: direction == 2,
+                  ),
+                );
+              },
+      ),
+      if (result != null) ...[
+        const Section('Natija'),
+        SelectableText(result!.text),
+        if (result!.unknown.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(top: 16),
+            child: Text(
+              'Tekshirish kerak (ayrimlari o‘zgartirilmay qoldirilgan): ${result!.unknown.join(', ')}',
+            ),
+          ),
+        TextButton.icon(
+          icon: const Icon(Icons.copy),
+          label: const Text('Matnni nusxalash'),
+          onPressed: () async {
+            await Clipboard.setData(ClipboardData(text: result!.text));
+            if (context.mounted) {
+              notice(context, 'Matn nusxalandi.');
+            }
+          },
+        ),
+      ],
+    ],
+  );
+}

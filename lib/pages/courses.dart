@@ -1,3 +1,4 @@
+import '../data/lesson_content.dart';
 import '../core/activity_boundary.dart';
 
 import 'package:flutter/material.dart';
@@ -117,7 +118,7 @@ class CoursePage extends StatelessWidget {
             builder: (context, _) => Content(
               children: [
                 Text(
-                  '${state.completed.where((e) => course.modules.any((m) => e.startsWith('$m:')) || miniLessons.any((l) => l.id == e && l.courseId == course.id)).length} ta dars yakunlandi',
+                  '${state.completed.where((e) => course.modules.any((m) => e.startsWith('lesson-v2:$m:')) || miniLessons.any((l) => l.id == e && l.courseId == course.id)).length} ta dars yakunlandi',
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
                 const SizedBox(height: 16),
@@ -157,7 +158,7 @@ class ModulePage extends StatelessWidget {
             child: ListTile(
               contentPadding: const EdgeInsets.all(16),
               leading: Icon(
-                state.completed.contains('$title:$lesson')
+                state.completed.contains(moduleLessonId(title, lesson))
                     ? Icons.check_circle
                     : Icons.play_circle_outline,
                 color: Palette.blue,
@@ -188,7 +189,7 @@ class LessonPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) => CoreActivity(
     state: state,
-    contentId: '$module:$title',
+    contentId: moduleLessonId(module, title),
     child: _buildContent(context),
   );
   Widget _buildContent(BuildContext context) => PageFrame(
@@ -200,25 +201,31 @@ class LessonPage extends StatelessWidget {
         icon: Icons.school_outlined,
         onTap: () => notice(context, 'Bu matnli demo dars.'),
       ),
-      const Section('Fakt va fikrni ajrating'),
-      const Text(
-        'Fakt — tekshirish mumkin bo‘lgan ma’lumot. Fikr — shaxsiy baho yoki mulohaza. Yangilik tayyorlashda manbani ko‘rsating va dalilni tekshiring.',
+      Section(moduleContent[module]!.title),
+      Text(
+        title == 'Asosiy tushunchalar'
+            ? moduleContent[module]!.concept
+            : title == 'Amaliy misol'
+            ? moduleContent[module]!.example
+            : moduleContent[module]!.exercise,
       ),
-      const Section('Amaliy mashq'),
-      const Text(
-        '“Bugun kutubxona ochildi” va “Bu eng yaxshi kutubxona” jumlalarini solishtiring. Qaysi biri fakt, qaysi biri baho?',
+      const Section('O‘z-o‘zini tekshirish'),
+      Text(
+        title == 'Mustaqil mashq'
+            ? 'Javobingizdagi fakt, manba va shaxsiy bahoni alohida belgilang. Bu mustaqil mashq avtomatik baholanmaydi.'
+            : 'O‘rgangan fikrni o‘z so‘zingiz bilan tushuntiring. Keyingi darsda shu mavzuni boshqa misol bilan mustahkamlang.',
       ),
       const SizedBox(height: 24),
       ListenableBuilder(
         listenable: state,
         builder: (context, _) => PrimaryButton(
-          state.completed.contains('$module:$title')
+          state.completed.contains(moduleLessonId(module, title))
               ? 'Yakunlangan'
               : 'Darsni yakunlash',
-          onPressed: state.completed.contains('$module:$title')
+          onPressed: state.completed.contains(moduleLessonId(module, title))
               ? null
               : () {
-                  state.complete('$module:$title');
+                  state.complete(moduleLessonId(module, title));
                   notice(context, 'Demo natijangiz yangilandi.');
                 },
         ),

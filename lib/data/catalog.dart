@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import '../features/fake_news/solo.dart';
 import '../features/fake_news/engine.dart';
 import '../features/fake_news/scenarios.dart';
@@ -87,6 +89,21 @@ class DemoState extends ChangeNotifier {
   final List<PortfolioItem> portfolioItems = [];
   final ratingPolicy = const RatingPolicy();
   String? saveError;
+  String? recoveryNotice;
+  final Map<String, dynamic> quarantined = {};
+  final List<String> discussionReplies = [];
+  void acknowledgeRecovery() {
+    recoveryNotice = null;
+    notifyListeners();
+  }
+
+  void addDiscussionReply(String text) {
+    final value = text.trim();
+    if (value.isEmpty || value.length > 500 || readOnly) return;
+    discussionReplies.add(value);
+    changed();
+  }
+
   bool readOnly = false;
   bool _disposed = false;
   Future<void> _pending = Future.value();
@@ -102,6 +119,10 @@ class DemoState extends ChangeNotifier {
     final state = DemoState(repository: repository);
     try {
       final j = await repository.read();
+      if (repository is FileRepository && repository.recoveredFromBackup) {
+        state.recoveryNotice =
+            'Oldingi zaxiradan ma’lumotlar tiklandi. Asl fayl saqlab qolinadi.';
+      }
       if (j != null) {
         if (j['schemaVersion'] != 1) {
           throw const FormatException('Snapshot version');
@@ -114,25 +135,81 @@ class DemoState extends ChangeNotifier {
             state.user.name.trim().isEmpty) {
           throw const FormatException('Invalid user identity');
         }
-        for (final x in j['soloRecords'] as List? ?? []) {
-          state.soloRecords.add(
-            SoloRecord.fromJson(Map<String, dynamic>.from(x as Map)),
-          );
+        state.quarantined.addAll(
+          Map<String, dynamic>.from(j['quarantined'] as Map? ?? {}),
+        );
+        void preserve(String key, dynamic original) {
+          if (!state.quarantined.containsKey(key) ||
+              jsonEncode(state.quarantined[key]) == jsonEncode(original)) {
+            state.quarantined[key] = original;
+          } else {
+            var index = 1;
+            while (state.quarantined.containsKey('$key:recovery:$index')) {
+              index++;
+            }
+            state.quarantined['$key:recovery:$index'] = original;
+          }
+        }
+
+        final replies = j['discussionReplies'];
+        if (replies is List) {
+          state.discussionReplies.addAll(replies.whereType<String>());
+          if (replies.any((r) => r is! String)) {
+            preserve('discussionReplies', replies);
+          }
+        } else if (replies != null) {
+          preserve('discussionReplies', replies);
+        }
+        void isolate(String key, void Function() load, dynamic original) {
+          try {
+            load();
+          } catch (_) {
+            preserve(key, original);
+            state.recoveryNotice = 'Ayrim o‘yin yozuvlari alohida saqlandi. Profil va CV ochiq; asl yozuvlar o‘chirilmagan.';
+          }
+        }
+
+        final records = j['soloRecords'];
+        if (records is List) {
+          for (var i = 0; i < records.length; i++) {
+            isolate('soloRecords:$i', () {
+              final r = SoloRecord.fromJson(
+                Map<String, dynamic>.from(records[i] as Map),
+              );
+              if (state.soloRecords.any((x) => x.id == r.id)) {
+                throw const FormatException('Duplicate SOLO result');
+              }
+              state.soloRecords.add(r);
+            }, records[i]);
+          }
+        } else if (records != null) {
+          preserve('soloRecords', records);
         }
         if (j['soloSession'] != null) {
-          state.soloSession = SoloGame.fromJson(
-            Map<String, dynamic>.from(j['soloSession'] as Map),
+          isolate(
+            'soloSession',
+            () => state.soloSession = SoloGame.fromJson(
+              Map<String, dynamic>.from(j['soloSession'] as Map),
+            ),
+            j['soloSession'],
           );
         }
-        for (final x in j['fakeNewsRounds'] as List? ?? []) {
-          final r = FakeRoundResult.fromJson(
-            Map<String, dynamic>.from(x as Map),
-          );
-          validateResult(r, ScenarioRepository.byId(r.scenarioId));
-          if (state.fakeNewsRounds.any((x) => x.id == r.id)) {
-            throw const FormatException('Duplicate game result');
+        final old = j['fakeNewsRounds'];
+        if (old is List) {
+          for (var i = 0; i < old.length; i++) {
+            isolate('fakeNewsRounds:$i', () {
+              final r = FakeRoundResult.fromJson(
+                Map<String, dynamic>.from(old[i] as Map),
+              );
+              validateResult(r, ScenarioRepository.byId(r.scenarioId));
+              if (state.fakeNewsRounds.any((x) => x.id == r.id)) {
+                throw const FormatException('Duplicate result');
+              }
+              state.fakeNewsRounds.add(r);
+            }, old[i]);
           }
-          state.fakeNewsRounds.add(r);
+        } else if (old != null) {
+          preserve('fakeNewsRounds', old);
         }
         state.simulations.addAll(
           (j['simulations'] as List? ?? []).map(
@@ -204,6 +281,13 @@ class DemoState extends ChangeNotifier {
             state.portfolioItems.any((p) => p.userId != state.userId)) {
           throw const FormatException('Invalid local identity');
         }
+        if (state.quarantined.isNotEmpty) {
+          state.recoveryNotice ??=
+              'Ayrim yozuvlar alohida saqlandi; asosiy ma’lumotlar tiklandi.';
+        }
+        state._coreActivities.addAll(
+          Map<String, String>.from(j['activitySessions'] as Map? ?? {}),
+        );
         state.core = j['core'] == null
             ? migrateLegacyCore(j)
             : CoreMemory.fromJson(Map<String, dynamic>.from(j['core'] as Map));
@@ -233,6 +317,9 @@ class DemoState extends ChangeNotifier {
 
   Map<String, dynamic> toJson() => {
     'schemaVersion': 1,
+    'quarantined': quarantined,
+    'discussionReplies': discussionReplies.toList(),
+    'activitySessions': Map<String, String>.from(_coreActivities),
     'core': core.toJson(),
     'soloRecords': soloRecords.map((r) => r.toJson()).toList(),
     'soloSession': soloSession?.toJson(),
@@ -277,7 +364,7 @@ class DemoState extends ChangeNotifier {
     if (readOnly) {
       return;
     }
-    final snapshot = toJson();
+    final snapshot = jsonDecode(jsonEncode(toJson())) as Map<String, dynamic>;
     _pending = _pending
         .then((_) => repository.write(snapshot))
         .then((_) {
@@ -402,7 +489,12 @@ class DemoState extends ChangeNotifier {
     final c = recommendationCatalog.where((x) => x.id == contentId);
     if (c.isEmpty) return;
     final at = now ?? DateTime.now();
-    final session = _coreActivities.remove(contentId) ?? core.nextId('direct');
+    final pending = core.pending
+        .where((e) => e.contentId == contentId)
+        .toList();
+    final session =
+        _coreActivities.remove(contentId) ??
+        (pending.isEmpty ? core.nextId('direct') : pending.last.sessionId);
     recordCoreEvent(
       ActivityEvent(
         id: id ?? '$session:end',
@@ -567,6 +659,9 @@ class DemoState extends ChangeNotifier {
     if (soloRecords.any((x) => x.id == r.id)) return;
     soloRecords.add(r);
     soloSession = null;
+    if (r.game.coreSessionId != null) {
+      _coreActivities['fake-news:${r.game.scenarioId}'] = r.game.coreSessionId!;
+    }
     _finishCore(
       'fake-news:${r.game.scenarioId}',
       id: 'solo:${r.id}',

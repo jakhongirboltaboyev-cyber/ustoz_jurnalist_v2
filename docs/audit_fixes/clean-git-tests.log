@@ -1,0 +1,126 @@
+00:00 +0: loading /private/tmp/ustoz-clean-verify-ojug1n7r/test/core/migration_test.dart
+00:00 +0: /private/tmp/ustoz-clean-verify-ojug1n7r/test/core/models_test.dart: Calendar days use supplied local components across DST and offsets
+00:00 +1: /private/tmp/ustoz-clean-verify-ojug1n7r/test/core/migration_test.dart: Legacy snapshot imports true outcomes once without fictitious visits
+00:00 +2: /private/tmp/ustoz-clean-verify-ojug1n7r/test/core/migration_test.dart: Legacy snapshot imports true outcomes once without fictitious visits
+00:00 +3: /private/tmp/ustoz-clean-verify-ojug1n7r/test/core/migration_test.dart: Unknown future core preserves original file with read-only fallback
+00:05 +4: /private/tmp/ustoz-clean-verify-ojug1n7r/test/core/memory_test.dart: Duplicate IDs count once and survive cold restore
+00:05 +5: /private/tmp/ustoz-clean-verify-ojug1n7r/test/core/memory_test.dart: Local dates, return and streak never impose punishment
+00:05 +6: /private/tmp/ustoz-clean-verify-ojug1n7r/test/core/memory_test.dart: Clear removes history, prevents import and keeps learning data elsewhere
+00:05 +7: /private/tmp/ustoz-clean-verify-ojug1n7r/test/core/memory_test.dart: Pending ends only for matching session and content
+00:05 +8: /private/tmp/ustoz-clean-verify-ojug1n7r/test/core/memory_test.dart: Future versions and damaged payload fail closed
+00:05 +9: /private/tmp/ustoz-clean-verify-ojug1n7r/test/core/memory_test.dart: Later completion resolves earlier pending; one completion credits latest acceptance only
+00:05 +10: /private/tmp/ustoz-clean-verify-ojug1n7r/test/core/memory_test.dart: Ninety day evidence pruning and offset boundary preserve calendar semantics
+00:05 +11: /private/tmp/ustoz-clean-verify-ojug1n7r/test/core/adapters_test.dart: Session, test, lesson, media and voluntary course interest survive reopen
+00:05 +12: /private/tmp/ustoz-clean-verify-ojug1n7r/test/core/adapters_test.dart: Session, test, lesson, media and voluntary course interest survive reopen
+00:05 +13: /private/tmp/ustoz-clean-verify-ojug1n7r/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:05 +14: /private/tmp/ustoz-clean-verify-ojug1n7r/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:05 +15: /private/tmp/ustoz-clean-verify-ojug1n7r/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:05 +16: /private/tmp/ustoz-clean-verify-ojug1n7r/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:05 +17: /private/tmp/ustoz-clean-verify-ojug1n7r/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:05 +18: /private/tmp/ustoz-clean-verify-ojug1n7r/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:05 +19: /private/tmp/ustoz-clean-verify-ojug1n7r/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:05 +20: /private/tmp/ustoz-clean-verify-ojug1n7r/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:05 +21: /private/tmp/ustoz-clean-verify-ojug1n7r/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:05 +22: /private/tmp/ustoz-clean-verify-ojug1n7r/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:05 +23: /private/tmp/ustoz-clean-verify-ojug1n7r/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:05 +24: /private/tmp/ustoz-clean-verify-ojug1n7r/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:05 +25: /private/tmp/ustoz-clean-verify-ojug1n7r/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:05 +26: /private/tmp/ustoz-clean-verify-ojug1n7r/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:05 +27: /private/tmp/ustoz-clean-verify-ojug1n7r/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:05 +28: /private/tmp/ustoz-clean-verify-ojug1n7r/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:05 +29: /private/tmp/ustoz-clean-verify-ojug1n7r/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:05 +30: /private/tmp/ustoz-clean-verify-ojug1n7r/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:05 +31: /private/tmp/ustoz-clean-verify-ojug1n7r/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:05 +32: /private/tmp/ustoz-clean-verify-ojug1n7r/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:05 +33: /private/tmp/ustoz-clean-verify-ojug1n7r/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:05 +34: /private/tmp/ustoz-clean-verify-ojug1n7r/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:05 +35: /private/tmp/ustoz-clean-verify-ojug1n7r/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:05 +36: /private/tmp/ustoz-clean-verify-ojug1n7r/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:05 +37: /private/tmp/ustoz-clean-verify-ojug1n7r/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:05 +38: /private/tmp/ustoz-clean-verify-ojug1n7r/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:05 +39: /private/tmp/ustoz-clean-verify-ojug1n7r/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:05 +40: /private/tmp/ustoz-clean-verify-ojug1n7r/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:05 +41: /private/tmp/ustoz-clean-verify-ojug1n7r/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:05 +42: /private/tmp/ustoz-clean-verify-ojug1n7r/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:05 +43: /private/tmp/ustoz-clean-verify-ojug1n7r/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:05 +44: /private/tmp/ustoz-clean-verify-ojug1n7r/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:05 +45: /private/tmp/ustoz-clean-verify-ojug1n7r/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:05 +46: /private/tmp/ustoz-clean-verify-ojug1n7r/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:05 +47: /private/tmp/ustoz-clean-verify-ojug1n7r/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:05 +48: /private/tmp/ustoz-clean-verify-ojug1n7r/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:05 +49: /private/tmp/ustoz-clean-verify-ojug1n7r/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:05 +50: /private/tmp/ustoz-clean-verify-ojug1n7r/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:05 +51: /private/tmp/ustoz-clean-verify-ojug1n7r/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:05 +52: /private/tmp/ustoz-clean-verify-ojug1n7r/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:05 +53: /private/tmp/ustoz-clean-verify-ojug1n7r/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:05 +54: /private/tmp/ustoz-clean-verify-ojug1n7r/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:05 +55: /private/tmp/ustoz-clean-verify-ojug1n7r/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:05 +56: /private/tmp/ustoz-clean-verify-ojug1n7r/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:05 +57: /private/tmp/ustoz-clean-verify-ojug1n7r/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:06 +58: /private/tmp/ustoz-clean-verify-ojug1n7r/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:06 +59: /private/tmp/ustoz-clean-verify-ojug1n7r/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:06 +60: /private/tmp/ustoz-clean-verify-ojug1n7r/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:07 +61: /private/tmp/ustoz-clean-verify-ojug1n7r/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:07 +62: /private/tmp/ustoz-clean-verify-ojug1n7r/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:07 +63: /private/tmp/ustoz-clean-verify-ojug1n7r/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:08 +64: /private/tmp/ustoz-clean-verify-ojug1n7r/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+00:09 +65: /private/tmp/ustoz-clean-verify-ojug1n7r/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+00:09 +66: /private/tmp/ustoz-clean-verify-ojug1n7r/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+00:09 +67: /private/tmp/ustoz-clean-verify-ojug1n7r/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+00:09 +68: /private/tmp/ustoz-clean-verify-ojug1n7r/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+00:09 +69: /private/tmp/ustoz-clean-verify-ojug1n7r/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+00:09 +70: /private/tmp/ustoz-clean-verify-ojug1n7r/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+00:09 +71: /private/tmp/ustoz-clean-verify-ojug1n7r/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+00:09 +72: /private/tmp/ustoz-clean-verify-ojug1n7r/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+00:09 +73: /private/tmp/ustoz-clean-verify-ojug1n7r/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+00:09 +74: /private/tmp/ustoz-clean-verify-ojug1n7r/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+00:09 +75: /private/tmp/ustoz-clean-verify-ojug1n7r/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+00:09 +76: /private/tmp/ustoz-clean-verify-ojug1n7r/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+00:09 +77: /private/tmp/ustoz-clean-verify-ojug1n7r/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+00:09 +78: /private/tmp/ustoz-clean-verify-ojug1n7r/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+00:09 +79: /private/tmp/ustoz-clean-verify-ojug1n7r/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+00:09 +80: /private/tmp/ustoz-clean-verify-ojug1n7r/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+00:09 +81: /private/tmp/ustoz-clean-verify-ojug1n7r/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+00:09 +82: /private/tmp/ustoz-clean-verify-ojug1n7r/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+00:11 +83: /private/tmp/ustoz-clean-verify-ojug1n7r/test/ecosystem_navigation_test.dart: Original brand, exact slogan and horizontal cards navigate
+00:12 +84: /private/tmp/ustoz-clean-verify-ojug1n7r/test/ecosystem_navigation_test.dart: Original brand, exact slogan and horizontal cards navigate
+00:13 +85: /private/tmp/ustoz-clean-verify-ojug1n7r/test/ecosystem_navigation_test.dart: Original brand, exact slogan and horizontal cards navigate
+00:13 +86: /private/tmp/ustoz-clean-verify-ojug1n7r/test/ecosystem_navigation_test.dart: Original brand, exact slogan and horizontal cards navigate
+00:13 +87: /private/tmp/ustoz-clean-verify-ojug1n7r/test/ecosystem_navigation_test.dart: Original brand, exact slogan and horizontal cards navigate
+00:13 +88: /private/tmp/ustoz-clean-verify-ojug1n7r/test/ecosystem_navigation_test.dart: Original brand, exact slogan and horizontal cards navigate
+00:13 +89: /private/tmp/ustoz-clean-verify-ojug1n7r/test/ecosystem_navigation_test.dart: Original brand, exact slogan and horizontal cards navigate
+00:13 +90: /private/tmp/ustoz-clean-verify-ojug1n7r/test/ecosystem_navigation_test.dart: Original brand, exact slogan and horizontal cards navigate
+00:13 +91: /private/tmp/ustoz-clean-verify-ojug1n7r/test/ecosystem_navigation_test.dart: Original brand, exact slogan and horizontal cards navigate
+00:13 +92: /private/tmp/ustoz-clean-verify-ojug1n7r/test/ecosystem_navigation_test.dart: Original brand, exact slogan and horizontal cards navigate
+00:13 +93: /private/tmp/ustoz-clean-verify-ojug1n7r/test/ecosystem_navigation_test.dart: Original brand, exact slogan and horizontal cards navigate
+00:13 +94: /private/tmp/ustoz-clean-verify-ojug1n7r/test/ecosystem_navigation_test.dart: Original brand, exact slogan and horizontal cards navigate
+00:14 +95: /private/tmp/ustoz-clean-verify-ojug1n7r/test/ecosystem_navigation_test.dart: Original brand, exact slogan and horizontal cards navigate
+00:14 +96: /private/tmp/ustoz-clean-verify-ojug1n7r/test/ecosystem_navigation_test.dart: Original brand, exact slogan and horizontal cards navigate
+00:14 +97: /private/tmp/ustoz-clean-verify-ojug1n7r/test/ecosystem_navigation_test.dart: Original brand, exact slogan and horizontal cards navigate
+00:14 +98: /private/tmp/ustoz-clean-verify-ojug1n7r/test/ecosystem_navigation_test.dart: Original brand, exact slogan and horizontal cards navigate
+00:14 +99: /private/tmp/ustoz-clean-verify-ojug1n7r/test/ecosystem_navigation_test.dart: Original brand, exact slogan and horizontal cards navigate
+00:14 +100: /private/tmp/ustoz-clean-verify-ojug1n7r/test/ecosystem_navigation_test.dart: Original brand, exact slogan and horizontal cards navigate
+00:14 +101: /private/tmp/ustoz-clean-verify-ojug1n7r/test/spelling_highlight_test.dart: Selecting a correction changes only its occurrence and rechecks others
+00:15 +102: /private/tmp/ustoz-clean-verify-ojug1n7r/test/spelling_highlight_test.dart: Selecting a correction changes only its occurrence and rechecks others
+00:15 +103: /private/tmp/ustoz-clean-verify-ojug1n7r/test/spelling_highlight_test.dart: Selecting a correction changes only its occurrence and rechecks others
+00:15 +104: /private/tmp/ustoz-clean-verify-ojug1n7r/test/spelling_highlight_test.dart: Selecting a correction changes only its occurrence and rechecks others
+00:15 +105: /private/tmp/ustoz-clean-verify-ojug1n7r/test/spelling_highlight_test.dart: Selecting a correction changes only its occurrence and rechecks others
+00:15 +106: /private/tmp/ustoz-clean-verify-ojug1n7r/test/spelling_highlight_test.dart: Selecting a correction changes only its occurrence and rechecks others
+00:15 +107: /private/tmp/ustoz-clean-verify-ojug1n7r/test/spelling_highlight_test.dart: Selecting a correction changes only its occurrence and rechecks others
+00:15 +108: /private/tmp/ustoz-clean-verify-ojug1n7r/test/spelling_highlight_test.dart: Selecting a correction changes only its occurrence and rechecks others
+00:15 +109: /private/tmp/ustoz-clean-verify-ojug1n7r/test/spelling_highlight_test.dart: Selecting a correction changes only its occurrence and rechecks others
+00:15 +110: /private/tmp/ustoz-clean-verify-ojug1n7r/test/spelling_highlight_test.dart: Selecting a correction changes only its occurrence and rechecks others
+00:15 +111: /private/tmp/ustoz-clean-verify-ojug1n7r/test/spelling_highlight_test.dart: Selecting a correction changes only its occurrence and rechecks others
+00:15 +112: /private/tmp/ustoz-clean-verify-ojug1n7r/test/widget_test.dart: Spelling scope is limited and stale results clear
+00:16 +113: /private/tmp/ustoz-clean-verify-ojug1n7r/test/ecosystem_navigation_test.dart: LEGO appears on own profile only
+00:16 +114: /private/tmp/ustoz-clean-verify-ojug1n7r/test/ecosystem_navigation_test.dart: LEGO appears on own profile only
+00:16 +115: /private/tmp/ustoz-clean-verify-ojug1n7r/test/ecosystem_navigation_test.dart: LEGO appears on own profile only
+00:16 +116: /private/tmp/ustoz-clean-verify-ojug1n7r/test/domain/cv_pdf_test.dart: Ten distinct A4 PDFs with selectable Latin and Cyrillic text and long content
+00:16 +117: /private/tmp/ustoz-clean-verify-ojug1n7r/test/domain/cv_pdf_test.dart: Ten distinct A4 PDFs with selectable Latin and Cyrillic text and long content
+00:17 +118: /private/tmp/ustoz-clean-verify-ojug1n7r/test/widget_test.dart: Layouts fit compact phones, tablets and enlarged text
+00:17 +119: /private/tmp/ustoz-clean-verify-ojug1n7r/test/widget_test.dart: Layouts fit compact phones, tablets and enlarged text
+00:17 +120: /private/tmp/ustoz-clean-verify-ojug1n7r/test/widget_test.dart: Layouts fit compact phones, tablets and enlarged text
+00:19 +121: /private/tmp/ustoz-clean-verify-ojug1n7r/test/widget_test.dart: CV wizard previews entered data
+00:19 +122: /private/tmp/ustoz-clean-verify-ojug1n7r/test/widget_test.dart: Saved material can be added and removed
+00:19 +123: /private/tmp/ustoz-clean-verify-ojug1n7r/test/widget_test.dart: Home visual preview
+00:19 +124: All tests passed!

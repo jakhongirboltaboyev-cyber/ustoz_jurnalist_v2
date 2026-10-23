@@ -29,6 +29,7 @@ class _FakeNewsScreenState extends State<FakeNewsScreen> {
   void initState() {
     super.initState();
     game = widget.state.soloSession;
+    if (game != null) role = game!.role;
   }
 
   Future<void> action(String kind, [String? value]) async {
@@ -47,7 +48,9 @@ class _FakeNewsScreenState extends State<FakeNewsScreen> {
           role: role,
           scenarioId: scenario,
         );
-        widget.state.beginCoreActivity('fake-news:$scenario');
+        game!.coreSessionId = widget.state.beginCoreActivity(
+          'fake-news:$scenario',
+        );
       } else {
         game!.act(kind, value);
       }
@@ -55,7 +58,7 @@ class _FakeNewsScreenState extends State<FakeNewsScreen> {
         final now = DateTime.now();
         widget.state.saveSoloRecord(
           SoloRecord(
-            '${widget.state.userId}:solo:${game!.seed}',
+            '${widget.state.userId}:solo:${game!.seed}:${now.microsecondsSinceEpoch}',
             now.toIso8601String(),
             game!,
           ),
@@ -451,7 +454,11 @@ class _FakeNewsScreenState extends State<FakeNewsScreen> {
           ),
           title(g.won ? '🏆 G‘alaba!' : '🔁 Mag‘lubiyat'),
           Text(
-            g.journalistsWon ? 'Jurnalistlar Trollni fosh qildi.' : 'Troll suddan qutuldi. Jurnalistlar yetarli ovoz to‘play olmadi.',
+            g.journalistsWon
+                ? 'Jurnalistlar Trollni fosh qildi.'
+                : g.convicted == null
+                ? 'Troll suddan qutuldi. Yetarli ovoz to‘planmadi.'
+                : 'Aybsiz ishtirokchi hukm qilindi. Troll suddan qutuldi.',
           ),
           Text(
             'Hukm: ${g.convicted == null ? "Ko‘pchilik yo‘q" : SoloGame.names[g.convicted!]}',
@@ -483,12 +490,10 @@ class _FakeNewsScreenState extends State<FakeNewsScreen> {
                 ? 'Natija qurilmada saqlandi.'
                 : 'Natija xotirada, saqlashni qayta bajaring.',
           ),
-          button(
-            'game-replay',
-            'Qayta o‘ynash',
-            Icons.replay,
-            () => action('new'),
-          ),
+          button('game-replay', 'Qayta o‘ynash', Icons.replay, () {
+            role = g.role;
+            action('new');
+          }),
           button(
             'game-roles',
             'Rolni almashtirish',

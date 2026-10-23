@@ -49,3 +49,13 @@ app.*.map.json
 
 # Kotlin compiler cache
 /android/.kotlin/
+
+# Local credentials and release signing
+.env
+.env.*
+!.env.example
+**/key.properties
+*.jks
+*.keystore
+
+/android/build/

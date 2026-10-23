@@ -69,9 +69,11 @@ flutter:
     - assets/fake_news/07_news/
     - assets/fake_news/08_evidence/
     - assets/fake_news/09_overlays/
-    - assets/brand/
-    - language_data/core/lexemes.json
+    - language_data/core/morphology.json
     - language_data/core/script_equivalents.json
+    - assets/brand/
+    - data/uzbek_language/licensed/official_examples/forms.json
+    - data/uzbek_language/licensed/official_examples/NOTICE.md
     - assets/fonts/
     - assets/fonts/pdf/
 

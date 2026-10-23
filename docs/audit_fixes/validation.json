@@ -1,0 +1,23 @@
+{
+  "testsPassed": 124,
+  "cleanGitTestsPassed": 124,
+  "analyze": "No issues found",
+  "actualDeviceMigration": "passed",
+  "priorSoloRecordsRetained": 10,
+  "legacyRoundsRetained": 6,
+  "noCvPointsAwarded": true,
+  "androidResumeAndRoleReplay": "passed",
+  "writingDirections": 6,
+  "sourceMorphologyExamples": 10,
+  "lexiconForms": 398,
+  "newModuleReadingUnits": 27,
+  "remoteCIRun": false,
+  "releaseGuard": "expected rejection without production signing and application ID",
+  "iosRuntimeTested": false,
+  "apk": {
+    "path": "/Users/macbookpro/Documents/Codex/2026-10-14/sa/outputs/audit-fixes-20261023/ustoz-jurnalist-audit-fixed-debug.apk",
+    "bytes": 247962228,
+    "sha256": "711a252a2aa6b9bcc8a917a9b156201dc1fc29190ba18a91f6b58daaf0312da0"
+  },
+  "backup": "/Users/macbookpro/Documents/ustoz_jurnalist_backups/audit_fixes_20261023_193934"
+}

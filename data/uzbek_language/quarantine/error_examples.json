@@ -1,0 +1,217 @@
+[
+  {
+    "wrong": "kitop",
+    "correct": "kitob",
+    "type": "synthetic_test_fixture",
+    "observed_real_error": false,
+    "correct_references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 8,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625344"
+      }
+    ],
+    "auto_apply": false
+  },
+  {
+    "wrong": "habar",
+    "correct": "xabar",
+    "type": "synthetic_test_fixture",
+    "observed_real_error": false,
+    "correct_references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 29,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625392"
+      }
+    ],
+    "auto_apply": false
+  },
+  {
+    "wrong": "ahborot",
+    "correct": "axborot",
+    "type": "synthetic_test_fixture",
+    "observed_real_error": false,
+    "correct_references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 29,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625392"
+      }
+    ],
+    "auto_apply": false
+  },
+  {
+    "wrong": "matbuoot",
+    "correct": "matbuot",
+    "type": "synthetic_test_fixture",
+    "observed_real_error": false,
+    "correct_references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 7,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625340"
+      }
+    ],
+    "auto_apply": false
+  },
+  {
+    "wrong": "jurnall",
+    "correct": "jurnal",
+    "type": "synthetic_test_fixture",
+    "observed_real_error": false,
+    "correct_references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 18,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625372"
+      }
+    ],
+    "auto_apply": false
+  },
+  {
+    "wrong": "sheʼrr",
+    "correct": "sheʼr",
+    "type": "synthetic_test_fixture",
+    "observed_real_error": false,
+    "correct_references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 6,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625331"
+      },
+      {
+        "source_id": "law_orthography",
+        "rule": 32,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625405"
+      }
+    ],
+    "auto_apply": false
+  },
+  {
+    "wrong": "sanat",
+    "correct": "sanʼat",
+    "type": "synthetic_test_fixture",
+    "observed_real_error": false,
+    "correct_references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 32,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625406"
+      }
+    ],
+    "auto_apply": false
+  },
+  {
+    "wrong": "masul",
+    "correct": "masʼul",
+    "type": "synthetic_test_fixture",
+    "observed_real_error": false,
+    "correct_references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 32,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625406"
+      }
+    ],
+    "auto_apply": false
+  },
+  {
+    "wrong": "qatiy",
+    "correct": "qatʼiy",
+    "type": "synthetic_test_fixture",
+    "observed_real_error": false,
+    "correct_references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 32,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625406"
+      }
+    ],
+    "auto_apply": false
+  },
+  {
+    "wrong": "yurakim",
+    "correct": "yuragim",
+    "type": "synthetic_test_fixture",
+    "observed_real_error": false,
+    "correct_references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 34,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625419"
+      }
+    ],
+    "auto_apply": false
+  },
+  {
+    "wrong": "huqugim",
+    "correct": "huquqim",
+    "type": "synthetic_test_fixture",
+    "observed_real_error": false,
+    "correct_references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 34,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625419"
+      }
+    ],
+    "auto_apply": false
+  },
+  {
+    "wrong": "qishloqgacha",
+    "correct": "qishloqqacha",
+    "type": "synthetic_test_fixture",
+    "observed_real_error": false,
+    "correct_references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 37,
+        "url": "https://lex.uz/uz/docs/-1625271#-1626060"
+      }
+    ],
+    "auto_apply": false
+  },
+  {
+    "wrong": "metalllar",
+    "correct": "metallar",
+    "type": "synthetic_test_fixture",
+    "observed_real_error": false,
+    "correct_references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 31,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625403"
+      }
+    ],
+    "auto_apply": false
+  },
+  {
+    "wrong": "barqqa",
+    "correct": "bargga",
+    "type": "synthetic_test_fixture",
+    "observed_real_error": false,
+    "correct_references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 37,
+        "url": "https://lex.uz/uz/docs/-1625271#-1626062"
+      }
+    ],
+    "auto_apply": false
+  },
+  {
+    "wrong": "tokga",
+    "correct": "tokka",
+    "type": "synthetic_test_fixture",
+    "observed_real_error": false,
+    "correct_references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 37,
+        "url": "https://lex.uz/uz/docs/-1625271#-1626059"
+      }
+    ],
+    "auto_apply": false
+  }
+]

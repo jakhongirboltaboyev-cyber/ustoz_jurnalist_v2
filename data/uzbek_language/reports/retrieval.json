@@ -1,0 +1,42 @@
+{
+  "new_sources": [
+    {
+      "repo": "kmashrab/uzbek-wordlist",
+      "sha": "e2c8ea2c5d289aabebab0ee241e5efdb48b68afe",
+      "files_fetched": [
+        "COPYING",
+        "Copyright",
+        "README.md",
+        "aspell/COPYING",
+        "aspell/Copyright",
+        "aspell/README",
+        "aspell/doc/README"
+      ]
+    },
+    {
+      "repo": "UlugbekSalaev/UzMorphAnalyser",
+      "sha": "a2e0a13200e00e7a1f5f7ba15f68c2fd12f36eaf",
+      "files_fetched": [
+        "LICENSE",
+        "README.md"
+      ]
+    },
+    {
+      "repo": "UniversalDependencies/UD_Uzbek-UT",
+      "sha": "65cbf83058a121826ca30cd3bb33e6c48bec81a9",
+      "files_fetched": [
+        "LICENSE.txt",
+        "README.md",
+        "uz_ut-ud-test.conllu"
+      ]
+    },
+    {
+      "repo": "uzbek-spell/spellchecker",
+      "sha": "77fb8eebc6e4196e9f188704cb92d6175e8389ee",
+      "files_fetched": [
+        "evaluation/readme.md"
+      ]
+    }
+  ],
+  "failures": []
+}

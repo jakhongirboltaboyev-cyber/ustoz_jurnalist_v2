@@ -1,1 +1,4 @@
 *.pdf binary
+
+# Preserve upstream language research snapshots byte-for-byte.
+data/uzbek_language/** -whitespace

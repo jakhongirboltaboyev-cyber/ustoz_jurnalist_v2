@@ -45,7 +45,7 @@ void main() {
     await tester.ensureVisible(find.text('Darsni yakunlash'));
     await tester.tap(find.text('Darsni yakunlash'));
     await tester.pumpAndSettle();
-    expect(state.completed, contains('Notiqlik:Asosiy tushunchalar'));
+    expect(state.completed, contains('lesson-v2:Notiqlik:Asosiy tushunchalar'));
     await tester.pageBack();
     await tester.pumpAndSettle();
     expect(find.text('Amaliy misol'), findsOneWidget);
@@ -54,19 +54,28 @@ void main() {
     tester,
   ) async {
     await tester.pumpWidget(
-      MaterialApp(theme: appTheme(), home: AnalysisPage(reference:LanguageReference({'kitob'},[]))),
+      MaterialApp(
+        theme: appTheme(),
+        home: AnalysisPage(reference: LanguageReference({'kitob'}, [])),
+      ),
     );
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Imlo tekshirish'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Imlo tekshirish'));
     await tester.pumpAndSettle();
     expect(find.text('Avval matn kiriting.'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField), 'kitob');
+    await tester.ensureVisible(find.text('Imlo tekshirish'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Imlo tekshirish'));
     await tester.pumpAndSettle();
-    expect(find.text('Cheklangan lug‘at natijasi'), findsOneWidget);
+    expect(find.text('Taxminiy matn'), findsOneWidget);
     await tester.enterText(find.byType(TextField), 'Yangi matn');
     await tester.pump();
-    expect(find.text('Cheklangan lug‘at natijasi'), findsNothing);
+    expect(find.text('Taxminiy matn'), findsNothing);
   });
   testWidgets('Profile rejects blank names', (tester) async {
     final state = DemoState();
@@ -101,7 +110,7 @@ void main() {
         PortfolioPage(state: state),
         ProfilePage(state: state),
         MediaPage(state: state),
-        const CommunityPage(),
+        CommunityPage(state: state),
         const AnalysisPage(),
         EditProfilePage(state: state),
         ModulePage(title: 'Intervyu', state: state),
@@ -187,7 +196,7 @@ void main() {
     await tester.runAsync(() async {
       final image = await boundary.toImage();
       final data = await image.toByteData(format: ui.ImageByteFormat.png);
-      await File('/private/tmp/ustoz-v2-home.png')
+      await File('${Directory.systemTemp.path}/ustoz-v2-home.png')
           .writeAsBytes(data!.buffer.asUint8List());
       image.dispose();
     });

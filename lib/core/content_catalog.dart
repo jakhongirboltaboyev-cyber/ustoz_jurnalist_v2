@@ -1,3 +1,4 @@
+import '../data/lesson_content.dart';
 import '../features/fake_news/scenarios.dart';
 import '../domain/ecosystem.dart';
 import 'models.dart';
@@ -26,6 +27,20 @@ List<ContentMetadata> coreCatalog({bool cvIncomplete = true}) => [
       topics: {'source'},
       minutes: 3,
     ),
+  for (final entry in moduleContent.entries)
+    for (final lesson in [
+      'Asosiy tushunchalar',
+      'Amaliy misol',
+      'Mustaqil mashq',
+    ])
+      ContentMetadata(
+        id: moduleLessonId(entry.key, lesson),
+        title: '${entry.key} — $lesson',
+        kind: ActivityKind.lesson,
+        topics: {entry.value.topic},
+        minutes: 7,
+        available: false,
+      ),
   for (final l in miniLessons)
     ContentMetadata(
       id: l.id,

@@ -31,27 +31,68 @@ class FileRepository implements LocalRepository {
     return FileRepository(File('${dir.path}/ecosystem-v1.json'));
   }
 
-  @override
-  Future<Map<String, dynamic>?> read() async {
-    if (!await file.exists()) {
-      return null;
+  bool recoveredFromBackup = false;
+  Map<String, dynamic> _decode(String value) {
+    final data = jsonDecode(value);
+    if (data is! Map<String, dynamic>) {
+      throw const FormatException('Invalid snapshot');
     }
-    final data = jsonDecode(await file.readAsString());
-    if (data is! Map<String, dynamic> || data['schemaVersion'] != 1) {
-      throw const FormatException('Unsupported or damaged local snapshot');
+    if (data['schemaVersion'] != 1) {
+      throw UnsupportedError('Unsupported snapshot version');
     }
     return data;
   }
 
   @override
+  Future<Map<String, dynamic>?> read() async {
+    recoveredFromBackup = false;
+    if (await file.exists()) {
+      try {
+        return _decode(await file.readAsString());
+      } on UnsupportedError {
+        rethrow;
+      } catch (_) {
+        final previous = File('${file.path}.previous');
+        if (!await previous.exists()) rethrow;
+        final data = _decode(await previous.readAsString());
+        recoveredFromBackup = true;
+        return data;
+      }
+    }
+    final previous = File('${file.path}.previous');
+    if (await previous.exists()) {
+      final data = _decode(await previous.readAsString());
+      recoveredFromBackup = true;
+      return data;
+    }
+    return null;
+  }
+
+  @override
   Future<void> write(Map<String, dynamic> data) async {
     await file.parent.create(recursive: true);
+    final encoded = jsonEncode(data);
+    _decode(encoded);
     final pending = File('${file.path}.pending');
-    await pending.writeAsString(jsonEncode(data), flush: true);
+    await pending.writeAsString(encoded, flush: true);
     if (await file.exists()) {
-      await file.copy('${file.path}.previous');
+      var valid = true;
+      try {
+        _decode(await file.readAsString());
+      } catch (_) {
+        valid = false;
+      }
+      if (valid && !recoveredFromBackup) {
+        await file.copy('${file.path}.previous');
+      } else {
+        // Keep the damaged original for recovery; never replace the healthy backup with it.
+        await file.copy(
+          '${file.path}.recovery-${DateTime.now().microsecondsSinceEpoch}',
+        );
+      }
     }
     await pending.rename(file.path);
+    recoveredFromBackup = false;
   }
 }
 

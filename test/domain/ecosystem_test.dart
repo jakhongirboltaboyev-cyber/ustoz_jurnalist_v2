@@ -115,8 +115,13 @@ void main() {
     expect(copy.cv.about, 'Updated');
     await r.file.writeAsString('{broken');
     final broken = await DemoState.restore(r);
-    expect(broken.readOnly, true);
-    broken.changed();
+    expect(broken.readOnly, false);
+    expect(broken.name, 'Sinov');
+    expect(broken.recoveryNotice, isNotNull);
     expect(await r.file.readAsString(), '{broken');
+    broken.changed();
+    await broken.flush();
+    expect((await DemoState.restore(r)).name, 'Sinov');
+    expect(dir.listSync().any((f) => f.path.contains('.recovery-')), true);
   });
 }

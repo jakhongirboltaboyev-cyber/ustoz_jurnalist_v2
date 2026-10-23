@@ -69,7 +69,7 @@ void main() {
     expect(state.soloRecords, isEmpty);
   });
   test(
-    'Historical scores are verified; damaged source remains read only',
+    'Invalid historical scores are quarantined without blocking the profile',
     () async {
       final repo = MemoryRepository();
       final old = DemoState().toJson();
@@ -77,7 +77,10 @@ void main() {
       old['fakeNewsRounds'] = [forged];
       await repo.write(old);
       final state = await DemoState.restore(repo);
-      expect(state.readOnly, true);
+      expect(state.readOnly, false);
+      expect(state.fakeNewsRounds, isEmpty);
+      expect(state.quarantined['fakeNewsRounds:0'], forged);
+      expect(state.recoveryNotice, isNotNull);
       expect((await repo.read())!['fakeNewsRounds'], [forged]);
     },
   );

@@ -29,7 +29,8 @@ void main() {
       ).join('\n'),
       portfolio: 'Namuna loyiha — media savodxonligi bo‘yicha reportaj.',
     );
-    final output = Directory('docs/stage3/pdf');
+    final output = await Directory.systemTemp.createTemp('ustoz-cv-pdf-test-');
+    addTearDown(() => output.delete(recursive: true));
     await output.create(recursive: true);
     final signatures = <String>{};
     for (var i = 0; i < 10; i++) {

@@ -1,0 +1,20 @@
+{
+  "status": "not_confirmed_effective_do_not_use_as_default",
+  "checked": "2026-10-15",
+  "candidate_mapping": {
+    "Oʻ": "Ö",
+    "Gʻ": "Ğ",
+    "Sh": "Ş",
+    "Ch": "Ç"
+  },
+  "evidence": [
+    "https://gov.uz/oz/cirns/news/view/217333",
+    "https://www.senat.uz/plenary-sessions/post-6002"
+  ],
+  "unresolved": [
+    "Final signed law number",
+    "Official publication and effective date",
+    "Complete replacement spelling rules",
+    "ng status in final law"
+  ]
+}

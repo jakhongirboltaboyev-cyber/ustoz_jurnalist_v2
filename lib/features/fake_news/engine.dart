@@ -86,6 +86,30 @@ class FakeScenario {
       ),
     ),
   );
+  Map<String, dynamic> toJson() => {
+    'id': id,
+    'icon': icon,
+    'place': place,
+    'kind': kind,
+    'topic': topic,
+    'channel': channel,
+    'headline': headline,
+    'caption': caption,
+    'truth': truth,
+    'check': primaryCheck,
+    'explain': explanation,
+    'checks': [
+      for (final e in evidence)
+        {
+          'id': e.id,
+          'icon': e.icon,
+          'label': e.label,
+          'desc': e.description,
+          'detail': e.detail,
+          'strength': e.strength,
+        },
+    ],
+  };
   FakeEvidence check(String id) => evidence.firstWhere((e) => e.id == id);
   bool supports(FakeRole role) => role != FakeRole.troll || truth != 'real';
 }

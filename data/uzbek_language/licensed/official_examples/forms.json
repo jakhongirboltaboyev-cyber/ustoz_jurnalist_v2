@@ -1,0 +1,4475 @@
+[
+  {
+    "form": "aka",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 1,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625318"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "alanga",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 1,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625318"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "aloqa",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 1,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625318"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "sentabr",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 1,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625318"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "noyabr",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 1,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625318"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "bahor",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 1,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625319"
+      },
+      {
+        "source_id": "law_orthography",
+        "rule": 8,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625343"
+      },
+      {
+        "source_id": "law_orthography",
+        "rule": 30,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625393"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "zamon",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 1,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625319"
+      },
+      {
+        "source_id": "law_orthography",
+        "rule": 15,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625364"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "savol",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 1,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625319"
+      },
+      {
+        "source_id": "law_orthography",
+        "rule": 10,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625350"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "gavda",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 1,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625319"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "vasvasa",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 1,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625319"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "vaqt",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 1,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625319"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "vahm",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 1,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625319"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "ona",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 2,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625321"
+      },
+      {
+        "source_id": "law_orthography",
+        "rule": 22,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625377"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "omon",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 2,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625321"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "quyosh",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 2,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625321"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "fido",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 2,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625321"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "baho",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 2,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625321"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "xola",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 2,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625321"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "lotin",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 2,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625290"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "mukofot",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 2,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625321"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "mahorat",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 2,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625321"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "boks",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 2,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625322"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "poyezd",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 2,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625322"
+      },
+      {
+        "source_id": "law_orthography",
+        "rule": 6,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625331"
+      },
+      {
+        "source_id": "law_orthography",
+        "rule": 31,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625402"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "tonna",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 2,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625322"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "talon",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 2,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625322"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "agronom",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 2,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625322"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "mikrofon",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 2,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625322"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "direktor",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 2,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625322"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "termos",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 2,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625322"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "ish",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 3,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625324"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "iz",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 3,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625324"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "qil",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 3,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625324"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "xirmon",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 3,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625324"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "ilhom",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 3,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625324"
+      },
+      {
+        "source_id": "law_orthography",
+        "rule": 12,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625357"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "ikki",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 3,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625324"
+      },
+      {
+        "source_id": "law_orthography",
+        "rule": 35,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625422"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "ixtisos",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 3,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625324"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "shoyi",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 3,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625324"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "tulki",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 3,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625324"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "volida",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 3,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625324"
+      },
+      {
+        "source_id": "law_orthography",
+        "rule": 10,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625350"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "piramida",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 3,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625324"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "bilan",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 3,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625324"
+      },
+      {
+        "source_id": "law_orthography",
+        "rule": 22,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625377"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "biroq",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 3,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625324"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "sira",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 3,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625324"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "qishloq",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 3,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625324"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "chiroq",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 3,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625324"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "uy",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 4,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625327"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "kun",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 4,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625327"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "buzoq",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 4,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625327"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "buloq",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 4,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625327"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "Buxoro",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 4,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625327"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "butun",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 4,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625327"
+      },
+      {
+        "source_id": "law_orthography",
+        "rule": 14,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625362"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "uchuq",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 4,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625327"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "usul",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 4,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625327"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "yulduz",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 4,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625327"
+      },
+      {
+        "source_id": "law_orthography",
+        "rule": 25,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625384"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "mafkura",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 4,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625327"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "uyqu",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 4,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625327"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "aluminiy",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 4,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625327"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "yubiley",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 4,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625327"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "qovun",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 4,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625328"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "sovun",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 4,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625328"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "tovush",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 4,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625328"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "yovuz",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 4,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625328"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "chirmovuq",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 4,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625328"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "ekin",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 6,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625331"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "esla",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 6,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625331"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "evara",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 6,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625331"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "ekran",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 6,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625331"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "eksport",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 6,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625331"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "kel",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 6,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625331"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "zehn",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 6,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625331"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "kecha",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 6,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625331"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "behi",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 6,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625331"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "telefon",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 6,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625331"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "teatr",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 6,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625331"
+      },
+      {
+        "source_id": "law_orthography",
+        "rule": 7,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625338"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "atelye",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 6,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625331"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "material",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 7,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625334"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "milliard",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 7,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625334"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "radiator",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 7,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625334"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "tabiat",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 7,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625334"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "shariat",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 7,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625334"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "biologiya",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 7,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625335"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "million",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 7,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625335"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "stadion",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 7,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625335"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "radio",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 7,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625335"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "mozaika",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 7,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625336"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "ukrain",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 7,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625336"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "said",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 7,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625336"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "maishat",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 7,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625336"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "doim",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 7,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625337"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "shoir",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 7,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625337"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "oila",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 7,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625337"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "okean",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 7,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625338"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "laureat",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 7,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625338"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "aerostat",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 7,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625339"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "poema",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 7,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625339"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "manfaat",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 7,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625340"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "kauchuk",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 7,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625340"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "aorta",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 7,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625340"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "saodat",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 7,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625340"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "burjua",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 7,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625340"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "shuaro",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 7,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625340"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "inshoot",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 7,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625340"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "sanoat",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 7,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625340"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "vakuum",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 7,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625340"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "muammo",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 7,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625340"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "matbuot",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 7,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625340"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "tabiiy",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 7,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625340"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "rioya",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 7,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625340"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "bobo",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 8,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625343"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "bir",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 8,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625343"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "majbur",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 8,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625343"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "zarb",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 8,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625343"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "kitob",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 8,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625344"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "yuzlab",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 8,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625344"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "kelib",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 8,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625344"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "qibla",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 8,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625345"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "tobla",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 8,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625345"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "paxta",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 9,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625346"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "pichoq",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 9,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625346"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "opa",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 9,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625346"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "tepa",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 9,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625346"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "tup",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 9,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625346"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "yop",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 9,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625346"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "ov",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 10,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625350"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "suv",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 10,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625350"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "kuyov",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 10,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625350"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "ovoz",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 10,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625350"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "vatan",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 10,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625350"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "avtobus",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 10,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625351"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "avtomat",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 10,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625351"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "fan",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 11,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625354"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "futbol",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 11,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625354"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "fizika",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 11,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625354"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "asfalt",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 11,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625354"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "juft",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 11,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625354"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "insof",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 11,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625354"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "isrof",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 11,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625354"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "fasl",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 11,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625355"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "fayz",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 11,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625355"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "Fotima",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 11,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625355"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "fursat",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 11,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625355"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "moy",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 12,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625357"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "muborak",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 12,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625357"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "tomon",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 12,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625357"
+      },
+      {
+        "source_id": "law_orthography",
+        "rule": 22,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625377"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "dala",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 13,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625360"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "odat",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 13,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625360"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "bunyod",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 13,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625360"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "modda",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 13,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625360"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "jiddiy",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 13,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625360"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "obod",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 13,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625361"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "savod",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 13,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625361"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "marvarid",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 13,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625361"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "zavod",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 13,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625361"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "pud",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 13,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625361"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "sud",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 13,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625361"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "badqovoq",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 13,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625361"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "tong",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 14,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625362"
+      },
+      {
+        "source_id": "law_orthography",
+        "rule": 26,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625385"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "tun",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 14,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625362"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "kut",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 14,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625362"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "zar",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 15,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625364"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "toza",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 15,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625364"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "yoz",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 15,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625364"
+      },
+      {
+        "source_id": "law_orthography",
+        "rule": 25,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625384"
+      },
+      {
+        "source_id": "law_orthography",
+        "rule": 33,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625411"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "iztirob",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 15,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625365"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "izquvar",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 15,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625365"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "tuzsiz",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 15,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625365"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "somon",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 16,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625366"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "oson",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 16,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625366"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "asos",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 16,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625366"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "olmos",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 16,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625366"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "shahar",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 17,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625368"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "shisha",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 17,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625368"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "shodlik",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 17,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625368"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "ishq",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 17,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625368"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "pishiq",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 17,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625368"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "bosh",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 17,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625368"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "tosh",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 17,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625368"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "jon",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 18,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625371"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "jahon",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 18,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625371"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "jiyda",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 18,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625371"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "tijorat",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 18,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625371"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "rivoj",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 18,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625371"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "vaj",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 18,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625371"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "jurnal",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 18,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625372"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "projektor",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 18,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625372"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "gijda",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 18,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625372"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "ajdar",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 18,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625372"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "garaj",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 18,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625372"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "tiraj",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 18,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625372"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "choy",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 19,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625373"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "chevar",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 19,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625373"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "chiroyli",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 19,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625373"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "chaman",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 19,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625373"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "achchiq",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 19,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625373"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "uchun",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 19,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625373"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "bichiqchi",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 19,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625373"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "kuch",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 19,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625373"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "kech",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 19,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625373"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "rahmat",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 20,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625374"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "rohat",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 20,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625374"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "orom",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 20,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625374"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "doira",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 20,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625374"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "bor",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 20,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625374"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "diyor",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 20,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625374"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "lola",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 21,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625375"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "loyiq",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 21,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625375"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "iloj",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 21,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625375"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "mahal",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 21,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625375"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "non",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 22,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625377"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "nomus",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 22,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625377"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "tana",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 22,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625377"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "shanba",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 22,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625378"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "yonbosh",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 22,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625378"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "jonbozlik",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 22,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625378"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "yonma-yon",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 22,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625378"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "gul",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 23,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625381"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "ega",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 23,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625381"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "gugurt",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 23,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625381"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "teg",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 23,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625381"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "eg",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 23,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625381"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "uka",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 24,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625382"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "moki",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 24,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625382"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "tok",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 24,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625382"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "bilak",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 24,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625382"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "yigit",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 25,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625384"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "yetti",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 25,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625384"
+      },
+      {
+        "source_id": "law_orthography",
+        "rule": 35,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625422"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "yaxshi",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 25,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625384"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "tuya",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 25,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625384"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "dunyo",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 25,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625384"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "tayyor",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 25,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625384"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "soy",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 25,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625384"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "tuy",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 25,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625384"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "yangi",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 26,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625385"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "dengiz",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 26,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625385"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "singil",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 26,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625385"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "keling",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 26,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625385"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "bordingiz",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 26,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625385"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "ming",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 26,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625385"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "teng",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 26,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625385"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "qizil",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 27,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625387"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "qimiz",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 27,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625387"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "qirq",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 27,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625387"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "haqiqiy",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 27,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625387"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "aql",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 27,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625387"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "xabar",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 29,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625392"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "xohish",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 29,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625392"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "xushnud",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 29,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625392"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "baxt",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 29,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625392"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "axborot",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 29,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625392"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "mix",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 29,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625392"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "hosil",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 30,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625393"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "hamma",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 30,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625393"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "isloh",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 30,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625393"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "nikoh",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 30,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625393"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "baland",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 31,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625402"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "Samarqand",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 31,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625402"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "past",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 31,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625402"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "artist",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 31,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625402"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "metall",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 31,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625403"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "kilogramm",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 31,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625403"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "kilovatt",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 31,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625403"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "kongress",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 31,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625403"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "metallar",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 31,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625403"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "kilogrammi",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 31,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625403"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "sayla",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 33,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625409"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "saylov",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 33,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625409"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "sina",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 33,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625409"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "sinov",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 33,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625409"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "aya",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 33,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625409"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "ayovsiz",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 33,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625409"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "qazi",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 33,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625410"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "qazuvchi",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 33,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625410"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "sovi",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 33,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625410"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "sovuq",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 33,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625410"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "qavi",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 33,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625410"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "qaviq",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 33,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625410"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "ol",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 33,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625411"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "oluv",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 33,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625411"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "yozuv",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 33,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625411"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "uz",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 33,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625416"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "uzuq",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 33,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625416"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "yut",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 33,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625416"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "yutuq",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 33,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625416"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "tilak",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 34,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625419"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "tilaging",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 34,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625419"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "yurak",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 34,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625419"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "yuragim",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 34,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625419"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "kubok",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 34,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625419"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "kubogi",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 34,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625419"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "bek",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 34,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625419"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "begi",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 34,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625419"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "tayoq",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 34,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625419"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "qoshiq",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 34,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625419"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "yaxshiroq",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 34,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625419"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "ishtirok",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 34,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625419"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "ishtiroki",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 34,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625419"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "ocherk",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 34,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625419"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "ocherki",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 34,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625419"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "erk",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 34,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625419"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "erki",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 34,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625419"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "huquq",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 34,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625419"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "huquqim",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 34,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625419"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "ravnaq",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 34,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625419"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "ravnaqi",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 34,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625419"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "yuq",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 34,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625419"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "yuqi",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 34,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625419"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "qorin",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 35,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625422"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "burun",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 35,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625422"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "qayir",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 35,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625422"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "ayir",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 35,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625422"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "olti",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 35,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625422"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "qorni",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 35,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625422"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "burning",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 35,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625422"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "yarim",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 35,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625422"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "yarmi",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 35,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625422"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "qayril",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 35,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625422"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "sariq",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 35,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625422"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "ikkov",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 35,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625422"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "ikkala",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 35,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625422"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "yettov",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 35,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625422"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "unda",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 35,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625943"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "bunday",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 35,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625943"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "shunda",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 35,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625943"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "buningiz",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 35,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625943"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "bobom",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 35,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625962"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "bobong",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 35,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625962"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "bobosi",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 35,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625962"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "bobomiz",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 35,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625962"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "bobongiz",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 35,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625962"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "bobolari",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 35,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625962"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "orzum",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 35,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625962"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "orzung",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 35,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625962"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "orzusi",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 35,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625962"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "orzumiz",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 35,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625962"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "orzungiz",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 35,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625962"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "parvo",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 35,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625964"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "mavqe",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 35,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625964"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "mavzu",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 35,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625964"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "avzo",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 35,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625964"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "parvoyim",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 35,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625964"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "parvoying",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 35,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625964"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "parvoyimiz",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 35,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625964"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "parvoyingiz",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 35,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625964"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "avzoyi",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 35,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625964"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "mavzusi",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 35,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625964"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "dohiysi",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 35,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625964"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "meni",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 35,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625965"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "mening",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 35,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625965"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "meniki",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 35,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625965"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "seni",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 35,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625965"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "sening",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 35,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625965"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "seniki",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 35,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625965"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "darvozabon",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 36,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625967"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "masxaraboz",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 36,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625967"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "amakivachcha",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 36,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625967"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "xolavachcha",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 36,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625967"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "ishda",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 36,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625968"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "misdan",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 36,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625968"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "ketdi",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 36,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625968"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "kelmabdi",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 36,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625968"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "chirilla",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 37,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625978"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "taqilla",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 37,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625978"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "shovulla",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 37,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625978"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "lovulla",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 37,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625978"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "gurulla",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 37,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625978"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "quvdir",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 37,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625984"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "egdir",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 37,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625984"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "kuldir",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 37,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625984"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "yondir",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 37,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625984"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "tomizdir",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 37,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625984"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "tiktir",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 37,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625984"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "kestir",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 37,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625984"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "uyaltir",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 37,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625984"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "chaqirtir",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 37,
+        "url": "https://lex.uz/uz/docs/-1625271#-1625984"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "tokka",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 37,
+        "url": "https://lex.uz/uz/docs/-1625271#-1626059"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "zerikkuncha",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 37,
+        "url": "https://lex.uz/uz/docs/-1625271#-1626059"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "kechikkudek",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 37,
+        "url": "https://lex.uz/uz/docs/-1625271#-1626059"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "bukkan",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 37,
+        "url": "https://lex.uz/uz/docs/-1625271#-1626059"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "ekkin",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 37,
+        "url": "https://lex.uz/uz/docs/-1625271#-1626059"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "kichikkina",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 37,
+        "url": "https://lex.uz/uz/docs/-1625271#-1626059"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "chopiqqa",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 37,
+        "url": "https://lex.uz/uz/docs/-1625271#-1626060"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "qishloqqacha",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 37,
+        "url": "https://lex.uz/uz/docs/-1625271#-1626060"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "yoqqach",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 37,
+        "url": "https://lex.uz/uz/docs/-1625271#-1626060"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "chiqquncha",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 37,
+        "url": "https://lex.uz/uz/docs/-1625271#-1626060"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "chiniqqani",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 37,
+        "url": "https://lex.uz/uz/docs/-1625271#-1626060"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "achchiqqina",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 37,
+        "url": "https://lex.uz/uz/docs/-1625271#-1626060"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "bargga",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 37,
+        "url": "https://lex.uz/uz/docs/-1625271#-1626062"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "pedagogga",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 37,
+        "url": "https://lex.uz/uz/docs/-1625271#-1626062"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "Sirdaryo",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 47,
+        "url": "https://lex.uz/uz/docs/-1625271#-1626082"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "Kosonsoy",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 47,
+        "url": "https://lex.uz/uz/docs/-1625271#-1626082"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "Yangiobod",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 47,
+        "url": "https://lex.uz/uz/docs/-1625271#-1626082"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "Xalqobod",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 47,
+        "url": "https://lex.uz/uz/docs/-1625271#-1626082"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "kinoteatr",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 48,
+        "url": "https://lex.uz/uz/docs/-1625271#-1626083"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "radiostansiya",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 48,
+        "url": "https://lex.uz/uz/docs/-1625271#-1626083"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "fotoapparat",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 48,
+        "url": "https://lex.uz/uz/docs/-1625271#-1626083"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "elektrotexnika",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 48,
+        "url": "https://lex.uz/uz/docs/-1625271#-1626083"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "yarimavtomat",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 48,
+        "url": "https://lex.uz/uz/docs/-1625271#-1626083"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "bayramoldi",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 48,
+        "url": "https://lex.uz/uz/docs/-1625271#-1626083"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "suvosti",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 48,
+        "url": "https://lex.uz/uz/docs/-1625271#-1626083"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  }
+]

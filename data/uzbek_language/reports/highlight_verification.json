@@ -1,0 +1,10 @@
+{
+  "date": "2026-10-16",
+  "tests_related": 28,
+  "highlight_tests": 5,
+  "analyze": "No issues found",
+  "matn_uz_live_integration": false,
+  "matn_uz_blocker": "API access not confirmed: user does not know documentation or credential location; live TLS certificate expired",
+  "screenshot_kind": "Flutter widget rendering",
+  "apk_sha256": "609a2d7df3417c588352437d00a9b727c08b92be5e678276b0721ea2af953454"
+}

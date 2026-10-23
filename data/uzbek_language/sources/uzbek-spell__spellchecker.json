@@ -1,0 +1,12 @@
+{
+  "repo": "uzbek-spell/spellchecker",
+  "sha": "77fb8eebc6e4196e9f188704cb92d6175e8389ee",
+  "commit_date": "2025-09-29T19:20:29Z",
+  "paths": [
+    "evaluation/evaluation.ods",
+    "evaluation/input.txt",
+    "evaluation/process.py",
+    "evaluation/readme.md",
+    "soros/numbers.txt"
+  ]
+}

@@ -75,7 +75,8 @@ class MaterialPage extends StatelessWidget {
 }
 
 class CommunityPage extends StatelessWidget {
-  const CommunityPage({super.key});
+  final DemoState state;
+  const CommunityPage({super.key, required this.state});
   @override
   Widget build(BuildContext context) => Content(
     children: [
@@ -88,7 +89,7 @@ class CommunityPage extends StatelessWidget {
         label: 'Demo muhokama',
         icon: Icons.forum_outlined,
         color: Palette.red,
-        onTap: () => openPage(context, const DiscussionPage()),
+        onTap: () => openPage(context, DiscussionPage(state: state)),
       ),
       EditorialCard(
         title: 'Media ustaxonasi',
@@ -104,14 +105,15 @@ class CommunityPage extends StatelessWidget {
 }
 
 class DiscussionPage extends StatefulWidget {
-  const DiscussionPage({super.key});
+  final DemoState state;
+  const DiscussionPage({super.key, required this.state});
   @override
   State<DiscussionPage> createState() => _DiscussionPageState();
 }
 
 class _DiscussionPageState extends State<DiscussionPage> {
   final controller = TextEditingController();
-  final List<String> replies = [];
+  List<String> get replies => widget.state.discussionReplies;
   @override
   void dispose() {
     controller.dispose();
@@ -147,7 +149,7 @@ class _DiscussionPageState extends State<DiscussionPage> {
             return;
           }
           setState(() {
-            replies.add(controller.text.trim());
+            widget.state.addDiscussionReply(controller.text);
             controller.clear();
           });
         },

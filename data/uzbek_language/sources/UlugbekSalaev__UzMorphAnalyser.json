@@ -1,0 +1,29 @@
+{
+  "repo": "UlugbekSalaev/UzMorphAnalyser",
+  "sha": "a2e0a13200e00e7a1f5f7ba15f68c2fd12f36eaf",
+  "commit_date": "2025-01-18T10:56:27Z",
+  "paths": [
+    ".gitignore",
+    "LICENSE",
+    "README.md",
+    "docs/images/web-interface-ui.png",
+    "docs/test.xlsx",
+    "pyproject.toml",
+    "setup.py",
+    "src/UzMorphAnalyser.egg-info/PKG-INFO",
+    "src/UzMorphAnalyser.egg-info/SOURCES.txt",
+    "src/UzMorphAnalyser.egg-info/dependency_links.txt",
+    "src/UzMorphAnalyser.egg-info/top_level.txt",
+    "src/UzMorphAnalyser/UzMorphAnalyser.py",
+    "src/UzMorphAnalyser/__init__.py",
+    "src/UzMorphAnalyser/affixes.csv",
+    "src/UzMorphAnalyser/exception_stems.csv",
+    "src/UzMorphAnalyser/lemma_map.csv",
+    "src/UzMorphAnalyser/non_affixed_stems.csv",
+    "src/UzMorphAnalyser/note.txt",
+    "src/UzMorphAnalyser/number_stems.csv",
+    "src/UzMorphAnalyser/small_stems.csv",
+    "src/UzMorphAnalyser/test.txt",
+    "src/UzMorphAnalyser/test_token.txt"
+  ]
+}

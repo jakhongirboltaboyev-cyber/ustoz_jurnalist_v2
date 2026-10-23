@@ -64,14 +64,23 @@ class _AppShellState extends State<AppShell> {
         children: [
           ListenableBuilder(
             listenable: state,
-            builder: (context, _) => state.saveError == null
+            builder: (context, _) =>
+                state.saveError == null && state.recoveryNotice == null
                 ? const SizedBox.shrink()
                 : MaterialBanner(
-                    content: Text(state.saveError!),
+                    content: Text(state.saveError ?? state.recoveryNotice!),
                     actions: [
                       TextButton(
-                        onPressed: state.readOnly ? null : state.retrySave,
-                        child: const Text('Qayta saqlash'),
+                        onPressed: state.saveError == null
+                            ? state.acknowledgeRecovery
+                            : state.readOnly
+                            ? null
+                            : state.retrySave,
+                        child: Text(
+                          state.saveError == null
+                              ? 'Tushunarli'
+                              : 'Qayta saqlash',
+                        ),
                       ),
                     ],
                   ),
@@ -88,7 +97,7 @@ class _AppShellState extends State<AppShell> {
                 ),
                 CoursesPage(state: state),
                 MediaPage(state: state),
-                const CommunityPage(),
+                CommunityPage(state: state),
                 ProfilePage(state: state),
               ],
             ),

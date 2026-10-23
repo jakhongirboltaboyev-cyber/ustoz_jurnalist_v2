@@ -1,0 +1,112 @@
+[
+  {
+    "id": "vowel_a_o",
+    "source_id": "law_orthography",
+    "rule": 33,
+    "base": "sayla",
+    "form": "saylov",
+    "suffix": "v",
+    "change": "a→o",
+    "scope": "exact_example_only; no productive generation until POS and exception validation",
+    "form_in_core": true
+  },
+  {
+    "id": "vowel_i_u",
+    "source_id": "law_orthography",
+    "rule": 33,
+    "base": "oʻqi",
+    "form": "oʻquvchi",
+    "suffix": "v+chi",
+    "change": "i→u",
+    "scope": "exact_example_only; no productive generation until POS and exception validation",
+    "form_in_core": true
+  },
+  {
+    "id": "possessive_k_g",
+    "source_id": "law_orthography",
+    "rule": 34,
+    "base": "yurak",
+    "form": "yuragim",
+    "suffix": "im",
+    "change": "k→g",
+    "scope": "exact_example_only; no productive generation until POS and exception validation",
+    "form_in_core": true
+  },
+  {
+    "id": "possessive_q_gh",
+    "source_id": "law_orthography",
+    "rule": 34,
+    "base": "tayoq",
+    "form": "tayogʻi",
+    "suffix": "i",
+    "change": "q→gʻ",
+    "scope": "exact_example_only; no productive generation until POS and exception validation",
+    "form_in_core": true
+  },
+  {
+    "id": "possessive_exception",
+    "source_id": "law_orthography",
+    "rule": 34,
+    "base": "huquq",
+    "form": "huquqim",
+    "suffix": "im",
+    "change": "no consonant change",
+    "scope": "exact_example_only; no productive generation until POS and exception validation",
+    "form_in_core": true
+  },
+  {
+    "id": "vowel_loss",
+    "source_id": "law_orthography",
+    "rule": 35,
+    "base": "koʻngil",
+    "form": "koʻngli",
+    "suffix": "i",
+    "change": "delete i",
+    "scope": "exact_example_only; no productive generation until POS and exception validation",
+    "form_in_core": true
+  },
+  {
+    "id": "pronoun_n_insertion",
+    "source_id": "law_orthography",
+    "rule": 35,
+    "base": "bu",
+    "form": "bunday",
+    "suffix": "day",
+    "change": "insert n",
+    "scope": "exact_example_only; no productive generation until POS and exception validation",
+    "form_in_core": true
+  },
+  {
+    "id": "pronoun_n_overlap",
+    "source_id": "law_orthography",
+    "rule": 35,
+    "base": "men",
+    "form": "mening",
+    "suffix": "ning",
+    "change": "merge n",
+    "scope": "exact_example_only; no productive generation until POS and exception validation",
+    "form_in_core": true
+  },
+  {
+    "id": "dative_k",
+    "source_id": "law_orthography",
+    "rule": 37,
+    "base": "tok",
+    "form": "tokka",
+    "suffix": "ga",
+    "change": "g→k",
+    "scope": "exact_example_only; no productive generation until POS and exception validation",
+    "form_in_core": true
+  },
+  {
+    "id": "dative_q",
+    "source_id": "law_orthography",
+    "rule": 37,
+    "base": "qishloq",
+    "form": "qishloqqacha",
+    "suffix": "gacha",
+    "change": "g→q",
+    "scope": "exact_example_only; no productive generation until POS and exception validation",
+    "form_in_core": true
+  }
+]
