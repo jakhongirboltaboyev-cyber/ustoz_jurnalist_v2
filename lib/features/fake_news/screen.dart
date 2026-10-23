@@ -4,9 +4,9 @@ import 'package:flutter/material.dart';
 
 import '../../data/catalog.dart';
 import '../../ui/design.dart';
-import '../learning.dart' show MiniLessonPage;
 import 'engine.dart';
 import 'scenarios.dart';
+import 'solo.dart';
 
 class FakeNewsScreen extends StatefulWidget {
   final DemoState state;
@@ -21,638 +21,488 @@ class FakeNewsScreen extends StatefulWidget {
 }
 
 class _FakeNewsScreenState extends State<FakeNewsScreen> {
-  FakeRole selectedRole = FakeRole.muhbir;
-  late String? selectedScenario = widget.initialScenarioId;
-  FakeRound? round;
-  FakeRoundResult? result;
-  bool saving = false;
-  String? saveMessage;
-  final random = Random();
-  void start({bool replay = false}) {
-    final recent = widget.state.fakeNewsRounds
-        .map((r) => r.scenarioId)
-        .toList();
-    final scenario = (!replay && selectedScenario != null)
-        ? ScenarioRepository.byId(selectedScenario!)
-        : chooseScenario(
-            ScenarioRepository.scenarios,
-            selectedRole,
-            recent,
-            random,
-          );
-    widget.state.beginCoreActivity('fake-news:${scenario.id}');
-    setState(() {
-      round = FakeRound(selectedRole, scenario);
-      result = null;
-      saveMessage = null;
-    });
-  }
-
-  Future<void> finish() async {
-    if (saving) return;
-    final r =
-        result ??
-        round!.finish(
-          '${widget.state.userId}:fake:${DateTime.now().microsecondsSinceEpoch}:${widget.state.fakeNewsRounds.length}',
-          DateTime.now(),
-        );
-    setState(() {
-      result = r;
-      saving = true;
-      saveMessage = null;
-    });
-    try {
-      final added = widget.state.saveFakeNewsRound(r);
-      if (!added) widget.state.retrySave();
-      await widget.state.flush();
-      if (mounted) setState(() => saveMessage = 'Natija qurilmada saqlandi.');
-    } catch (_) {
-      if (mounted) {
-        setState(
-          () => saveMessage = 'Saqlash bajarilmadi. Natija hozir xotirada; qayta urinib ko‘ring.',
-        );
-      }
-    } finally {
-      if (mounted) setState(() => saving = false);
-    }
-  }
-
-  void lobby() => setState(() {
-    round = null;
-    result = null;
-    saveMessage = null;
-  });
+  FakeRole role = FakeRole.muhbir;
+  SoloGame? game;
+  bool busy = false;
+  String? error;
   @override
-  Widget build(BuildContext context) => PopScope(
-    canPop: round == null,
-    onPopInvokedWithResult: (didPop, _) {
-      if (!didPop && !saving) lobby();
-    },
-    child: Scaffold(
-      appBar: AppBar(
-        title: const Text('Fake News'),
-        leading: IconButton(
-          tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-          icon: const Icon(Icons.arrow_back),
-          onPressed: saving
-              ? null
-              : () {
-                  if (round != null) {
-                    lobby();
-                  } else {
-                    Navigator.pop(context);
-                  }
-                },
+  void initState() {
+    super.initState();
+    game = widget.state.soloSession;
+  }
+
+  Future<void> action(String kind, [String? value]) async {
+    if (busy) return;
+    setState(() => busy = true);
+    try {
+      if (kind == 'new') {
+        final random = Random();
+        final scenario =
+            widget.initialScenarioId ??
+            ScenarioRepository
+                .scenarios[random.nextInt(ScenarioRepository.scenarios.length)]
+                .id;
+        game = SoloGame(
+          seed: random.nextInt(1 << 30),
+          role: role,
+          scenarioId: scenario,
+        );
+        widget.state.beginCoreActivity('fake-news:$scenario');
+      } else {
+        game!.act(kind, value);
+      }
+      if (game!.finished) {
+        final now = DateTime.now();
+        widget.state.saveSoloRecord(
+          SoloRecord(
+            '${widget.state.userId}:solo:${game!.seed}',
+            now.toIso8601String(),
+            game!,
+          ),
+        );
+      } else {
+        widget.state.saveSoloSession(game);
+      }
+      await widget.state.flush();
+      error = null;
+    } catch (e) {
+      error = 'Saqlash bajarilmadi. Qayta urinib ko‘ring.';
+    }
+    if (mounted) setState(() => busy = false);
+  }
+
+  Future<void> retry() async {
+    setState(() => busy = true);
+    try {
+      widget.state.retrySave();
+      await widget.state.flush();
+      error = null;
+    } catch (_) {
+      error = 'Saqlash bajarilmadi. Qurilma xotirasini tekshiring.';
+    }
+    if (mounted) setState(() => busy = false);
+  }
+
+  String get background => switch (game?.stage) {
+    SoloStage.newsroom => 'bg_news_board',
+    SoloStage.investigation => 'bg_investigation',
+    SoloStage.court => 'bg_court',
+    SoloStage.result => 'bg_result',
+    _ => 'bg_game_home',
+  };
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(
+      title: const Text('Fake News • SOLO'),
+      actions: [
+        IconButton(
+          tooltip: 'Ustoz jurnalistga qaytish',
+          onPressed: busy ? null : () => Navigator.pop(context),
+          icon: const Icon(Icons.home_outlined),
         ),
-      ),
-      body: SafeArea(
-        child: Stack(
-          children: [
-            Positioned.fill(
-              child: IgnorePointer(
-                child: Opacity(
-                  opacity: .16,
-                  child: Image.asset(
-                    'assets/brand/butterflies.png',
-                    fit: BoxFit.fill,
+      ],
+    ),
+    body: SafeArea(
+      child: Stack(
+        children: [
+          Positioned.fill(
+            child: Image.asset(
+              'assets/fake_news/02_backgrounds/$background.webp',
+              fit: BoxFit.cover,
+            ),
+          ),
+          Positioned.fill(
+            child: ColoredBox(
+              color: const Color(0xff07182b).withValues(alpha: .78),
+            ),
+          ),
+          SingleChildScrollView(
+            key: ValueKey(game?.stage.name ?? "lobby"),
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 680),
+                child: Padding(
+                  padding: const EdgeInsets.all(18),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Image.asset(
+                        'assets/fake_news/01_brand/fake_news_wordmark.png',
+                        height: 55,
+                        fit: BoxFit.contain,
+                      ),
+                      const SizedBox(height: 12),
+                      const Text(
+                        'Yana bir qadam.',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(color: Colors.white70),
+                      ),
+                      const SizedBox(height: 16),
+                      if (game == null) ...lobby() else ...match(),
+                      if (busy) const LinearProgressIndicator(),
+                      if (error != null)
+                        panel([
+                          Text(error!),
+                          TextButton(
+                            onPressed: busy ? null : retry,
+                            child: const Text('Qayta saqlash'),
+                          ),
+                        ]),
+                      const SizedBox(height: 16),
+                      const Text(
+                        'Barcha voqealar va ismlar xayoliy. Internet kerak emas. O‘yin CV reytingiga ball bermaydi.',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(color: Colors.white70, fontSize: 12),
+                      ),
+                    ],
                   ),
                 ),
               ),
             ),
-            SingleChildScrollView(
-              key: ValueKey(
-                round == null
-                    ? 'lobby'
-                    : result != null
-                    ? 'result'
-                    : 'stage-${round!.stage.name}',
-              ),
-              child: Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 760),
-                  child: Padding(
-                    padding: const EdgeInsets.all(18),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        const Brand(),
-                        const SizedBox(height: 16),
-                        const Text(
-                          '🛡️ Barcha voqealar, odamlar va manbalar xayoliy. Internet kerak emas.',
-                          style: TextStyle(color: Palette.muted, fontSize: 13),
-                        ),
-                        const SizedBox(height: 18),
-                        if (round == null)
-                          ...lobbyWidgets()
-                        else if (result != null)
-                          ...resultWidgets()
-                        else
-                          ...gameWidgets(),
-                        const SizedBox(height: 24),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
     ),
   );
-  List<Widget> lobbyWidgets() {
-    final history = widget.state.fakeNewsRounds;
-    return [
-      const Text(
-        'Dalilni toping. Qaror sizniki!',
-        style: TextStyle(
-          fontSize: 26,
-          fontWeight: FontWeight.w900,
-          color: Palette.ink,
-        ),
-      ),
-      const SizedBox(height: 12),
-      const Text('1. Rol → 2. Dalil → 3. Qaror'),
-      const SizedBox(height: 18),
-      for (final role in FakeRole.values)
-        Padding(
-          padding: const EdgeInsets.only(bottom: 10),
-          child: option(
-            key: ValueKey('role-${role.name}'),
-            icon: role.emoji,
-            title: role.label,
-            detail: role.instruction,
-            selected: selectedRole == role,
-            onTap: () => setState(() {
-              selectedRole = role;
-              if (selectedScenario != null &&
-                  !ScenarioRepository.byId(selectedScenario!).supports(role)) {
-                selectedScenario = null;
-              }
-            }),
-          ),
-        ),
-      TextButton.icon(
-        onPressed: () {
-          setState(() {
-            selectedRole = FakeRole.values[random.nextInt(3)];
-            if (selectedScenario != null &&
-                !ScenarioRepository.byId(selectedScenario!)
-                    .supports(selectedRole)) {
-              selectedScenario = null;
-            }
-          });
-        },
-        icon: const Icon(Icons.casino_outlined),
-        label: const Text('Tasodifiy rol'),
-      ),
-      const SizedBox(height: 8),
-      DropdownButtonFormField<String>(
-        key: ValueKey('scenario-${selectedRole.name}-$selectedScenario'),
-        initialValue: selectedScenario ?? 'auto',
-        isExpanded: true,
-        decoration: const InputDecoration(labelText: 'Vaziyatni tanlash'),
-        items: [
-          const DropdownMenuItem(
-            value: 'auto',
-            child: Text('🎲 Boshqa vaziyatni tanla'),
-          ),
-          for (final s in ScenarioRepository.scenarios.where(
-            (s) => s.supports(selectedRole),
-          ))
-            DropdownMenuItem(
-              value: s.id,
-              child: Text(
-                '${s.icon} ${s.place}',
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-              ),
-            ),
-        ],
-        onChanged: (v) =>
-            setState(() => selectedScenario = v == 'auto' ? null : v),
-      ),
-      const SizedBox(height: 12),
-      Text(
-        selectedRole == FakeRole.troll
-            ? '9 vaziyatdan 6 tasi Troll uchun mos. Tasdiqlangan 3 xabar Muhbir/Tahlilchida.'
-            : '9 ta xayoliy vaziyat mavjud.',
-        style: const TextStyle(fontSize: 13, color: Palette.muted),
-      ),
-      const SizedBox(height: 16),
-      FilledButton.icon(
-        key: const ValueKey('game-start'),
-        onPressed: () => start(),
-        icon: const Icon(Icons.play_arrow),
-        label: const Text('O‘yinni boshlash'),
-      ),
-      const Section('Lokal o‘yin natijalari'),
-      Text(
-        '${history.length} raund • Rekord: ${history.fold<int>(0, (s, r) => max(s, r.score))} • Jami: ${history.fold<int>(0, (s, r) => s + r.score)} o‘yin ochkosi',
-      ),
-      const Text(
-        'O‘yin ochkosi CV reytingiga qo‘shilmaydi.',
-        style: TextStyle(fontSize: 13, color: Palette.muted),
-      ),
-      for (final r in history.reversed.take(5))
-        ListTile(
-          contentPadding: EdgeInsets.zero,
-          leading: Text(r.role.emoji, style: const TextStyle(fontSize: 24)),
-          title: Text(
-            '${r.role.label} • ${ScenarioRepository.byId(r.scenarioId).place}',
-          ),
-          subtitle: Text(r.completedAt.split('T').first),
-          trailing: Text('${r.score}/100'),
-        ),
-    ];
-  }
-
-  List<Widget> gameWidgets() {
-    final g = round!, s = g.scenario;
-    return [
-      Text(
-        '${g.role.emoji} ${g.role.label} • ${s.place}',
-        style: const TextStyle(
-          fontWeight: FontWeight.bold,
-          color: Palette.blue,
-        ),
-      ),
-      const SizedBox(height: 12),
-      LinearProgressIndicator(value: (g.stage.index + 1) / 3),
-      const SizedBox(height: 10),
-      Text(
-        '${g.stage.index + 1}/3 • ${['Vaziyat', 'Dalillar', 'Qaror'][g.stage.index]}',
-      ),
-      const SizedBox(height: 18),
-      if (g.stage != RoundStage.decision || g.role != FakeRole.troll) post(s),
-      if (g.stage == RoundStage.situation) ...[
-        if (g.role == FakeRole.troll) ...[
-          const Section('Qaysi usulni sinaysiz?'),
-          const Text(
-            'Faqat xayoliy guruh simulyatsiyasi. Hech qanday xabar yuborilmaydi.',
-          ),
-          for (final t in tactics.entries)
-            Padding(
-              padding: const EdgeInsets.only(top: 10),
-              child: option(
-                key: ValueKey('tactic-${t.key}'),
-                icon: t.value.substring(0, t.value.indexOf(' ')),
-                title: t.value.substring(t.value.indexOf(' ') + 1),
-                detail: switch (t.key) {
-                  'vahima' => 'Shoshilinch qo‘rqinchli sarlavha',
-                  'sizdirish' => 'Uydirma «maxfiy hujjat» taassuroti',
-                  _ => 'Xayoliy qahramon atrofida bahs',
-                },
-                selected: g.tactic == t.key,
-                onTap: () => setState(() => g.chooseTactic(t.key)),
-              ),
-            ),
-        ] else ...[
-          ...actors(),
-          const Section('Birinchi taassurotingiz?'),
-          option(
-            key: const ValueKey('first-trust'),
-            icon: '👍',
-            title: 'Ishonaman',
-            detail: 'Xabar haqiqiydek tuyulyapti',
-            selected: g.impression == 'trust',
-            onTap: () => setState(() => g.chooseImpression('trust')),
-          ),
-          const SizedBox(height: 10),
-          option(
-            key: const ValueKey('first-doubt'),
-            icon: '🤔',
-            title: 'Shubhalanaman',
-            detail: 'Avval dalillarni tekshiraman',
-            selected: g.impression == 'doubt',
-            onTap: () => setState(() => g.chooseImpression('doubt')),
-          ),
-        ],
-      ],
-      if (g.stage == RoundStage.evidence) ...[
-        if (g.role == FakeRole.troll) ...[
-          const Section('Virtual guruh reaksiyasi'),
-          Text(
-            '${g.audienceReaction}% shartli qiziqish',
-            style: const TextStyle(
-              fontSize: 24,
-              fontWeight: FontWeight.bold,
-              color: Palette.red,
-            ),
-          ),
-          const SizedBox(height: 8),
-          LinearProgressIndicator(value: g.audienceReaction / 100),
-          const SizedBox(height: 12),
-          const Text(
-            'Bu oldindan belgilangan o‘yin ko‘rsatkichi; haqiqiy odamlar statistikasi emas.',
-          ),
-          ...actors(),
-          const Text('Endi bu xabarni qanday dalil fosh qilishini toping.'),
-        ] else ...[
-          Section(
-            '${g.role.checkLimit} ta tekshiruv • ${g.role.checkLimit - g.selectedChecks.length} ta qoldi',
-          ),
-          for (final e in s.evidence)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 10),
-              child: option(
-                key: ValueKey('check-${e.id}'),
-                icon: e.icon,
-                title:
-                    '${e.label}${g.selectedChecks.contains(e.id) ? ' ✓' : ''}',
-                detail: g.selectedChecks.contains(e.id)
-                    ? e.detail
-                    : e.description,
-                selected: g.selectedChecks.contains(e.id),
-                onTap:
-                    g.selectedChecks.contains(e.id) ||
-                        g.selectedChecks.length >= g.role.checkLimit
-                    ? null
-                    : () => setState(() => g.inspect(e.id)),
-              ),
-            ),
-        ],
-      ],
-      if (g.stage == RoundStage.decision) ...[
-        Section(
-          g.role == FakeRole.troll
-              ? 'Qaysi dalil bu xabarni fosh qiladi?'
-              : 'Yakuniy qaroringiz',
-        ),
-        if (g.role == FakeRole.troll)
-          for (final e in s.evidence)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 10),
-              child: option(
-                key: ValueKey('decision-${e.id}'),
-                icon: e.icon,
-                title: e.label,
-                detail: e.description,
-                selected: g.decision == e.id,
-                onTap: () => setState(() => g.chooseDecision(e.id)),
-              ),
-            )
-        else ...[
-          for (final e in classifications.entries)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 10),
-              child: option(
-                key: ValueKey('decision-${e.key}'),
-                icon: switch (e.key) {
-                  'real' => '✅',
-                  'fake' => '🛑',
-                  _ => '🧩',
-                },
-                title: g.role == FakeRole.muhbir
-                    ? switch (e.key) {
-                        'real' => 'Tasdiqlab e’lon qilish',
-                        'fake' => 'Rad etish',
-                        _ => 'Shoshmaslik — kontekst kerak',
-                      }
-                    : e.value,
-                detail: switch (e.key) {
-                  'real' => 'Da’vo ishonchli dalil bilan tasdiqlandi',
-                  'fake' => 'Asosiy da’vo noto‘g‘ri',
-                  _ => 'Muhim kontekst yetishmayapti',
-                },
-                selected: g.decision == e.key,
-                onTap: () => setState(() => g.chooseDecision(e.key)),
-              ),
-            ),
-        ],
-      ],
-      const SizedBox(height: 18),
-      FilledButton.icon(
-        key: ValueKey(
-          g.stage == RoundStage.decision ? 'game-finish' : 'game-next',
-        ),
-        onPressed: !g.canContinue || saving
-            ? null
-            : () {
-                if (g.stage == RoundStage.decision) {
-                  finish();
-                } else {
-                  setState(() => g.next());
-                }
-              },
-        icon: Icon(
-          g.stage == RoundStage.decision
-              ? Icons.flag_outlined
-              : Icons.arrow_forward,
-        ),
-        label: Text(
-          g.stage == RoundStage.decision
-              ? 'Natijani ko‘rish'
-              : g.stage == RoundStage.situation
-              ? (g.role == FakeRole.troll
-                    ? 'Virtual reaksiyani ko‘rish'
-                    : 'Dalillarni ko‘rish')
-              : (g.role == FakeRole.troll
-                    ? 'Tekshiruvga o‘tish'
-                    : 'Qaror qabul qilish'),
-        ),
-      ),
-    ];
-  }
-
-  Widget post(FakeScenario s) => Card(
+  Widget panel(List<Widget> children) => Card(
+    color: const Color(0xfff4f7fc),
+    margin: const EdgeInsets.only(bottom: 14),
     child: Padding(
       padding: const EdgeInsets.all(18),
       child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            '${s.channel} • O‘YIN KANALI',
-            style: const TextStyle(
-              fontSize: 12,
-              color: Palette.muted,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-          const SizedBox(height: 12),
-          Text(s.icon, style: const TextStyle(fontSize: 52)),
-          const SizedBox(height: 12),
-          Text(
-            s.headline,
-            style: const TextStyle(
-              fontSize: 22,
-              fontWeight: FontWeight.w800,
-              color: Palette.ink,
-            ),
-          ),
-          const SizedBox(height: 12),
-          Text(s.caption),
-        ],
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: children,
       ),
     ),
   );
-  List<Widget> actors() => [
-    const Section('Virtual guruh'),
-    for (final a in [
-      ('👩🏻', 'Madina', 'Biror rasmiy tasdiq bormi?'),
-      ('🧑🏽', 'Jasur', 'Sarlavha juda shov-shuvli-ku!'),
-      ('👩🏽‍💻', 'Dilnoza', 'Manbaning asl sahifasini topish kerak.'),
-    ])
-      ListTile(
-        contentPadding: EdgeInsets.zero,
-        leading: Text(a.$1, style: const TextStyle(fontSize: 26)),
-        title: Text(a.$2),
-        subtitle: Text(a.$3),
+  Widget title(String text) => Padding(
+    padding: const EdgeInsets.only(bottom: 12),
+    child: Text(
+      text,
+      style: const TextStyle(
+        fontSize: 23,
+        fontWeight: FontWeight.w900,
+        color: Palette.ink,
       ),
-  ];
-  List<Widget> resultWidgets() {
-    final r = result!, s = round!.scenario;
-    return [
-      Card(
-        child: Padding(
-          padding: const EdgeInsets.all(22),
-          child: Column(
-            children: [
-              Text(
-                r.score >= 75 ? '🏆' : '🔁',
-                style: const TextStyle(fontSize: 52),
-              ),
-              Text(
-                '${r.score} / 100',
-                style: const TextStyle(
-                  fontSize: 40,
-                  fontWeight: FontWeight.w900,
-                  color: Palette.ink,
-                ),
-              ),
-              const Text('FAKE NEWS O‘YIN OCHKOSI'),
-              Text('${r.role.emoji} ${r.role.label} • ${s.place}'),
-              const SizedBox(height: 8),
-              Text(
-                r.score >= 75
-                    ? 'Zo‘r yurish!'
-                    : 'Yana bir qadam — dalilni solishtiring.',
-              ),
-            ],
-          ),
+    ),
+  );
+  Widget button(String key, String text, IconData icon, VoidCallback? fn) =>
+      Padding(
+        padding: const EdgeInsets.only(top: 10, bottom: 4),
+        child: FilledButton.icon(
+          key: ValueKey(key),
+          onPressed: busy ? null : fn,
+          icon: Icon(icon),
+          label: Text(text),
         ),
-      ),
+      );
+  List<Widget> lobby() => [
+    panel([
+      title('Troll oramizda!'),
       const Text(
-        'Bu ochko faqat o‘yinga tegishli. CV reytingiga qo‘shilmadi.',
-        style: TextStyle(color: Palette.muted, fontSize: 13),
+        '1 foydalanuvchi + 5 lokal bot. Dalil toping, xabar tayyorlang, tergov qiling va sudda ovoz bering.',
       ),
-      Section('Ssenariy bo‘yicha: ${classifications[s.truth]}'),
-      Text(s.explanation),
-      const Section('Sizning qaroringiz'),
-      Text(
-        r.role == FakeRole.troll
-            ? 'Usul: ${tactics[r.tactic]}\nTekshiruv: ${s.check(r.decision).label}'
-            : '${classifications[r.decision]} • ${r.correct ? 'Asosli xulosa' : 'Dalillarni yana solishtiring'}',
+      const SizedBox(height: 12),
+      const Text(
+        '🛡️ 4 ovoz bilan gumondor fosh etiladi. Teng ovoz yoki 4 tadan kam — Troll g‘alabasi.',
       ),
-      for (final id in r.checks)
-        ListTile(
-          contentPadding: EdgeInsets.zero,
-          leading: Text(s.check(id).icon),
-          title: Text(s.check(id).label),
-          subtitle: Text(s.check(id).detail),
-        ),
-      const Section('Bir qadam bilim'),
-      if (r.errors.isEmpty)
-        const Text('Kuchli manba va qaroringiz mos keldi.')
-      else
-        for (final error in r.errors)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 8),
-            child: Text(
-              '• ${switch (error) {
-                'wrong-classification' => 'Yakuniy tasnif ssenariydagi dalilga mos kelmadi.',
-                'unsupported-source' => 'Ulashishlar va izohlar tasdiq o‘rnini bosmaydi.',
-                'initial-unverified-trust' => 'Dastlabki ishonchni dalil bilan tekshirish zarur.',
-                'missed-debunk-source' => 'Fosh qilish uchun kuchli birlamchi dalilni tanlang.',
-                _ => 'Usul bu vaziyatdagi asosiy manipulyatsiyaga mos kelmadi.',
-              }}',
+    ]),
+    panel([
+      title('Yashirin rolingizni tanlang'),
+      for (final r in FakeRole.values)
+        Padding(
+          padding: const EdgeInsets.only(bottom: 8),
+          child: OutlinedButton(
+            key: ValueKey('role-${r.name}'),
+            style: OutlinedButton.styleFrom(
+              backgroundColor: role == r
+                  ? const Color(0xffdceaff)
+                  : Colors.white,
+              padding: const EdgeInsets.all(12),
+            ),
+            onPressed: () => setState(() => role = r),
+            child: Row(
+              children: [
+                Image.asset(
+                  'assets/fake_news/03_characters/avatar_${r.name}.png',
+                  width: 58,
+                  height: 58,
+                  fit: BoxFit.contain,
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        r.label,
+                        style: const TextStyle(
+                          fontWeight: FontWeight.bold,
+                          fontSize: 18,
+                        ),
+                      ),
+                      Text(switch (r) {
+                        FakeRole.muhbir => 'Asl manbadan xabar tayyorlang.',
+                        FakeRole.tahlilchi =>
+                          'Ko‘proq dalilni tekshiring va solishtiring.',
+                        FakeRole.troll =>
+                          'Xayoliy xabarni buzing, suddan qutuling.',
+                      }, style: const TextStyle(fontSize: 13)),
+                    ],
+                  ),
+                ),
+                if (role == r) const Icon(Icons.check_circle),
+              ],
             ),
           ),
-      const SizedBox(height: 16),
-      if (saving) const LinearProgressIndicator(),
-      if (saveMessage != null) Text(saveMessage!),
-      if (saveMessage?.startsWith('Saqlash bajarilmadi') == true)
-        TextButton(
-          onPressed: saving ? null : finish,
-          child: const Text('Saqlashga qayta urinish'),
         ),
-      const SizedBox(height: 12),
-      FilledButton.icon(
-        key: const ValueKey('game-replay'),
-        onPressed: saving ? null : () => start(replay: true),
-        icon: const Icon(Icons.replay),
-        label: const Text('Qayta o‘ynash • boshqa vaziyat'),
+      button(
+        'game-start',
+        'SOLO o‘yinni boshlash',
+        Icons.play_arrow,
+        () => action('new'),
       ),
-      TextButton.icon(
-        onPressed: saving
-            ? null
-            : () => openPage(
-                context,
-                MiniLessonPage(state: widget.state, lessonId: 'lesson-source'),
+    ]),
+    panel([
+      title('Lokal xotira'),
+      Text(
+        '${widget.state.soloRecords.length} yangi o‘yin • ${widget.state.fakeNewsRounds.length} eski natija arxivda',
+      ),
+      for (final r in widget.state.soloRecords.reversed.take(3))
+        Text(
+          '${r.game.role.label} • ${r.game.won ? "G‘alaba" : "Mag‘lubiyat"} • ${r.completedAt.split("T").first}',
+        ),
+    ]),
+  ];
+  List<Widget> match() {
+    final g = game!;
+    return [
+      panel([
+        Text(
+          '${g.role.emoji} Siz — ${g.role.label}',
+          style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+        ),
+        Text(
+          '${g.stage.index + 1}/5 • ${['Rol va jamoa', 'Axborot maydoni', 'Tergov', 'Sud', 'Natija'][g.stage.index]}',
+        ),
+        const SizedBox(height: 10),
+        LinearProgressIndicator(value: (g.stage.index + 1) / 5),
+      ]),
+      if (g.stage == SoloStage.briefing)
+        panel([
+          Image.asset(
+            'assets/fake_news/03_characters/${g.role.name}.png',
+            height: 210,
+            fit: BoxFit.contain,
+          ),
+          title('6 ishtirokchi tayyor'),
+          const Text(
+            '3 Muhbir • 2 Tahlilchi • 1 Troll. Boshqalarning roli faqat natijada ochiladi.',
+          ),
+          Wrap(
+            spacing: 8,
+            children: [
+              for (var i = 0; i < 6; i++)
+                Chip(
+                  avatar: Icon(
+                    i == 0 ? Icons.person : Icons.smart_toy_outlined,
+                    size: 18,
+                  ),
+                  label: Text(SoloGame.names[i]),
+                ),
+            ],
+          ),
+          button(
+            'game-next',
+            'Davom etish',
+            Icons.arrow_forward,
+            () => action('start'),
+          ),
+        ]),
+      if (g.stage == SoloStage.newsroom) ...[
+        panel([
+          ClipRRect(
+            borderRadius: BorderRadius.circular(12),
+            child: Image.asset(
+              'assets/fake_news/07_news/soxta_xabar_monitori_namuna.webp',
+              height: 120,
+              fit: BoxFit.cover,
+            ),
+          ),
+          const SizedBox(height: 12),
+          title(g.scenario.headline),
+          Text(g.scenario.caption),
+          const Text(
+            'XAYOLIY O‘YIN XABARI',
+            style: TextStyle(fontSize: 11, color: Palette.red),
+          ),
+        ]),
+        panel([
+          title('Dalillar • ${g.checked.length}/${g.checkLimit}'),
+          for (final id in g.clueIds)
+            button(
+              'check-$id',
+              '${g.checked.contains(id) ? "✓ " : ""}${g.clueTitle(id)}',
+              Icons.search,
+              g.checked.contains(id) || g.checked.length >= g.checkLimit
+                  ? null
+                  : () => action('inspect', id),
+            ),
+          for (final c in g.visibleClues)
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.fact_check_outlined),
+              title: Text(c.title),
+              subtitle: Text(c.text),
+            ),
+        ]),
+        panel([
+          title(
+            g.role == FakeRole.troll ? 'Axborotni buzish' : 'Xabar tayyorlash',
+          ),
+          for (final entry
+              in (g.role == FakeRole.troll ? tactics : classifications).entries)
+            button(
+              'prepare-${entry.key}',
+              '${(g.article == entry.key || g.tactic == entry.key) ? "✓ " : ""}${entry.value}',
+              g.role == FakeRole.troll ? Icons.masks : Icons.edit_note,
+              () => action('prepare', entry.key),
+            ),
+          const SizedBox(height: 8),
+          const Text('Tanlangan birinchi dalil jamoaga e’lon qilinadi.'),
+          button(
+            'game-publish',
+            'Dalilni ulashish va tergov',
+            Icons.send,
+            g.checked.isEmpty ||
+                    (g.role == FakeRole.troll
+                        ? g.tactic == null
+                        : g.article == null)
+                ? null
+                : () => action('publish', g.checked.first),
+          ),
+        ]),
+      ],
+      if (g.stage == SoloStage.investigation) ...[
+        panel([
+          title('Tayyorlangan xabar'),
+          Text(g.publication),
+          const SizedBox(height: 14),
+          title('Jamoa kuzatuvlari'),
+          for (final message in g.messages)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: Text('💬 $message'),
+            ),
+          for (final c in g.publicClues)
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.description_outlined),
+              title: Text(c.title),
+              subtitle: Text(c.text),
+            ),
+        ]),
+        panel([
+          title('Bir ishtirokchini tekshiring'),
+          const Text(
+            'Imzolangan tahrir izini so‘rang. Dalil topilmagani aybsizlik kafolati emas.',
+          ),
+          for (var i = 1; i < 6; i++)
+            button(
+              'investigate-$i',
+              SoloGame.names[i],
+              Icons.person_search,
+              g.checkedPerson != null
+                  ? null
+                  : () => action('investigate', '$i'),
+            ),
+          button(
+            'game-court',
+            'Sudga o‘tish',
+            Icons.gavel,
+            g.checkedPerson == null ? null : () => action('court'),
+          ),
+        ]),
+      ],
+      if (g.stage == SoloStage.court)
+        panel([
+          title('Troll kim?'),
+          const Text(
+            'Faqat bitta ishtirokchini tanlang. 6 ovozdan kamida 4 tasi kerak. Botlar o‘z tekshiruvlari va ochiq dalillar bilan ovoz beradi.',
+          ),
+          for (final c in g.publicClues)
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 8),
+              child: Text('📄 ${c.text}'),
+            ),
+          for (var i = 1; i < 6; i++)
+            button(
+              'vote-$i',
+              '${SoloGame.names[i]}ga ovoz',
+              Icons.how_to_vote,
+              () => action('vote', '$i'),
+            ),
+        ]),
+      if (g.finished) ...[
+        panel([
+          Image.asset(
+            'assets/fake_news/03_characters/avatar_${g.won ? g.role.name : "troll"}.png',
+            height: 100,
+          ),
+          title(g.won ? '🏆 G‘alaba!' : '🔁 Mag‘lubiyat'),
+          Text(
+            g.journalistsWon ? 'Jurnalistlar Trollni fosh qildi.' : 'Troll suddan qutuldi. Jurnalistlar yetarli ovoz to‘play olmadi.',
+          ),
+          Text(
+            'Hukm: ${g.convicted == null ? "Ko‘pchilik yo‘q" : SoloGame.names[g.convicted!]}',
+          ),
+          const SizedBox(height: 8),
+          Text('Troll: ${SoloGame.names[g.troll]}'),
+          for (var i = 0; i < 6; i++)
+            ListTile(
+              dense: true,
+              contentPadding: EdgeInsets.zero,
+              leading: Icon(i == 0 ? Icons.person : Icons.smart_toy_outlined),
+              title: Text('${SoloGame.names[i]} — ${g.revealedRole(i).label}'),
+              subtitle: Text('Ovoz: ${SoloGame.names[g.votes[i]!]}'),
+              trailing: Text(
+                '${g.votes.values.where((v) => v == i).length} ovoz',
               ),
-        icon: const Icon(Icons.menu_book_outlined),
-        label: const Text('Mos bepul dars: Manbani tekshirish'),
-      ),
-      OutlinedButton(
-        onPressed: saving ? null : lobby,
-        child: const Text('Rolni almashtirish'),
-      ),
-      TextButton.icon(
-        key: const ValueKey('game-home'),
-        onPressed: saving ? null : () => Navigator.pop(context),
-        icon: const Icon(Icons.home_outlined),
-        label: const Text('Bosh sahifaga qaytish'),
-      ),
+            ),
+        ]),
+        panel([
+          title('Nimani o‘rgandik?'),
+          Text(g.scenario.explanation),
+          const SizedBox(height: 10),
+          const Text(
+            'Shubha — hukm emas. Asl manba, kontekst va imzolangan tahrir izini solishtiring.',
+          ),
+          Text('O‘yin ochkosi: ${g.score}/100. CV ballari o‘zgarmadi.'),
+          Text(
+            error == null
+                ? 'Natija qurilmada saqlandi.'
+                : 'Natija xotirada, saqlashni qayta bajaring.',
+          ),
+          button(
+            'game-replay',
+            'Qayta o‘ynash',
+            Icons.replay,
+            () => action('new'),
+          ),
+          button(
+            'game-roles',
+            'Rolni almashtirish',
+            Icons.people,
+            () => setState(() => game = null),
+          ),
+          button(
+            'game-home',
+            'Ustoz jurnalistga qaytish',
+            Icons.home,
+            () => Navigator.pop(context),
+          ),
+        ]),
+      ],
     ];
   }
-
-  Widget option({
-    Key? key,
-    required String icon,
-    required String title,
-    required String detail,
-    required bool selected,
-    required VoidCallback? onTap,
-  }) => OutlinedButton(
-    key: key,
-    onPressed: onTap,
-    style: OutlinedButton.styleFrom(
-      backgroundColor: selected
-          ? const Color(0xffDDEBFF)
-          : Colors.white.withValues(alpha: .94),
-      padding: const EdgeInsets.all(16),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
-    ),
-    child: Row(
-      children: [
-        Text(icon, style: const TextStyle(fontSize: 28)),
-        const SizedBox(width: 12),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                title,
-                style: const TextStyle(
-                  fontSize: 17,
-                  fontWeight: FontWeight.w800,
-                  color: Palette.ink,
-                ),
-              ),
-              const SizedBox(height: 5),
-              Text(
-                detail,
-                style: const TextStyle(fontSize: 13, color: Palette.muted),
-              ),
-            ],
-          ),
-        ),
-        if (selected)
-          const Padding(
-            padding: EdgeInsets.only(left: 8),
-            child: Icon(Icons.check_circle, color: Palette.blue),
-          ),
-      ],
-    ),
-  );
 }

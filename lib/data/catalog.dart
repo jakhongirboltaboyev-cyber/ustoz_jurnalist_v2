@@ -1,3 +1,4 @@
+import '../features/fake_news/solo.dart';
 import '../features/fake_news/engine.dart';
 import '../features/fake_news/scenarios.dart';
 import '../core/models.dart';
@@ -77,6 +78,8 @@ class DemoState extends ChangeNotifier {
   final Set<String> saved = {};
   final List<TestAttempt> attempts = [];
   final List<FakeRoundResult> fakeNewsRounds = [];
+  final List<SoloRecord> soloRecords = [];
+  SoloGame? soloSession;
   final List<LearningProgress> progress = [];
   final List<RatingEvent> ratingEvents = [];
   final List<Achievement> achievements = [];
@@ -110,6 +113,16 @@ class DemoState extends ChangeNotifier {
         if (state.cv.userId != state.user.id ||
             state.user.name.trim().isEmpty) {
           throw const FormatException('Invalid user identity');
+        }
+        for (final x in j['soloRecords'] as List? ?? []) {
+          state.soloRecords.add(
+            SoloRecord.fromJson(Map<String, dynamic>.from(x as Map)),
+          );
+        }
+        if (j['soloSession'] != null) {
+          state.soloSession = SoloGame.fromJson(
+            Map<String, dynamic>.from(j['soloSession'] as Map),
+          );
         }
         for (final x in j['fakeNewsRounds'] as List? ?? []) {
           final r = FakeRoundResult.fromJson(
@@ -208,6 +221,8 @@ class DemoState extends ChangeNotifier {
       state.ratingEvents.clear();
       state.simulations.clear();
       state.fakeNewsRounds.clear();
+      state.soloRecords.clear();
+      state.soloSession = null;
       state.achievements.clear();
       state.portfolioItems.clear();
       state.readOnly = true;
@@ -219,6 +234,8 @@ class DemoState extends ChangeNotifier {
   Map<String, dynamic> toJson() => {
     'schemaVersion': 1,
     'core': core.toJson(),
+    'soloRecords': soloRecords.map((r) => r.toJson()).toList(),
+    'soloSession': soloSession?.toJson(),
     'fakeNewsRounds': fakeNewsRounds.map((r) => r.toJson()).toList(),
     'user': user.toJson(),
     'cv': cv.toJson(),
@@ -538,32 +555,39 @@ class DemoState extends ChangeNotifier {
     return attempt;
   }
 
-  bool saveFakeNewsRound(FakeRoundResult result) {
-    validateResult(result, ScenarioRepository.byId(result.scenarioId));
-    if (readOnly) throw StateError('Local snapshot is read-only');
-    if (fakeNewsRounds.any((r) => r.id == result.id)) return false;
-    fakeNewsRounds.add(result);
+  void saveSoloSession(SoloGame? game) {
+    if (readOnly) throw StateError('Read-only snapshot');
+    soloSession = game;
+    changed();
+  }
+
+  void saveSoloRecord(SoloRecord record) {
+    if (readOnly) throw StateError('Read-only snapshot');
+    final r = SoloRecord.fromJson(record.toJson());
+    if (soloRecords.any((x) => x.id == r.id)) return;
+    soloRecords.add(r);
+    soloSession = null;
     _finishCore(
-      'fake-news:${result.scenarioId}',
-      id: 'game:${result.id}',
-      now: DateTime.parse(result.completedAt),
+      'fake-news:${r.game.scenarioId}',
+      id: 'solo:${r.id}',
+      now: DateTime.parse(r.completedAt),
       outcomes: {
         'source':
-            result.correct && !result.errors.contains('unsupported-source'),
+            !r.game.errors.contains('wrong-classification') &&
+            r.game.checked.isNotEmpty,
       },
       game: FictionalGameDetails(
-        role: result.role.name,
-        scenarioId: result.scenarioId,
-        decision: result.decision,
-        checks: result.checks,
-        mistakes: result.errors,
-        gameScore: result.score,
-        impression: result.impression,
-        tactic: result.tactic,
+        role: r.game.role.name,
+        scenarioId: r.game.scenarioId,
+        decision: 'vote:${r.game.votes[0]}:${r.game.won}',
+        checks: r.game.checked,
+        mistakes: r.game.errors,
+        gameScore: r.game.score,
+        impression: r.game.article,
+        tactic: r.game.tactic,
       ),
     );
     changed();
-    return true;
   }
 
   void recordSimulation(bool correct) {

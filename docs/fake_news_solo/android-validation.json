@@ -1,0 +1,41 @@
+{
+  "device": "Android API 36 emulator-5554",
+  "nativeEntryFromHome": true,
+  "completedRoles": [
+    "muhbir",
+    "tahlilchi",
+    "troll"
+  ],
+  "newCompletedGames": 7,
+  "oldResultsRetained": 6,
+  "originalSnapshotFieldsUnchanged": {
+    "schemaVersion": true,
+    "fakeNewsRounds": true,
+    "user": true,
+    "cv": true,
+    "preferences": true,
+    "lego": true,
+    "completed": true,
+    "saved": true,
+    "attempts": true,
+    "progress": true,
+    "simulations": true,
+    "achievements": true,
+    "portfolioItems": true,
+    "ratingEvents": true
+  },
+  "cvRatingUnchanged": true,
+  "resumeAfterForceStop": true,
+  "replay": true,
+  "returnHome": true,
+  "fiveTabsSmoke": true,
+  "offlineRoles": [
+    "muhbir",
+    "tahlilchi",
+    "troll"
+  ],
+  "smallScreenWidgetSize": "320x568",
+  "largeScreenWidgetSize": "1200x1600",
+  "iOSRuntimeTested": false,
+  "userPubspecChangesPreserved": true
+}

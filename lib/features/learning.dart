@@ -282,7 +282,7 @@ class ProgressPage extends StatelessWidget {
   );
 }
 
-/// Existing route retained; implementation is now the native nine-case game.
+/// Single entry point for the native six-player SOLO game.
 class FakeNewsPage extends StatelessWidget {
   final DemoState state;
   final String? initialScenarioId;

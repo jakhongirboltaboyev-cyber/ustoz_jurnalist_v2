@@ -1,113 +1,84 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ustoz_jurnalist/data/catalog.dart';
-import 'package:ustoz_jurnalist/core/models.dart';
-import 'package:ustoz_jurnalist/core/engine.dart';
 import 'package:ustoz_jurnalist/repositories/local_repository.dart';
 import 'package:ustoz_jurnalist/features/fake_news/engine.dart';
 import 'package:ustoz_jurnalist/features/fake_news/scenarios.dart';
 
 FakeRoundResult play(FakeRole role, String id, {bool wrong = false}) {
   final s = ScenarioRepository.byId('bridge');
-  final g = FakeRound(role, s);
-  if (role == FakeRole.troll) {
-    g.chooseTactic('vahima');
-  } else {
-    g.chooseImpression('doubt');
-  }
-  g.next();
-  if (role != FakeRole.troll) {
-    g.inspect(wrong ? 'social' : 'official');
-    if (role == FakeRole.tahlilchi && !wrong) g.inspect('date');
-  }
-  g.next();
-  g.chooseDecision(
-    role == FakeRole.troll
-        ? (wrong ? 'social' : 'official')
-        : (wrong ? 'real' : 'fake'),
+  final troll = role == FakeRole.troll;
+  return FakeRoundResult(
+    id,
+    role,
+    s.id,
+    troll ? null : 'doubt',
+    troll ? 'vahima' : null,
+    troll
+        ? []
+        : (wrong
+              ? ['social']
+              : (role == FakeRole.tahlilchi
+                    ? ['official', 'date']
+                    : ['official'])),
+    troll ? (wrong ? 'social' : 'official') : (wrong ? 'real' : 'fake'),
+    wrong ? (troll ? 55 : 10) : 100,
+    !wrong,
+    wrong
+        ? [
+            troll ? 'missed-debunk-source' : 'wrong-classification',
+            if (!troll) 'unsupported-source',
+          ]
+        : [],
+    DateTime(2026, 10, 17, 12).toIso8601String(),
   );
-  return g.finish(id, DateTime(2026, 10, 17, 12));
 }
 
 void main() {
-  test('All three roles persist exact decisions and core details without CV points', () async {
-    final repo = MemoryRepository();
-    final s = DemoState(repository: repo);
-    s.recordSimulation(true);
-    final old = s.ratingEvents.length;
-    for (final role in FakeRole.values) {
-      s.beginCoreActivity('fake-news:bridge');
-      final r = play(role, role.name);
-      expect(s.saveFakeNewsRound(r), true);
-      expect(s.saveFakeNewsRound(r), false);
-    }
-    await s.flush();
-    final restored = await DemoState.restore(repo);
-    expect(restored.readOnly, false);
-    expect(restored.fakeNewsRounds.length, 3);
-    expect(restored.simulations.length, 1);
-    expect(restored.ratingEvents.length, old);
-    final events = restored.core.events.values
-        .where((e) => e.type == CoreEventType.completed && e.game != null)
-        .toList();
-    expect(events.length, 3);
-    expect(events.map((e) => e.game!.role).toSet(), {
-      'muhbir',
-      'tahlilchi',
-      'troll',
-    });
-    expect(
-      events.every(
-        (e) =>
-            e.game!.scenarioId == 'bridge' &&
-            e.game!.decision.isNotEmpty &&
-            e.game!.gameScore == 100,
-      ),
-      true,
-    );
-  });
   test(
-    'Incorrect checking informs a real free lesson, other cases stay available',
-    () {
-      final s = DemoState();
-      s.saveFakeNewsRound(play(FakeRole.muhbir, 'bad', wrong: true));
-      final result = s.fakeNewsRounds.single;
-      expect(result.errors, contains('unsupported-source'));
-      expect(s.core.events.values.single.outcomes['source'], false);
+    'Historical results survive upgrade with SOLO records and no CV award',
+    () async {
+      final repo = MemoryRepository();
+      final original = DemoState().toJson();
+      original['fakeNewsRounds'] = [
+        for (final role in FakeRole.values) play(role, role.name).toJson(),
+      ];
+      await repo.write(original);
+      final state = await DemoState.restore(repo);
+      expect(state.readOnly, false);
+      expect(state.fakeNewsRounds.length, 3);
+      expect(state.soloRecords, isEmpty);
+      state.saveSoloSession(null);
+      await state.flush();
+      final restored = await DemoState.restore(repo);
       expect(
-        RecommendationEngine(s.core)
-            .rank(s.recommendationCatalog, DateTime(2026, 10, 17, 12))
-            .first
-            .content
-            .id,
-        'lesson-source',
+        restored.fakeNewsRounds.map((r) => r.toJson()).toList(),
+        original['fakeNewsRounds'],
       );
-      expect(
-        s.recommendationCatalog
-            .where((c) => c.id.startsWith('fake-news:'))
-            .length,
-        9,
-      );
+      expect(restored.ratingEvents, isEmpty);
     },
   );
-  test('Old schema without game data remains readable; opt-out keeps only game history', () async {
+  test('Old schema without either game field remains readable', () async {
     final repo = MemoryRepository();
-    final old = DemoState().toJson()..remove('fakeNewsRounds');
+    final old = DemoState().toJson()
+      ..remove('fakeNewsRounds')
+      ..remove('soloRecords')
+      ..remove('soloSession');
     await repo.write(old);
-    final s = await DemoState.restore(repo);
-    expect(s.readOnly, false);
-    s.setCoreEnabled(false);
-    s.saveFakeNewsRound(play(FakeRole.troll, 'local'));
-    await s.flush();
-    final r = await DemoState.restore(repo);
-    expect(r.fakeNewsRounds.length, 1);
-    expect(r.core.events, isEmpty);
+    final state = await DemoState.restore(repo);
+    expect(state.readOnly, false);
+    expect(state.soloRecords, isEmpty);
   });
-  test('Tampered score cannot be saved or restored as verified result', () {
-    final s = DemoState();
-    final j = play(FakeRole.muhbir, 'bad').toJson();
-    j['score'] = 1;
-    final forged = FakeRoundResult.fromJson(j);
-    expect(() => s.saveFakeNewsRound(forged), throwsFormatException);
-    expect(s.fakeNewsRounds, isEmpty);
-  });
+  test(
+    'Historical scores are verified; damaged source remains read only',
+    () async {
+      final repo = MemoryRepository();
+      final old = DemoState().toJson();
+      final forged = play(FakeRole.muhbir, 'bad').toJson()..['score'] = 1;
+      old['fakeNewsRounds'] = [forged];
+      await repo.write(old);
+      final state = await DemoState.restore(repo);
+      expect(state.readOnly, true);
+      expect((await repo.read())!['fakeNewsRounds'], [forged]);
+    },
+  );
 }

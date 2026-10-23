@@ -1,0 +1,227 @@
+{
+  "source": "/Users/macbookpro/Downloads/fake_news_assets_work_ready.zip",
+  "sha256": "478f3c929884f92a4fd57da7d3a82f09e754f76d09f4702ece8f5f6c18cdf8a4",
+  "usage": "User supplied visual assets. Reference images are not runtime screens. Original app logo unchanged.",
+  "files": [
+    {
+      "path": "assets/fake_news/01_brand/fake_news_wordmark.png",
+      "sha256": "a2377677e229f3fe41a0a92aacd26d1af2331b03dd5704cb76131d920310a0ea"
+    },
+    {
+      "path": "assets/fake_news/01_brand/ustoz_jurnalist_mark.png",
+      "sha256": "5b4842839373bfe1d74455473184639be7369eb47c91fbb115cfae0fbd769f7b"
+    },
+    {
+      "path": "assets/fake_news/02_backgrounds/bg_city.webp",
+      "sha256": "718167d346462ea0a56d3c75eb783de000bb462ba46218c89550f3098aeae6a6"
+    },
+    {
+      "path": "assets/fake_news/02_backgrounds/bg_court.webp",
+      "sha256": "76b63bf1ca3ab82d7ba5846f34978a5bbae547da85466bdc300e0e46941cd47b"
+    },
+    {
+      "path": "assets/fake_news/02_backgrounds/bg_game_home.webp",
+      "sha256": "e1be396d783a0d2fa9d9778adea02d09b55ffd56331a89056808fbed2ee1d766"
+    },
+    {
+      "path": "assets/fake_news/02_backgrounds/bg_investigation.webp",
+      "sha256": "732e81549fc20110134fcadb61a1f75f426a133b2c645929a9b37b459ce34fde"
+    },
+    {
+      "path": "assets/fake_news/02_backgrounds/bg_news_board.webp",
+      "sha256": "1bf6a9471c7d702a37f151788e566df66870cfb79e404b62e95eba6d6a5b0fa8"
+    },
+    {
+      "path": "assets/fake_news/02_backgrounds/bg_profile.webp",
+      "sha256": "b13f1652b4b2dbf9e7515cf9972411df5b865c084539ebe69a1b442a655ffc9e"
+    },
+    {
+      "path": "assets/fake_news/02_backgrounds/bg_result.webp",
+      "sha256": "e674ae95eb56107bd8e63dabd264ca1711c250a6eb5d59c0487e64053d9aef54"
+    },
+    {
+      "path": "assets/fake_news/03_characters/avatar_muhbir.png",
+      "sha256": "cbc092647eb79fa9414fdb4364d92a2c373335a3d31d83ec66914fb1a40271cd"
+    },
+    {
+      "path": "assets/fake_news/03_characters/avatar_tahlilchi.png",
+      "sha256": "ffb8a713fb987b51e10824f92a90053b826a99bd3ee373a87261c1fa72ba7027"
+    },
+    {
+      "path": "assets/fake_news/03_characters/avatar_troll.png",
+      "sha256": "3ef6ed7f5ce851aee9728d8fde9cc506fad898a9cf4c4d62531ef752aceb3c43"
+    },
+    {
+      "path": "assets/fake_news/03_characters/muhbir.png",
+      "sha256": "3c6ddf0eb4565630fae0a2a7045116cf0b280a17073eaab87a904b923411582a"
+    },
+    {
+      "path": "assets/fake_news/03_characters/tahlilchi.png",
+      "sha256": "cdd37d33c6fbff4893078891c6557d7c0f1bfd8b13374b93cd9e8fb604e34e46"
+    },
+    {
+      "path": "assets/fake_news/03_characters/troll.png",
+      "sha256": "a62cf47a3003c684fb3995a6a61b123a69ed55eed35a915958e5d8ff01424f19"
+    },
+    {
+      "path": "assets/fake_news/04_covers/cover_hooded.webp",
+      "sha256": "da52b3d50b994282582e3d0f59d4de2cb9c6390c731c0190ea8f2019f171c785"
+    },
+    {
+      "path": "assets/fake_news/04_covers/cover_investigation.webp",
+      "sha256": "6dfb2f42f9a06e1d63c6f6e6fdc91b5bc6d5ef7338eaaae1654ab14faa95ce58"
+    },
+    {
+      "path": "assets/fake_news/04_covers/cover_mystery.webp",
+      "sha256": "a627ed1978716b06f605ba0c341f891be02b269673bbf2d53b9af903e46d223a"
+    },
+    {
+      "path": "assets/fake_news/04_covers/cover_newsroom.webp",
+      "sha256": "561ee4b704e1c734434e3a2bc563a6a077e051bc8914282e7f33eaaf57f5824d"
+    },
+    {
+      "path": "assets/fake_news/05_icons/png/ballot.png",
+      "sha256": "7a6e9a9c77ae9e7edbd80c82deaf8bf6f298adc8360af47b5d3607751a20074b"
+    },
+    {
+      "path": "assets/fake_news/05_icons/png/bookmark.png",
+      "sha256": "70dbba43e296e42e1fd86b5ed1c3664cc105a3f07164e22637ddae3d237c4cd1"
+    },
+    {
+      "path": "assets/fake_news/05_icons/png/camera.png",
+      "sha256": "4cd08376902f6c44804e1b4757130eb63daf8499c9b8e8d9192dab92967ca08f"
+    },
+    {
+      "path": "assets/fake_news/05_icons/png/chart.png",
+      "sha256": "3e3acf6c2147858b6e8e85d12ee26232bac08dff925eb603bb56c32b782d42e1"
+    },
+    {
+      "path": "assets/fake_news/05_icons/png/check.png",
+      "sha256": "0d7b67aa8b72d1c3f02fce5a99d07b983340a2282b7aaebf9714321fc4975c53"
+    },
+    {
+      "path": "assets/fake_news/05_icons/png/clock.png",
+      "sha256": "bc695443c2c9c23111a6eee651c2e865e16ecac87b64325c15913a0d3f164ece"
+    },
+    {
+      "path": "assets/fake_news/05_icons/png/close.png",
+      "sha256": "ea29536392b10c84c0e1dcdf96af3db350e07e357d5375a6d3549e2f72aa7d51"
+    },
+    {
+      "path": "assets/fake_news/05_icons/png/document.png",
+      "sha256": "9a25810bf81dcb85f804856419b8b4305d7fd0cc04fb4eb8b3a6c4f6f0cb46a4"
+    },
+    {
+      "path": "assets/fake_news/05_icons/png/gavel.png",
+      "sha256": "78cc53d782260982105071723b2ad963576f497b939ec5836e12d7619846b12e"
+    },
+    {
+      "path": "assets/fake_news/05_icons/png/globe.png",
+      "sha256": "6973c1dd5bd12a6ed1e2f1d1da1fc47189cfd6154ae699e2a4a811bf0c169715"
+    },
+    {
+      "path": "assets/fake_news/05_icons/png/image.png",
+      "sha256": "e06144fcf942db25e13a95f47c7f1ba4f42e52ba6b97be471b27938cf2911270"
+    },
+    {
+      "path": "assets/fake_news/05_icons/png/link.png",
+      "sha256": "4f7aacacd92fe3ba5f4d07b92427170b95c042d8f1d7246bbc038c0bfa25e75a"
+    },
+    {
+      "path": "assets/fake_news/05_icons/png/mask.png",
+      "sha256": "58af5b4c0f9a2f29790e6b04a55ca60009a2118073cb91765c3f9c2f6aef9fea"
+    },
+    {
+      "path": "assets/fake_news/05_icons/png/megaphone.png",
+      "sha256": "465d29154eb3642df466ac0f223fff6440347bd94c8305809aeefe11a4b954f8"
+    },
+    {
+      "path": "assets/fake_news/05_icons/png/play.png",
+      "sha256": "ccce899a36048060659837dbb9ad243454e4f48eef218bd7126988b2073507b1"
+    },
+    {
+      "path": "assets/fake_news/05_icons/png/reporter.png",
+      "sha256": "e6bcf4afa709ade70d56455e13bfdd5f1e0fbaca2885cd4342084af819131b70"
+    },
+    {
+      "path": "assets/fake_news/05_icons/png/robot.png",
+      "sha256": "d1937f41555d4358751362571d9f24ccd0d0a6b466a4d6d2c6b646ca9aa42241"
+    },
+    {
+      "path": "assets/fake_news/05_icons/png/search.png",
+      "sha256": "5ded7128910d34e83454fc090c1b60575852ff6956ccdb94d036e8ecf802d954"
+    },
+    {
+      "path": "assets/fake_news/05_icons/png/shield.png",
+      "sha256": "37798436686a83d31062371e9da900ae60d69e1147e3c1c78571fd5c143cb896"
+    },
+    {
+      "path": "assets/fake_news/05_icons/png/trophy.png",
+      "sha256": "7d3b83220c458218aa83ac43065d864ca42bd8bd04253a455a98210db36883f1"
+    },
+    {
+      "path": "assets/fake_news/05_icons/png/users.png",
+      "sha256": "c343e3faf45d40d9ac6e0f95bdfa9982a5cda2345b2edb8143c62cc965abb389"
+    },
+    {
+      "path": "assets/fake_news/05_icons/png/warning.png",
+      "sha256": "279e8755482abd56189ee321ce71637d1401a3e59d0de3817b9adf2398950a4b"
+    },
+    {
+      "path": "assets/fake_news/06_categories/ekologiya.webp",
+      "sha256": "ee70f377fb8374815162ea40506f0a635ae83f2b347bd930e56813281529bee7"
+    },
+    {
+      "path": "assets/fake_news/06_categories/iqtisodiyot.webp",
+      "sha256": "0f949ac805cc0bde4ce8867df0b702d7e3090a9fe39df7fa1a801a056da3c08a"
+    },
+    {
+      "path": "assets/fake_news/06_categories/jamiyat.webp",
+      "sha256": "ec10c9902be96a91317c5ca7783e851e5e449680d01187f079509d72ea23705c"
+    },
+    {
+      "path": "assets/fake_news/06_categories/salomatlik.webp",
+      "sha256": "9aacfdfb32ab6a802a7a56e8ff79fdc7dd30bdfbc0aa7b65d79691f8fbe76ae2"
+    },
+    {
+      "path": "assets/fake_news/06_categories/siyosat.webp",
+      "sha256": "514cb344ddf78960deec06a36b4d75f65c5ded0ec94b893554cd5ba5135efb02"
+    },
+    {
+      "path": "assets/fake_news/06_categories/texnologiya.webp",
+      "sha256": "2b0081cf79f51451b0d21ab7da8a95b3af347d312c78e74e8b3770f3e647c171"
+    },
+    {
+      "path": "assets/fake_news/07_news/odamlar_todasi_namuna.webp",
+      "sha256": "9c59e06069c5a3d21093d1815bee479cee528753671bc2867f69c58d5b2438c4"
+    },
+    {
+      "path": "assets/fake_news/07_news/soxta_xabar_monitori_namuna.webp",
+      "sha256": "9bbcf559ad43d9a185ef550f8e8a5df50dcc74ed7e73a6a6e2a3719395e8646b"
+    },
+    {
+      "path": "assets/fake_news/07_news/yopilgan_bino_namuna.webp",
+      "sha256": "9ef7d9afe06688a4c2563ae540dd4393f2e48aa7f9d906bcc2ce5864a9fc15f1"
+    },
+    {
+      "path": "assets/fake_news/08_evidence/fotosurat.webp",
+      "sha256": "a7c228d1d155e55570973c1c733402c384af94461eb0ecacc4cb888d4b5ebcec"
+    },
+    {
+      "path": "assets/fake_news/08_evidence/hujjat.webp",
+      "sha256": "63ff28a71e54d08f7f7ec9aedf8b0313d41980369201ea7553c6b95bb3be01c4"
+    },
+    {
+      "path": "assets/fake_news/08_evidence/joylashuv.webp",
+      "sha256": "f1208d75e19f044ecd20dc7bd94133e1e23cc52582c187b80a2c077d585048ec"
+    },
+    {
+      "path": "assets/fake_news/08_evidence/statistika.webp",
+      "sha256": "52d29b56ecef0b0f998d7d3f7d664af23b11868404c2c45ca95f4c2c921a69ef"
+    },
+    {
+      "path": "assets/fake_news/09_overlays/navy_readability_overlay.png",
+      "sha256": "6955b9e23de2d6d4258134523a0fc50dbfa731caa9a1136d8c1a2e928e4c3335"
+    }
+  ]
+}

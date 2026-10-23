@@ -2,8 +2,6 @@ import 'dart:math';
 
 enum FakeRole { muhbir, tahlilchi, troll }
 
-enum RoundStage { situation, evidence, decision, result }
-
 extension RoleInfo on FakeRole {
   String get label => switch (this) {
     FakeRole.muhbir => 'Muhbir',
@@ -14,13 +12,6 @@ extension RoleInfo on FakeRole {
     FakeRole.muhbir => '🎙️',
     FakeRole.tahlilchi => '🔎',
     FakeRole.troll => '🎭',
-  };
-  String get instruction => switch (this) {
-    FakeRole.muhbir =>
-      '1 manbani tekshiring, mas’uliyatli nashr qarorini qiling.',
-    FakeRole.tahlilchi => '2 manbagacha solishtiring, xabarni tasniflang.',
-    FakeRole.troll =>
-      'Xayoliy usulni sinang, uni fosh qiladigan dalilni toping.',
   };
   int get checkLimit => this == FakeRole.muhbir
       ? 1
@@ -110,130 +101,6 @@ const classifications = {
   'misleading': 'Chalg‘ituvchi',
 };
 
-class FakeRound {
-  final FakeRole role;
-  final FakeScenario scenario;
-  RoundStage _stage = RoundStage.situation;
-  String? _impression, _tactic, _decision;
-  final List<String> _checks = [];
-  FakeRoundResult? _result;
-  FakeRound(this.role, this.scenario) {
-    if (!scenario.supports(role)) {
-      throw ArgumentError('Troll uses only fictional deceptive cases');
-    }
-  }
-  RoundStage get stage => _stage;
-  String? get impression => _impression;
-  String? get tactic => _tactic;
-  String? get decision => _decision;
-  List<String> get selectedChecks => List.unmodifiable(_checks);
-  int get audienceReaction => _tactic == scenario.kind ? 74 : 48;
-  bool get canContinue => switch (_stage) {
-    RoundStage.situation =>
-      role == FakeRole.troll ? _tactic != null : _impression != null,
-    RoundStage.evidence => role == FakeRole.troll || _checks.isNotEmpty,
-    RoundStage.decision => _decision != null,
-    RoundStage.result => false,
-  };
-  void chooseImpression(String value) {
-    if (_stage != RoundStage.situation ||
-        role == FakeRole.troll ||
-        !['trust', 'doubt'].contains(value)) {
-      throw StateError('Invalid impression');
-    }
-    _impression = value;
-  }
-
-  void chooseTactic(String value) {
-    if (_stage != RoundStage.situation ||
-        role != FakeRole.troll ||
-        !tactics.containsKey(value)) {
-      throw StateError('Invalid tactic');
-    }
-    _tactic = value;
-  }
-
-  bool inspect(String id) {
-    if (_stage != RoundStage.evidence || role == FakeRole.troll) {
-      throw StateError('Not an evidence turn');
-    }
-    scenario.check(id);
-    if (_checks.contains(id) || _checks.length >= role.checkLimit) return false;
-    _checks.add(id);
-    return true;
-  }
-
-  void chooseDecision(String value) {
-    if (_stage != RoundStage.decision ||
-        !(role == FakeRole.troll
-            ? scenario.evidence.any((e) => e.id == value)
-            : classifications.containsKey(value))) {
-      throw StateError('Invalid decision');
-    }
-    _decision = value;
-  }
-
-  void next() {
-    if (!canContinue || _stage == RoundStage.decision) {
-      throw StateError('Finish decisions separately');
-    }
-    _stage = RoundStage.values[_stage.index + 1];
-  }
-
-  FakeRoundResult finish(String id, DateTime now) {
-    if (_result != null) return _result!;
-    if (_stage != RoundStage.decision || !canContinue) {
-      throw StateError('Incomplete round');
-    }
-    final correct = role == FakeRole.troll
-        ? scenario.check(_decision!).strength == 2
-        : _decision == scenario.truth;
-    final quality = _checks.fold<int>(
-      0,
-      (s, id) => s + scenario.check(id).strength,
-    );
-    final raw = role == FakeRole.troll
-        ? (_tactic == scenario.kind ? 55 : 25) + (correct ? 45 : 0)
-        : (correct ? (role == FakeRole.muhbir ? 70 : 60) : 0) +
-              min(role == FakeRole.muhbir ? 20 : 30, quality * 10) +
-              (_impression == 'doubt' ? 10 : 0);
-    final errors = <String>[];
-    if (!correct) {
-      errors.add(
-        role == FakeRole.troll
-            ? 'missed-debunk-source'
-            : 'wrong-classification',
-      );
-    }
-    if (role != FakeRole.troll && quality == 0) {
-      errors.add('unsupported-source');
-    }
-    if (role != FakeRole.troll &&
-        _impression == 'trust' &&
-        scenario.truth != 'real') {
-      errors.add('initial-unverified-trust');
-    }
-    if (role == FakeRole.troll && _tactic != scenario.kind) {
-      errors.add('tactic-mismatch');
-    }
-    _result = FakeRoundResult(
-      id,
-      role,
-      scenario.id,
-      _impression,
-      _tactic,
-      List.unmodifiable(_checks),
-      _decision!,
-      raw.clamp(0, 100).toInt(),
-      correct,
-      List.unmodifiable(errors),
-      now.toIso8601String(),
-    );
-    _stage = RoundStage.result;
-    return _result!;
-  }
-}
-
 class FakeRoundResult {
   final String id, scenarioId, decision, completedAt;
   final FakeRole role;
@@ -291,40 +158,45 @@ class FakeRoundResult {
   }
 }
 
-FakeScenario chooseScenario(
-  List<FakeScenario> scenarios,
-  FakeRole role,
-  List<String> recent,
-  Random random,
-) {
-  final eligible = scenarios.where((s) => s.supports(role)).toList();
-  if (eligible.isEmpty) throw StateError('No scenario');
-  final recentFour = recent.skip(max(0, recent.length - 4)).toSet();
-  final fresh = eligible.where((s) => !recentFour.contains(s.id)).toList();
-  final pool = fresh.isEmpty ? eligible : fresh;
-  return pool[random.nextInt(pool.length)];
-}
-
-/// Recompute stored/adapter input: local game points are not trusted as CV points.
+/// Historical v1 data remains readable; there is no playable v1 engine.
 void validateResult(FakeRoundResult r, FakeScenario s) {
-  final g = FakeRound(r.role, s);
-  if (r.role == FakeRole.troll) {
-    g.chooseTactic(r.tactic!);
-  } else {
-    g.chooseImpression(r.impression!);
+  if (!s.supports(r.role) ||
+      r.checks.toSet().length != r.checks.length ||
+      r.checks.length > r.role.checkLimit) {
+    throw const FormatException('Invalid historical checks');
   }
-  g.next();
-  for (final check in r.checks) {
-    if (!g.inspect(check)) {
-      throw const FormatException('Invalid checked evidence');
-    }
+  final troll = r.role == FakeRole.troll;
+  if (troll
+      ? !tactics.containsKey(r.tactic)
+      : !['trust', 'doubt'].contains(r.impression)) {
+    throw const FormatException('Invalid historical action');
   }
-  g.next();
-  g.chooseDecision(r.decision);
-  final expected = g.finish(r.id, DateTime.parse(r.completedAt));
-  if (expected.score != r.score ||
-      expected.correct != r.correct ||
-      expected.errors.join('|') != r.errors.join('|')) {
-    throw const FormatException('Game result mismatch');
+  if (!troll &&
+      (r.checks.isEmpty || !classifications.containsKey(r.decision))) {
+    throw const FormatException('Invalid historical decision');
+  }
+  final quality = r.checks.fold<int>(
+    0,
+    (sum, id) => sum + s.check(id).strength,
+  );
+  final correct = troll
+      ? s.check(r.decision).strength == 2
+      : r.decision == s.truth;
+  final raw = troll
+      ? (r.tactic == s.kind ? 55 : 25) + (correct ? 45 : 0)
+      : (correct ? (r.role == FakeRole.muhbir ? 70 : 60) : 0) +
+            min(r.role == FakeRole.muhbir ? 20 : 30, quality * 10) +
+            (r.impression == 'doubt' ? 10 : 0);
+  final errors = <String>[
+    if (!correct) troll ? 'missed-debunk-source' : 'wrong-classification',
+    if (!troll && quality == 0) 'unsupported-source',
+    if (!troll && r.impression == 'trust' && s.truth != 'real')
+      'initial-unverified-trust',
+    if (troll && r.tactic != s.kind) 'tactic-mismatch',
+  ];
+  if (r.score != raw.clamp(0, 100) ||
+      r.correct != correct ||
+      r.errors.join('|') != errors.join('|')) {
+    throw const FormatException('Historical result mismatch');
   }
 }

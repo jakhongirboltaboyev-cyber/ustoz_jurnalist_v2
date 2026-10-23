@@ -60,6 +60,15 @@ flutter:
   # the material Icons class.
   uses-material-design: true
   assets:
+    - assets/fake_news/01_brand/
+    - assets/fake_news/02_backgrounds/
+    - assets/fake_news/03_characters/
+    - assets/fake_news/04_covers/
+    - assets/fake_news/05_icons/png/
+    - assets/fake_news/06_categories/
+    - assets/fake_news/07_news/
+    - assets/fake_news/08_evidence/
+    - assets/fake_news/09_overlays/
     - assets/brand/
     - language_data/core/lexemes.json
     - language_data/core/script_equivalents.json

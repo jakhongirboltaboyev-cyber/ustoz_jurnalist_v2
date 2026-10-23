@@ -35,7 +35,7 @@ void main() {
     await tester.ensureVisible(find.text('O‘yinni boshlash'));
     await tester.tap(find.text('O‘yinni boshlash'));
     await tester.pumpAndSettle();
-    expect(find.text('1. Rol → 2. Dalil → 3. Qaror'), findsOneWidget);
+    expect(find.text('Troll oramizda!'), findsOneWidget);
     await tester.pageBack();
     await tester.pumpAndSettle();
     await tester.drag(
