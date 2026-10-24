@@ -72,10 +72,10 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Imlo tekshirish'));
     await tester.pumpAndSettle();
-    expect(find.text('Taxminiy matn'), findsOneWidget);
+    expect(find.text('Matnni nusxalash'), findsOneWidget);
     await tester.enterText(find.byType(TextField), 'Yangi matn');
     await tester.pump();
-    expect(find.text('Taxminiy matn'), findsNothing);
+    expect(find.text('Matnni nusxalash'), findsNothing);
   });
   testWidgets('Profile rejects blank names', (tester) async {
     final state = DemoState();

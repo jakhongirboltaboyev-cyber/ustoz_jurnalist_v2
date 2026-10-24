@@ -74,6 +74,12 @@ flutter:
     - assets/brand/
     - data/uzbek_language/licensed/official_examples/forms.json
     - data/uzbek_language/licensed/official_examples/NOTICE.md
+    - data/uzbek_language/licensed/wiktionary/words.txt
+    - data/uzbek_language/licensed/wiktionary/nouns.txt
+    - data/uzbek_language/licensed/wiktionary/names.txt
+    - data/uzbek_language/licensed/wiktionary/pairs.json
+    - data/uzbek_language/licensed/wiktionary/LICENSE.txt
+    - data/uzbek_language/licensed/wiktionary/NOTICE.md
     - assets/fonts/
     - assets/fonts/pdf/
 

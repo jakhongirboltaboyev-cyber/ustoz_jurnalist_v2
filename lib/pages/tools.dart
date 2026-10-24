@@ -1,10 +1,18 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 import '../features/language_reference.dart';
+import '../features/uzbek_transliterator.dart';
 import '../features/spelling_editor.dart';
 import '../ui/design.dart';
 export '../features/cv_editor.dart' show CvPage;
+
+List<SpellingFinding> _checkSpellingInBackground(
+  (LanguageReference, String) args,
+) => args.$1.analyzeProposed(args.$2);
 
 class AnalysisPage extends StatefulWidget {
   final LanguageReference? reference;
@@ -16,7 +24,9 @@ class AnalysisPage extends StatefulWidget {
 class _AnalysisPageState extends State<AnalysisPage> {
   final controller = SpellingEditorController();
   LanguageReference? reference;
-  ({String text, int changed, int unresolved})? result;
+  bool checked = false;
+  bool checking = false;
+  int checkGeneration = 0;
   bool failed = false;
   SpellingFinding? selected;
   int unresolved = 0;
@@ -43,17 +53,35 @@ class _AnalysisPageState extends State<AnalysisPage> {
     }
   }
 
-  void _check() {
+  Future<void> _check() async {
     if (reference == null) return;
     if (controller.text.trim().isEmpty) {
       notice(context, 'Avval matn kiriting.');
       return;
     }
-    final findings = reference!.analyze(controller.text);
+    final text = controller.text;
+    final generation = ++checkGeneration;
+    setState(() => checking = true);
+    List<SpellingFinding> findings;
+    try {
+      findings = text.length > 200
+          ? await compute(_checkSpellingInBackground, (reference!, text))
+          : reference!.analyzeProposed(text);
+    } catch (_) {
+      if (mounted && generation == checkGeneration) {
+        setState(() => checking = false);
+        notice(context, 'Tekshiruv bajarilmadi. Qayta urinib ko‘ring.');
+      }
+      return;
+    }
+    if (!mounted || generation != checkGeneration || controller.text != text) {
+      return;
+    }
     controller.annotate(findings);
     setState(() {
-      result = reference!.draft(controller.text);
-      selected = controller.marked.isEmpty ? null : controller.marked.first;
+      checking = false;
+      checked = true;
+      selected = findings.isEmpty ? null : findings.first;
       unresolved = findings.length - controller.marked.length;
     });
   }
@@ -78,9 +106,9 @@ class _AnalysisPageState extends State<AnalysisPage> {
     showDialog<void>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Matn.uz ulanishi'),
+        title: const Text('Imlo tekshiruvi haqida'),
         content: const Text(
-          'Matn.uz xato so‘zlarni belgilash va variantlar uchun API xizmatini e’lon qilgan. Hozir rasmiy API kirish ma’lumotlari va amaldagi kelishuv tasdiqlanmagan; sayt sertifikati ham tekshiruvdan o‘tmadi. Shu sababli Matn.uz hozir ulanmagan. Ushbu sahifa cheklangan lokal baza bilan ishlaydi; matningiz Matn.uz’ga yuborilmaydi.',
+          'Faqat so‘zlar imlosi tekshiriladi. Matn mazmuni baholanmaydi va internetga yuborilmaydi. Qizil belgi — tekshirish tavsiyasi, yakuniy hukm emas. Ismlar, joy nomlari va yangi terminlar lug‘atda bo‘lmasligi mumkin. Taklif faqat o‘zingiz tanlasangiz qo‘llanadi.',
         ),
         actions: [
           TextButton(
@@ -103,17 +131,27 @@ class _AnalysisPageState extends State<AnalysisPage> {
     title: 'Tahlilchi — faqat imlo',
     children: [
       Text(
-        'Matndagi imloni tekshirish',
+        'Yangi lotin va kirill imlosi',
         style: Theme.of(context).textTheme.headlineMedium,
       ),
       Text(
-        'Tekshirishni bosing: ehtimoliy xatolar qizil chiziladi. Belgilangan so‘zni bosing va taklifni tanlang. Lokal baza cheklangan (${reference?.words.length ?? 398} shakl); topilmagan so‘z avtomatik xato emas.',
+        'Ş, Ğ, Ö, Ç yozuvi va kirilldagi so‘zlarni tekshiring. Ehtimoliy xatolar qizil belgilanadi, taxminiy variantlar pastda chiqadi. ${reference == null ? 'Lokal lug‘at yuklanmoqda.' : 'Lokal lug‘at: ${reference!.words.length} tayanch shakl.'} Ism yoki termin lug‘atda bo‘lmasligi mumkin.',
       ),
       Align(
         alignment: Alignment.centerLeft,
         child: TextButton(
           onPressed: _serviceInfo,
-          child: const Text('Matn.uz • ulanish holati'),
+          child: const Text('Tekshiruv qanday ishlaydi?'),
+        ),
+      ),
+      Align(
+        alignment: Alignment.centerLeft,
+        child: TextButton(
+          onPressed: () => showLicensePage(
+            context: context,
+            applicationName: 'Ustoz jurnalist',
+          ),
+          child: const Text('Lug‘at manbalari va litsenziyalar'),
         ),
       ),
       const SizedBox(height: 20),
@@ -126,7 +164,9 @@ class _AnalysisPageState extends State<AnalysisPage> {
         onChanged: (_) {
           controller.clearAnnotations();
           setState(() {
-            result = null;
+            checkGeneration++;
+            checking = false;
+            checked = false;
             selected = null;
           });
         },
@@ -145,18 +185,22 @@ class _AnalysisPageState extends State<AnalysisPage> {
       ),
       const SizedBox(height: 16),
       PrimaryButton(
-        failed
+        checking
+            ? 'Tekshirilmoqda…'
+            : failed
             ? 'Qayta yuklash'
             : reference == null
             ? 'Baza yuklanmoqda…'
             : 'Imlo tekshirish',
-        onPressed: failed
+        onPressed: checking
+            ? null
+            : failed
             ? _load
             : reference == null
             ? null
             : _check,
       ),
-      if (result != null) ...[
+      if (checked) ...[
         Padding(
           padding: const EdgeInsets.only(top: 12),
           child: Text(
@@ -197,10 +241,14 @@ class _AnalysisPageState extends State<AnalysisPage> {
                       ],
                     ),
                   ],
-                  if (controller.marked.length > 1)
+                  if (selected!.suggestions.isEmpty && !selected!.mixedScript)
+                    const Text(
+                      'Ishonchli variant topilmadi. Ism, termin yoki yozilishni qo‘lda tekshiring.',
+                    ),
+                  if (controller.findings.length > 1)
                     TextButton(
                       onPressed: () {
-                        final marks = controller.marked;
+                        final marks = controller.findings;
                         setState(
                           () => selected =
                               marks[(marks.indexOf(selected!) + 1) %
@@ -214,39 +262,29 @@ class _AnalysisPageState extends State<AnalysisPage> {
             ),
           ),
       ],
-      if (result != null &&
-          reference!.morphologyFor(controller.text).isNotEmpty) ...[
-        const Section('Manbada tasdiqlangan shakllar'),
-        for (final row in reference!.morphologyFor(controller.text))
-          Text(
-            '${row['word']} → ${row['base']} + ${row['suffix']} (imlo qoidasining ${row['rule']}-bandi)',
-          ),
-        const Text(
-          'Faqat manbadagi aniq misollar. Boshqa qo‘shimchali shakllar avtomatik tasdiqlanmaydi.',
+      if (checked && controller.findings.isNotEmpty) ...[
+        const Section('Tekshiriladigan so‘zlar'),
+        Wrap(
+          spacing: 8,
+          runSpacing: 4,
+          children: [
+            for (final finding in controller.findings)
+              ActionChip(
+                label: Text(finding.word),
+                onPressed: () => setState(() => selected = finding),
+              ),
+          ],
         ),
       ],
-      if (result != null) ...[
-        const Section('Taxminiy matn'),
-        SelectableText(result!.text),
-        const SizedBox(height: 12),
-        Text(
-          result!.changed == 0
-              ? 'Aniq almashtirish tanlanmadi. Asl matn saqlandi.'
-              : '${result!.changed} ta taxminiy almashtirish. Bu yakuniy imlo xulosasi emas.',
-        ),
-        if (result!.unresolved > 0)
-          const Text('Tasdiqlanmagan so‘zlar o‘zgartirilmay qoldirildi.'),
+      if (checked)
         TextButton.icon(
           icon: const Icon(Icons.copy),
           label: const Text('Matnni nusxalash'),
           onPressed: () async {
-            await Clipboard.setData(ClipboardData(text: result!.text));
-            if (context.mounted) {
-              notice(context, 'Matn nusxalandi.');
-            }
+            await Clipboard.setData(ClipboardData(text: controller.text));
+            if (context.mounted) notice(context, 'Matn nusxalandi.');
           },
         ),
-      ],
     ],
   );
 }
@@ -259,30 +297,32 @@ class TranslationPage extends StatefulWidget {
 
 class _TranslationPageState extends State<TranslationPage> {
   final controller = TextEditingController();
-  LanguageReference? reference;
-  bool failed = false, convertUnknown = true;
-  int direction = 0;
-  ({String text, List<String> unknown})? result;
+  UzbekTransliterator transliterator = const UzbekTransliterator();
+  bool exceptionsUnavailable = false;
   @override
   void initState() {
     super.initState();
-    _load();
+    _loadExceptions();
   }
 
-  Future<void> _load() async {
-    setState(() => failed = false);
+  Future<void> _loadExceptions() async {
     try {
-      final r = await LanguageReference.load();
-      if (mounted) {
-        setState(() => reference = r);
-      }
+      final rows = jsonDecode(
+        await rootBundle.loadString(
+          'data/uzbek_language/licensed/wiktionary/pairs.json',
+        ),
+      ) as Map;
+      final engine = UzbekTransliterator(
+        exceptions: rows.cast<String, String>(),
+      );
+      if (mounted) setState(() => transliterator = engine);
     } catch (_) {
-      if (mounted) {
-        setState(() => failed = true);
-      }
+      if (mounted) setState(() => exceptionsUnavailable = true);
     }
   }
 
+  int direction = 0;
+  ({String text, List<String> unknown})? result;
   @override
   void dispose() {
     controller.dispose();
@@ -293,7 +333,10 @@ class _TranslationPageState extends State<TranslationPage> {
   Widget build(BuildContext context) => PageFrame(
     title: 'O‘girish — yozuv konvertatsiyasi',
     children: [
-      Text('Kirill ↔ lotin', style: Theme.of(context).textTheme.headlineMedium),
+      Text(
+        'Yozuvni o‘girish',
+        style: Theme.of(context).textTheme.headlineMedium,
+      ),
       const Text(
         'Matn internetga yuborilmaydi. Ismlar, chet so‘zlar va noaniq yozuvlarni natijada tekshiring.',
       ),
@@ -303,49 +346,25 @@ class _TranslationPageState extends State<TranslationPage> {
         isExpanded: true,
         decoration: const InputDecoration(labelText: 'Yo‘nalish'),
         items: const [
-          DropdownMenuItem(value: 0, child: Text('Kirill → amaldagi lotin')),
-          DropdownMenuItem(value: 1, child: Text('Amaldagi lotin → kirill')),
-          DropdownMenuItem(
-            value: 2,
-            child: Text('Kirill → yangi lotin taklifi'),
-          ),
-          DropdownMenuItem(
-            value: 3,
-            child: Text('Yangi lotin taklifi → kirill'),
-          ),
-          DropdownMenuItem(
-            value: 4,
-            child: Text('Amaldagi lotin → yangi lotin taklifi'),
-          ),
-          DropdownMenuItem(
-            value: 5,
-            child: Text('Yangi lotin taklifi → amaldagi lotin'),
-          ),
+          DropdownMenuItem(value: 0, child: Text('Kirill → yangi lotin')),
+          DropdownMenuItem(value: 1, child: Text('Lotin → kirill')),
+          DropdownMenuItem(value: 2, child: Text('Lotin → yangi lotin')),
         ],
         onChanged: (v) => setState(() {
           direction = v!;
           result = null;
         }),
       ),
-      if (direction >= 2)
-        const Padding(
-          padding: EdgeInsets.only(top: 12),
-          child: Text(
-            'Taklif profili: kuchga kirgan norma sifatida tasdiqlanmagan. Ö, Ğ, Ş, Ç ishlatiladi.',
-          ),
+      const Padding(
+        padding: EdgeInsets.only(top: 12),
+        child: Text(
+          'Yangi yozuv profili: Ö, Ğ, Ş, Ç. Lotin → kirill yo‘nalishi eski va yangi lotinni qabul qiladi. Bu imlo tekshiruvi emas. Yangi alifbo qonuni (O‘RQ-1184) 22.04.2027 dan kuchga kiradi; bu yerda uni oldindan qo‘llash mumkin.',
         ),
-      SwitchListTile(
-        contentPadding: EdgeInsets.zero,
-        title: const Text('Lug‘atda yo‘q so‘zlarni ham o‘girish'),
-        subtitle: const Text(
-          'O‘chirilsa, tanilmagan so‘zlar asl holida qoladi.',
-        ),
-        value: convertUnknown,
-        onChanged: (v) => setState(() {
-          convertUnknown = v;
-          result = null;
-        }),
       ),
+      if (exceptionsUnavailable)
+        const Text(
+          'Ayrim so‘zlar uchun istisnolar yuklanmadi. Natijani tekshiring yoki sahifani qayta oching.',
+        ),
       const SizedBox(height: 12),
       TextField(
         controller: controller,
@@ -357,43 +376,29 @@ class _TranslationPageState extends State<TranslationPage> {
       ),
       const SizedBox(height: 16),
       PrimaryButton(
-        failed
-            ? 'Qayta yuklash'
-            : reference == null
-            ? 'Baza yuklanmoqda…'
-            : 'Yozuvni o‘girish',
-        onPressed: failed
-            ? _load
-            : reference == null
-            ? null
-            : () {
-                if (controller.text.trim().isEmpty) {
-                  notice(context, 'Avval matn kiriting.');
-                  return;
-                }
-                setState(
-                  () => result = reference!.convertProfiles(
-                    controller.text,
-                    from: const [
-                      WritingProfile.cyrillic,
-                      WritingProfile.latin,
-                      WritingProfile.cyrillic,
-                      WritingProfile.proposedLatin,
-                      WritingProfile.latin,
-                      WritingProfile.proposedLatin,
-                    ][direction],
-                    to: const [
-                      WritingProfile.latin,
-                      WritingProfile.cyrillic,
-                      WritingProfile.proposedLatin,
-                      WritingProfile.cyrillic,
-                      WritingProfile.proposedLatin,
-                      WritingProfile.latin,
-                    ][direction],
-                    convertUnknown: convertUnknown,
-                  ),
-                );
-              },
+        'Yozuvni o‘girish',
+        onPressed: () {
+          if (controller.text.trim().isEmpty) {
+            notice(context, 'Avval matn kiriting.');
+            return;
+          }
+          final converted = transliterator.convert(
+            controller.text,
+            from: const [
+              UzbekScript.cyrillic,
+              UzbekScript.latin,
+              UzbekScript.latin,
+            ][direction],
+            to: const [
+              UzbekScript.newLatin,
+              UzbekScript.cyrillic,
+              UzbekScript.newLatin,
+            ][direction],
+          );
+          setState(
+            () => result = (text: converted.text, unknown: converted.review),
+          );
+        },
       ),
       if (result != null) ...[
         const Section('Natija'),
@@ -402,7 +407,7 @@ class _TranslationPageState extends State<TranslationPage> {
           Padding(
             padding: const EdgeInsets.only(top: 16),
             child: Text(
-              'Tekshirish kerak (ayrimlari o‘zgartirilmay qoldirilgan): ${result!.unknown.join(', ')}',
+              'Qo‘lda tekshiring (noaniq yoki tanilmagan yozuv): ${result!.unknown.join(', ')}',
             ),
           ),
         TextButton.icon(

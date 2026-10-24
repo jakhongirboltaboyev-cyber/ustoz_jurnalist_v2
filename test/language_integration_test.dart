@@ -21,7 +21,7 @@ void main() {
     'Packaged reference is the reviewed data, not GPL or quarantine',
     () async {
       final loaded = await LanguageReference.load();
-      expect(loaded.words.length, 398);
+      expect(loaded.words.length, greaterThan(6000));
       expect(loaded.known('aka'), isTrue);
       expect(loaded.draft('kitb').text, 'kitob');
       expect(loaded.draft('kitob ' * 800).changed, 0);
@@ -84,7 +84,7 @@ void main() {
               convertUnknown: true,
             )
             .text,
-        'цирк сентябрь щука ы',
+        'sirk sentabr щука ы',
       );
       expect(
         r.convert('Isʼhoq', toCyrillic: true, convertUnknown: true).text,
@@ -120,7 +120,7 @@ void main() {
     },
   );
   testWidgets(
-    'Checker displays only tentative whole text and clears stale draft',
+    'Checker offers manual suggestions and clears stale result',
     (tester) async {
       await tester.pumpWidget(
         MaterialApp(
@@ -132,14 +132,14 @@ void main() {
       await tester.ensureVisible(find.text('Imlo tekshirish'));
       await tester.tap(find.text('Imlo tekshirish'));
       await tester.pumpAndSettle();
-      expect(find.text('Taxminiy matn'), findsOneWidget);
-      expect(find.byType(SelectableText), findsOneWidget);
+      expect(find.text('Tekshiriladigan so‘zlar'), findsOneWidget);
+      expect(find.byType(SelectableText), findsNothing);
       expect(find.text('kitob'), findsWidgets);
       expect(find.byType(ListTile), findsNothing);
       expect(find.widgetWithText(TextField, 'kitb'), findsOneWidget);
       await tester.enterText(find.byType(TextField), 'boshqa');
       await tester.pump();
-      expect(find.text('Taxminiy matn'), findsNothing);
+      expect(find.text('Tekshiriladigan so‘zlar'), findsNothing);
     },
   );
   testWidgets('Translator uses real bundled assets and can copy result', (
@@ -166,8 +166,8 @@ void main() {
     );
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField), 'салом дунё');
-    await tester.ensureVisible(find.text('Yozuvni o‘girish'));
-    await tester.tap(find.text('Yozuvni o‘girish'));
+    await tester.ensureVisible(find.widgetWithText(PrimaryButton, 'Yozuvni o‘girish'));
+    await tester.tap(find.widgetWithText(PrimaryButton, 'Yozuvni o‘girish'));
     await tester.pumpAndSettle();
     expect(find.text('salom dunyo'), findsOneWidget);
     await tester.ensureVisible(find.text('Matnni nusxalash'));

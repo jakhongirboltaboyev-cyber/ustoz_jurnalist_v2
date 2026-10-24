@@ -80,9 +80,9 @@ class _EcosystemHomeState extends State<EcosystemHome> {
                       builder: (context, c) {
                         final scale = MediaQuery.textScalerOf(context).scale(1);
                         return SizedBox(
-                          height: 210 * scale,
-                          child: Row(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                          height: 428 * scale,
+                          child: Wrap(
+                            runSpacing: 8,
                             children: [
                               for (final item in [
                                 (
@@ -105,6 +105,18 @@ class _EcosystemHomeState extends State<EcosystemHome> {
                                   },
                                 ),
                                 (
+                                  'O‘girish',
+                                  'Kirill, lotin va Ş Ğ Ö Ç yozuvi',
+                                  Icons.translate,
+                                  Palette.blue,
+                                  () {
+                                    widget.state.beginCoreActivity(
+                                      'service-script',
+                                    );
+                                    openPage(context, const TranslationPage());
+                                  },
+                                ),
+                                (
                                   'CV',
                                   'O‘z CV’ingizni yarating va rivojlantiring',
                                   Icons.description,
@@ -115,10 +127,12 @@ class _EcosystemHomeState extends State<EcosystemHome> {
                                   ),
                                 ),
                               ].indexed)
-                                Expanded(
+                                SizedBox(
+                                  width: c.maxWidth / 2,
+                                  height: 210 * scale,
                                   child: Padding(
                                     padding: EdgeInsets.only(
-                                      right: item.$1 < 2 ? 8 : 0,
+                                      right: item.$1.isEven ? 8 : 0,
                                     ),
                                     child: Material(
                                       color: Color.lerp(
@@ -181,20 +195,6 @@ class _EcosystemHomeState extends State<EcosystemHome> {
                           ),
                         );
                       },
-                    ),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 16),
-                    child: Align(
-                      alignment: Alignment.centerRight,
-                      child: TextButton.icon(
-                        onPressed: () {
-                          widget.state.beginCoreActivity('service-script');
-                          openPage(context, const TranslationPage());
-                        },
-                        icon: const Icon(Icons.translate, size: 18),
-                        label: const Text('O‘girish • kirill ↔ lotin'),
-                      ),
                     ),
                   ),
                   LayoutBuilder(

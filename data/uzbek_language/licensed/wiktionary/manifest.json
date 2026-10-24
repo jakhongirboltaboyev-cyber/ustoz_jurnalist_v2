@@ -1,0 +1,17 @@
+{
+  "version": "2026.10.24.1",
+  "license": "CC-BY-SA-4.0",
+  "source": "https://kaikki.org/dictionary/Uzbek/",
+  "original": "English and Russian Wiktionary Uzbek sections; authors in linked page histories",
+  "source_rows": 9314,
+  "accepted_records": 8639,
+  "words": 6520,
+  "proper_names": 378,
+  "noun_roots": 4985,
+  "pairs": 386,
+  "pair_conflicts": [
+    "daryosining"
+  ],
+  "rejected": 675,
+  "warning": "Not all Uzbek words; community spellings require linguistic review. Inflected candidates are not certified dictionary headwords."
+}

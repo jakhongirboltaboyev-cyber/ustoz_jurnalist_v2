@@ -1,0 +1,30 @@
+{
+  "kaikki-uzbek.jsonl": {
+    "rows": 4599,
+    "sha256": "322844ea7f177a6715cf539ee0bdf86a626535d193bb788e167ef0bfc2460a22",
+    "bytes": 26877348,
+    "download_url": "https://kaikki.org/dictionary/Uzbek/kaikki.org-dictionary-Uzbek.jsonl",
+    "dump_date": "2026-10-01",
+    "extracted_date": "2026-10-21",
+    "retrieved_date": "2026-10-24",
+    "license": "CC-BY-SA-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source_edition": "enwiktionary",
+    "authors": "Wiktionary contributors",
+    "copyright_policy": "https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use#7._Licensing_of_Content"
+  },
+  "kaikki-ru-uzbek.jsonl": {
+    "rows": 5612,
+    "sha256": "d2bf9ec498f070e3f4e79a72913720719f200b70cff7665f7d8d24ef2753504d",
+    "bytes": 53312671,
+    "download_url": "https://kaikki.org/ruwiktionary/%D0%A3%D0%B7%D0%B1%D0%B5%D0%BA%D1%81%D0%BA%D0%B8%D0%B9/kaikki.org-dictionary-%D0%A3%D0%B7%D0%B1%D0%B5%D0%BA%D1%81%D0%BA%D0%B8%D0%B9.jsonl",
+    "dump_date": "2026-10-01",
+    "extracted_date": "2026-10-18",
+    "retrieved_date": "2026-10-24",
+    "license": "CC-BY-SA-4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "source_edition": "ruwiktionary",
+    "authors": "Wiktionary contributors",
+    "copyright_policy": "https://foundation.wikimedia.org/wiki/Policy:Terms_of_Use#7._Licensing_of_Content"
+  }
+}

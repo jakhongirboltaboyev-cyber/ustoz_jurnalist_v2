@@ -99,20 +99,24 @@ void main() {
       expect(find.text('Taxminiy matn'), findsNothing);
     },
   );
-  testWidgets('Matn.uz status does not masquerade as an active service', (
-    tester,
-  ) async {
-    await tester.pumpWidget(
-      MaterialApp(
-        theme: appTheme(),
-        home: AnalysisPage(reference: reference),
-      ),
-    );
-    await tester.tap(find.text('Matn.uz • ulanish holati'));
-    await tester.pumpAndSettle();
-    expect(find.text('Matn.uz ulanishi'), findsOneWidget);
-    expect(find.textContaining('Matn.uz hozir ulanmagan'), findsOneWidget);
-  });
+  testWidgets(
+    'Spelling explanation states offline review and manual acceptance',
+    (tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: appTheme(),
+          home: AnalysisPage(reference: reference),
+        ),
+      );
+      await tester.tap(find.text('Tekshiruv qanday ishlaydi?'));
+      await tester.pumpAndSettle();
+      expect(find.text('Imlo tekshiruvi haqida'), findsOneWidget);
+      expect(
+        find.textContaining('Taklif faqat o‘zingiz tanlasangiz qo‘llanadi'),
+        findsOneWidget,
+      );
+    },
+  );
   testWidgets('Real spelling page visual preview with red inline source', (
     tester,
   ) async {

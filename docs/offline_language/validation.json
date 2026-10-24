@@ -1,0 +1,30 @@
+{
+  "date": "2026-10-24",
+  "analyze": "no issues",
+  "automated_tests_passed": 143,
+  "automated_tests_failed": 0,
+  "android_debug_build": true,
+  "android_device": "emulator-5554 API36",
+  "device_checks": {
+    "home_separate_translation_card": true,
+    "latin_to_new_result_Sahar": true,
+    "spelling_kitb_red": true,
+    "manual_kitob_correction": true,
+    "airplane_mode_conversion": true,
+    "all_three_directions_widget_test": true,
+    "airplane_mode_new_alphabet_spelling": true,
+    "Shahxr_suggests_Sahar_with_cedilla": true
+  },
+  "ios_device_tested": false,
+  "natural_text_precision_recall": null,
+  "external_linguist_reviews": 0,
+  "runtime_words": 6736,
+  "community_words": 6520,
+  "proper_names": 378,
+  "noun_roots": 4985,
+  "explicit_pairs": 386,
+  "apk_sha256": "da3652b594b599b5fa3300170ddd5f9f8c89e0ca0c03f7406349b3490d7aa9e7",
+  "backup": "/Users/macbookpro/Documents/ustoz_jurnalist_backups/language_unification_20261024_141053.tar.gz",
+  "exported_apk": "/Users/macbookpro/Documents/Codex/2026-10-24/uzbek-language/ustoz-jurnalist-offline-language-debug.apk",
+  "final_apk_installed_preserving_data": true
+}
