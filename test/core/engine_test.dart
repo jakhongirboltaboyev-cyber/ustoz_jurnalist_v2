@@ -1,3 +1,4 @@
+import 'package:ustoz_jurnalist/features/lesson_one/model.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ustoz_jurnalist/core/models.dart';
 import 'package:ustoz_jurnalist/core/memory.dart';
@@ -205,7 +206,11 @@ void main() {
       expect(
         actual
             .where((x) => x.kind == ActivityKind.lesson && x.available)
-            .every((x) => miniLessons.any((l) => l.id == x.id)),
+            .every(
+              (x) =>
+                  x.id == firstJournalismLessonId ||
+                  miniLessons.any((l) => l.id == x.id),
+            ),
         true,
       );
       expect(

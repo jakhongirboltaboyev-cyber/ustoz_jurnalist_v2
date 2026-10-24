@@ -1,3 +1,5 @@
+import '../features/lesson_one/model.dart';
+
 import 'dart:convert';
 
 import '../features/fake_news/solo.dart';
@@ -86,6 +88,7 @@ class DemoState extends ChangeNotifier {
   final List<RatingEvent> ratingEvents = [];
   final List<Achievement> achievements = [];
   final List<Map<String, dynamic>> simulations = [];
+  FirstLessonProgress firstLesson = FirstLessonProgress();
   final List<PortfolioItem> portfolioItems = [];
   final ratingPolicy = const RatingPolicy();
   String? saveError;
@@ -148,6 +151,16 @@ class DemoState extends ChangeNotifier {
               index++;
             }
             state.quarantined['$key:recovery:$index'] = original;
+          }
+        }
+
+        if (j['journalismLessonOne'] != null) {
+          try {
+            state.firstLesson = FirstLessonProgress.fromJson(
+              Map<String, dynamic>.from(j['journalismLessonOne'] as Map),
+            );
+          } catch (_) {
+            preserve('journalismLessonOne', j['journalismLessonOne']);
           }
         }
 
@@ -293,6 +306,7 @@ class DemoState extends ChangeNotifier {
             : CoreMemory.fromJson(Map<String, dynamic>.from(j['core'] as Map));
       }
     } catch (_) {
+      state.firstLesson = FirstLessonProgress();
       state.core = CoreMemory();
       state.user = User();
       state.cv = CVProfile();
@@ -317,6 +331,7 @@ class DemoState extends ChangeNotifier {
 
   Map<String, dynamic> toJson() => {
     'schemaVersion': 1,
+    'journalismLessonOne': firstLesson.toJson(),
     'quarantined': quarantined,
     'discussionReplies': discussionReplies.toList(),
     'activitySessions': Map<String, String>.from(_coreActivities),
@@ -576,6 +591,38 @@ class DemoState extends ChangeNotifier {
     ratingEvents.add(
       RatingEvent(id, userId, source, kind, DateTime.now().toIso8601String()),
     );
+  }
+
+  void readFirstLessonChapter(String id) {
+    if (readOnly || !firstJournalismChapterIds.contains(id)) return;
+    if (firstLesson.read.add(id)) changed();
+  }
+
+  void saveFirstLessonGame(LessonGame game) {
+    if (readOnly) throw StateError('Local storage is read-only');
+    // Re-validate a snapshot; old attempts can never mutate with a replay.
+    final snapshot = LessonGame.fromJson(game.toJson());
+    if (snapshot.finished) {
+      firstLesson.draft = null;
+      if (!firstLesson.attempts.any((a) => a.game.id == snapshot.id)) {
+        firstLesson.attempts.add(
+          LessonAttempt(snapshot, DateTime.now().toIso8601String()),
+        );
+        _finishCore(
+          firstJournalismGameId,
+          id: 'lesson-practice:${snapshot.id}',
+          outcomes: snapshot.outcomes,
+        );
+      }
+    } else {
+      firstLesson.draft = snapshot;
+    }
+    changed();
+  }
+
+  void completeFirstLesson() {
+    if (readOnly || !firstLesson.readyToComplete) return;
+    complete(firstJournalismLessonId);
   }
 
   void complete(String lesson) {

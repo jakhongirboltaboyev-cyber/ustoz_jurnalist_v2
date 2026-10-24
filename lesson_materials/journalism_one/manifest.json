@@ -1,0 +1,21 @@
+{
+  "author": "Jahongir Boltaboyev",
+  "source_deck": "/Users/macbookpro/Downloads/Ustoz_Jurnalist_1_Dars_Animatsion.pptx",
+  "sha256": "318dcc91be2c1581961f34336c4b4f6452327d977f6b1a98807a3fab6ab9a819",
+  "slides": 30,
+  "adapted_chapters": 9,
+  "source_intro": "User message: 1-DARS. JURNALISTIKA NIMA?",
+  "transcript_claim": false,
+  "fictional_images": [
+    "ppt/media/image.png",
+    "ppt/media/image2.png"
+  ],
+  "credits": "User-provided presentation notes describe these as ImageGen fictional scenes; no real politician or event.",
+  "youtube": "https://www.youtube.com/watch?v=qjmt9NFW__0",
+  "youtube_metadata": {
+    "title": "Ustoz jurnalist birinchi dars",
+    "author_name": "Ustoz jurnalist - Zamonaviy media taʼlim dasturi ",
+    "author_url": "https://www.youtube.com/@ustozjurnalist",
+    "type": "video"
+  }
+}

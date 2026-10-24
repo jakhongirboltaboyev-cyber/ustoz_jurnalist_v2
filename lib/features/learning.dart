@@ -1,3 +1,5 @@
+import 'lesson_one/model.dart';
+import 'lesson_one/page.dart';
 import 'fake_news/screen.dart';
 import '../core/activity_boundary.dart';
 
@@ -243,17 +245,26 @@ class ProgressPage extends StatelessWidget {
     builder: (context, _) => PageFrame(
       title: 'Rivojlanish tarixi',
       children: [
-        const Text('Faqat lokal demo natijalar. Server orqali tasdiqlanmagan.'),
+        const Text('Faqat lokal natijalar. Server orqali tasdiqlanmagan.'),
         const Section('O‘rganish'),
         Text('${state.completed.length} ta dars yakunlangan'),
         for (final p in state.progress.reversed)
           ListTile(
             leading: const Icon(Icons.check_circle_outline),
             title: Text(
-              miniLessons.where((x) => x.id == p.lessonId).firstOrNull?.title ??
-                  p.lessonId,
+              p.lessonId == firstJournalismLessonId
+                  ? '1-dars. Jurnalistika nima?'
+                  : miniLessons
+                            .where((x) => x.id == p.lessonId)
+                            .firstOrNull
+                            ?.title ??
+                        p.lessonId,
             ),
             subtitle: Text(p.completedAt.split('T').first),
+            onTap: p.lessonId == firstJournalismLessonId
+                ? () =>
+                      openPage(context, FirstJournalismLessonPage(state: state))
+                : null,
           ),
         const Section('Testlar'),
         if (state.attempts.isEmpty) const Text('Hali test bajarilmagan.'),

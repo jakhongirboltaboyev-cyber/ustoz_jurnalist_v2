@@ -1,3 +1,6 @@
+import 'lesson_one/page.dart';
+import 'lesson_one/model.dart';
+
 import 'package:flutter/material.dart';
 
 import '../data/catalog.dart';
@@ -35,7 +38,9 @@ Future<void> openRecommendedStep(
     case ActivityKind.cv:
       page = CvPage(state: state);
     case ActivityKind.lesson:
-      if (miniLessons.any((l) => l.id == content.id)) {
+      if (content.id == firstJournalismLessonId) {
+        page = FirstJournalismLessonPage(state: state);
+      } else if (miniLessons.any((l) => l.id == content.id)) {
         page = MiniLessonPage(state: state, lessonId: content.id);
       }
     case ActivityKind.course:

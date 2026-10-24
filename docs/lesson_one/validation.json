@@ -1,0 +1,33 @@
+{
+  "flutter_analyze": "No issues found",
+  "flutter_test_passed": 155,
+  "android": "emulator-5554 Android API 36",
+  "native_checks": {
+    "course_to_lesson": true,
+    "reader_offline": true,
+    "youtube_correct_video_opened": true,
+    "offline_full_round": true,
+    "result_score": 100,
+    "restart_resumes_stage_1_original_evidence": true,
+    "replay_new_id_stage_0": true
+  },
+  "old_fields_unchanged": {
+    "user": true,
+    "cv": true,
+    "preferences": true,
+    "lego": true,
+    "completed": true,
+    "saved": true,
+    "attempts": true,
+    "progress": true,
+    "ratingEvents": true,
+    "fakeNewsRounds": true,
+    "soloRecords": true,
+    "soloSession": true,
+    "portfolioItems": true,
+    "discussionReplies": true
+  },
+  "ios_tested": false,
+  "apk": "/Users/macbookpro/Documents/Codex/2026-10-24/lesson-one/ustoz-jurnalist-lesson-one-debug.apk",
+  "apk_sha256": "3e70426f5c216a358645dee42a34445f2952af268e83d33cffabd3b04793cc54"
+}

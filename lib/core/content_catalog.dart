@@ -1,10 +1,26 @@
+import '../features/lesson_one/model.dart';
 import '../data/lesson_content.dart';
 import '../features/fake_news/scenarios.dart';
 import '../domain/ecosystem.dart';
 import 'models.dart';
 
-/// Reviewed IDs refer to existing screens. No new lesson, game or paid syllabus.
+/// Reviewed IDs refer to implemented screens; authored first lesson included.
 List<ContentMetadata> coreCatalog({bool cvIncomplete = true}) => [
+  const ContentMetadata(
+    id: firstJournalismLessonId,
+    title: '1-dars. Jurnalistika nima?',
+    kind: ActivityKind.lesson,
+    topics: {'facts', 'source', 'ethics', 'lead'},
+    minutes: 20,
+  ),
+  const ContentMetadata(
+    id: firstJournalismGameId,
+    title: 'Dalil izidan — 1-dars mashqi',
+    kind: ActivityKind.lesson,
+    topics: {'facts', 'source', 'ethics', 'lead'},
+    minutes: 5,
+    available: false,
+  ),
   const ContentMetadata(
     id: 'daily-v1',
     title: '5 savolli kunlik test',

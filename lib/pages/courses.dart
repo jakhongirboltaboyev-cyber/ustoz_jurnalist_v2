@@ -1,3 +1,5 @@
+import '../features/lesson_one/page.dart';
+import '../features/lesson_one/model.dart';
 import '../data/lesson_content.dart';
 import '../core/activity_boundary.dart';
 
@@ -66,10 +68,30 @@ class CoursePage extends StatelessWidget {
         children: [
           Content(
             children: [
+              if (course.id == 'course-journalism')
+                ListenableBuilder(
+                  listenable: state,
+                  builder: (context, _) => EditorialCard(
+                    title: '1-dars. Jurnalistika nima?',
+                    subtitle:
+                        'Jahongir Boltaboyev • video, 9 bob va dalil o‘yini',
+                    label: state.completed.contains(firstJournalismLessonId)
+                        ? 'Bepul • yakunlangan'
+                        : 'Bepul • hozir boshlang',
+                    icon: Icons.play_lesson_outlined,
+                    color: Palette.blue,
+                    onTap: () => openPage(
+                      context,
+                      FirstJournalismLessonPage(state: state),
+                    ),
+                  ),
+                ),
               for (final module in course.modules)
                 EditorialCard(
                   title: module,
-                  subtitle: '3 ta namunaviy dars • 20 daqiqa',
+                  subtitle: module == 'Jurnalistik darslar'
+                      ? '1 ta asosiy dars + 3 ta namunaviy mashg‘ulot'
+                      : '3 ta namunaviy dars • 20 daqiqa',
                   label: 'Birinchi dars bepul',
                   icon: course.icon,
                   color: course.color,
@@ -87,8 +109,10 @@ class CoursePage extends StatelessWidget {
                 style: Theme.of(context).textTheme.titleLarge,
               ),
               const SizedBox(height: 16),
-              const Text(
-                'Bu demo kurs katalogi. Darslar va narxlar namunaviy. Haqiqiy xarid va video darslar keyingi bosqichda ulanadi.',
+              Text(
+                course.id == 'course-journalism'
+                    ? 'Birinchi dars video havolasi, o‘quv matni va offline o‘yin bilan ochiq. Qolgan mashg‘ulotlar namunaviy; haqiqiy xarid ulanmagan.'
+                    : 'Bu demo kurs katalogi. Darslar va narxlar namunaviy. Haqiqiy xarid va video darslar keyingi bosqichda ulanadi.',
               ),
               if (!course.free) ...[
                 TextButton.icon(
@@ -118,7 +142,7 @@ class CoursePage extends StatelessWidget {
             builder: (context, _) => Content(
               children: [
                 Text(
-                  '${state.completed.where((e) => course.modules.any((m) => e.startsWith('lesson-v2:$m:')) || miniLessons.any((l) => l.id == e && l.courseId == course.id)).length} ta dars yakunlandi',
+                  '${state.completed.where((e) => (course.id == 'course-journalism' && e == firstJournalismLessonId) || course.modules.any((m) => e.startsWith('lesson-v2:$m:')) || miniLessons.any((l) => l.id == e && l.courseId == course.id)).length} ta dars yakunlandi',
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
                 const SizedBox(height: 16),
@@ -147,6 +171,15 @@ class ModulePage extends StatelessWidget {
   Widget build(BuildContext context) => PageFrame(
     title: title,
     children: [
+      if (title == 'Jurnalistik darslar')
+        EditorialCard(
+          title: '1-dars. Jurnalistika nima?',
+          subtitle: 'Jahongir Boltaboyev • video, matn va o‘yin',
+          label: 'Bepul',
+          icon: Icons.play_lesson_outlined,
+          onTap: () =>
+              openPage(context, FirstJournalismLessonPage(state: state)),
+        ),
       for (final lesson in [
         'Asosiy tushunchalar',
         'Amaliy misol',

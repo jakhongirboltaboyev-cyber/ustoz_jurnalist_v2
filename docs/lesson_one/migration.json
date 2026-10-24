@@ -1,0 +1,19 @@
+{
+  "existing_fields_unchanged_after_update": {
+    "user": true,
+    "cv": true,
+    "preferences": true,
+    "lego": true,
+    "completed": true,
+    "saved": true,
+    "attempts": true,
+    "progress": true,
+    "ratingEvents": true,
+    "fakeNewsRounds": true,
+    "soloRecords": true,
+    "soloSession": true,
+    "portfolioItems": true,
+    "discussionReplies": true
+  },
+  "cleared_data": false
+}
