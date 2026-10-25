@@ -1,0 +1,15 @@
+{
+  "project": "ustozjurnalist",
+  "web_client_id": "1095981269047-3ea6e67ka89c9qoal0u2eacduc9autvc.apps.googleusercontent.com",
+  "android_debug_client_id": "1095981269047-5t1ss1atebf79l8djub0o172eh15qv07.apps.googleusercontent.com",
+  "android_package": "com.example.ustoz_jurnalist",
+  "api_url_emulator": "https://127.0.0.1:8443",
+  "debug_local_ca_only": true,
+  "google_account_on_emulator": false,
+  "test_users_configured": false,
+  "real_google_login_verified": false,
+  "native_https_verified": true,
+  "native_google_sign_in_opened": true,
+  "personal_google_consent_pending": true,
+  "ios_client_configured": false
+}

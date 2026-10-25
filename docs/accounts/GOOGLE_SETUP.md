@@ -1,3 +1,5 @@
+> Joriy yangilanish: haqiqiy Web va Android OAuth clientlari ulandi. Egasi bajaradigan test-user va Google hisobga kirish bosqichi qoldi. Tafsilot: [oauth_live/STATUS.md](oauth_live/STATUS.md). Quyidagi dastlabki hisobot tarixiy holatni ham saqlaydi.
+
 # Google OAuth — loyiha egasi bajaradigan amallar
 
 Hozir haqiqiy Google login **sinalmagan va yoqilmagan**. IDlar yo‘q; soxta client ID kiritilmadi.

@@ -4,6 +4,8 @@ import 'dart:io';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:path_provider/path_provider.dart';
@@ -36,11 +38,23 @@ class AccountApi {
     String? token,
     Map<String, dynamic>? data,
   }) async {
-    final client = HttpClient()
+    final endpoint = accountEndpoint(base, path);
+    SecurityContext? context;
+    // Only this local development server certificate is added. Normal chain,
+    // hostname and expiry checks remain enabled; release builds use OS roots.
+    if (kDebugMode &&
+        (endpoint.host == '127.0.0.1' || endpoint.host == 'localhost')) {
+      context = SecurityContext(withTrustedRoots: true);
+      final certificate = await rootBundle.load(
+        'assets/dev/localhost-test-ca.txt',
+      );
+      context.setTrustedCertificatesBytes(certificate.buffer.asUint8List());
+    }
+    final client = HttpClient(context: context)
       ..connectionTimeout = const Duration(seconds: 10);
     try {
       final request = await client
-          .openUrl(method, accountEndpoint(base, path))
+          .openUrl(method, endpoint)
           .timeout(const Duration(seconds: 12));
       request.followRedirects = false;
       request.headers.contentType = ContentType.json;
@@ -188,6 +202,9 @@ class AccountController extends ChangeNotifier {
     notifyListeners();
     try {
       accountEndpoint(base, '/v1/me');
+      await AccountApi(base).call('GET', '/health');
+      message = 'HTTPS serverga ulandi. Google akkauntni tanlang.';
+      notifyListeners();
       _googleInit ??= GoogleSignIn.instance.initialize(
         serverClientId: clientId,
         clientId: Platform.isIOS ? iosClientId : null,
@@ -219,6 +236,19 @@ class AccountController extends ChangeNotifier {
       message = bound
           ? 'Akkaunt ochildi.'
           : 'Akkaunt ochildi. Ma’lumotlarni bog‘lash usulini tanlang.';
+    } on GoogleSignInException catch (error) {
+      message = switch (error.code) {
+        GoogleSignInExceptionCode.canceled => 'Google akkaunt tanlanmadi. Android qurilmaga Google hisobini qo‘shing va qayta urinib ko‘ring.',
+        GoogleSignInExceptionCode.clientConfigurationError =>
+          'Google Android OAuth package va SHA sozlamalarini tekshirish kerak.',
+        GoogleSignInExceptionCode.providerConfigurationError =>
+          'Google Play xizmatlari yoki Google hisob sozlamalari tayyor emas.',
+        _ => 'Google orqali kirish bajarilmadi. Qurilmadagi Google hisobini tekshiring.',
+      };
+    } on HandshakeException {
+      message = 'Server HTTPS sertifikati tasdiqlanmadi. Xavfsiz ulanish sozlamalarini tekshiring.';
+    } on SocketException {
+      message = 'MacBook serveriga ulanilmadi. Lokal xizmatlar ishlashda davom etadi.';
     } catch (_) {
       message = 'Kirish bajarilmadi. Internet, Google va server sozlamalarini tekshiring.';
     }
