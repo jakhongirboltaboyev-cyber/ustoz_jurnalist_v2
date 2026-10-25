@@ -408,12 +408,16 @@ class _EcosystemHomeState extends State<EcosystemHome> {
                                   child: Column(
                                     children: [
                                       const Spacer(),
-                                      const Text(
-                                        'ТЕТРАДЬ',
-                                        style: TextStyle(
-                                          color: Palette.ink,
-                                          fontFamily: 'serif',
-                                          letterSpacing: 2,
+                                      const FittedBox(
+                                        fit: BoxFit.scaleDown,
+                                        child: Text(
+                                          'ТЕТРАДЬ',
+                                          maxLines: 1,
+                                          style: TextStyle(
+                                            color: Palette.ink,
+                                            fontFamily: 'serif',
+                                            letterSpacing: 2,
+                                          ),
                                         ),
                                       ),
                                       for (var i = 0; i < 3; i++)
