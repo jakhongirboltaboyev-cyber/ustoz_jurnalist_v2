@@ -1,3 +1,5 @@
+import '../features/accounts/page.dart';
+import '../features/accounts/service.dart';
 import '../core/activity_boundary.dart';
 
 import 'package:flutter/material.dart';
@@ -167,6 +169,17 @@ class ProfilePage extends StatelessWidget {
     builder: (context, _) => Content(
       children: [
         Text('Profil', style: Theme.of(context).textTheme.headlineMedium),
+        if (AccountScope.of(context) case final accounts?)
+          TextButton.icon(
+            onPressed: () =>
+                openPage(context, AccountPage(controller: accounts)),
+            icon: const Icon(Icons.manage_accounts_outlined),
+            label: Text(
+              accounts.signedIn
+                  ? 'Mening Google akkauntim'
+                  : 'Google bilan kirish',
+            ),
+          ),
         const SizedBox(height: 24),
         Row(
           children: [
@@ -226,7 +239,7 @@ class ProfilePage extends StatelessWidget {
         Text('${state.completed.length} ta demo dars yakunlangan'),
         const SizedBox(height: 12),
         const Text(
-          'Haqiqiy server ulanmagan. Ma’lumotlar shu qurilmada lokal saqlanadi.',
+          'Akkaunt va sinxronlash holatini Google akkaunt bo‘limida ko‘ring. Lokal ma’lumotlar telefonda saqlanadi.',
         ),
       ],
     ),

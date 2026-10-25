@@ -1,3 +1,5 @@
+import 'features/accounts/service.dart';
+
 import 'package:flutter/material.dart';
 
 import 'data/catalog.dart';
@@ -18,7 +20,20 @@ Future<void> main() async {
         'Lokal saqlash ochilmadi. Natijalar faqat ushbu sessiyada.';
     state.readOnly = true;
   }
-  runApp(UstozApp(state: state));
+  final accounts = AccountController(state);
+  await accounts.initialize();
+  runApp(
+    ListenableBuilder(
+      listenable: accounts,
+      builder: (context, _) => AccountScope(
+        controller: accounts,
+        child: UstozApp(
+          key: ObjectKey(accounts.active),
+          state: accounts.active,
+        ),
+      ),
+    ),
+  );
 }
 
 class UstozApp extends StatelessWidget {

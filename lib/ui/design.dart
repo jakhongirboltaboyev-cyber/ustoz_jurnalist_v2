@@ -56,17 +56,24 @@ void notice(BuildContext context, String message) =>
 class PageFrame extends StatelessWidget {
   final String title;
   final List<Widget> children;
-  const PageFrame({super.key, required this.title, required this.children});
+  final bool showDemo;
+  const PageFrame({
+    super.key,
+    required this.title,
+    required this.children,
+    this.showDemo = true,
+  });
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(title: Text(title)),
-    body: Content(children: children),
+    body: Content(showDemo: showDemo, children: children),
   );
 }
 
 class Content extends StatelessWidget {
   final List<Widget> children;
-  const Content({super.key, required this.children});
+  final bool showDemo;
+  const Content({super.key, required this.children, this.showDemo = true});
   @override
   Widget build(BuildContext context) => SingleChildScrollView(
     child: Center(
@@ -77,8 +84,7 @@ class Content extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const DemoLabel(),
-              const SizedBox(height: 20),
+              if (showDemo) ...[const DemoLabel(), const SizedBox(height: 20)],
               ...children,
             ],
           ),
