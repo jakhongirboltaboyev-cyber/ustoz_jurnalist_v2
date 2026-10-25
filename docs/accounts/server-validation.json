@@ -1,0 +1,22 @@
+{
+  "postgres_version": "18.6",
+  "tables": [
+    "auth_identities",
+    "cv_data",
+    "learning_progress",
+    "profiles",
+    "sync_records",
+    "test_results",
+    "user_sessions",
+    "users"
+  ],
+  "real_users": 0,
+  "restore_test_table_count": 8,
+  "https_verified_status": {
+    "/health": 200,
+    "/v1/me": 401,
+    "/v1/auth/google": 503
+  },
+  "google_oauth_configured": false,
+  "phone_lan_tested": false
+}

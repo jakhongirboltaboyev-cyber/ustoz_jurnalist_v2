@@ -402,7 +402,14 @@ class AccountController extends ChangeNotifier {
     avatar = null;
     active = guest;
     try {
-      await GoogleSignIn.instance.signOut();
+      if (configured) {
+        _googleInit ??= GoogleSignIn.instance.initialize(
+          serverClientId: clientId,
+          clientId: Platform.isIOS ? iosClientId : null,
+        );
+        await _googleInit;
+        await GoogleSignIn.instance.signOut();
+      }
     } catch (_) {
       /* Local session is already removed. */
     }

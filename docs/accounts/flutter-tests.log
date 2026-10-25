@@ -1,0 +1,162 @@
+00:00 +0: loading /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/account_sync_test.dart
+00:00 +0: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/core/models_test.dart: Calendar days use supplied local components across DST and offsets
+00:00 +1: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/core/migration_test.dart: Legacy snapshot imports true outcomes once without fictitious visits
+00:00 +2: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/core/migration_test.dart: Legacy snapshot imports true outcomes once without fictitious visits
+00:00 +3: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/core/migration_test.dart: Legacy snapshot imports true outcomes once without fictitious visits
+00:00 +4: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/account_sync_test.dart: Durable outbox preserves guest and queues latest full account snapshot
+00:00 +5: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/account_sync_test.dart: Durable outbox preserves guest and queues latest full account snapshot
+00:00 +6: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/core/memory_test.dart: Duplicate IDs count once and survive cold restore
+00:00 +7: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/account_sync_test.dart: Queued writes reject invalid snapshot without changing existing data
+00:00 +8: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/account_sync_test.dart: Queued writes reject invalid snapshot without changing existing data
+00:00 +9: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/account_sync_test.dart: Queued writes reject invalid snapshot without changing existing data
+00:00 +10: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/core/memory_test.dart: Pending ends only for matching session and content
+00:00 +11: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/account_sync_test.dart: Unconfigured Google account never pretends login succeeded
+00:00 +12: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/account_sync_test.dart: Unconfigured Google account never pretends login succeeded
+00:00 +13: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/account_sync_test.dart: Unconfigured Google account never pretends login succeeded
+00:00 +14: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/account_sync_test.dart: Unconfigured Google account never pretends login succeeded
+00:00 +15: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/account_sync_test.dart: Unconfigured Google account never pretends login succeeded
+00:00 +16: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/account_sync_test.dart: Unconfigured Google account never pretends login succeeded
+00:00 +17: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/account_sync_test.dart: Unconfigured Google account never pretends login succeeded
+00:00 +18: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/account_sync_test.dart: Unconfigured Google account never pretends login succeeded
+00:00 +19: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/account_sync_test.dart: Unconfigured Google account never pretends login succeeded
+00:01 +20: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/account_sync_test.dart: Unconfigured Google account never pretends login succeeded
+00:01 +21: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/account_sync_test.dart: Unconfigured Google account never pretends login succeeded
+00:01 +22: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/account_sync_test.dart: Unconfigured Google account never pretends login succeeded
+00:01 +23: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/account_sync_test.dart: Unconfigured Google account never pretends login succeeded
+00:01 +24: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/account_sync_test.dart: Unconfigured Google account never pretends login succeeded
+00:01 +25: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/account_sync_test.dart: Unconfigured Google account never pretends login succeeded
+00:01 +26: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/account_sync_test.dart: Unconfigured Google account never pretends login succeeded
+00:01 +27: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/account_sync_test.dart: Unconfigured Google account never pretends login succeeded
+00:01 +28: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/account_sync_test.dart: Unconfigured Google account never pretends login succeeded
+00:01 +29: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/account_sync_test.dart: Unconfigured Google account never pretends login succeeded
+00:01 +30: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/account_sync_test.dart: Unconfigured Google account never pretends login succeeded
+00:01 +31: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/account_sync_test.dart: Unconfigured Google account never pretends login succeeded
+00:01 +32: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/account_sync_test.dart: Unconfigured Google account never pretends login succeeded
+00:01 +33: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/account_sync_test.dart: Unconfigured Google account never pretends login succeeded
+00:01 +34: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/account_sync_test.dart: Unconfigured Google account never pretends login succeeded
+00:01 +35: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/account_sync_test.dart: Unconfigured Google account never pretends login succeeded
+00:01 +36: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/account_sync_test.dart: Unconfigured Google account never pretends login succeeded
+00:01 +37: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/account_sync_test.dart: Unconfigured Google account never pretends login succeeded
+00:01 +38: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/account_sync_test.dart: Unconfigured Google account never pretends login succeeded
+00:01 +39: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/account_sync_test.dart: Unconfigured Google account never pretends login succeeded
+00:01 +40: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/account_sync_test.dart: Unconfigured Google account never pretends login succeeded
+00:01 +41: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/account_sync_test.dart: Unconfigured Google account never pretends login succeeded
+00:01 +42: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/account_sync_test.dart: Unconfigured Google account never pretends login succeeded
+00:01 +43: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/account_sync_test.dart: Unconfigured Google account never pretends login succeeded
+00:01 +44: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/account_sync_test.dart: Unconfigured Google account never pretends login succeeded
+00:01 +45: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/account_sync_test.dart: Unconfigured Google account never pretends login succeeded
+00:01 +46: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/account_sync_test.dart: Unconfigured Google account never pretends login succeeded
+00:01 +47: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/account_sync_test.dart: Unconfigured Google account never pretends login succeeded
+00:01 +48: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/account_sync_test.dart: Unconfigured Google account never pretends login succeeded
+00:01 +49: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/account_sync_test.dart: Unconfigured Google account never pretends login succeeded
+00:01 +50: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/account_sync_test.dart: Unconfigured Google account never pretends login succeeded
+00:01 +51: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/account_sync_test.dart: Unconfigured Google account never pretends login succeeded
+00:01 +52: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/account_sync_test.dart: Unconfigured Google account never pretends login succeeded
+00:01 +53: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/account_sync_test.dart: Unconfigured Google account never pretends login succeeded
+00:01 +54: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/account_sync_test.dart: Unconfigured Google account never pretends login succeeded
+00:01 +55: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/account_sync_test.dart: Unconfigured Google account never pretends login succeeded
+00:01 +56: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/account_sync_test.dart: Unconfigured Google account never pretends login succeeded
+00:01 +57: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/account_sync_test.dart: Unconfigured Google account never pretends login succeeded
+00:01 +58: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/account_sync_test.dart: Unconfigured Google account never pretends login succeeded
+00:01 +59: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/account_sync_test.dart: Unconfigured Google account never pretends login succeeded
+00:01 +60: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/account_sync_test.dart: Unconfigured Google account never pretends login succeeded
+00:01 +61: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/account_sync_test.dart: Unconfigured Google account never pretends login succeeded
+00:01 +62: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/account_sync_test.dart: Unconfigured Google account never pretends login succeeded
+00:01 +63: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/account_sync_test.dart: Unconfigured Google account never pretends login succeeded
+00:01 +64: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/account_sync_test.dart: Unconfigured Google account never pretends login succeeded
+00:01 +65: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/account_sync_test.dart: Unconfigured Google account never pretends login succeeded
+00:02 +66: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/account_sync_test.dart: Unconfigured Google account never pretends login succeeded
+00:02 +67: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:02 +68: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+00:03 +69: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+00:03 +70: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+00:03 +71: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+00:03 +72: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+00:03 +73: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+00:04 +74: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+00:04 +75: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+00:04 +76: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+00:04 +77: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+00:04 +78: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+00:05 +79: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+00:05 +80: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+00:05 +81: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+00:05 +82: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+00:05 +83: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+00:05 +84: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+00:05 +85: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+00:05 +86: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+00:06 +87: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/accessibility_audit_test.dart: All main pages remain usable at 320px with large text
+00:07 +88: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/accessibility_audit_test.dart: All main pages remain usable at 320px with large text
+00:08 +89: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/accessibility_audit_test.dart: All main pages remain usable at 320px with large text
+00:09 +90: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/accessibility_audit_test.dart: All main pages remain usable at 320px with large text
+00:09 +91: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/accessibility_audit_test.dart: All main pages remain usable at 320px with large text
+00:09 +92: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/accessibility_audit_test.dart: All main pages remain usable at 320px with large text
+00:09 +93: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/accessibility_audit_test.dart: All main pages remain usable at 320px with large text
+00:10 +94: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/accessibility_audit_test.dart: All main pages remain usable at 320px with large text
+00:10 +95: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/widget_test.dart: Five destinations open their matching pages
+00:10 +96: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/widget_test.dart: Five destinations open their matching pages
+00:11 +97: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/language_tools_workflow_test.dart: Three independent offline directions give real converted text
+00:11 +98: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/language_tools_workflow_test.dart: Three independent offline directions give real converted text
+00:11 +99: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/language_tools_workflow_test.dart: Three independent offline directions give real converted text
+00:11 +100: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/language_tools_workflow_test.dart: Three independent offline directions give real converted text
+00:11 +101: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/language_tools_workflow_test.dart: Three independent offline directions give real converted text
+00:11 +102: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/language_tools_workflow_test.dart: Three independent offline directions give real converted text
+00:11 +103: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/language_tools_workflow_test.dart: Three independent offline directions give real converted text
+00:11 +104: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/language_tools_workflow_test.dart: Three independent offline directions give real converted text
+00:12 +105: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/language_tools_workflow_test.dart: Three independent offline directions give real converted text
+00:12 +106: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/language_tools_workflow_test.dart: Three independent offline directions give real converted text
+00:12 +107: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/language_tools_workflow_test.dart: Three independent offline directions give real converted text
+00:12 +108: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/language_tools_workflow_test.dart: Three independent offline directions give real converted text
+00:12 +109: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/first_lesson_test.dart: Reader marks all nine chapters then returns to lesson
+00:13 +110: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/first_lesson_test.dart: Reader marks all nine chapters then returns to lesson
+00:13 +111: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/first_lesson_test.dart: Reader marks all nine chapters then returns to lesson
+00:13 +112: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/first_lesson_test.dart: Reader marks all nine chapters then returns to lesson
+00:13 +113: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/first_lesson_test.dart: Reader marks all nine chapters then returns to lesson
+00:13 +114: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/first_lesson_test.dart: Reader marks all nine chapters then returns to lesson
+00:13 +115: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/first_lesson_test.dart: Reader marks all nine chapters then returns to lesson
+00:13 +116: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/first_lesson_test.dart: Reader marks all nine chapters then returns to lesson
+00:13 +117: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/first_lesson_test.dart: Reader marks all nine chapters then returns to lesson
+00:13 +118: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/first_lesson_test.dart: Reader marks all nine chapters then returns to lesson
+00:13 +119: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/first_lesson_test.dart: Reader marks all nine chapters then returns to lesson
+00:13 +120: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/first_lesson_test.dart: Reader marks all nine chapters then returns to lesson
+00:13 +121: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/audit_regression_test.dart: troll: restored match replay preserves role
+00:13 +122: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/audit_regression_test.dart: troll: restored match replay preserves role
+00:14 +123: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/audit_regression_test.dart: troll: restored match replay preserves role
+00:14 +124: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/audit_regression_test.dart: troll: restored match replay preserves role
+00:14 +125: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/audit_regression_test.dart: troll: restored match replay preserves role
+00:14 +126: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/audit_regression_test.dart: troll: restored match replay preserves role
+00:14 +127: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/audit_regression_test.dart: troll: restored match replay preserves role
+00:15 +128: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/audit_regression_test.dart: troll: restored match replay preserves role
+00:15 +129: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/audit_regression_test.dart: troll: restored match replay preserves role
+00:15 +130: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/language_integration_test.dart: Checker offers manual suggestions and clears stale result
+00:16 +131: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/language_integration_test.dart: Checker offers manual suggestions and clears stale result
+00:16 +132: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/language_integration_test.dart: Checker offers manual suggestions and clears stale result
+00:16 +133: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/language_integration_test.dart: Checker offers manual suggestions and clears stale result
+00:16 +134: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/language_integration_test.dart: Checker offers manual suggestions and clears stale result
+00:16 +135: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/language_integration_test.dart: Checker offers manual suggestions and clears stale result
+00:16 +136: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/language_integration_test.dart: Checker offers manual suggestions and clears stale result
+00:16 +137: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/language_integration_test.dart: Checker offers manual suggestions and clears stale result
+00:16 +138: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/language_integration_test.dart: Checker offers manual suggestions and clears stale result
+00:16 +139: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/language_integration_test.dart: Checker offers manual suggestions and clears stale result
+00:16 +140: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/language_integration_test.dart: Checker offers manual suggestions and clears stale result
+00:16 +141: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/language_integration_test.dart: Checker offers manual suggestions and clears stale result
+00:17 +142: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/widget_test.dart: Layouts fit compact phones, tablets and enlarged text
+00:17 +143: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/widget_test.dart: Layouts fit compact phones, tablets and enlarged text
+00:17 +144: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/widget_test.dart: Layouts fit compact phones, tablets and enlarged text
+00:17 +145: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/widget_test.dart: Layouts fit compact phones, tablets and enlarged text
+00:17 +146: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/widget_test.dart: Layouts fit compact phones, tablets and enlarged text
+00:17 +147: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/widget_test.dart: Layouts fit compact phones, tablets and enlarged text
+00:17 +148: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/widget_test.dart: Layouts fit compact phones, tablets and enlarged text
+00:17 +149: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/widget_test.dart: Layouts fit compact phones, tablets and enlarged text
+00:17 +150: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/widget_test.dart: Layouts fit compact phones, tablets and enlarged text
+00:17 +151: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/widget_test.dart: Layouts fit compact phones, tablets and enlarged text
+00:17 +152: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/widget_test.dart: Layouts fit compact phones, tablets and enlarged text
+00:17 +153: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/spelling_highlight_test.dart: Selecting a correction changes only its occurrence and rechecks others
+00:18 +154: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/spelling_highlight_test.dart: Selecting a correction changes only its occurrence and rechecks others
+00:18 +155: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/spelling_highlight_test.dart: Selecting a correction changes only its occurrence and rechecks others
+00:18 +156: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/spelling_highlight_test.dart: Selecting a correction changes only its occurrence and rechecks others
+00:18 +157: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/spelling_highlight_test.dart: Selecting a correction changes only its occurrence and rechecks others
+00:19 +158: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/spelling_highlight_test.dart: Spelling explanation states offline review and manual acceptance
+00:19 +159: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/spelling_highlight_test.dart: Real spelling page visual preview with red inline source
+00:19 +160: All tests passed!
