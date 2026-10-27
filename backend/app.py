@@ -119,7 +119,8 @@ def verify_google(token, audience):
     return claims
 
 
-def create_app(database_url=None, audience=None, verifier=verify_google, *, testing=False, telegram_token=None):
+def create_app(database_url=None, audience=None, verifier=verify_google, *, testing=False, telegram_token=None,
+               bootstrap=True, serve_web=True, engine_options=None, health_paths=('/health',)):
     telegram_token = telegram_token or os.environ.get('TELEGRAM_BOT_TOKEN', '')
     url = database_url or os.environ.get('DATABASE_URL', '')
     audience = audience or os.environ.get('GOOGLE_WEB_CLIENT_ID', '')
@@ -128,21 +129,25 @@ def create_app(database_url=None, audience=None, verifier=verify_google, *, test
     if not testing and not url.startswith('postgresql+psycopg://'):
         raise RuntimeError('Production requires PostgreSQL with psycopg')
     engine = create_engine(url, pool_pre_ping=True,
-                           connect_args={'check_same_thread': False} if url.startswith('sqlite:') else {})
+                           connect_args={'check_same_thread': False} if url.startswith('sqlite:') else {},
+                           **(engine_options or {}))
 
     @asynccontextmanager
     async def lifespan(app):
         # Bootstrap v1 only. Later schema changes require an explicit migration.
-        Base.metadata.create_all(engine)
+        if bootstrap:
+            Base.metadata.create_all(engine)
         yield
         engine.dispose()
 
     app = FastAPI(title='Ustoz private account API', lifespan=lifespan,
                   docs_url=None, redoc_url=None, openapi_url=None)
 
+    app.state.engine = engine
+
     @app.middleware('http')
     async def secure_transport(request: Request, call_next):
-        if request.url.path != '/health' and request.url.scheme != 'https':
+        if request.url.path not in health_paths and request.url.scheme != 'https':
             return Response(status_code=426, content='HTTPS required')
         size = request.headers.get('content-length')
         if size and (not size.isdigit() or int(size) > 4_000_000):
@@ -309,7 +314,7 @@ def create_app(database_url=None, audience=None, verifier=verify_google, *, test
         return Response(status_code=204)
 
     web_root = Path(__file__).resolve().parent.parent / 'build' / 'web'
-    if web_root.is_dir():
+    if serve_web and web_root.is_dir():
         # Only the compiled public directory is exposed, never source or .env.
         app.mount('/', StaticFiles(directory=web_root, html=True), name='miniapp')
     return app

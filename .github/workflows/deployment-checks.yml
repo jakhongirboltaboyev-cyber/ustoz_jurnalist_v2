@@ -1,0 +1,43 @@
+name: Deployment checks (no deploy)
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18
+        env:
+          POSTGRES_USER: test
+          POSTGRES_PASSWORD: synthetic-ci-password
+          POSTGRES_DB: ustoz_deployment_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U test -d ustoz_deployment_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r backend/requirements-cloud-test.txt
+      - run: python -m pytest backend/tests -q
+      - name: PostgreSQL transaction and migration tests
+        run: python -m pytest backend/tests/test_webhook.py backend/tests/test_cloud_migrations.py -q
+        env:
+          DEPLOYMENT_TEST_DATABASE_URL: postgresql+psycopg://test:synthetic-ci-password@localhost:5432/ustoz_deployment_test
+  web-and-container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build complete Flutter and Python runtime image
+        run: docker build --platform linux/amd64 -t ustoz-deployment:test .
+      - name: Container config and secret exclusion
+        run: >-
+          docker run --rm --entrypoint python ustoz-deployment:test -c
+          "from pathlib import Path; from backend.cloud_start import server_options; assert Path('/app/build/web/index.html').is_file(); assert not Path('/app/backend/telegram.env').exists(); assert not Path('/app/backend/.env').exists(); assert not Path('/app/.git').exists(); assert server_options({'PORT':'10000','FORWARDED_ALLOW_IPS':'127.0.0.1'})['host']=='0.0.0.0'"

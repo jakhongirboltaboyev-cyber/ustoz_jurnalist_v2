@@ -1,0 +1,31 @@
+# syntax=docker/dockerfile:1
+FROM debian:bookworm-slim AS flutter-build
+ARG FLUTTER_VERSION=3.47.2
+ARG FLUTTER_REVISION=d3b14c876900e553bc736ca19295fc09e3853e8e
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl git unzip xz-utils libglu1-mesa && rm -rf /var/lib/apt/lists/*
+RUN git clone --depth 1 --branch "$FLUTTER_VERSION" https://github.com/flutter/flutter.git /opt/flutter && test "$(git -C /opt/flutter rev-parse HEAD)" = "$FLUTTER_REVISION"
+ENV PATH="/opt/flutter/bin:${PATH}"
+WORKDIR /src
+COPY pubspec.yaml pubspec.lock ./
+RUN flutter config --no-analytics && flutter pub get --enforce-lockfile
+COPY lib ./lib
+COPY web ./web
+COPY assets ./assets
+COPY data/uzbek_language ./data/uzbek_language
+COPY language_data ./language_data
+RUN flutter build web --release --no-web-resources-cdn
+
+FROM python:3.12-slim-bookworm AS runtime
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates && rm -rf /var/lib/apt/lists/* && useradd --create-home --uid 10001 app
+WORKDIR /app
+COPY backend/requirements.lock.txt backend/requirements-cloud.txt ./backend/
+RUN pip install --no-cache-dir -r backend/requirements-cloud.txt
+COPY backend/*.py ./backend/
+COPY backend/migrations ./backend/migrations
+COPY alembic.ini ./
+COPY scripts/render_start.sh ./scripts/render_start.sh
+COPY --from=flutter-build /src/build/web ./build/web
+USER app
+HEALTHCHECK --interval=30s --timeout=10s --start-period=60s CMD ["python", "-m", "backend.container_health"]
+CMD ["sh", "scripts/render_start.sh"]

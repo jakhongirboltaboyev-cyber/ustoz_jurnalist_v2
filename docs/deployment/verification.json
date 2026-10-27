@@ -1,0 +1,15 @@
+{
+  "checked_at": "2026-10-27T16:43:57.790747+05:00",
+  "branch": "feat/render-neon-deployment-20261027_162403",
+  "backend_tests": 82,
+  "postgresql_tests": 55,
+  "flutter_tests": 160,
+  "browser_tests": 3,
+  "flutter_analyze": "No issues found",
+  "flutter_web_build": "passed, isolated output outside live build/web",
+  "protected_files_unchanged": true,
+  "docker_image_build": "not run: Docker unavailable",
+  "github_ci": "configured, not executed",
+  "real_telegram_webhook": "not registered",
+  "render_neon_resources": "not created"
+}

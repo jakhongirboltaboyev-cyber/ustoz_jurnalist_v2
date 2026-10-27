@@ -1,0 +1,77 @@
+import pytest
+from sqlalchemy import create_engine, inspect, text
+from alembic.autogenerate import compare_metadata
+from alembic.migration import MigrationContext
+from backend.app import Base
+from backend.webhook_models import WebhookBase
+from backend.cloud_migrate import migrate
+from backend.cloud_config import CloudSettings, validate_database_url
+
+
+def test_empty_upgrade_is_repeatable_and_matches_models(deployment_url):
+    migrate(deployment_url,testing=True)
+    migrate(deployment_url,testing=True)
+    engine=create_engine(deployment_url)
+    with engine.connect() as c:
+        assert c.execute(text('SELECT version_num FROM alembic_version')).scalar()=='0002_webhook'
+        assert compare_metadata(MigrationContext.configure(c),[Base.metadata,WebhookBase.metadata])==[]
+    engine.dispose()
+
+
+def test_restored_schema_requires_adoption_and_keeps_data(deployment_url):
+    engine=create_engine(deployment_url)
+    Base.metadata.create_all(engine)
+    with engine.begin() as c:
+        c.execute(text("INSERT INTO users(id) VALUES ('preserved-test-user')"))
+    with pytest.raises(ValueError,match='adopt-existing'): migrate(deployment_url,testing=True)
+    migrate(deployment_url,adopt_existing=True,testing=True)
+    with engine.connect() as c:
+        assert c.execute(text('SELECT id FROM users')).scalar()=='preserved-test-user'
+    engine.dispose()
+
+
+def test_schema_drift_refuses_baseline_stamp(deployment_url):
+    engine=create_engine(deployment_url)
+    Base.metadata.create_all(engine)
+    with engine.begin() as c:
+        c.execute(text('ALTER TABLE profiles ADD COLUMN unexpected TEXT'))
+    with pytest.raises(ValueError,match='schema differs'):
+        migrate(deployment_url,adopt_existing=True,testing=True)
+    assert 'alembic_version' not in inspect(engine).get_table_names()
+    engine.dispose()
+
+
+@pytest.mark.parametrize('value',['','sqlite:///data.db',
+ 'postgresql+psycopg://user:synthetic@localhost/test?sslmode=verify-full',
+ 'postgresql://user:synthetic@db.neon.tech/test?sslmode=verify-full',
+ 'postgresql+psycopg://user:synthetic@db.neon.tech/test?sslmode=require'])
+def test_production_database_config_fails_closed(value):
+    with pytest.raises(ValueError) as error: validate_database_url(value)
+    assert 'synthetic@' not in str(error.value)
+
+
+def test_cloud_settings_redact_and_require_independent_secrets():
+    value={'DATABASE_URL':'postgresql+psycopg://user:synthetic@db.neon.tech/test?sslmode=verify-full',
+           'TELEGRAM_BOT_TOKEN':'123456789:synthetic-test-token-never-a-real-bot',
+           'TELEGRAM_WEBHOOK_SECRET':'synthetic_webhook_secret_for_tests_only_12345',
+           'TELEGRAM_MINI_APP_URL':'https://app.test/'}
+    settings=CloudSettings.from_environ(value)
+    assert value['TELEGRAM_BOT_TOKEN'] not in repr(settings)
+    assert value['DATABASE_URL'] not in repr(settings)
+    assert value['TELEGRAM_WEBHOOK_SECRET'] not in repr(settings)
+    with pytest.raises(ValueError):
+        CloudSettings.from_environ({**value,'TELEGRAM_WEBHOOK_SECRET':'short'})
+
+
+def test_unrelated_nonempty_database_is_not_modified(deployment_url):
+    engine=create_engine(deployment_url)
+    with engine.begin() as c:
+        c.execute(text('CREATE TABLE unrelated_data (value TEXT)'))
+    with pytest.raises(ValueError,match='Nonempty unknown'):
+        migrate(deployment_url,testing=True)
+    assert inspect(engine).get_table_names()==['unrelated_data']
+    engine.dispose()
+
+
+def test_test_database_url_is_redacted_in_failure_repr(deployment_url):
+    assert repr(deployment_url)=='[database URL redacted]'

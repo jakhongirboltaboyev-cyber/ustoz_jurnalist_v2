@@ -1,0 +1,97 @@
+"""Render ASGI factory. No dotenv, polling, setWebhook or startup DDL."""
+from contextlib import asynccontextmanager
+import hmac
+import logging
+from pathlib import Path
+from urllib.parse import urlsplit
+
+from fastapi import Response, Request
+from fastapi.staticfiles import StaticFiles
+from sqlalchemy import text
+from starlette.middleware.trustedhost import TrustedHostMiddleware
+from starlette.concurrency import run_in_threadpool
+
+from backend.app import create_app as local_app
+from backend.cloud_config import CloudSettings
+from backend.telegram_webhook import TelegramSender, webhook_router
+
+MIGRATION_HEAD = '0002_webhook'
+
+
+def schema_ready(engine):
+    with engine.connect() as connection:
+        revision = connection.execute(text('SELECT version_num FROM alembic_version')).scalar()
+        if revision != MIGRATION_HEAD:
+            raise RuntimeError('Cloud migrations required')
+        connection.execute(text('SELECT update_id FROM telegram_updates LIMIT 0'))
+        connection.execute(text('SELECT id FROM users LIMIT 0'))
+
+
+def create_app(*, settings=None, sender=None, testing=False, web_root=None):
+    if not testing and (settings is not None or sender is not None or web_root is not None):
+        raise ValueError('Test injection is not permitted in production')
+    settings = settings or CloudSettings.from_environ()
+    options = {'hide_parameters': True}
+    if settings.database_url.startswith('postgresql'):
+        options.update(pool_size=2, max_overflow=2, pool_timeout=10, pool_recycle=300)
+    app = local_app(settings.database_url, telegram_token=settings.token,
+                    testing=testing, bootstrap=False, serve_web=False, engine_options=options, health_paths=('/health', '/ready'))
+    engine = app.state.engine
+    root = Path(web_root) if web_root is not None else Path(__file__).resolve().parent.parent/'build/web'
+    if not (root/'index.html').is_file():
+        engine.dispose()
+        raise RuntimeError('Compiled Flutter Web build/web/index.html is required')
+    sender = sender or TelegramSender(settings.token)
+    app.include_router(webhook_router(engine, settings, sender))
+
+    @app.get('/ready')
+    async def ready():
+        try:
+            await run_in_threadpool(schema_ready, engine)
+            return {'status': 'ready'}
+        except Exception:
+            return Response('Not ready', status_code=503)
+
+    previous = app.router.lifespan_context
+    @asynccontextmanager
+    async def lifespan(application):
+        try:
+            await run_in_threadpool(schema_ready, engine)
+        except Exception:
+            engine.dispose()
+            raise RuntimeError('Cloud database unavailable or migrations required') from None
+        async with previous(application):
+            yield
+    app.router.lifespan_context = lifespan
+
+    @app.middleware('http')
+    async def boundary(request: Request, call_next):
+        if request.url.path == '/telegram/webhook':
+            if request.method != 'POST':
+                return Response(status_code=405)
+            values = request.headers.getlist('x-telegram-bot-api-secret-token')
+            if len(values) != 1 or not hmac.compare_digest(
+                    values[0].encode(), settings.webhook_secret.encode()):
+                return Response(status_code=403)
+            if request.headers.get('content-type', '').split(';')[0].strip().lower() != 'application/json':
+                return Response(status_code=415)
+            data = bytearray()
+            try:
+                async for chunk in request.stream():
+                    data.extend(chunk)
+                    if len(data) > 65536:
+                        return Response(status_code=413)
+            except Exception:
+                return Response(status_code=400)
+            request._body = bytes(data)
+        try:
+            return await call_next(request)
+        except Exception:
+            # Never log SQL parameters, Telegram payloads, URLs or exceptions.
+            logging.getLogger(__name__).warning('Cloud request failed; private details suppressed')
+            return Response('Service temporarily unavailable', status_code=503)
+
+    app.add_middleware(TrustedHostMiddleware,
+                       allowed_hosts=[urlsplit(settings.mini_app_url).hostname])
+    app.mount('/', StaticFiles(directory=root, html=True), name='miniapp')
+    return app

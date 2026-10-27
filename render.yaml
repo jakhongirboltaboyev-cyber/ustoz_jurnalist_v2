@@ -1,0 +1,26 @@
+# Preparation only. No resource is created until an owner applies this Blueprint.
+services:
+  - type: web
+    name: ustoz-jurnalist
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    autoDeployTrigger: 'off'
+    healthCheckPath: /ready
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_WEBHOOK_SECRET
+        sync: false
+      - key: TELEGRAM_MINI_APP_URL
+        sync: false
+      # Trust all peers only inside Render's isolated, managed ingress.
+      # cloud_start refuses this wildcard outside RENDER=true.
+      - key: FORWARDED_ALLOW_IPS
+        value: '*'
+      - key: RUN_CLOUD_MIGRATIONS
+        value: '0'
