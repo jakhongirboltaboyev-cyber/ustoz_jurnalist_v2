@@ -94,6 +94,31 @@
         "panel": "dedicated"
       },
       "dependsOn": "Ustoz: Telegram web yig‘ish"
+    },
+    {
+      "label": "Ustoz: Vaqtinchalik HTTPS tunnel",
+      "type": "process",
+      "command": "/Users/macbookpro/Library/Application Support/UstozJurnalistServer/bin/cloudflared",
+      "args": [
+        "tunnel",
+        "--url",
+        "https://localhost:8444",
+        "--origin-ca-pool",
+        "/Users/macbookpro/Library/Application Support/UstozJurnalistServer/tls/local-ca.crt",
+        "--origin-server-name",
+        "localhost",
+        "--no-autoupdate",
+        "--loglevel",
+        "info"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
     }
   ]
 }

@@ -1,6 +1,6 @@
 # Ustoz jurnalist — Telegram Mini App
 
-Holat: web versiya lokal yig‘ildi va sinovlardan o‘tdi. **@ustozjurnalistbot hali ulanmagan.** Token va ommaviy HTTPS URL berilmagan. Bu hisobot real Telegram Android/iOS sinovi o‘rnini bosmaydi.
+Holat: **@ustozjurnalistbot vaqtinchalik HTTPS manzilga ulandi.** Token getMe orqali tasdiqlandi. Foydalanuvchi Telegram ichida bosh sahifa ochilganini tasdiqladi. Bu barcha funksiyalarning Telegram Android/iOS’da tekshirilganini anglatmaydi.
 
 ## Tayyorlangan qismlar
 
@@ -12,7 +12,7 @@ Holat: web versiya lokal yig‘ildi va sinovlardan o‘tdi. **@ustozjurnalistbot
 - HMAC-SHA256, 5 daqiqalik vaqt chegarasi, dublikat parametr/JSON maydonlari va buzilgan imzo rad etiladi. Telegram va Google identifikatorlari avtomatik birlashtirilmaydi.
 - Mehmon ma’lumotlari faqat foydalanuvchi tanlovi bilan akkauntga yuboriladi. Sinxronlashdagi to‘qnashuvlar oldingi qoidalar asosida saqlanadi.
 - PDF saqlash webda yuklash, mobil qurilmada app hujjat papkasiga yozish orqali bajariladi. Telegram iOS/Android ichida PDF yuklash va ulashish hali qo‘lda sinalishi kerak.
-- Bot `/start`, `/app`, `/help` so‘rovlariga ilova tugmasini beradi; menyuga “Ilovani ochish” qo‘yiladi. Faqat shaxsiy chat. Bu buyruqlar kodda tayyor, haqiqiy botda hali faollashtirilmagan.
+- Bot `/start`, `/app`, `/help` so‘rovlariga ilova tugmasini beradi; menyuga “Ilovani ochish” qo‘yiladi. Faqat shaxsiy chat. Bu buyruqlar haqiqiy botda faollashtirildi; launcher jarayoni ishlayapti.
 - Bot sozlamalari almashtirilishidan oldin webhook/menyu/buyruqlar maxfiy lokal zaxiraga yoziladi. Pending updates o‘chirilmaydi. Suhbatlar va foydalanuvchi bazasi o‘chirilmaydi.
 
 ## Tokenni xavfsiz kiritish
@@ -58,7 +58,7 @@ Test uchun Python muhiti vaqtinchalik bo‘lsa, `backend/requirements-test.txt` 
 - Flutter release web build: muvaffaqiyatli, taxminan 51 MB ochilgan fayllar. CanvasKit lokal paketga kiritilgan.
 - 390×844 ekranli lokal brauzerda beshta bo‘lim va kirilldan yangi lotinga o‘girish vizual tekshirildi. Haqiqiy suratlar `screenshots/` ichida. Ular Telegram ichidan emas, lokal brauzerdan olingan.
 - Browser sinovlari uzilishidan keyin UI boshqaruv vositasida mavjud brauzer qolmadi; keyingi qo‘lda sinovlar bajarildi deb ko‘rsatilmaydi.
-- Telegram account exchange haqiqiy token bilan bajarilmadi; HMAC va sessiyalar sintetik testlar bilan tekshirildi.
+- Haqiqiy bot tokeni getMe orqali tasdiqlandi. Telegram foydalanuvchisining akkaunt kirishi/sinxronlash oqimi hali qo‘lda tasdiqlanmagan; HMAC va sessiyalar sintetik testlar bilan tekshirildi.
 - Android debug APK yig‘ilishi: muvaffaqiyatli. Emulyatordagi mavjud ilova qayta o‘rnatilmadi.
 - Web CV yuklash, Telegram’dagi klaviatura/safe-area/back button, iOS va Telegram’da to‘liq o‘yin raundi hali amalda tasdiqlanmagan.
 
@@ -92,4 +92,21 @@ Ctrl+C serverni to‘xtatadi. Tokenni kiritganingizdan keyin qiymatini yubormasd
 
 ## Token tekshiruvi
 
-2026-10-27: foydalanuvchi VS Code orqali kiritgan token bilan rasmiy getMe tekshiruvi @ustozjurnalistbot ekanini tasdiqladi. Token logga chiqarilmadi. Telegram HTTPS so‘rovlarida certifi CA to‘plami ishlatiladi; sertifikat tekshiruvi yoqilgan. Bot menyusi/webhook hali o‘zgartirilmadi, public HTTPS URL hali yo‘q.
+2026-10-27: foydalanuvchi VS Code orqali kiritgan token bilan rasmiy getMe tekshiruvi @ustozjurnalistbot ekanini tasdiqladi. Token logga chiqarilmadi. Telegram HTTPS so‘rovlarida certifi CA to‘plami ishlatiladi; sertifikat tekshiruvi yoqilgan. Keyin foydalanuvchi ruxsati bilan vaqtinchalik HTTPS tunnel ochildi, oldingi sozlamalar zaxiralanib, yangi menyu o‘rnatildi.
+
+## Ishlayotgan vaqtinchalik ulanish — 2026-10-27
+
+- Bot: https://t.me/ustozjurnalistbot
+- Public URL: https://weekends-strings-magnitude-equality.trycloudflare.com/
+- Lokal server: 127.0.0.1:8444, HTTPS.
+- Cloudflared: rasmiy 2026.10.4 darwin-amd64 relizi. Arxivning rasmiy SHA-256 summasi tekshirildi; binary app-private katalogda, global tizim papkalari o‘zgarmadi.
+- Sertifikat tekshiruvi internet va lokal origin ulanishlarida yoqilgan.
+- Public `/health` va `/`: 200. Kirishsiz `/v1/me`: 401. `/backend/telegram.env` va `/.git/config`: 404.
+- Telegram’dan qayta o‘qilgan menyu: `web_app`, matni `Ilovani ochish`, URL mos. `/start`, `/app`, `/help` saqlangan. Webhook yo‘q; polling worker ishlaydi.
+- Foydalanuvchi Telegram’da bosh sahifa ochilganini tasdiqladi. Haqiqiy Telegram ekranlaridan skrinshot olinmadi; mavjud screenshots faqat avvalgi lokal browser sinovlaridan.
+
+Hozir jarayonlar agent boshqargan terminal sessiyalarida ishlaydi; ular VS Code ichidagi terminalda ochilgan deb hisoblanmaydi. VS Code terminali uchun oltita vazifa tayyorlangan. Ishlayotgan jarayonni takroran ishga tushirmang: server port band bo‘ladi, ikkinchi polling worker Telegram’da to‘qnashishi mumkin.
+
+VS Code’dan qayta boshqarishga o‘tishda avval aynan hozirgi server/tunnel/worker to‘xtatiladi; boshqa Python yoki PostgreSQL jarayonlari o‘chirilmaydi. So‘ng Terminal → Run Task orqali server, tunnel va bot vazifalari ochiladi. Tunnel qayta ochilsa boshqa URL berilishi mumkin: yangi URL’ni maxfiy `telegram.env` ichidagi `TELEGRAM_MINI_APP_URL` ga yozib saqlash, bot menyusini yangilash va worker’ni qayta boshlash kerak. Eski URL’dagi localStorage yangi originga avtomatik o‘tmaydi.
+
+Bu sinov hostingidir. MacBook uyqu/o‘chish, tarmoq uzilishi yoki tunnel to‘xtashi ulanishni uzadi. Avtomatik ishga tushadigan doimiy public xizmat o‘rnatilmadi. Doimiy foydalanish uchun barqaror domen/hosting alohida tanlanadi.
