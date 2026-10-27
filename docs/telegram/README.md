@@ -76,3 +76,16 @@ Web Mini App’ni birinchi ochish Telegram va internetni talab qiladi. Yuklangan
 
 - Telegram Mini Apps: https://core.telegram.org/bots/webapps
 - Telegram Bot API: https://core.telegram.org/bots/api
+
+## VS Code terminali orqali boshqarish
+
+`backend/telegram.env` — maxfiy sozlama. Tokenni `TELEGRAM_BOT_TOKEN=` qatoridagi tenglik belgisidan keyin joylang va Cmd+S bosing. Fayl 0600 huquqi bilan yaratilgan, Git’dan chiqarilgan. Oldingi getpass vositasi mavjud token fayli ustiga yozmaydi; endi token VS Code orqali kiritiladi.
+
+VS Code → Terminal → Run Task → `Ustoz: Telegram server (8444)`: webni yig‘ib, serverni VS Code terminalida ishga tushiradi. Mavjud 8443 mobil server va PostgreSQL saqlanadi. Oddiy terminalda:
+
+```sh
+cd /Users/macbookpro/Documents/ustoz_jurnalist_v2
+USTOZ_SERVER_PORT=8444 backend/.venv/bin/python -m backend.run
+```
+
+Ctrl+C serverni to‘xtatadi. Tokenni kiritganingizdan keyin qiymatini yubormasdan “tokenni joyladim” deb yozing. Serverni lokal ochish hali public HTTPS manzil bermaydi; bu alohida ulanadi. Bot tekshirish/sozlash/ishga tushirish vazifalari ham Terminal → Run Task menyusida bor; ular token va HTTPS URL tayyor bo‘lgach ishlatiladi.
