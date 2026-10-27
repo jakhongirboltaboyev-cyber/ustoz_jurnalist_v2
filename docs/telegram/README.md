@@ -54,7 +54,7 @@ Test uchun Python muhiti vaqtinchalik bo‘lsa, `backend/requirements-test.txt` 
 - Flutter analyze: muammo topilmadi.
 - Flutter mavjud regressiya sinovlari: 160/160.
 - Chrome brauzer xotirasi sinovlari: 3/3.
-- Python backend/bot sinovlari: 22/22. TestClient’da httpx deprecation ogohlantirishi bor, testlar o‘tgan.
+- Python backend/bot sinovlari: 23/23. TestClient’da httpx deprecation ogohlantirishi bor, testlar o‘tgan.
 - Flutter release web build: muvaffaqiyatli, taxminan 51 MB ochilgan fayllar. CanvasKit lokal paketga kiritilgan.
 - 390×844 ekranli lokal brauzerda beshta bo‘lim va kirilldan yangi lotinga o‘girish vizual tekshirildi. Haqiqiy suratlar `screenshots/` ichida. Ular Telegram ichidan emas, lokal brauzerdan olingan.
 - Browser sinovlari uzilishidan keyin UI boshqaruv vositasida mavjud brauzer qolmadi; keyingi qo‘lda sinovlar bajarildi deb ko‘rsatilmaydi.
@@ -89,3 +89,7 @@ USTOZ_SERVER_PORT=8444 backend/.venv/bin/python -m backend.run
 ```
 
 Ctrl+C serverni to‘xtatadi. Tokenni kiritganingizdan keyin qiymatini yubormasdan “tokenni joyladim” deb yozing. Serverni lokal ochish hali public HTTPS manzil bermaydi; bu alohida ulanadi. Bot tekshirish/sozlash/ishga tushirish vazifalari ham Terminal → Run Task menyusida bor; ular token va HTTPS URL tayyor bo‘lgach ishlatiladi.
+
+## Token tekshiruvi
+
+2026-10-27: foydalanuvchi VS Code orqali kiritgan token bilan rasmiy getMe tekshiruvi @ustozjurnalistbot ekanini tasdiqladi. Token logga chiqarilmadi. Telegram HTTPS so‘rovlarida certifi CA to‘plami ishlatiladi; sertifikat tekshiruvi yoqilgan. Bot menyusi/webhook hali o‘zgartirilmadi, public HTTPS URL hali yo‘q.

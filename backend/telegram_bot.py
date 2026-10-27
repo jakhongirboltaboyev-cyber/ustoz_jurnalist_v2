@@ -5,6 +5,8 @@ import argparse
 import json
 import os
 import time
+import ssl
+import certifi
 from pathlib import Path
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
@@ -26,14 +28,16 @@ class Bot:
     def __init__(self, token, url):
         if not token:
             raise ValueError('Private token is missing')
-        self.token, self.url = token, public_url(url)
+        self.token = token
+        self.url = public_url(url) if url else ''
 
     def call(self, method, data=None):
         request = Request('https://api.telegram.org/bot'+self.token+'/'+method,
                           data=json.dumps(data or {}).encode(),
                           headers={'Content-Type':'application/json'}, method='POST')
         try:
-            with urlopen(request, timeout=40) as response:
+            with urlopen(request, timeout=40,
+                         context=ssl.create_default_context(cafile=certifi.where())) as response:
                 result = json.load(response)
             if not result.get('ok'):
                 raise ValueError()
@@ -49,6 +53,7 @@ class Bot:
         return me
 
     def configure(self, replace_webhook=False):
+        public_url(self.url)
         self.verify()
         hook = self.call('getWebhookInfo')
         previous = {'webhook':hook, 'commands':self.call('getMyCommands'),
@@ -73,6 +78,7 @@ class Bot:
         print('Bot verified and menu configured. Previous settings saved privately.')
 
     def run(self):
+        public_url(self.url)
         self.verify()
         if self.call('getWebhookInfo').get('url'):
             raise ValueError('Webhook is active; polling was not started.')

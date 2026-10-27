@@ -5,3 +5,6 @@ psycopg[binary]>=3.2,<4
 google-auth>=2.38,<3
 requests>=2.32,<3
 python-dotenv>=1,<2
+
+# Verified CA bundle used by the Telegram HTTPS client.
+certifi>=2024.2.2

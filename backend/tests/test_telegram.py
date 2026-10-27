@@ -118,3 +118,14 @@ def test_static_build_exposes_no_private_project_files(tmp_path):
         assert page.headers['x-content-type-options'] == 'nosniff'
         for path in ('/backend/.env','/backend/telegram.env','/.git/config','/pubspec.yaml'):
             assert c.get(path).status_code == 404
+
+
+def test_verification_can_precede_public_url_configuration():
+    from backend.telegram_bot import Bot
+    bot = Bot(TOKEN, '')
+    bot.call = lambda *args: {'username':'ustozjurnalistbot','is_bot':True}
+    assert bot.verify()['username'] == 'ustozjurnalistbot'
+    with pytest.raises(ValueError, match='Public HTTPS'):
+        bot.configure()
+    with pytest.raises(ValueError, match='Public HTTPS'):
+        bot.run()
