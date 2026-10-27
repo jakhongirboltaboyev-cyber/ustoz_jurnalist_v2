@@ -1,4 +1,5 @@
 import 'features/accounts/service.dart';
+import 'features/telegram/navigation.dart';
 
 import 'package:flutter/material.dart';
 
@@ -43,6 +44,9 @@ class UstozApp extends StatelessWidget {
   Widget build(BuildContext context) => MaterialApp(
     title: 'Ustoz jurnalist',
     debugShowCheckedModeBanner: false,
+    navigatorObservers: telegramNavigationObservers(),
+    builder: (context, child) =>
+        telegramSafeArea(context, child ?? const SizedBox.shrink()),
     theme: appTheme(),
     home: AppShell(state: state),
   );

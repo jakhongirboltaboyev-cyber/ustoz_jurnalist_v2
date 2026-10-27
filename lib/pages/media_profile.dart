@@ -176,8 +176,8 @@ class ProfilePage extends StatelessWidget {
             icon: const Icon(Icons.manage_accounts_outlined),
             label: Text(
               accounts.signedIn
-                  ? 'Mening Google akkauntim'
-                  : 'Google bilan kirish',
+                  ? 'Mening ${accounts.providerLabel} akkauntim'
+                  : accounts.loginLabel,
             ),
           ),
         const SizedBox(height: 24),
@@ -239,7 +239,7 @@ class ProfilePage extends StatelessWidget {
         Text('${state.completed.length} ta demo dars yakunlangan'),
         const SizedBox(height: 12),
         const Text(
-          'Akkaunt va sinxronlash holatini Google akkaunt bo‘limida ko‘ring. Lokal ma’lumotlar telefonda saqlanadi.',
+          'Akkaunt va sinxronlash holatini akkaunt bo‘limida ko‘ring. Lokal ma’lumotlar telefonda saqlanadi.',
         ),
       ],
     ),

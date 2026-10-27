@@ -1,10 +1,11 @@
 import '../core/activity_boundary.dart';
 
-import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
-import 'package:path_provider/path_provider.dart';
+
+import 'cv_save.dart';
+
 import 'package:printing/printing.dart';
 
 import '../data/catalog.dart';
@@ -128,13 +129,12 @@ class _CvPageState extends State<CvPage> {
           name: filename,
         );
       } else {
-        final folder = await getApplicationDocumentsDirectory();
-        final file = File(
-          '${folder.path}/ustoz-cv-${template + 1}-${DateTime.now().millisecondsSinceEpoch}.pdf',
+        final path = await saveCvPdf(
+          data,
+          'ustoz-cv-${template + 1}-${DateTime.now().millisecondsSinceEpoch}.pdf',
         );
-        await file.writeAsBytes(data, flush: true);
         if (mounted) {
-          setState(() => savedPath = file.path);
+          setState(() => savedPath = path);
           notice(context, 'PDF qurilmada saqlandi.');
         }
       }

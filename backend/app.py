@@ -9,6 +9,10 @@ import uuid
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
 
+from pathlib import Path
+from fastapi.staticfiles import StaticFiles
+from backend.telegram_auth import verify_telegram
+
 from fastapi import Depends, FastAPI, Header, HTTPException, Request, Response
 from google.auth.transport.requests import Request as GoogleRequest
 from google.oauth2 import id_token
@@ -86,6 +90,10 @@ class Login(Input):
     id_token: str = Field(min_length=10, max_length=12000)
 
 
+class TelegramLogin(Input):
+    init_data: str = Field(min_length=10, max_length=16000)
+
+
 class Nickname(Input):
     nickname: str = Field(min_length=3, max_length=24, pattern=r'^[a-zA-Z0-9_]+$')
 
@@ -111,7 +119,8 @@ def verify_google(token, audience):
     return claims
 
 
-def create_app(database_url=None, audience=None, verifier=verify_google, *, testing=False):
+def create_app(database_url=None, audience=None, verifier=verify_google, *, testing=False, telegram_token=None):
+    telegram_token = telegram_token or os.environ.get('TELEGRAM_BOT_TOKEN', '')
     url = database_url or os.environ.get('DATABASE_URL', '')
     audience = audience or os.environ.get('GOOGLE_WEB_CLIENT_ID', '')
     if not url:
@@ -166,6 +175,29 @@ def create_app(database_url=None, audience=None, verifier=verify_google, *, test
     def health():
         return {'status': 'ok'}
 
+    def identity_user(session, provider, subject):
+        identity = session.scalar(select(Identity).where(
+            Identity.provider == provider, Identity.subject == subject))
+        if identity is None:
+            uid = str(uuid.uuid4())
+            session.add(User(id=uid))
+            session.flush()
+            session.add_all([Identity(id=str(uuid.uuid4()), user_id=uid,
+                                     provider=provider, subject=subject),
+                             Profile(user_id=uid), SyncRecord(user_id=uid, revision=0)])
+            try:
+                session.commit()
+            except IntegrityError:
+                session.rollback()
+                identity = session.scalar(select(Identity).where(
+                    Identity.provider == provider, Identity.subject == subject))
+                if identity is None:
+                    raise HTTPException(503, 'Qayta urinib ko‘ring') from None
+                uid = identity.user_id
+        else:
+            uid = identity.user_id
+        return uid
+
     @app.post('/v1/auth/google')
     def login(body: Login, session: Session = Depends(db)):
         if not audience:
@@ -178,31 +210,28 @@ def create_app(database_url=None, audience=None, verifier=verify_google, *, test
         subject = claims.get('sub')
         if not subject or len(subject) > 255:
             raise HTTPException(401, 'Google tasdig‘i yaroqsiz')
-        identity = session.scalar(select(Identity).where(
-            Identity.provider == 'google', Identity.subject == subject))
-        if identity is None:
-            uid = str(uuid.uuid4())
-            session.add(User(id=uid))
-            session.flush()
-            session.add_all([Identity(id=str(uuid.uuid4()), user_id=uid,
-                                     provider='google', subject=subject),
-                             Profile(user_id=uid), SyncRecord(user_id=uid, revision=0)])
-            try:
-                session.commit()
-            except IntegrityError:
-                session.rollback()
-                identity = session.scalar(select(Identity).where(
-                    Identity.provider == 'google', Identity.subject == subject))
-                if identity is None:
-                    raise HTTPException(503, 'Qayta urinib ko‘ring') from None
-                uid = identity.user_id
-        else:
-            uid = identity.user_id
+        uid = identity_user(session, 'google', subject)
         picture = claims.get('picture', '')
         if isinstance(picture, str) and picture.startswith('https://lh3.googleusercontent.com/') and len(picture) <= 2048:
             session.get(Profile, uid).avatar = picture
         token = secrets.token_urlsafe(32)
         expires = int(time.time()) + min(max(int(os.environ.get('SESSION_DAYS', '30')), 1), 30)*86400
+        session.add(UserSession(token_hash=hashlib.sha256(token.encode()).hexdigest(),
+                                user_id=uid, expires=expires))
+        session.commit()
+        return {'session_token': token, 'expires_at': expires, 'user_id': uid}
+
+    @app.post('/v1/auth/telegram')
+    def telegram_login(body: TelegramLogin, session: Session = Depends(db)):
+        if not telegram_token:
+            raise HTTPException(503, 'Telegram bot hali ulanmagan')
+        try:
+            user = verify_telegram(body.init_data, telegram_token)
+        except (ValueError, TypeError, KeyError):
+            raise HTTPException(401, 'Telegram tasdig‘i yaroqsiz; botni qayta oching') from None
+        uid = identity_user(session, 'telegram', str(user['id']))
+        token = secrets.token_urlsafe(32)
+        expires = int(time.time()) + 86400
         session.add(UserSession(token_hash=hashlib.sha256(token.encode()).hexdigest(),
                                 user_id=uid, expires=expires))
         session.commit()
@@ -279,4 +308,8 @@ def create_app(database_url=None, audience=None, verifier=verify_google, *, test
         session.commit()
         return Response(status_code=204)
 
+    web_root = Path(__file__).resolve().parent.parent / 'build' / 'web'
+    if web_root.is_dir():
+        # Only the compiled public directory is exposed, never source or .env.
+        app.mount('/', StaticFiles(directory=web_root, html=True), name='miniapp')
     return app

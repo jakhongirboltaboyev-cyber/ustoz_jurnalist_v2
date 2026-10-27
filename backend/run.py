@@ -7,6 +7,7 @@ from backend.app import create_app
 
 ROOT = Path(__file__).resolve().parent
 load_dotenv(ROOT / '.env')
+load_dotenv(ROOT / 'telegram.env')
 PRIVATE = Path.home() / 'Library/Application Support/UstozJurnalistServer'
 if __name__ == '__main__':
     uvicorn.run(create_app(), host='127.0.0.1', port=8443,

@@ -70,7 +70,7 @@ class _AccountPageState extends State<AccountPage> {
       children: [
         Text(
           c.accountActive
-              ? 'Google akkauntga bog‘langan'
+              ? '${c.providerLabel} akkauntga bog‘langan'
               : 'Mehmon ma’lumotlari saqlanadi',
           style: Theme.of(context).textTheme.titleLarge,
         ),
@@ -84,15 +84,12 @@ class _AccountPageState extends State<AccountPage> {
           Text('@${c.nickname}', style: Theme.of(context).textTheme.titleLarge),
         Text(c.message),
         const SizedBox(height: 16),
-        if (!c.configured)
-          const Text(
-            'Google OAuth va HTTPS server manzili hali sozlanmagan. Kirish hozircha mavjud emas. Lokal xizmatlardan foydalanishingiz mumkin.',
-          ),
+        if (!c.configured) Text(c.setupMessage),
         if (!c.signedIn)
           FilledButton.icon(
             onPressed: working || c.busy ? null : () => action(c.login),
             icon: const Icon(Icons.login),
-            label: const Text('Google bilan kirish'),
+            label: Text(c.loginLabel),
           ),
         if (c.signedIn) ...[
           TextField(
@@ -119,7 +116,7 @@ class _AccountPageState extends State<AccountPage> {
                   ? null
                   : () => action(() async {
                       if (await confirm(
-                        'Hozirgi lokal CV va natijalarni shu Google akkauntga yuborasizmi? Serverdagi nusxa mavjud bo‘lsa, alohida tasdiq so‘raladi.',
+                        'Hozirgi lokal CV va natijalarni shu akkauntga yuborasizmi? Serverdagi nusxa mavjud bo‘lsa, alohida tasdiq so‘raladi.',
                       )) {
                         try {
                           await c.bindLocal(replaceRemote: false);
@@ -173,7 +170,7 @@ class _AccountPageState extends State<AccountPage> {
         ],
         const SizedBox(height: 12),
         const Text(
-          'Birinchi Google kirishi internet talab qiladi. CV, darslar va oflayn xizmatlar server o‘chiq bo‘lsa ham telefonda ishlaydi.',
+          'Birinchi akkaunt kirishi internet talab qiladi. CV, darslar va oflayn xizmatlar server o‘chiq bo‘lsa ham telefonda ishlaydi.',
         ),
       ],
     ),

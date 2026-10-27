@@ -70,3 +70,6 @@ app.*.map.json
 *.pem
 *.key
 *.crt
+
+# Telegram credentials are server-only; never ship with Flutter web assets.
+/backend/telegram.env
