@@ -1,7 +1,7 @@
 """Container runner only. Local backend.run remains unchanged."""
-import ipaddress
 import os
 import uvicorn
+from backend.cloud_transport import transport_mode
 
 
 def server_options(env=None):
@@ -12,20 +12,9 @@ def server_options(env=None):
         raise ValueError('Invalid PORT') from None
     if not 1024 <= port <= 65535:
         raise ValueError('Invalid PORT')
-    trusted = env.get('FORWARDED_ALLOW_IPS', '')
-    if not trusted:
-        raise ValueError('Explicit trusted proxy configuration required')
-    if trusted == '*':
-        if env.get('RENDER') != 'true':
-            raise ValueError('Wildcard proxy trust is restricted to Render isolated ingress')
-    else:
-        for value in trusted.split(','):
-            try:
-                ipaddress.ip_network(value.strip(), strict=False)
-            except ValueError:
-                raise ValueError('Invalid trusted proxy network') from None
-    return {'host': '0.0.0.0', 'port': port, 'proxy_headers': True,
-            'forwarded_allow_ips': trusted, 'access_log': False, 'workers': 1}
+    transport_mode(env)  # Validate explicit edge opt-in; never inspect forwarded headers.
+    return {'host': '0.0.0.0', 'port': port, 'proxy_headers': False,
+            'forwarded_allow_ips': '', 'access_log': False, 'workers': 1}
 
 
 if __name__ == '__main__':

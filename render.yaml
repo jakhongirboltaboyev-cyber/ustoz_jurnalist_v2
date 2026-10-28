@@ -18,9 +18,9 @@ services:
         sync: false
       - key: TELEGRAM_MINI_APP_URL
         sync: false
-      # Trust all peers only inside Render's isolated, managed ingress.
-      # cloud_start refuses this wildcard outside RENDER=true.
-      - key: FORWARDED_ALLOW_IPS
-        value: '*'
+      # Explicit transport policy: HTTPS is enforced by Render's public edge.
+      # Forwarded headers are disabled, regardless of FORWARDED_ALLOW_IPS.
+      - key: CLOUD_TRANSPORT_MODE
+        value: render-edge-https
       - key: RUN_CLOUD_MIGRATIONS
         value: '0'

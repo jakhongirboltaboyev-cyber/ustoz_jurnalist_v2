@@ -120,7 +120,10 @@ def verify_google(token, audience):
 
 
 def create_app(database_url=None, audience=None, verifier=verify_google, *, testing=False, telegram_token=None,
-               bootstrap=True, serve_web=True, engine_options=None, health_paths=('/health',)):
+               bootstrap=True, serve_web=True, engine_options=None, health_paths=('/health',), transport_policy='direct-https'):
+    # Only the cloud factory opts in; local policy never follows env/HTTP headers.
+    if transport_policy not in ('direct-https', 'render-edge-https'):
+        raise ValueError('Invalid transport policy')
     telegram_token = telegram_token or os.environ.get('TELEGRAM_BOT_TOKEN', '')
     url = database_url or os.environ.get('DATABASE_URL', '')
     audience = audience or os.environ.get('GOOGLE_WEB_CLIENT_ID', '')
@@ -147,7 +150,8 @@ def create_app(database_url=None, audience=None, verifier=verify_google, *, test
 
     @app.middleware('http')
     async def secure_transport(request: Request, call_next):
-        if request.url.path not in health_paths and request.url.scheme != 'https':
+        if (transport_policy == 'direct-https' and request.url.path not in health_paths
+                and request.url.scheme != 'https'):
             return Response(status_code=426, content='HTTPS required')
         size = request.headers.get('content-length')
         if size and (not size.isdigit() or int(size) > 4_000_000):

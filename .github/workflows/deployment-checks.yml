@@ -42,4 +42,4 @@ jobs:
       - name: Container config and secret exclusion
         run: >-
           docker run --rm --entrypoint python ustoz-deployment:test -c
-          "from pathlib import Path; from backend.cloud_start import server_options; assert Path('/app/build/web/index.html').is_file(); assert not Path('/app/backend/telegram.env').exists(); assert not Path('/app/backend/.env').exists(); assert not Path('/app/.git').exists(); assert server_options({'PORT':'10000','FORWARDED_ALLOW_IPS':'127.0.0.1'})['host']=='0.0.0.0'"
+          "from pathlib import Path; from backend.cloud_start import server_options; assert Path('/app/build/web/index.html').is_file(); assert not Path('/app/backend/telegram.env').exists(); assert not Path('/app/backend/.env').exists(); assert not Path('/app/.git').exists(); assert server_options({'PORT':'10000','RENDER':'true','CLOUD_TRANSPORT_MODE':'render-edge-https'})['proxy_headers'] is False"

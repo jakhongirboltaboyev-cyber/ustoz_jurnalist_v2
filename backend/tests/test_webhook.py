@@ -7,7 +7,6 @@ import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine, inspect, select, text
 from sqlalchemy.orm import Session
-from uvicorn.middleware.proxy_headers import ProxyHeadersMiddleware
 
 from backend.app import create_app as local_app
 from backend.cloud import create_app
@@ -160,14 +159,13 @@ def test_readiness_and_private_files(client_data):
     assert c.get('/ready').status_code==503
 
 
-def test_proxy_trust_is_explicit(app_data):
+def test_direct_cloud_https_not_inferred_from_headers(app_data):
     app,_,_,_=app_data
-    wrapped=ProxyHeadersMiddleware(app,trusted_hosts=['10.0.0.4'])
-    with TestClient(wrapped,base_url='http://app.test',client=('10.0.0.4',123)) as c:
-        assert c.get('/v1/me',headers={'X-Forwarded-Proto':'https'}).status_code==401
-    with TestClient(wrapped,base_url='http://app.test',client=('10.0.0.5',123)) as c:
+    with TestClient(app,base_url='http://app.test',client=('10.0.0.4',123)) as c:
         assert c.get('/v1/me',headers={'X-Forwarded-Proto':'https'}).status_code==426
         assert c.get('/ready').status_code==200
+    with TestClient(app,base_url='https://app.test',client=('10.0.0.4',123)) as c:
+        assert c.get('/v1/me',headers={'X-Forwarded-Proto':'http'}).status_code==401
 
 
 def test_cloud_does_not_bootstrap_schema(deployment_url,tmp_path):
@@ -189,16 +187,15 @@ def test_local_factory_still_bootstraps_only_original_tables(deployment_url):
         assert len(inspect(app.state.engine).get_table_names())==8
 
 
-@pytest.mark.parametrize('env',[{}, {'PORT':'wrong','FORWARDED_ALLOW_IPS':'127.0.0.1'},
-    {'PORT':'80','FORWARDED_ALLOW_IPS':'127.0.0.1'},
-    {'PORT':'10000','FORWARDED_ALLOW_IPS':'*'},
-    {'PORT':'10000','FORWARDED_ALLOW_IPS':'untrusted-name'}])
+@pytest.mark.parametrize('env',[{'PORT':'wrong'}, {'PORT':'80'},
+    {'CLOUD_TRANSPORT_MODE':'unknown'},
+    {'CLOUD_TRANSPORT_MODE':'render-edge-https'}])
 def test_invalid_cloud_server_config(env):
     with pytest.raises(ValueError): server_options(env)
 
 
 def test_render_runner_and_no_test_injection():
-    result=server_options({'PORT':'12345','RENDER':'true','FORWARDED_ALLOW_IPS':'*'})
+    result=server_options({'PORT':'12345','RENDER':'true','CLOUD_TRANSPORT_MODE':'render-edge-https'})
     assert result['host']=='0.0.0.0' and result['port']==12345 and not result['access_log']
     with pytest.raises(ValueError,match='Test injection'):
         create_app(sender=Recorder())

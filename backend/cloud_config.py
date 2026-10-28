@@ -3,7 +3,7 @@ from dataclasses import dataclass, field
 import os
 import re
 from sqlalchemy.engine import make_url
-from backend.telegram_bot import public_url
+from backend.cloud_transport import DIRECT_HTTPS, public_origin, transport_mode
 
 
 def validate_database_url(value):
@@ -25,6 +25,7 @@ class CloudSettings:
     webhook_secret: str = field(repr=False)
     mini_app_url: str
     bot_username: str = 'ustozjurnalistbot'
+    transport: str = DIRECT_HTTPS
 
     @classmethod
     def from_environ(cls, values=None):
@@ -38,11 +39,9 @@ class CloudSettings:
             raise ValueError('Separate 32-256 character TELEGRAM_WEBHOOK_SECRET required')
         if secret == token:
             raise ValueError('Webhook secret must be separate from bot token')
-        url = public_url(env.get('TELEGRAM_MINI_APP_URL', ''))
-        from urllib.parse import urlsplit
-        if urlsplit(url).path not in ('', '/'):
-            raise ValueError('Mini App must be served from the public origin root')
+        url = public_origin(env.get('TELEGRAM_MINI_APP_URL', '')) + '/'
+        mode = transport_mode(env)
         username = env.get('TELEGRAM_BOT_USERNAME', 'ustozjurnalistbot')
         if not re.fullmatch(r'[A-Za-z][A-Za-z0-9_]{4,31}', username):
             raise ValueError('Invalid Telegram bot username')
-        return cls(db, token, secret, url, username)
+        return cls(db, token, secret, url, username, mode)

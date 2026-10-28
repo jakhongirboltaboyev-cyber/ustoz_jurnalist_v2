@@ -2,6 +2,7 @@
 from contextlib import asynccontextmanager
 import hmac
 import logging
+import os
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -13,6 +14,8 @@ from starlette.concurrency import run_in_threadpool
 
 from backend.app import create_app as local_app
 from backend.cloud_config import CloudSettings
+from backend.cloud_transport import (CloudTransportMiddleware, DIRECT_HTTPS, RENDER_EDGE,
+                                     public_origin, transport_mode)
 from backend.telegram_webhook import TelegramSender, webhook_router
 
 MIGRATION_HEAD = '0002_webhook'
@@ -31,11 +34,17 @@ def create_app(*, settings=None, sender=None, testing=False, web_root=None):
     if not testing and (settings is not None or sender is not None or web_root is not None):
         raise ValueError('Test injection is not permitted in production')
     settings = settings or CloudSettings.from_environ()
+    origin = public_origin(settings.mini_app_url)
+    if settings.transport not in (DIRECT_HTTPS, RENDER_EDGE):
+        raise ValueError('Invalid cloud transport policy')
+    if not testing and settings.transport != transport_mode(os.environ):
+        raise ValueError('Cloud transport policy mismatch')
     options = {'hide_parameters': True}
     if settings.database_url.startswith('postgresql'):
         options.update(pool_size=2, max_overflow=2, pool_timeout=10, pool_recycle=300)
     app = local_app(settings.database_url, telegram_token=settings.token,
-                    testing=testing, bootstrap=False, serve_web=False, engine_options=options, health_paths=('/health', '/ready'))
+                    testing=testing, bootstrap=False, serve_web=False, engine_options=options, health_paths=('/health', '/ready'),
+                    transport_policy=settings.transport)
     engine = app.state.engine
     root = Path(web_root) if web_root is not None else Path(__file__).resolve().parent.parent/'build/web'
     if not (root/'index.html').is_file():
@@ -92,6 +101,8 @@ def create_app(*, settings=None, sender=None, testing=False, web_root=None):
             return Response('Service temporarily unavailable', status_code=503)
 
     app.add_middleware(TrustedHostMiddleware,
-                       allowed_hosts=[urlsplit(settings.mini_app_url).hostname])
+                       allowed_hosts=[urlsplit(origin).hostname], www_redirect=False)
+    app.add_middleware(CloudTransportMiddleware, origin=origin, mode=settings.transport)
+    app.state.public_origin = origin
     app.mount('/', StaticFiles(directory=root, html=True), name='miniapp')
     return app

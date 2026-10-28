@@ -16,7 +16,12 @@ Bitta Render Free Docker web xizmati: tashqi HTTPS → Render proxy → HTTP Uvi
 
 `backend/cloud_start.py` — cloud runner. `backend/cloud.py:create_app` — ASGI factory. `backend/run.py` cloud uchun ishga tushirilmaydi.
 
-Render ingress’ida `FORWARDED_ALLOW_IPS=*` ishlatiladi; runner bunga faqat Render tizimi `RENDER=true` berganida ruxsat beradi. Tashqi platforma yoki bevosita ommaga ochiq origin’da wildcard ishlatmang: aniq proxy IP/CIDR ro‘yxati beriladi. Faqat ishonchli proxy HTTPS sarlavhasini qabul qilish sinovdan o‘tkaziladi. MacBook sertifikatlari konteynerga yuborilmaydi.
+Render cloud’da `CLOUD_TRANSPORT_MODE=render-edge-https` alohida yoqiladi;
+platforma `RENDER=true` markerini ham berishi kerak. Uvicorn `proxy_headers=False`,
+`forwarded_allow_ips=''` bilan ishlaydi. `FORWARDED_ALLOW_IPS` talab qilinmaydi va
+uning eski qiymati bo‘lsa ham ishlatilmaydi. Cloud transport siyosati Render edge
+HTTPS redirect/TLS terminatsiyasi va tarmoq izolyatsiyasiga tayanadi.
+Lokal factory standart `direct-https` siyosatini saqlaydi.
 
 `/health` — liveness; `/ready` — migratsiya revisioni va baza jadvallarini tekshiradi. Cloud startup migratsiya/baza yoki `build/web/index.html` yo‘q bo‘lsa xato bilan to‘xtaydi. Health endpointlar ichki HTTP’dan ishlashi mumkin, foydalanuvchi API va webhook esa HTTPS talab qiladi. `TrustedHostMiddleware` public Mini App hostname’ni tekshiradi.
 
@@ -57,7 +62,7 @@ Bu MacBook’da Docker topilmagan; image mahalliy yig‘ilgan deb hisoblanmaydi.
 | TELEGRAM_MINI_APP_URL | Xizmatning haqiqiy HTTPS root URL’i; query/fragment yo‘q |
 | TELEGRAM_BOT_USERNAME | Ixtiyoriy, default `ustozjurnalistbot`; test bot uchun alohida username |
 | GOOGLE_WEB_CLIENT_ID | Ixtiyoriy; Google login kerak bo‘lsa belgilanadi |
-| FORWARDED_ALLOW_IPS | Render isolated ingress uchun `*`; boshqa joyda aniq trusted proxy tarmoqlari |
+| CLOUD_TRANSPORT_MODE | Render Free uchun `render-edge-https`; default `direct-https`. Edge rejimida platformaning `RENDER=true` markeri ham talab qilinadi |
 | RUN_CLOUD_MIGRATIONS | Standart `0`. Faqat aniq ruxsatli avtomatik migration uchun `1` |
 | MIGRATION_DATABASE_URL | Faqat migration amali uchun direct/unpooled Neon ulanishi; TLS verify-full |
 | PORT | Hosting beradi; default 10000 |
@@ -165,3 +170,70 @@ Mac Python’ning dastlabki live sinovida lokal CA zanjiri topilmadi; qayta sino
 mavjud certifi CA fayli faqat jarayonning `SSL_CERT_FILE` o‘zgaruvchisi orqali
 berildi, TLS o‘chirilmadi va tizim sozlamalari o‘zgartirilmadi. Debian builder
 `ca-certificates`dan foydalanadi. To‘liq Docker/Render rebuild hali bajarilmadi.
+
+
+### Render Free: forwarded headersiz cloud transport
+
+Render Web Service → Environment’da `CLOUD_TRANSPORT_MODE=render-edge-https`
+belgilanadi. Render o‘zi `RENDER=true` beradi. `.env` yoki `telegram.env`ga hech
+narsa yozilmaydi. Qo‘lda yaratilgan xizmatga Blueprint qiymatlari avtomatik
+qo‘llanmaydi; qiymatni egasi Environment’da saqlab, ruxsatli deploy qiladi.
+`FORWARDED_ALLOW_IPS` uchun ingress CIDR izlash yoki taxminiy IP kiritish kerak emas.
+Uvicorn forwarded headerlarni hech qachon qabul qilmaydi, eski env qiymati `*`
+bo‘lsa ham. Cloud ASGI chegarasi `X-Forwarded-*`, `Forwarded`, `X-Real-IP`ni
+ilovaga yetkazmaydi. Raw scope scheme/client o‘zgarmaydi; socket peer foydalanuvchi
+IP’si deb ishlatilmaydi. IP asosida autentifikatsiya yoki per-user kvota yo‘q.
+
+Faqat cloud factory Render edge transport siyosatini shared app factory’ga beradi.
+Lokal factory environment’da Render flaglari bo‘lsa ham `direct-https` holatida
+qoladi: HTTP himoyalangan endpointlar uchun 426 qaytaradi. Edge rejimida backend
+HTTP qabul qilishi public HTTP ochildi degani emas: HTTPS va HTTP→HTTPS redirect
+Render chegarasida bajariladi. App’da headerga qarab HTTPS redirect qilinmaydi;
+shu sabab redirect loop yuz bermaydi. HSTS faqat aniq host uchun, includeSubDomains
+va preload’siz qo‘shiladi.
+
+Barcha tashqi origin `TELEGRAM_MINI_APP_URL`dan olinadi: HTTPS DNS host, port 443
+yoki standart port, root path, userinfo/query/fragment/wildcard yo‘q. Origin
+kanoniklashtiriladi. TrustedHost aniq shu hostni saqlaydi, www redirect yo‘q;
+ikki Host sarlavhasi ham rad etiladi. Static slash redirect’lar va kelajakdagi
+Location javoblari faqat shu public origin bilan tuziladi; tashqi redirect hozir
+qo‘llanmaydi. Google’ning hozirgi ID-token oqimi redirect ishlatmaydi; kelajakda
+OAuth authorization-code redirect kerak bo‘lsa, alohida aniq ruxsatli manzillar
+siyosati ishlab chiqilishi kerak.
+
+Google OAuth client/audience, imzo/issuer/expiry tekshiruvi, Telegram webhook
+secret va dedup, Mini App HMAC, session va DB himoyalari saqlanadi. Origin va
+transport siyosati autentifikatsiyaning o‘rnini bosmaydi. CSRF/CORS uchun
+forwarded headerlar asos bo‘la olmaydi; mavjud ilova same-origin ishlaydi.
+Neon ulanishi va migratsiyalar ushbu o‘zgarishda yangilanmaydi.
+
+**Ishonch chegarasi:** bu rejim faqat Render Free’ning public porti bevosita
+internetdan ochilmasligi, HTTP→HTTPS redirect va TLS terminatsiyasi platformada
+bajarilishi, Free xizmatga private network kirishi yo‘qligi shartlariga asoslanadi.
+`RENDER=true`ning o‘zi kriptografik isbot emas. Rejimni boshqa hostingga ko‘chirish
+shu himoyalarni avtomatik bermaydi. Paid/private ingress qo‘shilsa, origin port
+bevosita ochilsa yoki har so‘rov TLS’ini mustaqil isbotlash talab qilinsa,
+arxitektura qayta ko‘riladi (boshqariladigan mTLS/tunnel va hokazo). Backendning
+HTTP scope’i foydalanuvchi ulanishi protokolini mustaqil aniqlay olmaydi.
+
+Manbalar:
+- https://render.com/docs/web-services
+- https://render.com/docs/free
+- https://render.com/docs/outbound-ip-addresses (egress, ingress emas)
+- https://uvicorn.dev/settings/
+
+Sinovlar: haqiqiy Uvicorn Config bilan proxy o‘chishi va raw scheme/client
+saqlanishi; soxta forwarded headerlar; noto‘g‘ri/duplicate Host; HTTP/HTTPS;
+kanonik redirect; Google valid/invalid ID tokenlar (mocked Google verifier
+transporti); webhook secret, dedup va Mini App HMAC; lokal HTTP rad etilishi.
+Haqiqiy Google/Telegram/Render cloud amallari regressiya testlarida chaqirilmaydi.
+
+
+Lokal natijalar (2026-10-28): backend **126/126**, bootstrap **8/8**,
+alohida loyiha nusxasidagi Flutter **160/160**, `flutter analyze` — xatosiz.
+Backendda bitta mavjud Starlette/httpx deprecation ogohlantirishi bor.
+`git diff --check` toza. Backend testlari vaqtinchalik SQLite bazalarida ishladi;
+Neon yoki lokal production PostgreSQL ishlatilmadi. Google cryptographic library
+javoblari testlarda mock qilindi; real Google login/Telegram/Render deploy sinovi
+bajarilmadi. Bu Mac’da Docker engine yo‘q, yangi Docker image build bajarilmadi.
+Maxfiy env fayllari o‘zgarmadi. Commit va push bajarilmagan.
