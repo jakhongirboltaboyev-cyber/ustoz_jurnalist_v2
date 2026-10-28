@@ -9,6 +9,7 @@ import '../ui/design.dart';
 import '../pages/tools.dart';
 import 'learning.dart';
 import 'ranking.dart';
+import 'workshop.dart';
 
 class EcosystemHome extends StatefulWidget {
   final DemoState state;
@@ -76,125 +77,11 @@ class _EcosystemHomeState extends State<EcosystemHome> {
                   const SizedBox(height: 22),
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 14),
-                    child: LayoutBuilder(
-                      builder: (context, c) {
-                        final scale = MediaQuery.textScalerOf(context).scale(1);
-                        return SizedBox(
-                          height: 428 * scale,
-                          child: Wrap(
-                            runSpacing: 8,
-                            children: [
-                              for (final item in [
-                                (
-                                  'Kurslar',
-                                  'Bosqichma-bosqich jurnalistika ta’limi',
-                                  Icons.menu_book,
-                                  Palette.blue,
-                                  widget.onCourses,
-                                ),
-                                (
-                                  'Tahlilchi',
-                                  'Faqat o‘zbekcha imlo tekshiruvi',
-                                  Icons.bar_chart_rounded,
-                                  Palette.red,
-                                  () {
-                                    widget.state.beginCoreActivity(
-                                      'service-spelling',
-                                    );
-                                    openPage(context, const AnalysisPage());
-                                  },
-                                ),
-                                (
-                                  'O‘girish',
-                                  'Kirill, lotin va Ş Ğ Ö Ç yozuvi',
-                                  Icons.translate,
-                                  Palette.blue,
-                                  () {
-                                    widget.state.beginCoreActivity(
-                                      'service-script',
-                                    );
-                                    openPage(context, const TranslationPage());
-                                  },
-                                ),
-                                (
-                                  'CV',
-                                  'O‘z CV’ingizni yarating va rivojlantiring',
-                                  Icons.description,
-                                  Palette.green,
-                                  () => openPage(
-                                    context,
-                                    CvPage(state: widget.state),
-                                  ),
-                                ),
-                              ].indexed)
-                                SizedBox(
-                                  width: c.maxWidth / 2,
-                                  height: 210 * scale,
-                                  child: Padding(
-                                    padding: EdgeInsets.only(
-                                      right: item.$1.isEven ? 8 : 0,
-                                    ),
-                                    child: Material(
-                                      color: Color.lerp(
-                                        item.$2.$4,
-                                        Colors.white,
-                                        .91,
-                                      ),
-                                      borderRadius: BorderRadius.circular(22),
-                                      child: InkWell(
-                                        borderRadius: BorderRadius.circular(22),
-                                        onTap: item.$2.$5,
-                                        child: Padding(
-                                          padding: const EdgeInsets.all(12),
-                                          child: Column(
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.start,
-                                            children: [
-                                              Icon(
-                                                item.$2.$3,
-                                                color: item.$2.$4,
-                                                size: 32,
-                                              ),
-                                              const SizedBox(height: 10),
-                                              Text(
-                                                item.$2.$1,
-                                                style: const TextStyle(
-                                                  color: Palette.ink,
-                                                  fontWeight: FontWeight.w800,
-                                                  fontSize: 16,
-                                                ),
-                                              ),
-                                              const SizedBox(height: 6),
-                                              Expanded(
-                                                child: Text(
-                                                  item.$2.$2,
-                                                  style: const TextStyle(
-                                                    fontSize: 12,
-                                                    color: Palette.muted,
-                                                    height: 1.4,
-                                                  ),
-                                                ),
-                                              ),
-                                              Align(
-                                                alignment:
-                                                    Alignment.centerRight,
-                                                child: Icon(
-                                                  Icons.arrow_forward,
-                                                  color: item.$2.$4,
-                                                  size: 22,
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                            ],
-                          ),
-                        );
-                      },
+                    child: WorkshopQuickServices(
+                      onWorkshop: _openWorkshop,
+                      onCourses: widget.onCourses,
+                      onCv: () =>
+                          openPage(context, CvPage(state: widget.state)),
                     ),
                   ),
                   LayoutBuilder(
@@ -341,6 +228,21 @@ class _EcosystemHomeState extends State<EcosystemHome> {
       ),
     ],
   );
+  Future<void> _openWorkshop() async {
+    final service = await WorkshopFolderOverlay.show(context);
+    if (!mounted || service == null) return;
+    switch (service) {
+      case WorkshopService.analysis:
+        widget.state.beginCoreActivity('service-spelling');
+        openPage(context, const AnalysisPage());
+      case WorkshopService.translation:
+        widget.state.beginCoreActivity('service-script');
+        openPage(context, const TranslationPage());
+      case WorkshopService.teleprompter:
+        notice(context, 'Suflyor — tez orada');
+    }
+  }
+
   Widget _hero(
     String tag,
     String title,
