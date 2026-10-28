@@ -73,3 +73,40 @@ app.*.map.json
 
 # Telegram credentials are server-only; never ship with Flutter web assets.
 /backend/telegram.env
+
+# Deployment publication safeguards
+*.env
+*.env.*
+telegram.env*
+*.sql
+*.sql.*
+*.dump.*
+*.backup
+*.bak
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+backups/
+ustoz_jurnalist_backups/
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+*.sqlite-*
+# Reviewed offline language database is an application asset.
+!language_data/core/uzbek_seed.sqlite
+# Private signing and authentication material.
+*.p12
+*.pfx
+*.pkcs12
+*.p8
+*.ppk
+*.mobileprovision
+id_rsa
+id_ed25519
+id_ecdsa
+client_secret*.json
+credentials*.json
+service-account*.json
+service_account*.json
