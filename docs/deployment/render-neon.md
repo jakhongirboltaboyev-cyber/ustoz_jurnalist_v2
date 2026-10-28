@@ -121,3 +121,47 @@ Aniq yakuniy natijalar `verification.md`ga yoziladi. Docker engine yo‘qligi, h
 - https://render.com/docs/web-services
 - https://neon.com/docs/import/migrate-from-postgres
 - https://alembic.sqlalchemy.org/en/latest/tutorial.html
+
+
+### Flutter Gradle Wrapper build tuzatishi (2026-10-28)
+
+`flutter pub get` ham universal Gradle Wrapper artefaktini talab qiladi; web build
+bo‘lsa ham Flutter uni yuklaydi. `tar -xzf` exit 2 — extraction xatosi, lekin
+Render stderr matnisiz uning sababi (buzilgan/truncated yuklama, noto‘g‘ri format,
+vosita yoki fayl tizimi xatosi) aniq tasdiqlanmaydi. Debian bookworm-slim’da gzip
+odatda bor; faqat “gzip yetishmayapti” degan xulosa isbotlanmagan.
+
+Docker builder endi `gzip`, `tar`, `python3`ni aniq o‘rnatadi va birinchi Flutter
+buyrug‘idan oldin `scripts/bootstrap_flutter_gradle.py /opt/flutter` bajaradi.
+Skript faqat rasmiy `storage.googleapis.com`dagi SDK versiyasiga mos artefaktni
+oladi (55 913 bayt; SHA-256:
+`31e9428baf1a2b2f485f1110c5899f852649b33d46a2e9b07f9d17752d50190a`).
+TLS tekshiriladi, identity encoding so‘raladi, yuklash va checksum xatosida 3 ta
+urinish mavjud. SHA-256 mos kelmaganda extraction va stamp yozish bajarilmaydi.
+Kutilmagan yo‘l yoki symlink rad etiladi. Faqat tekshirilgan uchta wrapper fayli
+joylangach Flutter’ning `gradle_wrapper.stamp` yoziladi. Flutter kodi o‘zgarmaydi;
+bo‘sh stamp bilan yuklashni yashirin o‘tkazib yuborish ishlatilmaydi. SDK versiyasi
+almashtirilsa artefakt pin va checksum qayta tekshirilishi kerak.
+
+Bu faqat vaqtinchalik Docker build SDK keshiga tegishli. MacBook SDK’sida skriptni
+ishga tushirmang. Backend runtime, Neon, Google OAuth va maxfiy env sozlamalari
+bu tuzatish bilan o‘zgarmaydi. `pub get --enforce-lockfile` saqlanadi va endi
+alohida build bosqichi bo‘lib logda aniq ko‘rinadi.
+
+Lokal regression: `python3 -m unittest discover -s scripts/tests -v`.
+To‘liq Linux tekshiruvi (Docker mavjud muhitda):
+`docker build --no-cache --platform linux/amd64 -t ustoz-deployment:gradle-fix .`.
+Docker engine yo‘q Mac’da bu tekshiruv bajarildi deb hisoblanmasin. Push va Render
+redeploy faqat egasi tasdiqlagach; Render’dagi eski build cache’ni tozalab qayta
+build qilish tavsiya etiladi. Haqiqiy build yana to‘xtasa to‘liq `tar` stderr,
+HTTP/download va disk xatosi satrlarini saqlang; env/tokenlarni logga chiqarmang.
+
+Lokal tekshiruv natijasi (2026-10-28): bootstrap 8/8; rasmiy arxiv bilan
+izolyatsiyalangan SDK cache sinovi o‘tdi; backend 89/89 (bitta mavjud
+Starlette/httpx deprecation ogohlantirishi); alohida loyiha nusxasida
+`flutter pub get --enforce-lockfile`, `flutter analyze` va
+`flutter build web --release --no-web-resources-cdn` muvaffaqiyatli.
+Mac Python’ning dastlabki live sinovida lokal CA zanjiri topilmadi; qayta sinovda
+mavjud certifi CA fayli faqat jarayonning `SSL_CERT_FILE` o‘zgaruvchisi orqali
+berildi, TLS o‘chirilmadi va tizim sozlamalari o‘zgartirilmadi. Debian builder
+`ca-certificates`dan foydalanadi. To‘liq Docker/Render rebuild hali bajarilmadi.

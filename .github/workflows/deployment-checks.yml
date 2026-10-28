@@ -35,6 +35,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Test verified Flutter SDK bootstrap
+        run: python3 -m unittest discover -s scripts/tests -v
       - name: Build complete Flutter and Python runtime image
         run: docker build --platform linux/amd64 -t ustoz-deployment:test .
       - name: Container config and secret exclusion

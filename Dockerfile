@@ -2,12 +2,17 @@
 FROM debian:bookworm-slim AS flutter-build
 ARG FLUTTER_VERSION=3.47.2
 ARG FLUTTER_REVISION=d3b14c876900e553bc736ca19295fc09e3853e8e
-RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl git unzip xz-utils libglu1-mesa && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates curl git gzip tar unzip xz-utils python3 libglu1-mesa && rm -rf /var/lib/apt/lists/*
 RUN git clone --depth 1 --branch "$FLUTTER_VERSION" https://github.com/flutter/flutter.git /opt/flutter && test "$(git -C /opt/flutter rev-parse HEAD)" = "$FLUTTER_REVISION"
+# Verify and seed the universal Gradle artifact before the first Flutter command.
+# This script affects only the disposable build-stage SDK, never the runtime.
+COPY scripts/bootstrap_flutter_gradle.py /tmp/bootstrap_flutter_gradle.py
+RUN python3 /tmp/bootstrap_flutter_gradle.py /opt/flutter
 ENV PATH="/opt/flutter/bin:${PATH}"
+RUN flutter config --no-analytics
 WORKDIR /src
 COPY pubspec.yaml pubspec.lock ./
-RUN flutter config --no-analytics && flutter pub get --enforce-lockfile
+RUN flutter pub get --enforce-lockfile
 COPY lib ./lib
 COPY web ./web
 COPY assets ./assets
