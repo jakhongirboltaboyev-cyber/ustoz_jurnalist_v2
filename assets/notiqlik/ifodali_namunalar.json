@@ -1,0 +1,23 @@
+{
+  "items": [
+    {
+      "text": "Qator kompaniyalarga to‘lovlarni elektron shaklda ham qabul qilish majburiy deb belgilandi.",
+      "segments": [
+        "Qator kompaniyalarga",
+        "To‘lovlarni elektron shaklda ham",
+        "Qabul qilish",
+        "Majburiy deb",
+        "Belgilandi."
+      ]
+    },
+    {
+      "text": "O‘zbekiston prezidenti tashrif bilan Qozog‘istonga bordi.",
+      "segments": [
+        "O‘zbekiston prezidenti",
+        "Tashrif bilan",
+        "Qozog‘istonga",
+        "Bordi."
+      ]
+    }
+  ]
+}

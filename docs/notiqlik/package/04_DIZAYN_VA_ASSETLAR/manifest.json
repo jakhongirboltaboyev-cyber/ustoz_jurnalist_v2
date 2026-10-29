@@ -1,0 +1,50 @@
+[
+  {
+    "path": "04_DIZAYN_VA_ASSETLAR/rasmlar/nutq_01.png",
+    "original": "1masshq(1).png",
+    "sha256": "3ac160c5df64346154ce625c524fe171c8564edf04f43a45601a40c14a4b43c5",
+    "bytes": 2336731,
+    "source": "Foydalanuvchining so‘nggi xabardagi tasviri",
+    "modified": false
+  },
+  {
+    "path": "04_DIZAYN_VA_ASSETLAR/rasmlar/nutq_02.png",
+    "original": "2mashq(1).png",
+    "sha256": "7f9b77df6a68538a73cbb55d44541ec26a0cbb7fcf65c3b7f4f2a71507c81b1a",
+    "bytes": 2435111,
+    "source": "Foydalanuvchining so‘nggi xabardagi tasviri",
+    "modified": false
+  },
+  {
+    "path": "04_DIZAYN_VA_ASSETLAR/rasmlar/nutq_03.png",
+    "original": "3(1).png",
+    "sha256": "df70c7686c24ab3dddb3a960d39de06672ec276144858ba7c24157ab52810911",
+    "bytes": 2884143,
+    "source": "Foydalanuvchining so‘nggi xabardagi tasviri",
+    "modified": false
+  },
+  {
+    "path": "04_DIZAYN_VA_ASSETLAR/rasmlar/nutq_04.png",
+    "original": "4mashq(1).png",
+    "sha256": "6e0d02b40a5fd2c423c86918fe12b84d614de7875552846bbf145ffce0183b22",
+    "bytes": 2666955,
+    "source": "Foydalanuvchining so‘nggi xabardagi tasviri",
+    "modified": false
+  },
+  {
+    "path": "04_DIZAYN_VA_ASSETLAR/rasmlar/nutq_05.png",
+    "original": "5 mashq(1).png",
+    "sha256": "3dc6a97aad5b45eb5faed0e1d96c2706803596075acd691f61ff8d8874cebfa6",
+    "bytes": 2866212,
+    "source": "Foydalanuvchining so‘nggi xabardagi tasviri",
+    "modified": false
+  },
+  {
+    "path": "04_DIZAYN_VA_ASSETLAR/rasmlar/nafas_illustratsiya.png",
+    "original": "nafas olish(1).png",
+    "sha256": "0cd499574cf714fd45b822972a8c39a92d256e045238a8c1d1439817d11b8757",
+    "bytes": 2622373,
+    "source": "Foydalanuvchining so‘nggi xabardagi tasviri",
+    "modified": false
+  }
+]

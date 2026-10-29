@@ -1,3 +1,4 @@
+import '../features/notiqlik/session.dart';
 import '../features/accounts/page.dart';
 import '../features/accounts/service.dart';
 import '../core/activity_boundary.dart';
@@ -213,6 +214,11 @@ class ProfilePage extends StatelessWidget {
           label: const Text('Profilni tahrirlash'),
         ),
         for (final item in [
+          (
+            'Notiqlik — mening yo‘lim',
+            Icons.record_voice_over,
+            NotiqlikHost(state: state, entry: NotiqlikEntry.profile),
+          ),
           ('Portfolio', Icons.folder_outlined, PortfolioPage(state: state)),
           ('Reyting', Icons.bar_chart_rounded, RankingBoard(state: state)),
           ('Mening CV’im', Icons.description_outlined, CvPage(state: state)),

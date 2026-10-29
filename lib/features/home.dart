@@ -10,6 +10,7 @@ import '../pages/tools.dart';
 import 'learning.dart';
 import 'ranking.dart';
 import 'workshop.dart';
+import 'notiqlik/session.dart';
 
 class EcosystemHome extends StatefulWidget {
   final DemoState state;
@@ -239,7 +240,10 @@ class _EcosystemHomeState extends State<EcosystemHome> {
         widget.state.beginCoreActivity('service-script');
         openPage(context, const TranslationPage());
       case WorkshopService.teleprompter:
-        notice(context, 'Suflyor — tez orada');
+        openPage(
+          context,
+          NotiqlikHost(state: widget.state, entry: NotiqlikEntry.suflyor),
+        );
     }
   }
 

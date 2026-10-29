@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "course_section": "Notiqlik",
+  "lessons": [
+    {
+      "id": "notiqlik-01",
+      "order": 1,
+      "title": "Nutq mashqlari",
+      "image_paths": [
+        "04_DIZAYN_VA_ASSETLAR/rasmlar/nutq_01.png",
+        "04_DIZAYN_VA_ASSETLAR/rasmlar/nutq_02.png",
+        "04_DIZAYN_VA_ASSETLAR/rasmlar/nutq_03.png",
+        "04_DIZAYN_VA_ASSETLAR/rasmlar/nutq_04.png",
+        "04_DIZAYN_VA_ASSETLAR/rasmlar/nutq_05.png"
+      ],
+      "spec": "01_DARSLAR/01_NUTQ_MASHQLARI.md",
+      "external_video": "https://youtu.be/LkTNu_aWsMc"
+    },
+    {
+      "id": "notiqlik-02",
+      "order": 2,
+      "title": "To‘g‘ri nafas olish",
+      "image_paths": [
+        "04_DIZAYN_VA_ASSETLAR/rasmlar/nafas_illustratsiya.png"
+      ],
+      "spec": "01_DARSLAR/02_TOGRI_NAFAS_OLISH.md",
+      "external_video": null
+    },
+    {
+      "id": "notiqlik-03",
+      "order": 3,
+      "title": "Harflar talaffuzi",
+      "image_paths": [],
+      "spec": "01_DARSLAR/03_HARFLAR_TALAFFUZI.md",
+      "external_video": null
+    },
+    {
+      "id": "notiqlik-04",
+      "order": 4,
+      "title": "Ifodali o‘qish",
+      "image_paths": [],
+      "spec": "01_DARSLAR/04_IFODALI_OQISH.md",
+      "external_video": null
+    },
+    {
+      "id": "notiqlik-05",
+      "order": 5,
+      "title": "Kirib kelgan so‘zlar",
+      "image_paths": [],
+      "spec": "01_DARSLAR/05_KIRIB_KELGAN_SOZLAR.md",
+      "external_video": null
+    }
+  ]
+}

@@ -1,3 +1,6 @@
+import '../notiqlik/session.dart';
+import '../notiqlik/reminders.dart';
+
 import 'package:flutter/material.dart';
 
 import '../../ui/design.dart';
@@ -152,7 +155,21 @@ class _AccountPageState extends State<AccountPage> {
               label: const Text('Hozir sinxronlash'),
             ),
           OutlinedButton(
-            onPressed: working || c.busy ? null : () => action(c.logout),
+            onPressed: working || c.busy
+                ? null
+                : () => action(() async {
+                    try {
+                      await DevicePracticeReminders().cancel();
+                    } catch (_) {
+                      if (context.mounted) {
+                        notice(
+                          context,
+                          'Eslatmalarni o‘chirish yakunlanmadi. Akkauntdan chiqish davom etadi.',
+                        );
+                      }
+                    }
+                    await c.logout();
+                  }),
             child: const Text('Akkauntdan chiqish'),
           ),
           TextButton(
@@ -160,9 +177,12 @@ class _AccountPageState extends State<AccountPage> {
                 ? null
                 : () => action(() async {
                     if (await confirm(
-                      'Serverdagi akkaunt, barcha sessiyalar va sinxronlangan ma’lumotlar o‘chiriladi. Telefonda avval saqlangan zaxiralar qoladi. Davom etasizmi?',
+                      'Serverdagi akkaunt va sessiyalar, ushbu akkauntning lokal Notiqlik audiolari, progressi va eslatmalari o‘chiriladi. Boshqa lokal zaxiralar va tashqariga eksport qilingan fayllar qoladi. Davom etasizmi?',
                     )) {
+                      final accountKey =
+                          'account:${AccountController.base}:${c.uid}';
                       await c.logout(deleteAccount: true);
+                      await clearNotiqlikForAccount(accountKey);
                     }
                   }),
             child: const Text('Server akkauntini o‘chirish'),

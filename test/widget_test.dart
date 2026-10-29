@@ -37,7 +37,7 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         theme: appTheme(),
-        home: ModulePage(title: 'Notiqlik', state: state),
+        home: ModulePage(title: 'Reportyorlik', state: state),
       ),
     );
     await tester.tap(find.text('Asosiy tushunchalar'));
@@ -45,7 +45,10 @@ void main() {
     await tester.ensureVisible(find.text('Darsni yakunlash'));
     await tester.tap(find.text('Darsni yakunlash'));
     await tester.pumpAndSettle();
-    expect(state.completed, contains('lesson-v2:Notiqlik:Asosiy tushunchalar'));
+    expect(
+      state.completed,
+      contains('lesson-v2:Reportyorlik:Asosiy tushunchalar'),
+    );
     await tester.pageBack();
     await tester.pumpAndSettle();
     expect(find.text('Amaliy misol'), findsOneWidget);

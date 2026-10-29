@@ -1,0 +1,154 @@
+{
+  "lesson_id": "notiqlik-03",
+  "instruction": "Avval bo‘g‘inlarni alohida cho‘zib, keyin tez qo‘shib o‘qing.",
+  "modes": [
+    "chozib",
+    "tez"
+  ],
+  "exercises": [
+    {
+      "number": 1,
+      "lines": [
+        "I-E-A-O-Oʻ-U-I"
+      ]
+    },
+    {
+      "number": 2,
+      "lines": [
+        "SI-SE-SA-SO-SOʻ-SU-SI"
+      ]
+    },
+    {
+      "number": 3,
+      "lines": [
+        "ZI-ZE-ZA-ZO-ZOʻ-ZU-ZI"
+      ]
+    },
+    {
+      "number": 4,
+      "lines": [
+        "ZI-SI-ZE-SE-ZA-SA-ZO-SO-ZOʻ-SOʻ-ZU-SU-ZI-SI"
+      ]
+    },
+    {
+      "number": 5,
+      "lines": [
+        "NO-NA-NE-NU-NI"
+      ]
+    },
+    {
+      "number": 6,
+      "lines": [
+        "ZI-SI-SI-SI-ZISS",
+        "ZE-SE-SE-SE-ZESS",
+        "ZA-SA-SA-SA-ZASS",
+        "ZO-SO-SO-SO-ZOSS",
+        "ZOʻ-SOʻ-SOʻ-SOʻ-ZOʻSS",
+        "ZU-SU-SU-SU-ZUSS",
+        "ZI-SI-SI-SI-ZISS"
+      ]
+    },
+    {
+      "number": 7,
+      "lines": [
+        "SI-ZI-ZI-ZI-SIZZ",
+        "SE-ZE-ZE-ZE-SEZZ",
+        "SA-ZA-ZA-ZA-SAZZ",
+        "SO-ZO-ZO-ZO-SOZZ",
+        "SOʻ-ZOʻ-ZOʻ-ZOʻ-SOʻZZ",
+        "SU-ZU-ZU-ZU-SUZZ",
+        "SI-ZI-ZI-ZI-SIZZ"
+      ]
+    },
+    {
+      "number": 8,
+      "lines": [
+        "PI-PE-PA-PO-POʻ-PU-PI"
+      ]
+    },
+    {
+      "number": 9,
+      "lines": [
+        "BI-BE-BA-BO-BOʻ-BU-BI"
+      ]
+    },
+    {
+      "number": 10,
+      "lines": [
+        "PI-BI",
+        "PE-BE",
+        "PA-BA",
+        "PO-BO",
+        "POʻ-BOʻ",
+        "PU-BU",
+        "PI-BI"
+      ]
+    },
+    {
+      "number": 11,
+      "lines": [
+        "BI-PI",
+        "BE-PI",
+        "BA-PA",
+        "BO-PO",
+        "BOʻ-POʻ",
+        "BU-PU",
+        "BI-PI"
+      ]
+    },
+    {
+      "number": 12,
+      "lines": [
+        "PI-BI-BI-BI-PIBB",
+        "PE-BE-BE-BE-PEBB",
+        "PA-BA-BA-BA-PABB",
+        "PO-BO-BO-BO-POBB",
+        "POʻ-BOʻ-BOʻ-BOʻ-POʻBB",
+        "PU-BU-BU-BU-PUBB",
+        "PI-BI-BI-BI-PIBB"
+      ]
+    },
+    {
+      "number": 13,
+      "lines": [
+        "BI-PI-PI-PI-BIPP",
+        "BE-PE-PE-PE-BEPP",
+        "BA-PA-PA-PA-BAPP",
+        "BO-PO-PO-PO-BOPP",
+        "BOʻ-POʻ-POʻ-POʻ-BOʻPP",
+        "BU-PU-PU-PU-BUPP",
+        "BI-PI-PI-PI-BIPP"
+      ]
+    },
+    {
+      "number": 14,
+      "lines": [
+        "LRI-LRE-LRA-LRO-LROʻ-LRU-LRI"
+      ]
+    },
+    {
+      "number": 15,
+      "lines": [
+        "RLI-RLE-RLA-RLO-RLOʻ-RLU-RLI"
+      ]
+    },
+    {
+      "number": 16,
+      "lines": [
+        "MLIM",
+        "MLEM",
+        "MLAM",
+        "MLOM",
+        "MLOʻM",
+        "MLUM",
+        "MLIM"
+      ]
+    },
+    {
+      "number": 17,
+      "lines": [
+        "RUM-RAKA-RUMARAK - RUMARAK-RUM-RUM..."
+      ]
+    }
+  ]
+}

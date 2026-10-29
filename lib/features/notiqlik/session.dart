@@ -1,0 +1,139 @@
+import 'dart:async';
+
+import 'package:flutter/material.dart';
+
+import '../../data/catalog.dart';
+import '../accounts/service.dart';
+import '../teleprompter/recording.dart';
+import 'controller.dart';
+import 'storage.dart';
+import 'model.dart';
+import 'content.dart';
+import 'reminders.dart';
+import 'pages.dart';
+
+String notiqlikAccount(DemoState state, AccountController? account) =>
+    account?.accountActive == true
+    ? 'account:${AccountController.base}:${account!.uid}'
+    : 'guest:${state.userId}';
+
+class NotiqlikSession {
+  final NotiqlikController controller;
+  final NotiqlikContent content;
+  final VoiceRecorder recorder;
+  NotiqlikSession(this.controller, this.content)
+    : recorder = VoiceRecorder(store: controller.voiceStore);
+  void dispose() {
+    recorder.dispose();
+    controller.dispose();
+  }
+}
+
+enum NotiqlikEntry { course, suflyor, profile }
+
+class NotiqlikHost extends StatefulWidget {
+  final DemoState state;
+  final NotiqlikEntry entry;
+  const NotiqlikHost({
+    super.key,
+    required this.state,
+    this.entry = NotiqlikEntry.course,
+  });
+  @override
+  State<NotiqlikHost> createState() => _NotiqlikHostState();
+}
+
+class _NotiqlikHostState extends State<NotiqlikHost>
+    with WidgetsBindingObserver {
+  Future<NotiqlikSession>? future;
+  NotiqlikSession? session;
+  String? account;
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final key = notiqlikAccount(widget.state, AccountScope.of(context));
+    if (key != account) {
+      account = key;
+      session?.dispose();
+      session = null;
+      future = _load(key);
+    }
+  }
+
+  Future<NotiqlikSession> _load(String key) async {
+    final scope = privateScope(key);
+    final c = NotiqlikController(
+      repository: await openNotiqlikRepository(scope),
+      voiceStore: notiqlikVoiceStore(scope),
+      eraseFiles: () => eraseNotiqlik(scope),
+      reminders: DevicePracticeReminders(),
+    );
+    await c.load();
+    final s = NotiqlikSession(c, await NotiqlikContent.load());
+    await s.recorder.load();
+    if (!mounted || key != account) {
+      s.dispose();
+      throw StateError('Session changed');
+    }
+    session = s;
+    unawaited(_refresh());
+    return s;
+  }
+
+  Future<void> _refresh() async {
+    try {
+      await session?.controller.refreshReminders(DateTime.now());
+    } catch (_) {
+      session?.controller.error =
+          'Eslatmalar yangilanmadi. Sozlamalarda qayta yoqing.';
+    }
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) unawaited(_refresh());
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    session?.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => FutureBuilder<NotiqlikSession>(
+    future: future,
+    builder: (context, s) {
+      if (s.hasError) {
+        return Scaffold(
+          appBar: AppBar(title: const Text('Notiqlik')),
+          body: const Center(
+            child: Text(
+              'Lokal ma’lumotlarni ochib bo‘lmadi. Asl fayllar saqlandi.',
+            ),
+          ),
+        );
+      }
+      if (!s.hasData) {
+        return const Scaffold(body: Center(child: CircularProgressIndicator()));
+      }
+      return switch (widget.entry) {
+        NotiqlikEntry.course => NotiqlikCourse(session: s.data!),
+        NotiqlikEntry.suflyor => SuflyorModes(session: s.data!),
+        NotiqlikEntry.profile => NotiqlikProfile(session: s.data!),
+      };
+    },
+  );
+}
+
+Future<void> clearNotiqlikForAccount(String key) async {
+  await DevicePracticeReminders().cancel();
+  await eraseNotiqlik(privateScope(key));
+}

@@ -1,0 +1,138 @@
+{
+  "abbreviations": [
+    {
+      "form": "BMT",
+      "expand": "Birlashgan Millatlar Tashkiloti",
+      "reading_from_source": "be-em-te",
+      "verified": false
+    },
+    {
+      "form": "MDH",
+      "expand": "Mustaqil Davlatlar Hamdo‘stligi",
+      "reading_from_source": "em-d-h",
+      "verified": false
+    },
+    {
+      "form": "OAV",
+      "expand": "Ommaviy axborot vositalari",
+      "reading_from_source": "o-a-v",
+      "verified": false
+    },
+    {
+      "form": "LG",
+      "expand": null,
+      "reading_from_source": "el-ji",
+      "verified": false
+    },
+    {
+      "form": "BMW",
+      "expand": null,
+      "reading_from_source": "be-em-ve / bay-em-vey",
+      "verified": false
+    },
+    {
+      "form": "IKEA",
+      "expand": null,
+      "reading_from_source": "i-key-a",
+      "verified": false
+    },
+    {
+      "form": "NASA",
+      "expand": null,
+      "reading_from_source": "nasa",
+      "verified": false
+    },
+    {
+      "form": "iPhone",
+      "expand": null,
+      "reading_from_source": "ay-fon",
+      "verified": false
+    },
+    {
+      "form": "USB",
+      "expand": null,
+      "reading_from_source": "yu-es-bi",
+      "verified": false
+    },
+    {
+      "form": "SIM",
+      "expand": null,
+      "reading_from_source": "sim-karta / es-ay-em",
+      "verified": false
+    },
+    {
+      "form": "FVV",
+      "expand": "Favqulodda vaziyatlar vazirligi",
+      "reading_from_source": null,
+      "verified": false
+    },
+    {
+      "form": "SSV",
+      "expand": "Sog‘liqni saqlash vazirligi",
+      "reading_from_source": null,
+      "verified": false
+    },
+    {
+      "form": "JST",
+      "expand": "Jahon savdo tashkiloti",
+      "reading_from_source": null,
+      "verified": false
+    }
+  ],
+  "loanwords": [
+    {
+      "word": "Kompyuter",
+      "syllables_from_source": "kom-pyu-ter",
+      "group": "rus orqali",
+      "verified": false
+    },
+    {
+      "word": "Protsessor",
+      "syllables_from_source": "pro-tses-sor",
+      "group": "rus orqali",
+      "verified": false
+    },
+    {
+      "word": "Televideniye",
+      "syllables_from_source": "tele-vi-de-niye",
+      "group": "rus orqali",
+      "verified": false
+    },
+    {
+      "word": "Marketing",
+      "syllables_from_source": "mar-ke-ting",
+      "group": "ingliz",
+      "verified": false
+    },
+    {
+      "word": "Intervyu",
+      "syllables_from_source": "in-ter-vyu",
+      "group": "ingliz",
+      "verified": false
+    },
+    {
+      "word": "Bloger",
+      "syllables_from_source": "blo-ger",
+      "group": "ingliz",
+      "verified": false
+    },
+    {
+      "word": "Adabiyot",
+      "syllables_from_source": "a-da-bi-yot",
+      "group": "arab/fors",
+      "verified": false
+    },
+    {
+      "word": "Ijodkor",
+      "syllables_from_source": "i-jod-kor",
+      "group": "arab/fors",
+      "verified": false
+    },
+    {
+      "word": "Muammoli",
+      "syllables_from_source": "mu-am-mo-li",
+      "group": "arab/fors",
+      "verified": false
+    }
+  ]
+}

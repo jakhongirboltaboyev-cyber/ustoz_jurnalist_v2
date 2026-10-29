@@ -1,3 +1,4 @@
+import '../features/notiqlik/session.dart';
 import '../features/lesson_one/page.dart';
 import '../features/lesson_one/model.dart';
 import '../data/lesson_content.dart';
@@ -91,13 +92,17 @@ class CoursePage extends StatelessWidget {
                   title: module,
                   subtitle: module == 'Jurnalistik darslar'
                       ? '1 ta asosiy dars + 3 ta namunaviy mashg‘ulot'
+                      : module == 'Notiqlik'
+                      ? '5 ta interaktiv dars • lokal mashqlar'
                       : '3 ta namunaviy dars • 20 daqiqa',
                   label: 'Birinchi dars bepul',
                   icon: course.icon,
                   color: course.color,
                   onTap: () => openPage(
                     context,
-                    ModulePage(title: module, state: state),
+                    module == 'Notiqlik'
+                        ? NotiqlikHost(state: state)
+                        : ModulePage(title: module, state: state),
                   ),
                 ),
             ],
@@ -168,46 +173,48 @@ class ModulePage extends StatelessWidget {
   final DemoState state;
   const ModulePage({super.key, required this.title, required this.state});
   @override
-  Widget build(BuildContext context) => PageFrame(
-    title: title,
-    children: [
-      if (title == 'Jurnalistik darslar')
-        EditorialCard(
-          title: '1-dars. Jurnalistika nima?',
-          subtitle: 'Jahongir Boltaboyev • video, matn va o‘yin',
-          label: 'Bepul',
-          icon: Icons.play_lesson_outlined,
-          onTap: () =>
-              openPage(context, FirstJournalismLessonPage(state: state)),
-        ),
-      for (final lesson in [
-        'Asosiy tushunchalar',
-        'Amaliy misol',
-        'Mustaqil mashq',
-      ])
-        ListenableBuilder(
-          listenable: state,
-          builder: (context, _) => Card(
-            child: ListTile(
-              contentPadding: const EdgeInsets.all(16),
-              leading: Icon(
-                state.completed.contains(moduleLessonId(title, lesson))
-                    ? Icons.check_circle
-                    : Icons.play_circle_outline,
-                color: Palette.blue,
+  Widget build(BuildContext context) => title == 'Notiqlik'
+      ? NotiqlikHost(state: state)
+      : PageFrame(
+          title: title,
+          children: [
+            if (title == 'Jurnalistik darslar')
+              EditorialCard(
+                title: '1-dars. Jurnalistika nima?',
+                subtitle: 'Jahongir Boltaboyev • video, matn va o‘yin',
+                label: 'Bepul',
+                icon: Icons.play_lesson_outlined,
+                onTap: () =>
+                    openPage(context, FirstJournalismLessonPage(state: state)),
               ),
-              title: Text(lesson),
-              subtitle: const Text('Bepul demo • 7 daqiqa'),
-              trailing: const Icon(Icons.chevron_right),
-              onTap: () => openPage(
-                context,
-                LessonPage(title: lesson, module: title, state: state),
+            for (final lesson in [
+              'Asosiy tushunchalar',
+              'Amaliy misol',
+              'Mustaqil mashq',
+            ])
+              ListenableBuilder(
+                listenable: state,
+                builder: (context, _) => Card(
+                  child: ListTile(
+                    contentPadding: const EdgeInsets.all(16),
+                    leading: Icon(
+                      state.completed.contains(moduleLessonId(title, lesson))
+                          ? Icons.check_circle
+                          : Icons.play_circle_outline,
+                      color: Palette.blue,
+                    ),
+                    title: Text(lesson),
+                    subtitle: const Text('Bepul demo • 7 daqiqa'),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => openPage(
+                      context,
+                      LessonPage(title: lesson, module: title, state: state),
+                    ),
+                  ),
+                ),
               ),
-            ),
-          ),
-        ),
-    ],
-  );
+          ],
+        );
 }
 
 class LessonPage extends StatelessWidget {

@@ -1,9 +1,13 @@
+import 'dart:io';
+
+import 'package:ustoz_jurnalist/features/notiqlik/pages.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ustoz_jurnalist/main.dart';
 import 'package:ustoz_jurnalist/data/catalog.dart';
 import 'package:ustoz_jurnalist/features/home.dart';
+import 'package:ustoz_jurnalist/features/teleprompter/page.dart';
 import 'package:ustoz_jurnalist/features/workshop.dart';
 import 'package:ustoz_jurnalist/pages/tools.dart';
 import 'package:ustoz_jurnalist/ui/design.dart';
@@ -17,6 +21,26 @@ Future<void> openWorkshop(WidgetTester tester) async {
 }
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  late Directory testDirectory;
+  setUp(() async {
+    testDirectory = await Directory.systemTemp.createTemp(
+      'ustoz-workshop-test-',
+    );
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(
+          const MethodChannel('plugins.flutter.io/path_provider'),
+          (_) async => testDirectory.path,
+        );
+  });
+  tearDown(() async {
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(
+          const MethodChannel('plugins.flutter.io/path_provider'),
+          null,
+        );
+    await testDirectory.delete(recursive: true);
+  });
   testWidgets('Three equal shortcuts expose the three real mini icons', (
     tester,
   ) async {
@@ -113,36 +137,52 @@ void main() {
     );
   }
 
-  testWidgets(
-    'Suflyor only shows coming-soon notice; courses and CV use existing routes',
-    (tester) async {
-      await tester.pumpWidget(const UstozApp());
-      await tester.pumpAndSettle();
-      await openWorkshop(tester);
-      await tester.tap(find.byKey(const ValueKey('workshop-teleprompter')));
-      await tester.pumpAndSettle();
-      expect(find.text('Suflyor — tez orada'), findsOneWidget);
-      expect(find.byType(WorkshopFolderOverlay), findsNothing);
-      await tester.tap(shortcut('courses'));
-      await tester.pumpAndSettle();
-      expect(
-        tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
-        1,
-      );
-      await tester.tap(find.byType(NavigationDestination).first);
-      await tester.pumpAndSettle();
-      await tester.tap(shortcut('cv'));
-      await tester.pumpAndSettle();
-      expect(find.byType(CvPage), findsOneWidget);
-      await tester.pageBack();
-      await tester.pumpAndSettle();
-      await tester.ensureVisible(find.byType(PageView));
-      await tester.drag(find.byType(PageView), const Offset(-700, 0));
-      await tester.pumpAndSettle();
-      expect(find.text('O‘yinni boshlash'), findsOneWidget);
-      expect(find.byType(NavigationDestination), findsNWidgets(5));
-    },
-  );
+  testWidgets('Suflyor opens its editor; courses and CV use existing routes', (
+    tester,
+  ) async {
+    await tester.pumpWidget(const UstozApp());
+    await tester.pumpAndSettle();
+    await openWorkshop(tester);
+    await tester.tap(find.byKey(const ValueKey('workshop-teleprompter')));
+    await tester.pump(const Duration(milliseconds: 400));
+    for (
+      var i = 0;
+      i < 20 && find.byType(SuflyorModes).evaluate().isEmpty;
+      i++
+    ) {
+      await tester.runAsync(() async {
+        await Future<void>.delayed(const Duration(milliseconds: 30));
+      });
+      await tester.pump();
+    }
+    expect(find.byType(SuflyorModes), findsOneWidget);
+    await tester.tap(find.text('Shunchaki Suflyordan foydalanaman'));
+    await tester.pumpAndSettle();
+    expect(find.byType(TeleprompterPage), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.byType(WorkshopFolderOverlay), findsNothing);
+    await tester.tap(shortcut('courses'));
+    await tester.pumpAndSettle();
+    expect(
+      tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
+      1,
+    );
+    await tester.tap(find.byType(NavigationDestination).first);
+    await tester.pumpAndSettle();
+    await tester.tap(shortcut('cv'));
+    await tester.pumpAndSettle();
+    expect(find.byType(CvPage), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.byType(PageView));
+    await tester.drag(find.byType(PageView), const Offset(-700, 0));
+    await tester.pumpAndSettle();
+    expect(find.text('O‘yinni boshlash'), findsOneWidget);
+    expect(find.byType(NavigationDestination), findsNWidgets(5));
+  });
 
   for (final width in [320.0, 390.0, 768.0]) {
     for (final scale in [1.0, 2.0]) {
