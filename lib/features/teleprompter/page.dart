@@ -1,3 +1,7 @@
+import '../../core/journey/scope.dart';
+import '../../core/journey/controller.dart';
+import '../../core/journey/catalog.dart';
+
 import 'dart:async';
 import 'dart:math' as math;
 
@@ -32,6 +36,18 @@ class _TeleprompterPageState extends State<TeleprompterPage> {
     super.initState();
     text.text = widget.initialText.characters.take(2000).toString();
     unawaited(recorder.load());
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final journey = JourneyScope.of(context);
+    recorder.onSaved = (clip) => journey?.capture(
+      JourneyAction.audioSaved,
+      'teleprompter',
+      identity: clip.path,
+      counters: {'durationMs': clip.duration.inMilliseconds},
+    );
   }
 
   @override
@@ -218,7 +234,9 @@ class _PromptScreenState extends State<PromptScreen>
       dragging = false,
       exiting = false,
       leaving = false;
-  Duration lastFrame = Duration.zero;
+  Duration lastFrame = Duration.zero, activeTime = Duration.zero;
+  JourneyController? journey;
+  final activityId = DateTime.now().microsecondsSinceEpoch.toString();
   String? screenWarning;
   Future<void> _awake(bool value) async {
     try {
@@ -260,6 +278,9 @@ class _PromptScreenState extends State<PromptScreen>
       _pause();
       return;
     }
+    activeTime += elapsed > const Duration(milliseconds: 100)
+        ? const Duration(milliseconds: 100)
+        : elapsed;
     scroll.jumpTo(next);
   }
 
@@ -364,7 +385,21 @@ class _PromptScreenState extends State<PromptScreen>
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    journey = JourneyScope.of(context);
+  }
+
+  @override
   void dispose() {
+    if (activeTime.inSeconds > 0) {
+      journey?.capture(
+        JourneyAction.teleprompterCompleted,
+        'teleprompter',
+        identity: activityId,
+        counters: {'seconds': activeTime.inSeconds},
+      );
+    }
     WidgetsBinding.instance.removeObserver(this);
     ticker.dispose();
     scroll.dispose();

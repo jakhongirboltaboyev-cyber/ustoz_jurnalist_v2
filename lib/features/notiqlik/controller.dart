@@ -1,3 +1,6 @@
+import '../../core/journey/controller.dart';
+import '../../core/journey/catalog.dart';
+
 import 'dart:async';
 import 'dart:convert';
 
@@ -14,6 +17,16 @@ class NotiqlikController extends ChangeNotifier {
   final VoiceStore voiceStore;
   final PracticeReminders reminders;
   final Future<void> Function() eraseFiles;
+  JourneyController? journey;
+  void audioSaved(VoiceClip clip) {
+    journey?.capture(
+      JourneyAction.audioSaved,
+      'teleprompter',
+      identity: clip.path,
+      counters: {'durationMs': clip.duration.inMilliseconds},
+    );
+  }
+
   NotiqlikData data = NotiqlikData();
   bool readOnly = false;
   bool _closed = false;
@@ -44,6 +57,17 @@ class NotiqlikController extends ChangeNotifier {
       error =
           'Notiqlik xotirasi ochilmadi. Asl fayl saqlandi; yozish bloklandi.';
     }
+    if (!readOnly && journey != null) {
+      try {
+        await journey!.reconcileNotiqlik(
+          data.lessons,
+          data.exercises,
+          data.breath.values.fold(0, (a, b) => a + b),
+        );
+      } catch (_) {
+        /* Module data is already safe independently. */
+      }
+    }
     changed();
   }
 
@@ -69,9 +93,23 @@ class NotiqlikController extends ChangeNotifier {
     return result;
   }
 
-  Future<void> markExercise(int lesson, String id) => update((d) {
-    d.exercises.add('$lesson:$id');
-  });
+  Future<void> markExercise(int lesson, String id) async {
+    final added = !data.exercises.contains('$lesson:$id');
+    await update((d) {
+      d.exercises.add('$lesson:$id');
+    });
+    if (added) {
+      journey?.capture(
+        lesson == 3
+            ? JourneyAction.pronunciationCompleted
+            : JourneyAction.practiceCompleted,
+        'notiqlik:$lesson',
+        identity: 'exercise:$lesson:$id',
+        counters: {'exercise': int.tryParse(id) ?? 0},
+      );
+    }
+  }
+
   bool ready(int lesson) => switch (lesson) {
     1 => List.generate(5, (i) => '1:$i').every(data.exercises.contains),
     2 => data.breath.values.fold(0, (a, b) => a + b) > 0,
@@ -80,21 +118,49 @@ class NotiqlikController extends ChangeNotifier {
     5 => List.generate(22, (i) => '5:$i').every(data.exercises.contains),
     _ => false,
   };
-  Future<void> complete(int lesson) => update((d) {
-    if (!ready(lesson)) throw StateError('Exercises incomplete');
-    d.lessons.add(lesson);
-  });
-  Future<void> breathCycles(int count, DateTime now) => update((d) {
+  Future<void> complete(int lesson) async {
+    await update((d) {
+      if (!ready(lesson)) throw StateError('Exercises incomplete');
+      d.lessons.add(lesson);
+    });
+    journey?.capture(
+      JourneyAction.lessonCompleted,
+      'notiqlik:$lesson',
+      identity: 'lesson:$lesson',
+    );
+  }
+
+  Future<void> breathCycles(int count, DateTime now) async {
     if (count < 1) return;
-    final day = localDay(now);
-    d.breath[day] = (d.breath[day] ?? 0) + count;
-  });
-  Future<void> practice(DateTime now, String slot) => update((d) {
-    if (slot != (now.hour < 12 ? 'am' : 'pm')) {
-      throw ArgumentError('Current time slot only');
+    await update((d) {
+      final day = localDay(now);
+      d.breath[day] = (d.breath[day] ?? 0) + count;
+    });
+    journey?.capture(
+      JourneyAction.breathingCompleted,
+      'notiqlik:2',
+      identity: 'breath:${localDay(now)}:${data.breath[localDay(now)]}',
+      counters: {'cycles': count},
+    );
+  }
+
+  Future<void> practice(DateTime now, String slot) async {
+    final added = !data.practice.contains('${localDay(now)}:$slot');
+    await update((d) {
+      if (slot != (now.hour < 12 ? 'am' : 'pm')) {
+        throw ArgumentError('Current time slot only');
+      }
+      d.practice.add('${localDay(now)}:$slot');
+    });
+    if (added) {
+      journey?.capture(
+        JourneyAction.practiceCompleted,
+        'notiqlik',
+        identity: 'practice:${localDay(now)}:$slot',
+      );
     }
-    d.practice.add('${localDay(now)}:$slot');
-  });
+  }
+
   Future<void> draft(String key, String text) => update((d) {
     d.drafts[key] = text;
   });
@@ -144,6 +210,14 @@ class NotiqlikController extends ChangeNotifier {
         d.started = now;
       }
     });
+    journey?.capture(
+      finalRecording
+          ? JourneyAction.finalAudioSaved
+          : JourneyAction.baselineSaved,
+      'teleprompter',
+      identity: clip.path,
+      counters: {'durationMs': clip.duration.inMilliseconds},
+    );
   }
 
   Future<void> configureReminders(List<int> minutes, DateTime now) async {

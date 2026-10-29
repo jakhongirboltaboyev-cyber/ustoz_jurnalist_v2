@@ -1,3 +1,5 @@
+import '../core/journey/scope.dart';
+import '../core/journey/ui.dart';
 import 'lesson_one/page.dart';
 import 'lesson_one/model.dart';
 
@@ -65,77 +67,93 @@ class TodayStep extends StatelessWidget {
   final DemoState state;
   const TodayStep({super.key, required this.state});
   @override
-  Widget build(BuildContext context) => ListenableBuilder(
-    listenable: state,
-    builder: (context, _) {
-      final d = state.todayStep;
-      final contents = state.recommendationCatalog.where(
-        (c) => c.id == d?.contentId && c.available,
-      );
-      final active =
-          d != null && contents.isNotEmpty && state.core.preferences.enabled;
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          if (active)
-            EditorialCard(
-              title: contents.first.title,
-              subtitle: d.reason,
-              label: 'BUGUNGI QADAM',
-              icon: Icons.auto_awesome_outlined,
-              color: Palette.blue,
-              onTap: () => openRecommendedStep(context, state, d),
-            )
-          else
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(18),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Text(
-                      'BUGUNGI QADAM',
-                      style: TextStyle(
-                        fontWeight: FontWeight.bold,
-                        color: Palette.blue,
+  Widget build(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<JourneyScope>() != null &&
+          JourneyScope.of(context) == null
+      ? const Card(
+          child: Padding(
+            padding: EdgeInsets.all(18),
+            child: Text(
+              'Bugungi qadam tayyorlanmoqda. Barcha vositalar ochiq.',
+            ),
+          ),
+        )
+      : JourneyScope.of(context) != null
+      ? JourneyToday(state: state, controller: JourneyScope.of(context)!)
+      : ListenableBuilder(
+          listenable: state,
+          builder: (context, _) {
+            final d = state.todayStep;
+            final contents = state.recommendationCatalog.where(
+              (c) => c.id == d?.contentId && c.available,
+            );
+            final active =
+                d != null &&
+                contents.isNotEmpty &&
+                state.core.preferences.enabled;
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (active)
+                  EditorialCard(
+                    title: contents.first.title,
+                    subtitle: d.reason,
+                    label: 'BUGUNGI QADAM',
+                    icon: Icons.auto_awesome_outlined,
+                    color: Palette.blue,
+                    onTap: () => openRecommendedStep(context, state, d),
+                  )
+                else
+                  Card(
+                    child: Padding(
+                      padding: const EdgeInsets.all(18),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Text(
+                            'BUGUNGI QADAM',
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                              color: Palette.blue,
+                            ),
+                          ),
+                          const SizedBox(height: 8),
+                          Text(
+                            state.core.preferences.enabled
+                                ? 'Hozircha yangi tavsiya yo‘q. Bepul bo‘limlarni o‘zingiz tanlashingiz mumkin.'
+                                : 'Shaxsiylashtirish o‘chirilgan. Barcha bo‘limlar ochiq.',
+                          ),
+                        ],
                       ),
                     ),
-                    const SizedBox(height: 8),
-                    Text(
-                      state.core.preferences.enabled
-                          ? 'Hozircha yangi tavsiya yo‘q. Bepul bo‘limlarni o‘zingiz tanlashingiz mumkin.'
-                          : 'Shaxsiylashtirish o‘chirilgan. Barcha bo‘limlar ochiq.',
+                  ),
+                Wrap(
+                  spacing: 8,
+                  children: [
+                    if (active)
+                      TextButton(
+                        onPressed: () => state.dismissStep(),
+                        child: const Text('O‘tkazib yuborish'),
+                      ),
+                    TextButton.icon(
+                      icon: const Icon(Icons.tune, size: 18),
+                      label: const Text('Tavsiyalar va lokal tarix'),
+                      onPressed: () =>
+                          openPage(context, CoreHistoryPage(state: state)),
                     ),
                   ],
                 ),
-              ),
-            ),
-          Wrap(
-            spacing: 8,
-            children: [
-              if (active)
                 TextButton(
-                  onPressed: () => state.dismissStep(),
-                  child: const Text('O‘tkazib yuborish'),
+                  onPressed: () =>
+                      openPage(context, ProgressPage(state: state)),
+                  child: Text(
+                    'Rivojlanish: ${state.completed.length} dars • ${state.attempts.length} test/mashq',
+                  ),
                 ),
-              TextButton.icon(
-                icon: const Icon(Icons.tune, size: 18),
-                label: const Text('Tavsiyalar va lokal tarix'),
-                onPressed: () =>
-                    openPage(context, CoreHistoryPage(state: state)),
-              ),
-            ],
-          ),
-          TextButton(
-            onPressed: () => openPage(context, ProgressPage(state: state)),
-            child: Text(
-              'Rivojlanish: ${state.completed.length} dars • ${state.attempts.length} test/mashq',
-            ),
-          ),
-        ],
-      );
-    },
-  );
+              ],
+            );
+          },
+        );
 }
 
 class CoreHistoryPage extends StatelessWidget {

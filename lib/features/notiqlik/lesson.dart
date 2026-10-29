@@ -1,3 +1,5 @@
+import '../../core/journey/catalog.dart';
+
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -43,6 +45,29 @@ class _NotiqlikLessonState extends State<NotiqlikLesson>
   @override
   void initState() {
     super.initState();
+    final progress = widget.session.controller.data.exercises;
+    art =
+        List.generate(
+          5,
+          (i) => i,
+        ).where((i) => !progress.contains('1:$i')).firstOrNull ??
+        0;
+    exercise =
+        List.generate(
+          17,
+          (i) => i,
+        ).where((i) => !progress.contains('3:${i + 1}')).firstOrNull ??
+        0;
+    word =
+        List.generate(
+          22,
+          (i) => i,
+        ).where((i) => !progress.contains('5:$i')).firstOrNull ??
+        0;
+    widget.session.controller.journey?.capture(
+      JourneyAction.lessonStarted,
+      'notiqlik:${widget.number}',
+    );
     WidgetsBinding.instance.addObserver(this);
     ticker = createTicker(_tick);
     if (widget.session.controller.data.drafts.containsKey('phrase')) {

@@ -1,3 +1,7 @@
+import 'models.dart';
+import 'journey/scope.dart';
+import 'journey/catalog.dart';
+
 import 'package:flutter/material.dart';
 
 import '../data/catalog.dart';
@@ -22,7 +26,21 @@ class _CoreActivityState extends State<CoreActivity> {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) widget.state.beginCoreActivity(widget.contentId);
+      if (mounted) {
+        widget.state.beginCoreActivity(widget.contentId);
+        final c = JourneyScope.read(context);
+        if (c != null) {
+          final content = c.catalog
+              .where((x) => x.id == widget.contentId)
+              .firstOrNull;
+          c.capture(
+            content?.kind == ActivityKind.lesson
+                ? JourneyAction.lessonStarted
+                : JourneyAction.opened,
+            widget.contentId,
+          );
+        }
+      }
     });
   }
 

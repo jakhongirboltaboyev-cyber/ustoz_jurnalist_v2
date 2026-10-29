@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'core/journey/scope.dart';
 import 'features/accounts/service.dart';
 import 'features/telegram/navigation.dart';
 
@@ -22,7 +25,6 @@ Future<void> main() async {
     state.readOnly = true;
   }
   final accounts = AccountController(state);
-  await accounts.initialize();
   runApp(
     ListenableBuilder(
       listenable: accounts,
@@ -35,20 +37,40 @@ Future<void> main() async {
       ),
     ),
   );
+  // Account restoration may need a server; guest tools and the local core open first.
+  unawaited(
+    accounts.initialize().catchError((Object _) {
+      /* Guest remains available. */
+    }),
+  );
 }
 
-class UstozApp extends StatelessWidget {
+class UstozApp extends StatefulWidget {
   final DemoState? state;
   const UstozApp({super.key, this.state});
+  @override
+  State<UstozApp> createState() => _UstozAppState();
+}
+
+class _UstozAppState extends State<UstozApp> {
+  late final active = widget.state ?? DemoState();
+  @override
+  void dispose() {
+    if (widget.state == null) active.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) => MaterialApp(
     title: 'Ustoz jurnalist',
     debugShowCheckedModeBanner: false,
     navigatorObservers: telegramNavigationObservers(),
-    builder: (context, child) =>
-        telegramSafeArea(context, child ?? const SizedBox.shrink()),
+    builder: (context, child) => JourneyHost(
+      state: active,
+      child: telegramSafeArea(context, child ?? const SizedBox.shrink()),
+    ),
     theme: appTheme(),
-    home: AppShell(state: state),
+    home: AppShell(state: active),
   );
 }
 

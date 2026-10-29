@@ -47,6 +47,7 @@ class DeviceMicrophone implements Microphone {
 class VoiceRecorder extends ChangeNotifier with WidgetsBindingObserver {
   static const limit = Duration(minutes: 10);
   final VoiceStore store;
+  void Function(VoiceClip)? onSaved;
   final Microphone microphone;
   final TargetPlatform platform;
   final bool available;
@@ -176,8 +177,13 @@ class VoiceRecorder extends ChangeNotifier with WidgetsBindingObserver {
       recording = false;
       elapsed = _now() - _began!;
       if (path == null || path.isEmpty) throw StateError('no audio');
-      await store.finish(path, _format!, elapsed);
+      final clip = await store.finish(path, _format!, elapsed);
       clips = await store.load();
+      try {
+        onSaved?.call(clip);
+      } catch (_) {
+        /* Optional integration never blocks real audio. */
+      }
     } catch (_) {
       error = 'Yozuvni yakunlashda xato. Lokal fayl o‘chirilmadi; qayta ochib tiklash mumkin.';
       if (recording && !_dead) {

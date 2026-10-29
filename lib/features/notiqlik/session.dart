@@ -1,3 +1,6 @@
+import 'lesson.dart';
+import '../../core/journey/scope.dart';
+
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -34,10 +37,12 @@ enum NotiqlikEntry { course, suflyor, profile }
 class NotiqlikHost extends StatefulWidget {
   final DemoState state;
   final NotiqlikEntry entry;
+  final int? initialLesson;
   const NotiqlikHost({
     super.key,
     required this.state,
     this.entry = NotiqlikEntry.course,
+    this.initialLesson,
   });
   @override
   State<NotiqlikHost> createState() => _NotiqlikHostState();
@@ -57,6 +62,8 @@ class _NotiqlikHostState extends State<NotiqlikHost>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    final core = JourneyScope.of(context);
+    session?.controller.journey = core;
     final key = notiqlikAccount(widget.state, AccountScope.of(context));
     if (key != account) {
       account = key;
@@ -74,13 +81,16 @@ class _NotiqlikHostState extends State<NotiqlikHost>
       eraseFiles: () => eraseNotiqlik(scope),
       reminders: DevicePracticeReminders(),
     );
+    c.journey = mounted ? JourneyScope.read(context) : null;
     await c.load();
+    if (mounted) c.journey = JourneyScope.read(context);
     final s = NotiqlikSession(c, await NotiqlikContent.load());
     await s.recorder.load();
     if (!mounted || key != account) {
       s.dispose();
       throw StateError('Session changed');
     }
+    s.recorder.onSaved = (clip) => c.audioSaved(clip);
     session = s;
     unawaited(_refresh());
     return s;
@@ -125,7 +135,10 @@ class _NotiqlikHostState extends State<NotiqlikHost>
         return const Scaffold(body: Center(child: CircularProgressIndicator()));
       }
       return switch (widget.entry) {
-        NotiqlikEntry.course => NotiqlikCourse(session: s.data!),
+        NotiqlikEntry.course =>
+          widget.initialLesson == null
+              ? NotiqlikCourse(session: s.data!)
+              : NotiqlikLesson(session: s.data!, number: widget.initialLesson!),
         NotiqlikEntry.suflyor => SuflyorModes(session: s.data!),
         NotiqlikEntry.profile => NotiqlikProfile(session: s.data!),
       };

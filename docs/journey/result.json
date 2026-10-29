@@ -1,0 +1,37 @@
+{
+  "date": "2026-10-29",
+  "branch": "feat/ecosystem-core-20261029_141621",
+  "baselineCommit": "a731246",
+  "flutterAnalyze": "passed",
+  "flutterTests": {
+    "passed": 261,
+    "failed": 0,
+    "newCoreTests": 38
+  },
+  "backendTests": {
+    "passed": 126,
+    "failed": 0,
+    "existingWarnings": 1
+  },
+  "androidIntegrationTests": {
+    "passed": 1,
+    "failed": 0,
+    "network": "offline emulator",
+    "restartCoverage": "controller/UI reopen with real file repository; no OS process-kill certification"
+  },
+  "androidBuild": "debug main.dart passed",
+  "webBuild": "release passed in isolated temp directory; live Telegram build unchanged",
+  "screenshots": 8,
+  "ios": "not run; full Xcode unavailable",
+  "backendConfigChanged": false,
+  "pushed": false,
+  "deployed": false,
+  "limitations": [
+    "Account sync and transfer UI not implemented",
+    "CV evidence sink not connected; no rating awarded",
+    "Paid inventory/price provider absent",
+    "Physical device and iOS tests not run"
+  ],
+  "normalAndroidApp": "installed with adb install -r and launched after integration test",
+  "emulatorNetwork": "original Wi-Fi/mobile data enabled state restored"
+}

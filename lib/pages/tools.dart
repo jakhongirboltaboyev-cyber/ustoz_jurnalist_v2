@@ -1,3 +1,6 @@
+import '../core/journey/scope.dart';
+import '../core/journey/catalog.dart';
+
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -27,6 +30,7 @@ class _AnalysisPageState extends State<AnalysisPage> {
   bool checked = false;
   bool checking = false;
   int checkGeneration = 0;
+  final journeyRouteId = DateTime.now().microsecondsSinceEpoch.toString();
   bool failed = false;
   SpellingFinding? selected;
   int unresolved = 0;
@@ -77,6 +81,29 @@ class _AnalysisPageState extends State<AnalysisPage> {
     if (!mounted || generation != checkGeneration || controller.text != text) {
       return;
     }
+    JourneyScope.read(context)?.capture(
+      JourneyAction.textAnalyzed,
+      'service-spelling',
+      identity: '$journeyRouteId:$generation',
+      counters: {
+        'findings': findings.length,
+        'mixedScripts': findings.where((f) => f.mixedScript).length,
+        'apostropheSuggestions': findings
+            .where(
+              (f) =>
+                  !RegExp(r"[oOgG][‘ʻ’']").hasMatch(f.word) &&
+                  f.suggestions.any(
+                    (s) =>
+                        s != f.word &&
+                        s.replaceAll(RegExp(r"[‘ʻ’']"), '').toLowerCase() ==
+                            f.word
+                                .replaceAll(RegExp(r"[‘ʻ’']"), '')
+                                .toLowerCase(),
+                  ),
+            )
+            .length,
+      },
+    );
     controller.annotate(findings);
     setState(() {
       checking = false;
@@ -321,7 +348,8 @@ class _TranslationPageState extends State<TranslationPage> {
     }
   }
 
-  int direction = 0;
+  int direction = 0, journeyRevision = 0;
+  final journeyRouteId = DateTime.now().microsecondsSinceEpoch.toString();
   ({String text, List<String> unknown})? result;
   @override
   void dispose() {
@@ -352,6 +380,7 @@ class _TranslationPageState extends State<TranslationPage> {
         ],
         onChanged: (v) => setState(() {
           direction = v!;
+          journeyRevision++;
           result = null;
         }),
       ),
@@ -372,7 +401,10 @@ class _TranslationPageState extends State<TranslationPage> {
         maxLines: 12,
         maxLength: 5000,
         decoration: const InputDecoration(labelText: 'O‘girish uchun matn'),
-        onChanged: (_) => setState(() => result = null),
+        onChanged: (_) => setState(() {
+          result = null;
+          journeyRevision++;
+        }),
       ),
       const SizedBox(height: 16),
       PrimaryButton(
@@ -394,6 +426,15 @@ class _TranslationPageState extends State<TranslationPage> {
               UzbekScript.cyrillic,
               UzbekScript.newLatin,
             ][direction],
+          );
+          JourneyScope.read(context)?.capture(
+            JourneyAction.textTransliterated,
+            'service-script',
+            identity: '$journeyRouteId:$journeyRevision',
+            counters: {
+              'direction': direction,
+              'reviewCount': converted.review.length,
+            },
           );
           setState(
             () => result = (text: converted.text, unknown: converted.review),

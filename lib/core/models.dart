@@ -91,6 +91,8 @@ class ActivityEvent {
   /// Topic IDs and correct/incorrect flags only. Never input text or answers.
   final Map<String, bool> outcomes;
   final FictionalGameDetails? game;
+  final String? actor, action;
+  final Map<String, int> counters;
   const ActivityEvent({
     required this.id,
     required this.contentId,
@@ -101,6 +103,9 @@ class ActivityEvent {
     required this.kind,
     this.outcomes = const {},
     this.game,
+    this.actor,
+    this.action,
+    this.counters = const {},
   });
   Map<String, dynamic> toJson() => {
     'id': id,
@@ -112,6 +117,9 @@ class ActivityEvent {
     'kind': kind.name,
     'outcomes': outcomes,
     if (game != null) 'game': game!.toJson(),
+    if (actor != null) 'actor': actor,
+    if (action != null) 'action': action,
+    if (counters.isNotEmpty) 'counters': counters,
   };
   factory ActivityEvent.fromJson(Map<String, dynamic> j) => ActivityEvent(
     id: j['id'] as String,
@@ -121,6 +129,9 @@ class ActivityEvent {
     at: DateTime.parse(j['at'] as String),
     type: CoreEventType.values.byName(j['type'] as String),
     kind: ActivityKind.values.byName(j['kind'] as String),
+    actor: j['actor'] as String?,
+    action: j['action'] as String?,
+    counters: Map<String, int>.from(j['counters'] as Map? ?? {}),
     outcomes: Map<String, bool>.from(j['outcomes'] as Map? ?? {}),
     game: j['game'] == null
         ? null

@@ -405,6 +405,37 @@ class DemoState extends ChangeNotifier {
     }
   }
 
+  /// Read only the legacy activity section even when an unrelated CV field fails.
+  Future<CoreMemory?> recoverActivityMemory() async {
+    try {
+      final snapshot = await repository.read();
+      final raw = snapshot?['core'];
+      if (raw is Map) {
+        return CoreMemory.fromJson(Map<String, dynamic>.from(raw));
+      }
+    } catch (_) {
+      /* Keep the original repository untouched. */
+    }
+    return null;
+  }
+
+  bool journeyManaged = false;
+  void Function(ActivityEvent)? _journeyObserver;
+  final List<ActivityEvent> _journeyPending = [];
+  void Function(ActivityEvent)? get journeyObserver => _journeyObserver;
+  set journeyObserver(void Function(ActivityEvent)? value) {
+    _journeyObserver = value;
+    if (value != null) {
+      final pending = List<ActivityEvent>.of(_journeyPending);
+      _journeyPending.clear();
+      for (final e in pending) {
+        try {
+          value(e);
+        } catch (_) {}
+      }
+    }
+  }
+
   String _coreSession = '';
   final Map<String, String> _coreActivities = {};
   List<ContentMetadata> get recommendationCatalog => coreCatalog(
@@ -417,7 +448,7 @@ class DemoState extends ChangeNotifier {
   );
   RecommendationDecision? get todayStep => core.current;
   void startCoreSession({DateTime? now}) {
-    if (_coreSession.isNotEmpty || readOnly) return;
+    if (journeyManaged || _coreSession.isNotEmpty || readOnly) return;
     final at = now ?? DateTime.now();
     _coreSession =
         'session:${at.microsecondsSinceEpoch}:${core.nextId('launch')}';
@@ -436,13 +467,37 @@ class DemoState extends ChangeNotifier {
   }
 
   void refreshCore({DateTime? now}) {
-    if (readOnly) return;
+    if (journeyManaged || readOnly) return;
     RecommendationEngine(core)
         .decide(recommendationCatalog, now ?? DateTime.now());
     changed();
   }
 
   bool recordCoreEvent(ActivityEvent event) {
+    if (journeyManaged) {
+      if (journeyObserver != null) {
+        try {
+          journeyObserver!(event);
+        } catch (_) {}
+      } else {
+        _journeyPending.add(
+          ActivityEvent(
+            id: event.id,
+            contentId: event.contentId,
+            sessionId: event.sessionId,
+            day: event.day,
+            at: event.at,
+            type: event.type,
+            kind: event.kind,
+            outcomes: event.outcomes,
+          ),
+        );
+      }
+      return true;
+    }
+    try {
+      journeyObserver?.call(event);
+    } catch (_) {}
     if (readOnly ||
         !recommendationCatalog.any((c) => c.id == event.contentId)) {
       return false;
@@ -464,6 +519,9 @@ class DemoState extends ChangeNotifier {
   }
 
   String beginCoreActivity(String contentId, {DateTime? now}) {
+    if (journeyManaged) {
+      return 'journey:${(now ?? DateTime.now()).microsecondsSinceEpoch}';
+    }
     final at = now ?? DateTime.now();
     final content = recommendationCatalog.where((c) => c.id == contentId);
     if (readOnly || content.isEmpty || !core.preferences.enabled) return '';
@@ -504,6 +562,21 @@ class DemoState extends ChangeNotifier {
     final c = recommendationCatalog.where((x) => x.id == contentId);
     if (c.isEmpty) return;
     final at = now ?? DateTime.now();
+    if (journeyManaged) {
+      recordCoreEvent(
+        ActivityEvent(
+          id: id ?? 'completion:${at.microsecondsSinceEpoch}',
+          contentId: contentId,
+          sessionId: 'direct:${at.microsecondsSinceEpoch}',
+          day: localDay(at),
+          at: at,
+          type: CoreEventType.completed,
+          kind: c.first.kind,
+          outcomes: outcomes,
+        ),
+      );
+      return;
+    }
     final pending = core.pending
         .where((e) => e.contentId == contentId)
         .toList();
