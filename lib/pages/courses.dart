@@ -1,3 +1,4 @@
+import '../features/admission/page.dart';
 import '../features/notiqlik/session.dart';
 import '../features/lesson_one/page.dart';
 import '../features/lesson_one/model.dart';
@@ -37,6 +38,15 @@ class CoursesPage extends StatelessWidget {
           onTap: () =>
               openPage(context, CoursePage(course: course, state: state)),
         ),
+      EditorialCard(
+        title: 'Abituriyent — Esse va suhbat',
+        subtitle:
+            '12 mavzu, 40 suhbat savoli, esse ustaxonasi va sinov imtihoni',
+        label: 'Bepul tanishtiruv',
+        icon: Icons.edit_note,
+        color: Palette.blue,
+        onTap: () => openPage(context, const AdmissionHost()),
+      ),
     ],
   );
 }

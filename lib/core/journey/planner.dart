@@ -25,21 +25,7 @@ class DailyActionPlanner {
           include: (e) => e.action == 'quiz_completed',
         );
     final result = <RecommendationCandidate>[];
-    bool disabled(String id) =>
-        links[id.startsWith('notiqlik')
-            ? 'notiqlik'
-            : id.startsWith('fake-news')
-            ? 'fakeNews'
-            : id == 'service-spelling'
-            ? 'spelling'
-            : id == 'service-script'
-            ? 'transliteration'
-            : id == 'teleprompter'
-            ? 'teleprompter'
-            : id == 'daily-v1'
-            ? 'quiz'
-            : 'learning'] ==
-        false;
+    bool disabled(String id) => links[moduleFor(id)] == false;
     final latest = memory.events.values.toList()
       ..sort((a, b) => b.at.compareTo(a.at));
     for (final c in catalog) {
@@ -49,6 +35,32 @@ class DailyActionPlanner {
           c.kind == ActivityKind.cv) {
         continue;
       }
+      if (c.id.startsWith('admission:') &&
+          c.id != 'admission:guide' &&
+          c.id != 'admission:esse_nima' &&
+          !completed.contains('admission:esse_nima')) {
+        continue;
+      }
+      final admissionDraft = latest
+          .where(
+            (e) =>
+                e.contentId == c.id &&
+                e.action == 'essay_draft_saved' &&
+                !latest.any(
+                  (done) =>
+                      done.contentId == c.id &&
+                      [
+                        'admission_lesson_completed',
+                        'essay_practice_completed',
+                        'interview_practice_completed',
+                      ].contains(done.action) &&
+                      !done.at.isBefore(e.at),
+                ),
+          )
+          .firstOrNull;
+      final admissionDone = latest
+          .where((e) => e.action == 'admission_lesson_completed')
+          .firstOrNull;
       final restored = latest
           .where(
             (e) =>
@@ -64,7 +76,8 @@ class DailyActionPlanner {
             ..sort((a, b) => b.at.compareTo(a.at));
       if (c.minutes > memory.preferences.maxMinutes &&
           requested != c.id &&
-          pending.isEmpty) {
+          pending.isEmpty &&
+          admissionDraft == null) {
         continue;
       }
       if (c.kind == ActivityKind.lesson && completed.contains(c.id)) continue;
@@ -108,10 +121,19 @@ class DailyActionPlanner {
       if (requested == c.id) {
         tier = 0;
         reason = 'O‘zingiz tanlagan ishni davom ettiring.';
-      } else if (pending.isNotEmpty || restored != null) {
+      } else if (pending.isNotEmpty ||
+          restored != null ||
+          admissionDraft != null) {
         tier = 1;
         reason = 'Boshlagan darsingizni davom ettirishingiz mumkin.';
-        evidence.add(pending.isNotEmpty ? pending.first.id : restored!.id);
+        evidence.add(
+          pending.isNotEmpty
+              ? pending.first.id
+              : admissionDraft?.id ?? restored!.id,
+        );
+        if (admissionDraft != null) {
+          reason = 'Saqlangan qoralamangizni davom ettiring.';
+        }
       } else if (!c.free) {
         tier = 5;
         reason =
@@ -160,7 +182,38 @@ class DailyActionPlanner {
                       e.contentId == 'teleprompter'),
             )
             .firstOrNull;
-        if (c.kind == ActivityKind.lesson &&
+        final admissionQuiz = latest
+            .where((e) => e.action == 'admission_quiz_completed')
+            .firstOrNull;
+        if (c.id == 'admission:review' &&
+            admissionQuiz != null &&
+            (admissionQuiz.counters['correctAnswers'] ?? 3) < 3) {
+          tier = 2;
+          reason = 'Bilim savollaridan keyin oldingi mavzuni qayta o‘qing. Bu subyektiv esse bahosi emas.';
+          evidence.add(admissionQuiz.id);
+        } else if (c.id.startsWith('admission:') && admissionDone != null) {
+          final next = catalog
+              .where(
+                (x) =>
+                    x.id.startsWith('admission:') &&
+                    x.kind == ActivityKind.lesson &&
+                    !completed.contains(x.id) &&
+                    !hidden.contains(x.id),
+              )
+              .firstOrNull;
+          if (c.id == next?.id || c.id == 'admission:interview') {
+            tier = 2;
+            reason = c.id == 'admission:interview'
+                ? 'Darsdan keyin suhbat savoliga o‘z javobingizni mashq qiling.'
+                : 'Oldingi mavzudan keyingi amaliy darsni ixtiyoriy davom ettiring.';
+            evidence.add(admissionDone.id);
+          } else {
+            continue;
+          }
+        } else if (c.id.startsWith('admission:') &&
+            c.id != 'admission:esse_nima') {
+          continue;
+        } else if (c.kind == ActivityKind.lesson &&
             needs.isNotEmpty &&
             !c.id.startsWith('notiqlik')) {
           tier = 2;
@@ -218,7 +271,9 @@ class DailyActionPlanner {
           'interest': explicitInterest,
           if (pending.isNotEmpty)
             'resumeAt': pending.first.at.millisecondsSinceEpoch.toDouble(),
-          if (pending.isEmpty && restored != null)
+          if (admissionDraft != null)
+            'resumeAt': admissionDraft.at.millisecondsSinceEpoch.toDouble(),
+          if (pending.isEmpty && restored != null && admissionDraft == null)
             'resumeAt': restored.at.millisecondsSinceEpoch.toDouble(),
         }),
       );

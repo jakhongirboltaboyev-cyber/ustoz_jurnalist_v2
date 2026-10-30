@@ -1,0 +1,282 @@
+[
+  {
+    "id": "suhbat_001",
+    "question": "Nega aynan jurnalist bo‘lmoqchisiz? Bu tanlov kimning ta’sirida bo‘ldi?",
+    "type": "open_response",
+    "scoring": "human_self_reflection_only",
+    "answer_is_not_required_to_match_example": true
+  },
+  {
+    "id": "suhbat_002",
+    "question": "Qaysi ommaviy axborot vositasini doimiy kuzatib borasiz? Siz havas qilgan jurnalist kim?",
+    "type": "open_response",
+    "scoring": "human_self_reflection_only",
+    "answer_is_not_required_to_match_example": true
+  },
+  {
+    "id": "suhbat_003",
+    "question": "Ommaviy axborot vositalari bilan hamkorlik qilganmisiz? Qachondan boshlab va kim bilan qancha vaqt davomida ijodiy hamkorlik qilgansiz?",
+    "type": "open_response",
+    "scoring": "human_self_reflection_only",
+    "answer_is_not_required_to_match_example": true
+  },
+  {
+    "id": "suhbat_004",
+    "question": "Internetda qaysi jurnalistlar faoliyatini kuzatib borasiz?",
+    "type": "open_response",
+    "scoring": "human_self_reflection_only",
+    "answer_is_not_required_to_match_example": true
+  },
+  {
+    "id": "suhbat_005",
+    "question": "Sizni ta’sirlantirgan va yozishga majbur qilgan birinchi ijodiy materialingiz haqida gapirib bering!",
+    "type": "open_response",
+    "scoring": "human_self_reflection_only",
+    "answer_is_not_required_to_match_example": true
+  },
+  {
+    "id": "suhbat_006",
+    "question": "Jurnalist portretiga chizgi (ta’rif) bering!",
+    "type": "open_response",
+    "scoring": "human_self_reflection_only",
+    "answer_is_not_required_to_match_example": true
+  },
+  {
+    "id": "suhbat_007",
+    "question": "Oʻzbekistonning keyingi yillardagi rivojlanishida jurnalistikaning o‘rnini qanday baholaysiz?",
+    "type": "open_response",
+    "scoring": "human_self_reflection_only",
+    "answer_is_not_required_to_match_example": true
+  },
+  {
+    "id": "suhbat_008",
+    "question": "Jurnalistlarni shaxtyorlardan keyingi xavfli soha vakillari deb bilishadi, bu sizni qo‘rqitmaydimi?",
+    "type": "open_response",
+    "scoring": "human_self_reflection_only",
+    "answer_is_not_required_to_match_example": true
+  },
+  {
+    "id": "suhbat_009",
+    "question": "Xalq bilan muloqot oʻrnatishda jurnalistikaning oʻrni qanday bo‘lishi kerak?",
+    "type": "open_response",
+    "scoring": "human_self_reflection_only",
+    "answer_is_not_required_to_match_example": true
+  },
+  {
+    "id": "suhbat_010",
+    "question": "Siz intervyu olishni xohlagan birinchi qahramoningiz kim? Unga qanday savollar bergan bo‘lardingiz?",
+    "type": "open_response",
+    "scoring": "human_self_reflection_only",
+    "answer_is_not_required_to_match_example": true
+  },
+  {
+    "id": "suhbat_011",
+    "question": "Qaysi OAVni doimiy kuzatib borasiz? Qaysi jihatlari bilan sizni jalb qiladi? Nimani o‘zgartirishni tavsiya qilgan bo‘lar edingiz?",
+    "type": "open_response",
+    "scoring": "human_self_reflection_only",
+    "answer_is_not_required_to_match_example": true
+  },
+  {
+    "id": "suhbat_012",
+    "question": "Agar Siz juda qiziq fakt topgan bo‘lsangiz, lekin ushbu fakt kimningdir izzat-nafsiga tegadigan bo‘lsa, nima qilasiz?",
+    "type": "open_response",
+    "scoring": "human_self_reflection_only",
+    "answer_is_not_required_to_match_example": true
+  },
+  {
+    "id": "suhbat_013",
+    "question": "Jurnalistikada Sizni nima ko‘proq qiziqtiradi: ko‘nglingizdagi gaplami yozishmi, xalq dardini o‘rganishmi yoki yaxshi oylik olishmi?",
+    "type": "open_response",
+    "scoring": "human_self_reflection_only",
+    "answer_is_not_required_to_match_example": true
+  },
+  {
+    "id": "suhbat_014",
+    "question": "“Jurnalistning noni qattiq” degan ibora bor. Bunga munosabatingiz qanday?",
+    "type": "open_response",
+    "scoring": "human_self_reflection_only",
+    "answer_is_not_required_to_match_example": true
+  },
+  {
+    "id": "suhbat_015",
+    "question": "Sizningcha, jurnalist qanday shaxsiy sifatlarga ega bo‘lishi kerak?",
+    "type": "open_response",
+    "scoring": "human_self_reflection_only",
+    "answer_is_not_required_to_match_example": true
+  },
+  {
+    "id": "suhbat_016",
+    "question": "Sizningcha, sayt va ijtimoiy tarmoqning farqi nimada?",
+    "type": "open_response",
+    "scoring": "human_self_reflection_only",
+    "answer_is_not_required_to_match_example": true
+  },
+  {
+    "id": "suhbat_017",
+    "question": "Texnik jihatdan qurollangan jurnalistga kamida 3 ta narsa kerak deyilsa, nimani olgan bo‘lar edingiz? Nima uchun?",
+    "type": "open_response",
+    "scoring": "human_self_reflection_only",
+    "answer_is_not_required_to_match_example": true
+  },
+  {
+    "id": "suhbat_018",
+    "question": "Ommaviy axborot vositalari deganda nimalarni tushunasiz?",
+    "type": "open_response",
+    "scoring": "human_self_reflection_only",
+    "answer_is_not_required_to_match_example": true
+  },
+  {
+    "id": "suhbat_019",
+    "question": "Jurnalistika va ommaviy kommunikatsiyalar universitetida o‘qishdan nimalarni kutayapsiz?",
+    "type": "open_response",
+    "scoring": "human_self_reflection_only",
+    "answer_is_not_required_to_match_example": true
+  },
+  {
+    "id": "suhbat_020",
+    "question": "Jurnalistika kasbmi, iqtidormi yoki ijodmi? Javobingizni izohlang!",
+    "type": "open_response",
+    "scoring": "human_self_reflection_only",
+    "answer_is_not_required_to_match_example": true
+  },
+  {
+    "id": "suhbat_021",
+    "question": "Gazeta deganda nimani tushunasiz? Gazetani ta’riflab bering. Sport sohasiga ixtisoslashgan qaysi gazetalarni bilasiz?",
+    "type": "open_response",
+    "scoring": "human_self_reflection_only",
+    "answer_is_not_required_to_match_example": true
+  },
+  {
+    "id": "suhbat_022",
+    "question": "Jurnal deganda nimani tasavvur qilasiz? Shu haqda gapirib bering. Sport sohasiga ixtisoslashgan qaysi jurnallarni bilasiz?",
+    "type": "open_response",
+    "scoring": "human_self_reflection_only",
+    "answer_is_not_required_to_match_example": true
+  },
+  {
+    "id": "suhbat_023",
+    "question": "Radio nima? Siz radioni qanday tushunasiz?",
+    "type": "open_response",
+    "scoring": "human_self_reflection_only",
+    "answer_is_not_required_to_match_example": true
+  },
+  {
+    "id": "suhbat_024",
+    "question": "Sizga qaysi OAV ko‘proq yoqadi: gazeta, radio, televideniye yoki internet? Buning sababini tushuntirib bering.",
+    "type": "open_response",
+    "scoring": "human_self_reflection_only",
+    "answer_is_not_required_to_match_example": true
+  },
+  {
+    "id": "suhbat_025",
+    "question": "Radiojurnalistlardan kimlarni taniysiz?",
+    "type": "open_response",
+    "scoring": "human_self_reflection_only",
+    "answer_is_not_required_to_match_example": true
+  },
+  {
+    "id": "suhbat_026",
+    "question": "Televideniye nimasi bilan Sizni qiziqtiradi? Televideniyeni qanday tushunasiz?",
+    "type": "open_response",
+    "scoring": "human_self_reflection_only",
+    "answer_is_not_required_to_match_example": true
+  },
+  {
+    "id": "suhbat_027",
+    "question": "Internet nima ekanligini tushuntirib bering.",
+    "type": "open_response",
+    "scoring": "human_self_reflection_only",
+    "answer_is_not_required_to_match_example": true
+  },
+  {
+    "id": "suhbat_028",
+    "question": "Internet sayti nima?",
+    "type": "open_response",
+    "scoring": "human_self_reflection_only",
+    "answer_is_not_required_to_match_example": true
+  },
+  {
+    "id": "suhbat_029",
+    "question": "Oʻzbekistonda jurnalistlar, muxbirlardan kimlarni bilasiz? Ularning ijodida, chiqishlarida nimalar e’tiboringizni tortadi?",
+    "type": "open_response",
+    "scoring": "human_self_reflection_only",
+    "answer_is_not_required_to_match_example": true
+  },
+  {
+    "id": "suhbat_030",
+    "question": "Jurnalist materiali insonning e’tiborini tortishi uchun nimalarga e’tibor berish kerak?",
+    "type": "open_response",
+    "scoring": "human_self_reflection_only",
+    "answer_is_not_required_to_match_example": true
+  },
+  {
+    "id": "suhbat_031",
+    "question": "Jurnalist bo‘lsangiz qaysi mavzularda yozishni istardingiz? Nima uchun?",
+    "type": "open_response",
+    "scoring": "human_self_reflection_only",
+    "answer_is_not_required_to_match_example": true
+  },
+  {
+    "id": "suhbat_032",
+    "question": "Siz bilgan jurnalistlar, muxbirlar ijodida, chiqishlarida nimalar sizga yoqmaydi va nima uchun?",
+    "type": "open_response",
+    "scoring": "human_self_reflection_only",
+    "answer_is_not_required_to_match_example": true
+  },
+  {
+    "id": "suhbat_033",
+    "question": "Jurnalistikada qat’iyan man etiladigan amallar nima?",
+    "type": "open_response",
+    "scoring": "human_self_reflection_only",
+    "answer_is_not_required_to_match_example": true
+  },
+  {
+    "id": "suhbat_034",
+    "question": "Jurnalistikada jurnalistika kasbining bugungi jamiyatda tutgan o‘rni nimada deb o‘ylaysiz?",
+    "type": "open_response",
+    "scoring": "human_self_reflection_only",
+    "answer_is_not_required_to_match_example": true
+  },
+  {
+    "id": "suhbat_035",
+    "question": "“Jurnalistni oyoqlari boqadi” iborasini izohlang?",
+    "type": "open_response",
+    "scoring": "human_self_reflection_only",
+    "answer_is_not_required_to_match_example": true
+  },
+  {
+    "id": "suhbat_036",
+    "question": "O‘zingizni 5 va 10 yildan keyin kim sifatida ko‘rasiz?",
+    "type": "open_response",
+    "scoring": "human_self_reflection_only",
+    "answer_is_not_required_to_match_example": true
+  },
+  {
+    "id": "suhbat_037",
+    "question": "Sizga biror OAVga muharrir sifatida 6 oy davomida ishlashni taklif qilishdi deylik. Qaysi turdagi va yo‘nalishdagi OAV ni tanlaysiz?",
+    "type": "open_response",
+    "scoring": "human_self_reflection_only",
+    "answer_is_not_required_to_match_example": true
+  },
+  {
+    "id": "suhbat_038",
+    "question": "Kelajakda jurnalist sifatida faoliyat olib bora boshladingiz, bir muddat o‘tib, sizga oylik maosh bera olmaydigan vaziyatga tushib qolishdi. Siz ishlashda davom etasizmi?",
+    "type": "open_response",
+    "scoring": "human_self_reflection_only",
+    "answer_is_not_required_to_match_example": true
+  },
+  {
+    "id": "suhbat_039",
+    "question": "Ijtimoiy tarmoqlarga munosabatingiz qanday? Ulardan foydalanishga bir kunda qancha vaqt sarflaysiz va qanday maqsadlarda?",
+    "type": "open_response",
+    "scoring": "human_self_reflection_only",
+    "answer_is_not_required_to_match_example": true
+  },
+  {
+    "id": "suhbat_040",
+    "question": "Jurnalistikadan boshqa yana qaysi soha siz uchun qiziq?",
+    "type": "open_response",
+    "scoring": "human_self_reflection_only",
+    "answer_is_not_required_to_match_example": true
+  }
+]

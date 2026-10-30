@@ -1,0 +1,22 @@
+[
+  {
+    "id": "ijodiy_imtihon_video_1",
+    "url": "https://youtu.be/hd0lVS_tsH8",
+    "label": "Ijodiy imtihon — 1-video",
+    "placement": [
+      "admission_guide",
+      "course_intro"
+    ],
+    "note": "Havola foydalanuvchi tomonidan berilgan; video mazmuni mustaqil tasdiqlanmagan."
+  },
+  {
+    "id": "ijodiy_imtihon_video_2",
+    "url": "https://youtu.be/KCqY1w_e_6w",
+    "label": "Ijodiy imtihon — 2-video",
+    "placement": [
+      "admission_guide",
+      "course_intro"
+    ],
+    "note": "Havola foydalanuvchi tomonidan berilgan; video mazmuni mustaqil tasdiqlanmagan."
+  }
+]

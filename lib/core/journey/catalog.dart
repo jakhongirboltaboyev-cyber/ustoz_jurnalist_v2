@@ -1,9 +1,35 @@
+import '../../features/admission/model.dart' show admissionIds, admissionTitles;
 import '../content_catalog.dart';
 import '../models.dart';
 import '../../features/notiqlik/model.dart' show notiqlikTitles;
 
 /// Every available entry has a concrete, reviewed route in JourneyCoordinator.
 List<ContentMetadata> journeyCatalog() => [
+  for (var i = 0; i < admissionIds.length; i++)
+    ContentMetadata(
+      id: 'admission:${admissionIds[i]}',
+      title: admissionTitles[i],
+      kind: ActivityKind.lesson,
+      topics: {'writing'},
+      minutes: 5,
+      demo: false,
+    ),
+  for (final item in const {
+    'guide': 'Ijodiy imtihonga tayyorgarlik',
+    'workshop': 'Boshlangan esseni davom ettirish',
+    'interview': 'Suhbat mashqi',
+    'exam': 'Sinov imtihoni',
+    'quiz': 'Esse bo‘yicha bilimni mustahkamlash',
+    'review': 'Oldingi darsni mustahkamlash',
+  }.entries)
+    ContentMetadata(
+      id: 'admission:${item.key}',
+      title: item.value,
+      kind: ActivityKind.course,
+      topics: {'writing'},
+      minutes: 5,
+      demo: false,
+    ),
   ...coreCatalog(cvIncomplete: false).where(
     (c) =>
         c.available &&
@@ -75,11 +101,22 @@ enum JourneyAction {
   finalAudioSaved,
   gameCompleted,
   opened,
+  admissionGuideOpened,
+  admissionQuizCompleted,
+  essayDraftSaved,
+  essayPracticeCompleted,
+  interviewPracticeCompleted,
+  admissionLessonCompleted,
 }
 
 CoreEventType eventType(JourneyAction a) => switch (a) {
   JourneyAction.lessonStarted => CoreEventType.started,
-  JourneyAction.opened => CoreEventType.opened,
+  JourneyAction.opened ||
+  JourneyAction.admissionGuideOpened => CoreEventType.opened,
+  JourneyAction.admissionQuizCompleted ||
+  JourneyAction.essayPracticeCompleted ||
+  JourneyAction.interviewPracticeCompleted ||
+  JourneyAction.admissionLessonCompleted => CoreEventType.completed,
   JourneyAction.lessonCompleted ||
   JourneyAction.quizCompleted ||
   JourneyAction.gameCompleted ||
@@ -103,8 +140,16 @@ String eventName(JourneyAction a) => switch (a) {
   JourneyAction.gameCompleted => 'game_completed',
   JourneyAction.practiceCompleted => 'practice_completed',
   JourneyAction.opened => 'opened',
+  JourneyAction.admissionGuideOpened => 'admission_guide_opened',
+  JourneyAction.admissionQuizCompleted => 'admission_quiz_completed',
+  JourneyAction.essayDraftSaved => 'essay_draft_saved',
+  JourneyAction.essayPracticeCompleted => 'essay_practice_completed',
+  JourneyAction.interviewPracticeCompleted => 'interview_practice_completed',
+  JourneyAction.admissionLessonCompleted => 'admission_lesson_completed',
 };
-String moduleFor(String id) => id.startsWith('notiqlik')
+String moduleFor(String id) => id.startsWith('admission:')
+    ? 'admission'
+    : id.startsWith('notiqlik')
     ? 'notiqlik'
     : id.startsWith('fake-news')
     ? 'fakeNews'

@@ -76,6 +76,7 @@ flutter:
   # the material Icons class.
   uses-material-design: true
   assets:
+    - assets/admission/
     - assets/notiqlik/
     - assets/dev/localhost-test-ca.txt
     - assets/lessons/journalism_one/office.png

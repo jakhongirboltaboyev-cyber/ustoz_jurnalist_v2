@@ -1,3 +1,4 @@
+import 'admission/page.dart';
 import 'core_step.dart';
 
 import 'dart:math' as math;
@@ -84,6 +85,10 @@ class _EcosystemHomeState extends State<EcosystemHome> {
                       onCv: () =>
                           openPage(context, CvPage(state: widget.state)),
                     ),
+                  ),
+                  const Padding(
+                    padding: EdgeInsets.all(16),
+                    child: AdmissionHomeCard(),
                   ),
                   LayoutBuilder(
                     builder: (context, c) {

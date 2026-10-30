@@ -252,6 +252,8 @@ class JourneyController extends ChangeNotifier {
       'cycles',
       'seconds',
       'durationMs',
+      'correctAnswers',
+      'questionCount',
     };
     if (counters.keys.any((k) => !allowed.contains(k)) ||
         counters.values.any((v) => v < 0 || v > 601000)) {
@@ -289,6 +291,8 @@ class JourneyController extends ChangeNotifier {
       'cycles',
       'seconds',
       'durationMs',
+      'correctAnswers',
+      'questionCount',
     };
     if (event.counters.keys.any((k) => !keys.contains(k)) ||
         event.counters.values.any((v) => v < 0 || v > 601000)) {
@@ -302,7 +306,11 @@ class JourneyController extends ChangeNotifier {
     }
     final topicIds = catalog.expand((c) => c.topics).toSet();
     if (event.outcomes.keys.any((t) => !topicIds.contains(t))) return;
-    if (memory.record(_sanitize(event)) && event.action == 'lesson_completed') {
+    if (memory.record(_sanitize(event)) &&
+        [
+          'lesson_completed',
+          'admission_lesson_completed',
+        ].contains(event.action)) {
       completed.add(event.contentId);
     }
   });
@@ -468,6 +476,7 @@ class JourneyController extends ChangeNotifier {
           'quiz',
           'learning',
           'fakeNews',
+          'admission',
         ].contains(link)) {
       links[link] = linked ?? true;
     }

@@ -1,0 +1,124 @@
+{
+  "id": "abituriyent_esse_suhbat",
+  "name": "Abituriyent — Esse va suhbat",
+  "author": "Jahongir Boltaboyev",
+  "slogan": "Yana bir qadam.",
+  "source": "manba/Esse va Suhbat.doc",
+  "source_text": "manba/Esse_va_Suhbat_toliq_matn.txt",
+  "lessons": [
+    {
+      "id": "esse_nima",
+      "title": "Esse: chuqurroq yondashuv",
+      "track": "esse",
+      "status": "planned_from_source",
+      "free_preview": true
+    },
+    {
+      "id": "aforizm",
+      "title": "Esseda aforizm va iqtiboslar",
+      "track": "esse",
+      "status": "planned_from_source",
+      "free_preview": false
+    },
+    {
+      "id": "uch_xato",
+      "title": "Esse yozishda uch asosiy xato",
+      "track": "esse",
+      "status": "planned_from_source",
+      "free_preview": false
+    },
+    {
+      "id": "esse_insho",
+      "title": "Esse va insho farqlari",
+      "track": "esse",
+      "status": "planned_from_source",
+      "free_preview": false
+    },
+    {
+      "id": "ayniyat",
+      "title": "Ayniyat qonuni",
+      "track": "esse",
+      "status": "planned_from_source",
+      "free_preview": false
+    },
+    {
+      "id": "pafos",
+      "title": "Pafos va fakt",
+      "track": "esse",
+      "status": "planned_from_source",
+      "free_preview": false
+    },
+    {
+      "id": "tavtologiya",
+      "title": "Tavtologiya va takrorlar",
+      "track": "esse",
+      "status": "planned_from_source",
+      "free_preview": false
+    },
+    {
+      "id": "hayajon_1",
+      "title": "Ijodiy imtihon — hayajon va kommunikatsiya",
+      "track": "suhbat",
+      "status": "planned_from_source",
+      "free_preview": false
+    },
+    {
+      "id": "hayajon_2",
+      "title": "Ijodiy imtihon — bilim va fikrni himoya qilish",
+      "track": "suhbat",
+      "status": "planned_from_source",
+      "free_preview": false
+    },
+    {
+      "id": "hayajon_3",
+      "title": "Ijodiy imtihon — ovozga ishonch",
+      "track": "suhbat",
+      "status": "planned_from_source",
+      "free_preview": false
+    },
+    {
+      "id": "hayajon_4",
+      "title": "Ijodiy imtihon — tayyorgarliksiz savollarga javob",
+      "track": "suhbat",
+      "status": "planned_from_source",
+      "free_preview": false
+    },
+    {
+      "id": "suhbat_bank",
+      "title": "Suhbat uchun savol-javob banki",
+      "track": "suhbat",
+      "status": "planned_from_source",
+      "free_preview": false
+    }
+  ],
+  "videos": [
+    {
+      "id": "ijodiy_imtihon_video_1",
+      "url": "https://youtu.be/hd0lVS_tsH8",
+      "label": "Ijodiy imtihon — 1-video",
+      "placement": [
+        "admission_guide",
+        "course_intro"
+      ],
+      "note": "Havola foydalanuvchi tomonidan berilgan; video mazmuni mustaqil tasdiqlanmagan."
+    },
+    {
+      "id": "ijodiy_imtihon_video_2",
+      "url": "https://youtu.be/KCqY1w_e_6w",
+      "label": "Ijodiy imtihon — 2-video",
+      "placement": [
+        "admission_guide",
+        "course_intro"
+      ],
+      "note": "Havola foydalanuvchi tomonidan berilgan; video mazmuni mustaqil tasdiqlanmagan."
+    }
+  ],
+  "learning_features": [
+    "read_lesson",
+    "essay_draft_local",
+    "oral_question_practice",
+    "self_check",
+    "resume_offline"
+  ],
+  "warning": "Mazkur darslikdagi fikrlar muallif yondashuvi; imtihon tartibi va tarixiy/jurnalistik faktlar har mavsumda alohida tekshirilsin."
+}

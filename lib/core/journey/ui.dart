@@ -1,3 +1,4 @@
+import '../../features/admission/page.dart';
 import '../../pages/courses.dart';
 
 import 'package:flutter/material.dart';
@@ -31,6 +32,9 @@ Future<void> journeyAction(
 
 class JourneyCoordinator {
   static Widget? route(String id, DemoState state) {
+    if (id.startsWith('admission:')) {
+      return AdmissionHost(initial: id.substring(10));
+    }
     if (id == 'daily-v1') return DailyTestPage(state: state);
     if (id == firstJournalismLessonId) {
       return FirstJournalismLessonPage(state: state);
@@ -201,6 +205,12 @@ String activityLabel(String? action) =>
       'final_audio_saved': 'Yakuniy audio saqlandi',
       'game_completed': 'Fake News raundi yakunlandi',
       'module_progress_restored': 'Saqlangan mashq tiklandi',
+      'admission_guide_opened': 'Qabul qo‘llanmasi ochildi',
+      'admission_quiz_completed': 'Esse testi yakunlandi',
+      'essay_draft_saved': 'Qoralama qurilmada saqlandi',
+      'essay_practice_completed': 'Esse amaliyoti yakunlandi',
+      'interview_practice_completed': 'Suhbat mashqi yakunlandi',
+      'admission_lesson_completed': 'Abituriyent darsi yakunlandi',
       'opened': 'Bo‘lim ochildi',
     }[action] ??
     'Mahalliy faoliyat';
@@ -283,6 +293,7 @@ class JourneyHistory extends StatelessWidget {
             'teleprompter': 'Suflyor va audio',
             'quiz': 'Test',
             'learning': 'Darslar',
+            'admission': 'Esse va suhbat',
             'fakeNews': 'Fake News',
           }.entries)
             SwitchListTile(

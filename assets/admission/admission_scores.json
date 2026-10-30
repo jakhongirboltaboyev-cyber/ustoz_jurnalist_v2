@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "year": "2026/2027",
+  "direction": "60320100 — Jurnalistika",
+  "creative": 93,
+  "foreign": 63,
+  "mandatory": 33,
+  "total": 189,
+  "checkedAt": "2026-10-30",
+  "validUntil": "2027-01-01",
+  "scope": "Davlat OTMlari uchun fanlar majmuasi; ijodiy imtihonning ichki tartibi tanlangan OTMda tekshiriladi.",
+  "sources": [
+    "https://gov.uz/oz/edu/news/view/142572",
+    "https://api-portal.gov.uz/uploads/7/2026/02/06/dce15004-a615-22cc-280a-ed288d9707ba_media_.pdf"
+  ],
+  "verification": "national_subject_combination; institution_specific_creative_rubric_not_confirmed"
+}
