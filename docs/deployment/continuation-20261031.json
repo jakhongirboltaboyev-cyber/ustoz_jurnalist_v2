@@ -1,0 +1,31 @@
+{
+  "date": "2026-10-31",
+  "baseline": "9992cd33c573e8f9a9bef6bfe24b153426264ed6",
+  "branch": "feat/cloud-handoff-20261031",
+  "remoteHead": "d74a8f07fffadd267cc388e6776f8c17030c9a0f",
+  "repositoryPrivate": true,
+  "remoteCiLastResult": "success 2026-10-28 (historical)",
+  "currentRuntime": "MacBook FastAPI + polling + temporary Cloudflare Quick Tunnel",
+  "webhookActive": false,
+  "localDatabase": {
+    "version": "18.6",
+    "readOnly": true,
+    "tables": 8,
+    "rows": 0
+  },
+  "renderLiveStatus": "DNS/TCP/TLS verified; HTTP health, ready and root timed out at 25 seconds; current dashboard logs needed",
+  "neonLiveStatus": "unverified; no current private credentials/read-only report available",
+  "tests": {
+    "backendPassed": 139,
+    "newPreflightTests": 13,
+    "bootstrapPassed": 8,
+    "warnings": 1
+  },
+  "existingServicesStopped": false,
+  "botConfigChanged": false,
+  "secretFilesChanged": false,
+  "pushed": false,
+  "deployed": false,
+  "paidServiceEnabled": false,
+  "renderPublicOrigin": "https://ustoz-jurnalist-v2.onrender.com"
+}

@@ -1,0 +1,29 @@
+{
+  "date": "2026-10-31",
+  "origin": "https://ustoz-jurnalist-v2.onrender.com",
+  "dns": true,
+  "tcp": true,
+  "tlsHostnameVerified": true,
+  "httpChecks": [
+    {
+      "path": "/health",
+      "error": "TimeoutError",
+      "seconds": 25.5
+    },
+    {
+      "path": "/ready",
+      "error": "TimeoutError",
+      "seconds": 25.5
+    },
+    {
+      "path": "/",
+      "error": "TimeoutError",
+      "seconds": 25.2
+    },
+    {
+      "path": "/backend/telegram.env",
+      "error": "TimeoutError",
+      "seconds": 25.6
+    }
+  ]
+}
