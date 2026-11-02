@@ -38,7 +38,9 @@ class DailyActionPlanner {
       if (c.id.startsWith('admission:') &&
           c.id != 'admission:guide' &&
           c.id != 'admission:esse_nima' &&
-          !completed.contains('admission:esse_nima')) {
+          c.id != 'admission:essay_01' &&
+          !completed.contains('admission:esse_nima') &&
+          !completed.contains('admission:essay_01')) {
         continue;
       }
       final admissionDraft = latest

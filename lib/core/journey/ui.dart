@@ -33,7 +33,11 @@ Future<void> journeyAction(
 class JourneyCoordinator {
   static Widget? route(String id, DemoState state) {
     if (id.startsWith('admission:')) {
-      return AdmissionHost(initial: id.substring(10));
+      return AdmissionHost(
+        initial: id.startsWith('admission:person:')
+            ? 'tracks'
+            : id.substring(10),
+      );
     }
     if (id == 'daily-v1') return DailyTestPage(state: state);
     if (id == firstJournalismLessonId) {
@@ -211,6 +215,9 @@ String activityLabel(String? action) =>
       'essay_practice_completed': 'Esse amaliyoti yakunlandi',
       'interview_practice_completed': 'Suhbat mashqi yakunlandi',
       'admission_lesson_completed': 'Abituriyent darsi yakunlandi',
+      'daily_quiz_answered': 'Kunlik savolga javob berildi',
+      'daily_profile_revealed': 'Jurnalist haqida ma’lumot ochildi',
+      'abituriyent_course_opened': 'Abituriyent kursiga o‘tildi',
       'opened': 'Bo‘lim ochildi',
     }[action] ??
     'Mahalliy faoliyat';

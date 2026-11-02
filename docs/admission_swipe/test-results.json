@@ -1,0 +1,36 @@
+{
+  "flutter_analyze": "passed / No issues found",
+  "flutter_test": {
+    "passed": 291,
+    "failed": 0,
+    "includes_previous_local_language_tests": true
+  },
+  "new_module_tests": 10,
+  "web_release_build": "passed; /private/tmp/ustoz-admission-swipe-web; existing server output untouched",
+  "android_integration": {
+    "status": "failed / not validated",
+    "device": "Ustoz_Language_V1_Test_20261102 (API 36 x86_64)",
+    "attempt_1": "installed, test did not complete; no success claimed",
+    "attempt_2": "ADB package service Broken pipe (32); unable to start app",
+    "emulator_stopped": true
+  },
+  "android_debug_apk": {
+    "status": "passed; main application target",
+    "path": "build/app/outputs/flutter-apk/app-debug.apk",
+    "bytes": 224069711,
+    "sha256": "67174ecbd0b7df17afaaef2f11e1d333fdec070e343064e866e0a5de47bb08d3"
+  },
+  "ios": "not run; full Xcode unavailable",
+  "audio": "existing local VoiceRecorder reused; recorder unit tests pass; real microphone recording for this course not device-validated",
+  "video_links": "HTTPS YouTube IDs and offline/error handlers tested; remote availability could not be confirmed (fetch cache miss)",
+  "screenshots": "real Flutter widget renderings, not Android device screenshots",
+  "production_deployed": false,
+  "push_performed": false,
+  "isolated_staged_commit_validation": {
+    "flutter_pub_get_enforce_lockfile": "passed",
+    "flutter_analyze": "passed / No issues found",
+    "flutter_test_passed": 287,
+    "flutter_test_failed": 0,
+    "previous_uncommitted_language_core_changes_excluded": true
+  }
+}

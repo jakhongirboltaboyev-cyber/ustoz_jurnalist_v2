@@ -1,7 +1,8 @@
+import '../pages/courses.dart';
 import 'admission/page.dart';
 import 'core_step.dart';
 
-import 'dart:math' as math;
+import 'admission/daily_feed.dart';
 
 import 'package:flutter/material.dart';
 
@@ -28,14 +29,6 @@ class EcosystemHome extends StatefulWidget {
 }
 
 class _EcosystemHomeState extends State<EcosystemHome> {
-  final controller = PageController(viewportFraction: .9);
-  int current = 0;
-  @override
-  void dispose() {
-    controller.dispose();
-    super.dispose();
-  }
-
   @override
   Widget build(BuildContext context) => Stack(
     children: [
@@ -90,88 +83,35 @@ class _EcosystemHomeState extends State<EcosystemHome> {
                     padding: EdgeInsets.all(16),
                     child: AdmissionHomeCard(),
                   ),
-                  LayoutBuilder(
-                    builder: (context, c) {
-                      final scale = MediaQuery.textScalerOf(context).scale(1);
-                      return SizedBox(
-                        height:
-                            math.max(430, math.min(c.maxWidth * .96, 560)) *
-                            scale,
-                        child: PageView(
-                          controller: controller,
-                          padEnds: false,
-                          onPageChanged: (i) => setState(() => current = i),
-                          children: [
-                            _hero(
-                              'Kunlik testlar',
-                              'Yana bir qadam.',
-                              'Har kuni 5 ta savol. Natijangizga mos bepul dars bilan bilimingizni mustahkamlang.',
-                              'Testni boshlash',
-                              const Color(0xffFFE545),
-                              Icons.menu_book_rounded,
-                              () => openPage(
-                                context,
-                                DailyTestPage(state: widget.state),
-                              ),
-                            ),
-                            _hero(
-                              'Fake News',
-                              'Dalilni toping',
-                              'O‘quv simulyatsiyasi: xabarni tekshirishni mashq qiling.',
-                              'O‘yinni boshlash',
-                              const Color(0xffFADAE4),
-                              Icons.newspaper_rounded,
-                              () => openPage(
-                                context,
-                                FakeNewsPage(state: widget.state),
-                              ),
-                            ),
-                            _hero(
-                              'CV',
-                              'Professional hikoyangiz',
-                              'Ko‘nikma, tajriba va rivojlanishingizni bitta hujjatda jamlang.',
-                              'CV yaratish',
-                              const Color(0xffDAEFE8),
-                              Icons.description_outlined,
-                              () => openPage(
-                                context,
-                                CvPage(state: widget.state),
-                              ),
-                            ),
-                          ],
-                        ),
-                      );
-                    },
-                  ),
-                  const SizedBox(height: 12),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: List.generate(
-                      3,
-                      (i) => Padding(
-                        padding: const EdgeInsets.all(5),
-                        child: Semantics(
-                          label: 'Karta ${i + 1} / 3',
-                          selected: i == current,
-                          child: InkWell(
-                            onTap: () => controller.animateToPage(
-                              i,
-                              duration: const Duration(milliseconds: 280),
-                              curve: Curves.easeOut,
-                            ),
-                            child: Container(
-                              width: i == current ? 22 : 9,
-                              height: 9,
-                              decoration: BoxDecoration(
-                                color: i == current
-                                    ? Palette.ink
-                                    : const Color(0xffD8DCE5),
-                                borderRadius: BorderRadius.circular(20),
-                              ),
-                            ),
-                          ),
-                        ),
+                  DailyPeopleFeed(
+                    courseDestination: (_) => CoursePage(
+                      course: courses.firstWhere(
+                        (c) => c.id == 'course-applicant',
                       ),
+                      state: widget.state,
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Wrap(
+                      spacing: 12,
+                      runSpacing: 8,
+                      children: [
+                        OutlinedButton.icon(
+                          onPressed: () => openPage(
+                            context,
+                            FakeNewsPage(state: widget.state),
+                          ),
+                          icon: const Icon(Icons.newspaper_outlined),
+                          label: const Text('Fake News'),
+                        ),
+                        OutlinedButton.icon(
+                          onPressed: () =>
+                              openPage(context, CvPage(state: widget.state)),
+                          icon: const Icon(Icons.description_outlined),
+                          label: const Text('CV yaratish'),
+                        ),
+                      ],
                     ),
                   ),
                   Padding(
@@ -251,131 +191,4 @@ class _EcosystemHomeState extends State<EcosystemHome> {
         );
     }
   }
-
-  Widget _hero(
-    String tag,
-    String title,
-    String description,
-    String action,
-    Color color,
-    IconData icon,
-    VoidCallback onTap,
-  ) => Padding(
-    padding: const EdgeInsets.only(left: 12, right: 2),
-    child: Material(
-      borderRadius: BorderRadius.circular(28),
-      clipBehavior: Clip.antiAlias,
-      color: color,
-      child: InkWell(
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.all(22),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Chip(
-                label: Text(tag),
-                backgroundColor: Colors.white54,
-                side: BorderSide.none,
-              ),
-              const SizedBox(height: 12),
-              Expanded(
-                child: SingleChildScrollView(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        title,
-                        style: const TextStyle(
-                          fontSize: 30,
-                          height: 1.1,
-                          fontWeight: FontWeight.w900,
-                          color: Palette.ink,
-                        ),
-                      ),
-                      const SizedBox(height: 14),
-                      Text(
-                        description,
-                        style: const TextStyle(
-                          color: Palette.ink,
-                          fontSize: 16,
-                          height: 1.5,
-                        ),
-                      ),
-                      const SizedBox(height: 20),
-                      Align(
-                        alignment: Alignment.centerRight,
-                        child: tag == 'Kunlik testlar'
-                            ? Transform.rotate(
-                                angle: -.12,
-                                child: Container(
-                                  width: 135,
-                                  height: 145,
-                                  padding: const EdgeInsets.all(15),
-                                  decoration: BoxDecoration(
-                                    color: const Color(0xff9CD7E8),
-                                    borderRadius: BorderRadius.circular(5),
-                                  ),
-                                  child: Column(
-                                    children: [
-                                      const Spacer(),
-                                      const FittedBox(
-                                        fit: BoxFit.scaleDown,
-                                        child: Text(
-                                          'ТЕТРАДЬ',
-                                          maxLines: 1,
-                                          style: TextStyle(
-                                            color: Palette.ink,
-                                            fontFamily: 'serif',
-                                            letterSpacing: 2,
-                                          ),
-                                        ),
-                                      ),
-                                      for (var i = 0; i < 3; i++)
-                                        const Padding(
-                                          padding: EdgeInsets.only(top: 12),
-                                          child: Divider(
-                                            height: 1,
-                                            color: Palette.muted,
-                                          ),
-                                        ),
-                                      const Spacer(),
-                                    ],
-                                  ),
-                                ),
-                              )
-                            : Icon(
-                                icon,
-                                size: 100,
-                                color: Palette.blue.withValues(alpha: .6),
-                              ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              const SizedBox(height: 10),
-              const Text(
-                '←  Surib ko‘ring  →',
-                style: TextStyle(fontSize: 12, color: Palette.ink),
-              ),
-              const SizedBox(height: 12),
-              FilledButton.icon(
-                onPressed: onTap,
-                style: FilledButton.styleFrom(
-                  backgroundColor: Palette.ink,
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 20,
-                    vertical: 16,
-                  ),
-                ),
-                label: Text(action),
-                icon: const Icon(Icons.arrow_forward),
-              ),
-            ],
-          ),
-        ),
-      ),
-    ),
-  );
 }

@@ -12,45 +12,41 @@ import 'package:ustoz_jurnalist/features/language_reference.dart';
 import 'package:ustoz_jurnalist/ui/design.dart';
 
 void main() {
-  testWidgets('Original brand, exact slogan and horizontal cards navigate', (
-    tester,
-  ) async {
-    await tester.pumpWidget(const UstozApp());
-    await tester.pumpAndSettle();
-    expect(find.text('Yana bir qadam.'), findsWidgets);
-    expect(
-      find.byWidgetPredicate(
-        (w) =>
-            w is Image &&
-            w.image is AssetImage &&
-            (w.image as AssetImage).assetName == 'assets/brand/logo.png',
-      ),
-      findsOneWidget,
-    );
-    final pageView = find.byType(PageView);
-    await tester.ensureVisible(pageView);
-    await tester.ensureVisible(pageView);
-    await tester.drag(pageView, const Offset(-700, 0));
-    await tester.pumpAndSettle();
-    await tester.ensureVisible(find.text('O‘yinni boshlash'));
-    await tester.tap(find.text('O‘yinni boshlash'));
-    await tester.pumpAndSettle();
-    expect(find.text('Troll oramizda!'), findsOneWidget);
-    await tester.pageBack();
-    await tester.pumpAndSettle();
-    await tester.drag(
-      find.byType(SingleChildScrollView).first,
-      const Offset(0, 600),
-    );
-    await tester.pumpAndSettle();
-    await tester.ensureVisible(pageView);
-    await tester.drag(pageView, const Offset(-700, 0));
-    await tester.pumpAndSettle();
-    await tester.ensureVisible(find.text('CV yaratish'));
-    await tester.tap(find.text('CV yaratish'));
-    await tester.pumpAndSettle();
-    expect(find.text('Professional hikoyangiz'), findsOneWidget);
-  });
+  testWidgets(
+    'Original brand, vertical feed and preserved Fake News/CV routes',
+    (tester) async {
+      await tester.pumpWidget(const UstozApp());
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 200)),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Yana bir qadam.'), findsWidgets);
+      expect(
+        find.byWidgetPredicate(
+          (w) =>
+              w is Image &&
+              w.image is AssetImage &&
+              (w.image as AssetImage).assetName == 'assets/brand/logo.png',
+        ),
+        findsOneWidget,
+      );
+      await tester.ensureVisible(find.text('Fake News'));
+      await tester.tap(find.text('Fake News'));
+      await tester.pumpAndSettle();
+      expect(find.text('Troll oramizda!'), findsOneWidget);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      await tester.drag(
+        find.byType(SingleChildScrollView).first,
+        const Offset(0, 600),
+      );
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text('CV yaratish'));
+      await tester.tap(find.text('CV yaratish'));
+      await tester.pumpAndSettle();
+      expect(find.text('Professional hikoyangiz'), findsOneWidget);
+    },
+  );
   testWidgets('Daily test result recommends free lesson and permits retest', (
     tester,
   ) async {
@@ -86,6 +82,9 @@ void main() {
   });
   testWidgets('LEGO appears on own profile only', (tester) async {
     await tester.pumpWidget(const UstozApp());
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 200)),
+    );
     expect(find.byType(PersonalLego), findsNothing);
     await tester.tap(find.byType(NavigationDestination).last);
     await tester.pumpAndSettle();

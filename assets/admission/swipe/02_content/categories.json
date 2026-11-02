@@ -1,0 +1,26 @@
+[
+  {
+    "id": "televideniye",
+    "label": "Telejurnalistlar"
+  },
+  {
+    "id": "radio",
+    "label": "Radiojurnalistlar"
+  },
+  {
+    "id": "internet",
+    "label": "Internet jurnalistlari"
+  },
+  {
+    "id": "matbuot_kotibi",
+    "label": "Matbuot kotiblari"
+  },
+  {
+    "id": "jurnal_muharriri",
+    "label": "Jurnal muharrirlari"
+  },
+  {
+    "id": "gazeta",
+    "label": "Gazeta jurnalistlari — kontent kutilmoqda"
+  }
+]

@@ -1,0 +1,72 @@
+[
+  {
+    "id": "sanjar_shams",
+    "original_filename": "photo_2026-10-31 11.34.25.jpeg",
+    "file": "01_assets/journalists/sanjar_shams.jpeg",
+    "sha256": "b8137f8041cd1a0ff41dbabfb735fb6146b5aa517c791e4a8d3366b654c6244a",
+    "bytes": 108232
+  },
+  {
+    "id": "shirin_gofurova",
+    "original_filename": "shirin go.jpeg",
+    "file": "01_assets/journalists/shirin_gofurova.jpeg",
+    "sha256": "53d304dc712db5bda2cba981a32d05f6db69d016ed53bbeb6b34ac7c416da1c9",
+    "bytes": 33313
+  },
+  {
+    "id": "dildora_sadullayeva",
+    "original_filename": "dildora.jpeg",
+    "file": "01_assets/journalists/dildora_sadullayeva.jpeg",
+    "sha256": "9dda1786cd3053aa8649fb0fbf7eeba4743134c8e69dbf0c1ae405ed41ff6bd3",
+    "bytes": 19120
+  },
+  {
+    "id": "jahongir_olimov",
+    "original_filename": "jahongir.jpg",
+    "file": "01_assets/journalists/jahongir_olimov.jpg",
+    "sha256": "1b1a254573b4c3b1d93fc9b9a62a6448771791516b3c0c91e3a25d12bf870c9a",
+    "bytes": 136480
+  },
+  {
+    "id": "ilyos_safarov",
+    "original_filename": "iloyos.jpeg",
+    "file": "01_assets/journalists/ilyos_safarov.jpeg",
+    "sha256": "b2cb8e788e6049ac9dd99f2df60a8dd0a2ce01467f0a63c73760d16bc5e449a9",
+    "bytes": 19988
+  },
+  {
+    "id": "anora_sodiqova",
+    "original_filename": "anora.jpg",
+    "file": "01_assets/journalists/anora_sodiqova.jpg",
+    "sha256": "984584c2a39c6c052fee22ac364f5fb7c2e70bba7b49c1641403456cab832605",
+    "bytes": 49831
+  },
+  {
+    "id": "umid_sulaymonov",
+    "original_filename": "photo_2026-10-31 13.49.03.jpeg",
+    "file": "01_assets/journalists/umid_sulaymonov.jpeg",
+    "sha256": "7e83fda14a53df11accfab945edbdca88ed2219a6d4c4c01fd9678bdc1e7b5b1",
+    "bytes": 77736
+  },
+  {
+    "id": "jaloliddin_yusopov",
+    "original_filename": "photo_2026-10-31 13.50.20.jpeg",
+    "file": "01_assets/journalists/jaloliddin_yusopov.jpeg",
+    "sha256": "6b08e8296a6d31eaa2aab9e8babfef8455946c99ae09c93dfeca9913cedb4607",
+    "bytes": 84989
+  },
+  {
+    "id": "sherzod_asadov",
+    "original_filename": "sherzod asadov.jpeg",
+    "file": "01_assets/journalists/sherzod_asadov.jpeg",
+    "sha256": "116aa25c6eb486b8e18f9e920e6c7703a43523aa2127ec3f2b33ce3fdc09a6d2",
+    "bytes": 5326
+  },
+  {
+    "id": "jahongir_boltaboyev",
+    "original_filename": "2026-10-31 13.53.56.jpg",
+    "file": "01_assets/journalists/jahongir_boltaboyev.jpg",
+    "sha256": "63fd0679b7bb744d77e0f59ed02f142b16dff38d36b459eb7af5e5960e256d17",
+    "bytes": 96851
+  }
+]

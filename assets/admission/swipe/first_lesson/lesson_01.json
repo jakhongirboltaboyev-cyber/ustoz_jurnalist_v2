@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "id": "abituriyent_jurnalist_esse_01",
+  "course_id": "abituriyent_jurnalist",
+  "track": "esse",
+  "order": 1,
+  "title": "Esse yozish: o‘z fikringizni toping",
+  "access": "free",
+  "duration_minutes_estimate": 12,
+  "learning_objectives": [
+    "Qolip iboralar bilan shaxsiy mulohaza farqini sezish",
+    "Oddiy voqeani aniq detallar va hissiyot orqali ifodalash",
+    "Voqeaga boshqacha qarashni va xulosani yozish"
+  ],
+  "sections": [
+    {
+      "type": "intro",
+      "title": "Esse nimadan boshlanadi?",
+      "text": "Esse yozganda shunchaki hammaga ma’lum ta’rifni qaytarish shart emas. Muallifning o‘z kuzatuvi, xotirasi, savoli va xulosasi matnni o‘ziga xos qiladi. Bu darsda oddiy “Ona” mavzusidan boshlaymiz."
+    },
+    {
+      "type": "compare",
+      "title": "Ikki xil boshlanish",
+      "examples": [
+        {
+          "kind": "qolip",
+          "text": "Ona mo‘tabar, ona buyuk zot. Jannat onalar oyog‘i ostidadir.",
+          "explanation": "Bu iboralar hurmat ifodalaydi, ammo yozuvchining shaxsiy tajribasi va aynan nima demoqchiligi hali ochilmagan."
+        },
+        {
+          "kind": "shaxsiy",
+          "text": "Bolaligimda cho‘milganim uchun onamdan qattiq dakki yeganman. O‘shanda juda xafa bo‘lgan edim. Keyinroq oilamizda pul kam bo‘lganini, kasal bo‘lib qolsam onam qanchalik qiynalishini tushundim.",
+          "explanation": "Bu yerda aniq xotira, o‘sha paytdagi tuyg‘u, keyin o‘zgargan qarash mavjud."
+        }
+      ]
+    },
+    {
+      "type": "nuance",
+      "title": "Muhim farq",
+      "text": "Bu hikoya bolani urishni yoki jismoniy jazoni oqlash uchun emas. Muallif o‘z xotirasiga qaytib, onasining xavotirini bugungi nigohi bilan tushunishga harakat qilmoqda. Mehr va xavotir haqida yozish mumkin, zarar yetkazuvchi tarbiya usulini ma’qullash shart emas."
+    },
+    {
+      "type": "steps",
+      "title": "O‘z esseingizni yozing",
+      "prompts": [
+        "Ona (yoki siz uchun muhim yaqin inson) haqida boshqalarnikidan farq qiladigan bitta xotirangizni eslang.",
+        "O‘sha vaqtda nimani his qilgan edingiz?",
+        "Vaqt o‘tib, o‘sha voqeaga qarashingiz o‘zgardimi? Nima uchun?",
+        "Bu xotira sizga qanday xulosa beradi?"
+      ],
+      "minimum_words_suggested": 90
+    },
+    {
+      "type": "reflection",
+      "title": "O‘zingizni tekshiring",
+      "criteria": [
+        "Matnimda men ko‘rgan yoki boshdan kechirgan aniq voqea bormi?",
+        "Men o‘sha paytdagi va hozirgi fikrimni farqladimmi?",
+        "Umumiy balandparvoz ta’riflarga haddan tashqari suyanmadimmi?",
+        "O‘quvchi mening shaxsiy xulosamni tushunadimi?"
+      ]
+    }
+  ],
+  "completion_rule": {
+    "requires": [
+      "draft_saved",
+      "all_reflection_answers",
+      "user_confirmed_complete"
+    ],
+    "no_completion_on_open": true
+  },
+  "navigation": {
+    "path": [
+      "Kurslar",
+      "Abituriyent jurnalist",
+      "Darslar",
+      "Esse",
+      "1-dars"
+    ],
+    "destination": "existing_course_esse_track"
+  },
+  "journey": {
+    "events": [
+      "essay_draft_saved",
+      "essay_practice_completed",
+      "admission_lesson_completed"
+    ],
+    "privacy": "Do not store text in journey history; only IDs, counts, timestamps and explicit completion."
+  },
+  "notes": [
+    "Use the author source verbatim as appendix, not as corrected text.",
+    "Do not call the exercise a psychometric or official exam score.",
+    "Never auto-mark completed solely from viewing or typing."
+  ]
+}

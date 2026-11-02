@@ -1,0 +1,67 @@
+[
+  {
+    "id": "essay_02",
+    "title": "Esse yozishda yo‘l qo‘yiladigan xatolar",
+    "route_parent": "abituriyent_jurnalist/esse",
+    "concepts": [
+      "Shaxsiy fikrni isbotsiz umumiy hukmga aylantirmaslik",
+      "Uslub va ma’no",
+      "Mavzudan chetlashmaslik",
+      "Aforizm o‘rniga o‘z fikrini rivojlantirish"
+    ],
+    "exercises": [
+      {
+        "type": "single_choice",
+        "prompt": "Qaysi gap asossiz umumlashtirish?",
+        "options": [
+          "Men futbolni yoqtirmayman.",
+          "Futbol ko‘rish jamiyatni rivojlanishdan to‘xtatadi.",
+          "Men bo‘sh vaqtimni kitobga ajrataman."
+        ],
+        "correct_index": 1,
+        "explanation": "Bir kishining didi butun jamiyat haqida dalilsiz hukm uchun asos bo‘la olmaydi."
+      },
+      {
+        "type": "rewrite",
+        "source": "Jamiyat behuda futbolga vaqt sarflayapti, shuning uchun rivojlanmaydi.",
+        "prompt": "Shaxsiy munosabat sifatida qayta yozing. Matnni ochiq javob sifatida saqlang; avtomatik qat’iy baho qo‘ymang."
+      },
+      {
+        "type": "rewrite",
+        "prompt": "Futbol haqida boshlanib, bir futbolchining tarjimayi holiga chetlashgan matnni mavzuga qaytaring."
+      }
+    ],
+    "editorial_note": "Iqtibos ishlatish barcha esse turlarida taqiqlanmagan; bu muallifning mustaqil fikrga urg‘u beruvchi pedagogik tavsiyasi."
+  },
+  {
+    "id": "essay_03",
+    "title": "Essedagi uslubiy xatolar",
+    "route_parent": "abituriyent_jurnalist/esse",
+    "concepts": [
+      "So‘zlashuv va neytral yozma nutq",
+      "Bog‘lovchi va tinish belgisi",
+      "Abzatsni mazmuniy ajratish"
+    ],
+    "exercises": [
+      {
+        "type": "comparison",
+        "prompt": "Neytral yozma variantni tanlang.",
+        "options": [
+          "Dadam menga doim shirinlik olib keladilar.",
+          "Dadam menga doim shirinlik olib keladi."
+        ],
+        "preferred_index": 1,
+        "explanation": "Hurmat shaklidagi -lar mutlaq xato emas; uslub kontekstiga qarab tanlanadi."
+      },
+      {
+        "type": "rewrite",
+        "source": "Doston va men, Sirojiddin bordik.",
+        "prompt": "Kimlar borganini aniq qilib qayta yozing."
+      },
+      {
+        "type": "paragraph_split",
+        "prompt": "Shaxsiy qiziqish haqidagi fikrdan jurnalist mas’uliyatiga o‘tiladigan joyda yangi abzats oching."
+      }
+    ]
+  }
+]

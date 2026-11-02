@@ -1,3 +1,5 @@
+import 'package:ustoz_jurnalist/features/admission/daily_feed.dart';
+
 import 'dart:io';
 
 import 'package:ustoz_jurnalist/features/notiqlik/pages.dart';
@@ -45,6 +47,9 @@ void main() {
     tester,
   ) async {
     await tester.pumpWidget(const UstozApp());
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 200)),
+    );
     await tester.pumpAndSettle();
     expect(find.byType(WorkshopQuickServices), findsOneWidget);
     expect(find.byType(WorkshopFolderPreview), findsOneWidget);
@@ -78,12 +83,12 @@ void main() {
     'Folder opens and all four dismissal paths preserve home and carousel',
     (tester) async {
       await tester.pumpWidget(const UstozApp());
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 200)),
+      );
       await tester.pumpAndSettle();
       final home = tester.state(find.byType(EcosystemHome));
-      final pageView = tester.widget<PageView>(find.byType(PageView));
-      pageView.controller!.jumpToPage(1);
-      await tester.pumpAndSettle();
-      final offset = pageView.controller!.page;
+      final feed = tester.state(find.byType(DailyPeopleFeed));
       for (final dismiss in ['outside', 'close', 'back', 'escape']) {
         await openWorkshop(tester);
         for (final service in WorkshopService.values) {
@@ -109,7 +114,7 @@ void main() {
           reason: dismiss,
         );
         expect(tester.state(find.byType(EcosystemHome)), same(home));
-        expect(pageView.controller!.page, offset);
+        expect(tester.state(find.byType(DailyPeopleFeed)), same(feed));
       }
     },
   );
@@ -122,6 +127,9 @@ void main() {
       'Workshop ${entry.$1} closes before opening the existing page',
       (tester) async {
         await tester.pumpWidget(const UstozApp());
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 200)),
+        );
         await tester.pumpAndSettle();
         await openWorkshop(tester);
         await tester.tap(find.byKey(ValueKey('workshop-${entry.$1}')));
@@ -141,6 +149,9 @@ void main() {
     tester,
   ) async {
     await tester.pumpWidget(const UstozApp());
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 200)),
+    );
     await tester.pumpAndSettle();
     await openWorkshop(tester);
     await tester.tap(find.byKey(const ValueKey('workshop-teleprompter')));
@@ -177,10 +188,8 @@ void main() {
     expect(find.byType(CvPage), findsOneWidget);
     await tester.pageBack();
     await tester.pumpAndSettle();
-    await tester.ensureVisible(find.byType(PageView));
-    await tester.drag(find.byType(PageView), const Offset(-700, 0));
-    await tester.pumpAndSettle();
-    expect(find.text('O‘yinni boshlash'), findsOneWidget);
+    await tester.ensureVisible(find.text('Fake News'));
+    expect(find.text('Fake News'), findsOneWidget);
     expect(find.byType(NavigationDestination), findsNWidgets(5));
   });
 

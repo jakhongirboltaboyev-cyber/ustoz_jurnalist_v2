@@ -1,3 +1,4 @@
+import '../../features/admission/model.dart' show peopleIds;
 import '../../features/admission/model.dart' show admissionIds, admissionTitles;
 import '../content_catalog.dart';
 import '../models.dart';
@@ -5,6 +6,17 @@ import '../../features/notiqlik/model.dart' show notiqlikTitles;
 
 /// Every available entry has a concrete, reviewed route in JourneyCoordinator.
 List<ContentMetadata> journeyCatalog() => [
+  for (final id in peopleIds)
+    ContentMetadata(
+      id: 'admission:person:$id',
+      // Event metadata only; no standalone daily quiz recommendation route.
+      available: false,
+      title: 'Kunlik jurnalist savolidan kursga o‘tish',
+      kind: ActivityKind.dailyTest,
+      topics: {'writing'},
+      minutes: 2,
+      demo: false,
+    ),
   for (var i = 0; i < admissionIds.length; i++)
     ContentMetadata(
       id: 'admission:${admissionIds[i]}',
@@ -101,6 +113,9 @@ enum JourneyAction {
   finalAudioSaved,
   gameCompleted,
   opened,
+  dailyQuizAnswered,
+  dailyProfileRevealed,
+  abituriyentCourseOpened,
   admissionGuideOpened,
   admissionQuizCompleted,
   essayDraftSaved,
@@ -111,6 +126,9 @@ enum JourneyAction {
 
 CoreEventType eventType(JourneyAction a) => switch (a) {
   JourneyAction.lessonStarted => CoreEventType.started,
+  JourneyAction.dailyQuizAnswered => CoreEventType.saved,
+  JourneyAction.dailyProfileRevealed ||
+  JourneyAction.abituriyentCourseOpened ||
   JourneyAction.opened ||
   JourneyAction.admissionGuideOpened => CoreEventType.opened,
   JourneyAction.admissionQuizCompleted ||
@@ -139,6 +157,9 @@ String eventName(JourneyAction a) => switch (a) {
   JourneyAction.finalAudioSaved => 'final_audio_saved',
   JourneyAction.gameCompleted => 'game_completed',
   JourneyAction.practiceCompleted => 'practice_completed',
+  JourneyAction.dailyQuizAnswered => 'daily_quiz_answered',
+  JourneyAction.dailyProfileRevealed => 'daily_profile_revealed',
+  JourneyAction.abituriyentCourseOpened => 'abituriyent_course_opened',
   JourneyAction.opened => 'opened',
   JourneyAction.admissionGuideOpened => 'admission_guide_opened',
   JourneyAction.admissionQuizCompleted => 'admission_quiz_completed',

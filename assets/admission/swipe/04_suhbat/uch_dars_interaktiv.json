@@ -1,0 +1,52 @@
+[
+  {
+    "id": "interview_01",
+    "title": "Hayajonni yengish",
+    "principle": "Ekspertlar sizni yiqitish uchun emas, qobiliyatingizni aniqlash uchun savol berishadi.",
+    "stages": [
+      "Salomlashish",
+      "Savolni oxirigacha tinglash",
+      "O‘ylab javob berish"
+    ],
+    "exercise": {
+      "type": "scenario_steps",
+      "steps": [
+        "Xonaga kirganda salomlashing.",
+        "Savolni diqqat bilan tinglang.",
+        "Tushunmasangiz, muloyimlik bilan takrorlashni so‘rang."
+      ]
+    },
+    "finish": "Hayajonlanish mumkin, lekin suhbatni davom ettira olaman."
+  },
+  {
+    "id": "interview_02",
+    "title": "Ishonchli javob berish",
+    "principle": "Ekspertlar sizni yiqitish uchun emas, qobiliyatingizni aniqlash uchun savol berishadi.",
+    "exercise": {
+      "type": "three_step_response",
+      "question": "Nega jurnalist bo‘lmoqchisiz?",
+      "fields": [
+        "Mening fikrim",
+        "Buning sababi",
+        "O‘z hayotimdan haqiqiy misol"
+      ]
+    },
+    "finish": "Aniq fikr + sabab + misol."
+  },
+  {
+    "id": "interview_03",
+    "title": "Bilmaganda halol javob berish",
+    "principle": "Ekspertlar sizni yiqitish uchun emas, qobiliyatingizni aniqlash uchun savol berishadi.",
+    "exercise": {
+      "type": "single_choice",
+      "question": "Ekspert siz bilmagan mavzuni so‘radi. Nima qilasiz?",
+      "options": [
+        "Taxminni aniq fakt kabi aytaman.",
+        "Bilimim chegarasini aytaman, bilgan qismimni tushuntiraman.",
+        "Suhbatni to‘xtataman."
+      ],
+      "correct_index": 1
+    },
+    "finish": "Bilmaslikni tan olish mumkin; yolg‘on ma’lumot berish shart emas."
+  }
+]

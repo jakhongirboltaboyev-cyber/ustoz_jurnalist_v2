@@ -1,3 +1,5 @@
+import 'tracks.dart';
+import 'voice.dart';
 import '../../repositories/local_repository_base.dart';
 
 import 'dart:convert';
@@ -308,9 +310,10 @@ class _AdmissionCourseState extends State<AdmissionCourse> {
                 key: editorKey,
                 controller: c,
                 id: target,
-                lesson: widget.content.lessons
-                    .where((l) => l['id'] == target)
-                    .firstOrNull,
+                lesson: [
+                  ...widget.content.lessons,
+                  ...widget.content.tracks,
+                ].where((l) => l['id'] == target).firstOrNull,
                 question: question(target),
                 onFinished: back,
               )
@@ -332,6 +335,107 @@ class _AdmissionCourseState extends State<AdmissionCourse> {
   }
 
   List<Widget> body() {
+    if ([
+      'tracks',
+      'essay-track',
+      'interview-track',
+      'ai-outline',
+    ].contains(target)) {
+      if (target == 'ai-outline') {
+        return [
+          const Section('AI haqidagi esse — muallif rejasi'),
+          const Text(
+            'To‘liq namunaviy esse paketda yo‘q. Quyida faqat taqdim etilgan reja.',
+          ),
+          SelectableText(widget.content.sampleOutline),
+        ];
+      }
+      if (target == 'tracks') {
+        return [
+          const Section('Abituriyent jurnalist • Darslar'),
+          ListTile(
+            title: const Text('Esse • 3 dars'),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => go('essay-track'),
+          ),
+          ListTile(
+            title: const Text('Suhbat • 3 dars'),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => go('interview-track'),
+          ),
+          TextButton(
+            onPressed: () => go('guide'),
+            child: const Text('Qo‘llanma va avvalgi darslar'),
+          ),
+        ];
+      }
+      final essay = target == 'essay-track';
+      return [
+        Section(
+          essay
+              ? 'Esse — o‘z fikringizni ifodalang'
+              : 'Suhbat — ishonchli javob bering',
+        ),
+        const Text(
+          'Birinchi dars bepul. To‘lov tizimi ulanmagan; xarid imitatsiyasi yo‘q.',
+        ),
+        for (final l in widget.content.tracks.where(
+          (l) =>
+              (l['id'] as String).startsWith(essay ? 'essay_' : 'interview_'),
+        ))
+          ListTile(
+            leading: Icon(
+              c.completed.contains(l['id'])
+                  ? Icons.check_circle
+                  : Icons.menu_book_outlined,
+            ),
+            title: Text(l['title'] as String),
+            subtitle: Text(
+              c.completed.contains(l['id'])
+                  ? 'Yakunlangan'
+                  : l['id'] == 'essay_01'
+                  ? 'Bepul'
+                  : 'Amaliy dars',
+            ),
+            onTap: c.unlocked || l['id'] == 'essay_01'
+                ? () => go(l['id'] as String)
+                : null,
+          ),
+        if (essay)
+          ListTile(
+            title: const Text(
+              'Sun’iy intellektning jurnalistikadagi o‘rni — reja',
+            ),
+            onTap: () => go('ai-outline'),
+          ),
+        if (!essay)
+          OutlinedButton(
+            onPressed: c.unlocked ? () => go('interview') : null,
+            child: const Text('40 savolli suhbat trenajyori'),
+          ),
+        if (!c.unlocked)
+          TextButton(
+            onPressed: () => go('essay_01'),
+            child: const Text('Birinchi bepul darsni boshlash'),
+          ),
+        for (final video in widget.content.videos)
+          AdmissionVideoTile(video: video),
+        ExpansionTile(
+          title: const Text('Avvalgi darslar va progress'),
+          children: [
+            for (final l in widget.content.lessons.where(
+              (l) => (l['id'] as String).startsWith('hayajon') == !essay,
+            ))
+              ListTile(
+                title: Text(l['title'] as String),
+                onTap: c.unlocked || l['id'] == 'esse_nima'
+                    ? () => go(l['id'] as String)
+                    : null,
+              ),
+          ],
+        ),
+      ];
+    }
     if (target == 'review') {
       return [
         const Section('Oldingi darsni mustahkamlash'),
@@ -425,6 +529,10 @@ class _AdmissionCourseState extends State<AdmissionCourse> {
     return [
       const Text('USTOZ JURNALIST | Jahongir Boltaboyev'),
       const Section('Yana bir qadam.'),
+      FilledButton(
+        onPressed: () => go('tracks'),
+        child: const Text('Darslar — Esse va Suhbat'),
+      ),
       ScoreSummary(scores),
       ExpansionTile(
         title: const Text('Qabul yili va rasmiy manbalar'),
@@ -595,6 +703,8 @@ class AdmissionEditor extends StatefulWidget {
 }
 
 class AdmissionEditorState extends State<AdmissionEditor> {
+  final exercisesKey = GlobalKey<TrackExercisesState>();
+  final voiceKey = GlobalKey<AdmissionVoiceState>();
   late final TextEditingController text;
   late List<bool> checks;
   bool dirty = false, busy = false;
@@ -617,6 +727,7 @@ class AdmissionEditorState extends State<AdmissionEditor> {
     if (busy) return false;
     setState(() => busy = true);
     try {
+      await exercisesKey.currentState?.save();
       await c.saveDraft(widget.id, text.text, checks);
       if (mounted) setState(() => dirty = false);
       return true;
@@ -634,6 +745,10 @@ class AdmissionEditorState extends State<AdmissionEditor> {
   }
 
   Future<bool> leave() async {
+    if (!await (voiceKey.currentState?.leave() ?? Future.value(true))) {
+      return false;
+    }
+    if (!mounted) return false;
     if (!dirty) return true;
     final answer = await showDialog<String>(
       context: context,
@@ -703,7 +818,23 @@ class AdmissionEditorState extends State<AdmissionEditor> {
         ),
         const SizedBox(height: 16),
         SelectableText(widget.lesson!['body'] as String),
+        if (widget.lesson!['authorOriginal'] != null)
+          ExpansionTile(
+            title: const Text('Muallifning asl matni (tahrirsiz ilova)'),
+            children: [
+              SelectableText(widget.lesson!['authorOriginal'] as String),
+            ],
+          ),
+        if (trackIds.contains(widget.id))
+          TrackExercises(
+            key: exercisesKey,
+            lesson: widget.lesson!,
+            controller: c,
+            onDirty: () => setState(() => dirty = true),
+          ),
       ],
+      if (widget.id.startsWith('interview_') || widget.id.startsWith('suhbat_'))
+        AdmissionVoice(key: voiceKey, actor: c.actor, id: widget.id),
       const Section('Amaliy savol'),
       Text(widget.question),
       const Text(
@@ -722,7 +853,7 @@ class AdmissionEditorState extends State<AdmissionEditor> {
         ),
         onChanged: (_) => setState(() {
           dirty = true;
-          checks = [false, false, false];
+          checks = List<bool>.filled(checkCount(widget.id), false);
           advice = [];
         }),
       ),
@@ -755,11 +886,18 @@ class AdmissionEditorState extends State<AdmissionEditor> {
           child: Text(line),
         ),
       const Section('O‘zingiz tekshiring'),
-      for (var i = 0; i < 3; i++)
+      for (var i = 0; i < checkCount(widget.id); i++)
         CheckboxListTile(
           value: checks[i],
           controlAffinity: ListTileControlAffinity.leading,
-          title: Text(reviewCriteria[i]),
+          title: Text(
+            widget.id == 'essay_01'
+                ? (((widget.lesson!['sections'] as List).last
+                              as Map)['criteria']
+                          as List)[i]
+                      as String
+                : reviewCriteria[i],
+          ),
           onChanged: busy
               ? null
               : (v) => setState(() {

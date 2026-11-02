@@ -1,0 +1,26 @@
+{
+  "archive": "Ustoz_Jurnalist_Abituriyent_Svayp_ESSE_SUHBAT_10_SURAT.zip",
+  "sha256": "b08a46015c5332e530f06ff4ebe051ebe6cdd560a79c7e46c0c6f38dcadca148",
+  "crc_ok": true,
+  "manifest_entries_verified": 33,
+  "photos_original_byte_identical": {
+    "assets/admission/swipe/01_assets/journalists/sherzod_asadov.jpeg": "116aa25c6eb486b8e18f9e920e6c7703a43523aa2127ec3f2b33ce3fdc09a6d2",
+    "assets/admission/swipe/01_assets/journalists/jahongir_olimov.jpg": "1b1a254573b4c3b1d93fc9b9a62a6448771791516b3c0c91e3a25d12bf870c9a",
+    "assets/admission/swipe/01_assets/journalists/ilyos_safarov.jpeg": "b2cb8e788e6049ac9dd99f2df60a8dd0a2ce01467f0a63c73760d16bc5e449a9",
+    "assets/admission/swipe/01_assets/journalists/jaloliddin_yusopov.jpeg": "6b08e8296a6d31eaa2aab9e8babfef8455946c99ae09c93dfeca9913cedb4607",
+    "assets/admission/swipe/01_assets/journalists/anora_sodiqova.jpg": "984584c2a39c6c052fee22ac364f5fb7c2e70bba7b49c1641403456cab832605",
+    "assets/admission/swipe/01_assets/journalists/sanjar_shams.jpeg": "b8137f8041cd1a0ff41dbabfb735fb6146b5aa517c791e4a8d3366b654c6244a",
+    "assets/admission/swipe/01_assets/journalists/jahongir_boltaboyev.jpg": "63fd0679b7bb744d77e0f59ed02f142b16dff38d36b459eb7af5e5960e256d17",
+    "assets/admission/swipe/01_assets/journalists/shirin_gofurova.jpeg": "53d304dc712db5bda2cba981a32d05f6db69d016ed53bbeb6b34ac7c416da1c9",
+    "assets/admission/swipe/01_assets/journalists/dildora_sadullayeva.jpeg": "9dda1786cd3053aa8649fb0fbf7eeba4743134c8e69dbf0c1ae405ed41ff6bd3",
+    "assets/admission/swipe/01_assets/journalists/umid_sulaymonov.jpeg": "7e83fda14a53df11accfab945edbdca88ed2219a6d4c4c01fd9678bdc1e7b5b1"
+  },
+  "questions": 40,
+  "unique_question_texts": 40,
+  "legacy_question_ids_and_content_unchanged": true,
+  "legacy_lessons_preserved": 12,
+  "new_track_lessons": 6,
+  "sample_ai_essay": "source outline only; full text absent",
+  "photos_and_roles_publication_clearance": "not confirmed in supplied package",
+  "production_deployed": false
+}

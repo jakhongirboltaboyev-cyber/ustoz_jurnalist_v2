@@ -32,21 +32,16 @@ class CoursesPage extends StatelessWidget {
         EditorialCard(
           title: course.title,
           subtitle: course.description,
-          label: course.free ? 'Bepul • boshlang‘ich' : 'Pullik • demo ko‘rish',
+          label: course.id == 'course-applicant'
+              ? 'Bepul tanishtiruv • Esse va Suhbat'
+              : course.free
+              ? 'Bepul • boshlang‘ich'
+              : 'Pullik • demo ko‘rish',
           icon: course.icon,
           color: course.color,
           onTap: () =>
               openPage(context, CoursePage(course: course, state: state)),
         ),
-      EditorialCard(
-        title: 'Abituriyent — Esse va suhbat',
-        subtitle:
-            '12 mavzu, 40 suhbat savoli, esse ustaxonasi va sinov imtihoni',
-        label: 'Bepul tanishtiruv',
-        icon: Icons.edit_note,
-        color: Palette.blue,
-        onTap: () => openPage(context, const AdmissionHost()),
-      ),
     ],
   );
 }
@@ -100,7 +95,9 @@ class CoursePage extends StatelessWidget {
               for (final module in course.modules)
                 EditorialCard(
                   title: module,
-                  subtitle: module == 'Jurnalistik darslar'
+                  subtitle: course.id == 'course-applicant'
+                      ? '3 ta interaktiv dars • lokal mashqlar'
+                      : module == 'Jurnalistik darslar'
                       ? '1 ta asosiy dars + 3 ta namunaviy mashg‘ulot'
                       : module == 'Notiqlik'
                       ? '5 ta interaktiv dars • lokal mashqlar'
@@ -110,7 +107,14 @@ class CoursePage extends StatelessWidget {
                   color: course.color,
                   onTap: () => openPage(
                     context,
-                    module == 'Notiqlik'
+                    course.id == 'course-applicant' &&
+                            (module == 'Esse' || module == 'Suhbat')
+                        ? AdmissionHost(
+                            initial: module == 'Esse'
+                                ? 'essay-track'
+                                : 'interview-track',
+                          )
+                        : module == 'Notiqlik'
                         ? NotiqlikHost(state: state)
                         : ModulePage(title: module, state: state),
                   ),
@@ -125,7 +129,9 @@ class CoursePage extends StatelessWidget {
               ),
               const SizedBox(height: 16),
               Text(
-                course.id == 'course-journalism'
+                course.id == 'course-applicant'
+                    ? 'Esse va Suhbat: oltita interaktiv dars va 40 savolli trenajyor. Avvalgi darslar va progress saqlangan. To‘lov tizimi ulanmagan.'
+                    : course.id == 'course-journalism'
                     ? 'Birinchi dars video havolasi, o‘quv matni va offline o‘yin bilan ochiq. Qolgan mashg‘ulotlar namunaviy; haqiqiy xarid ulanmagan.'
                     : 'Bu demo kurs katalogi. Darslar va narxlar namunaviy. Haqiqiy xarid va video darslar keyingi bosqichda ulanadi.',
               ),

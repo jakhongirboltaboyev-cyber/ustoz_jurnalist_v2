@@ -30,10 +30,12 @@ class AdmissionController extends ChangeNotifier {
   Map<String, dynamic> get drafts =>
       Map<String, dynamic>.from(data['drafts'] as Map);
   Set<String> get completed => Set<String>.from(data['completed'] as List);
-  bool get unlocked => completed.contains('esse_nima');
+  bool get unlocked =>
+      completed.contains('esse_nima') || completed.contains('essay_01');
   String draft(String id) => (drafts[id] as Map?)?['text'] as String? ?? '';
   List<bool> checks(String id) => List<bool>.from(
-    (drafts[id] as Map?)?['checks'] as List? ?? [false, false, false],
+    (drafts[id] as Map?)?['checks'] as List? ??
+        List<bool>.filled(checkCount(id), false),
   );
   bool get hasExam =>
       data['examStarted'] != null && data['examCompleted'] != true;
@@ -68,10 +70,21 @@ class AdmissionController extends ChangeNotifier {
           if (d['text'] is! String ||
               (d['text'] as String).length > 20000 ||
               d['checks'] is! List ||
-              (d['checks'] as List).length != 3 ||
+              (d['checks'] as List).length != checkCount(e.key as String) ||
               !(d['checks'] as List).every((v) => v is bool) ||
               DateTime.tryParse(d['at']?.toString() ?? '') == null) {
             throw const FormatException('Invalid draft');
+          }
+        }
+        if (old['responses'] != null) {
+          if (old['responses'] is! Map) {
+            throw const FormatException('Invalid responses');
+          }
+          for (final e in (old['responses'] as Map).entries) {
+            validateResponses(
+              e.key as String,
+              Map<String, dynamic>.from(e.value as Map),
+            );
           }
         }
         if (old['examStarted'] != null &&
@@ -139,7 +152,9 @@ class AdmissionController extends ChangeNotifier {
   void guideOpened() =>
       journey?.capture(JourneyAction.admissionGuideOpened, 'admission:guide');
   Future<void> saveDraft(String id, String text, List<bool> reviewed) {
-    if (text.length > 20000 || reviewed.length != 3 || !validDraft(id)) {
+    if (text.length > 20000 ||
+        reviewed.length != checkCount(id) ||
+        !validDraft(id)) {
       throw const FormatException('Qoralama noto‘g‘ri');
     }
     if (draft(id) == text &&
@@ -175,9 +190,10 @@ class AdmissionController extends ChangeNotifier {
       : 'admission:$id';
   Future<void> completeLesson(String id) {
     if (!admissionIds.contains(id) ||
-        id != 'esse_nima' && !unlocked ||
+        id != 'esse_nima' && id != 'essay_01' && !unlocked ||
         draft(id).trim().isEmpty ||
-        !checks(id).every((x) => x)) {
+        !checks(id).every((x) => x) ||
+        !responsesReady(id)) {
       throw StateError('Amaliy javob va uchta o‘zini tekshirish mezoni kerak');
     }
     if (completed.contains(id)) return Future.value();
@@ -185,6 +201,66 @@ class AdmissionController extends ChangeNotifier {
       () => data['completed'] = {...completed, id}.toList(),
       event: JourneyAction.admissionLessonCompleted,
       content: 'admission:$id',
+    ).then((_) {
+      if (trackIds.contains(id)) {
+        journey?.capture(
+          id.startsWith('interview_')
+              ? JourneyAction.interviewPracticeCompleted
+              : JourneyAction.essayPracticeCompleted,
+          'admission:$id',
+          identity: '$actor:$id:practice',
+        );
+      }
+    });
+  }
+
+  static void validateResponses(String id, Map<String, dynamic> values) {
+    final types = responseTypes[id] ?? const <String>[];
+    for (final entry in values.entries) {
+      final index = int.tryParse(entry.key);
+      if (index == null || index < 0 || index >= types.length) {
+        throw const FormatException('Invalid exercise');
+      }
+      final value = entry.value;
+      if (types[index] == 'text' && (value is! String || value.length > 4000) ||
+          types[index] == 'choice' &&
+              (value is! int ||
+                  value < 0 ||
+                  value > (id == 'essay_03' ? 1 : 2)) ||
+          types[index] == 'step' && value is! bool) {
+        throw const FormatException('Invalid response');
+      }
+    }
+  }
+
+  bool responsesReady(String id) {
+    final values = (data['responses'] as Map?)?[id] as Map? ?? {};
+    final types = responseTypes[id] ?? const <String>[];
+    for (var i = 0; i < types.length; i++) {
+      final v = values['$i'];
+      if (types[i] == 'text' && (v is! String || v.trim().isEmpty) ||
+          types[i] == 'choice' && v is! int ||
+          types[i] == 'step' && v != true) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  Future<void> saveResponses(String id, Map<String, dynamic> values) {
+    validateResponses(id, values);
+    final before = (data['responses'] as Map?)?[id];
+    if (mapEquals(
+      before is Map ? Map<String, dynamic>.from(before) : null,
+      values,
+    )) {
+      return Future.value();
+    }
+    return _change(
+      () => data['responses'] = {
+        ...data['responses'] as Map? ?? {},
+        id: Map<String, dynamic>.of(values),
+      },
     );
   }
 
