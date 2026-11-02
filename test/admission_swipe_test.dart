@@ -41,7 +41,11 @@ void main() {
       final first = content.tracks.first;
       expect(first['body'], contains('Bu hikoya bolani urishni'));
       expect(first['authorOriginal'], contains('rosa urgan edi'));
-      expect(content.sampleOutline, contains('so‘zma-so‘z kiritilmagan'));
+      expect(content.sampleOutline, contains('Jahongir Boltaboyev'));
+      expect(
+        content.sampleOutline,
+        contains('Zero, sun’iy intellekt jurnalistga yordam berishi mumkin'),
+      );
     },
   );
   test(

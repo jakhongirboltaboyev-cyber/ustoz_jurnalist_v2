@@ -343,11 +343,16 @@ class _AdmissionCourseState extends State<AdmissionCourse> {
     ].contains(target)) {
       if (target == 'ai-outline') {
         return [
-          const Section('AI haqidagi esse — muallif rejasi'),
-          const Text(
-            'To‘liq namunaviy esse paketda yo‘q. Quyida faqat taqdim etilgan reja.',
+          const Section('Namunaviy esse'),
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8),
+            child: SelectableText(
+              widget.content.sampleOutline,
+              style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+                    height: 1.6,
+                  ),
+            ),
           ),
-          SelectableText(widget.content.sampleOutline),
         ];
       }
       if (target == 'tracks') {
@@ -403,9 +408,11 @@ class _AdmissionCourseState extends State<AdmissionCourse> {
           ),
         if (essay)
           ListTile(
+            leading: const Icon(Icons.auto_stories_outlined),
             title: const Text(
-              'Sun’iy intellektning jurnalistikadagi o‘rni — reja',
+              'Namunaviy esse: Sun’iy intellektning jurnalistikadagi o‘rni',
             ),
+            subtitle: const Text('Jahongir Boltaboyev • To‘liq matn'),
             onTap: () => go('ai-outline'),
           ),
         if (!essay)
