@@ -11,6 +11,8 @@ from alembic.migration import MigrationContext
 from sqlalchemy import create_engine, inspect, text
 from backend.app import Base
 from backend.webhook_models import WebhookBase
+from backend.admin_models import AdminBase
+from backend.baseline_models import BaselineBase
 from backend.cloud_config import validate_database_url
 
 
@@ -27,7 +29,7 @@ def migrate(url, *, adopt_existing=False, testing=False):
                 config = Config(str(Path(__file__).resolve().parent.parent/'alembic.ini'))
                 config.attributes['connection'] = connection
                 tables = set(inspect(connection).get_table_names())
-                account_tables = set(Base.metadata.tables)
+                account_tables = set(BaselineBase.metadata.tables)
                 if tables and 'alembic_version' not in tables and not tables & account_tables:
                     raise ValueError('Nonempty unknown target; no schema changes applied')
                 if 'alembic_version' not in tables and tables & account_tables:
@@ -36,14 +38,14 @@ def migrate(url, *, adopt_existing=False, testing=False):
                     if tables != account_tables:
                         raise ValueError('Unexpected tables in restored baseline; no stamp applied')
                     differences = compare_metadata(MigrationContext.configure(connection,
-                        opts={'compare_type':True}), Base.metadata)
+                        opts={'compare_type':True}), BaselineBase.metadata)
                     if differences:
                         raise ValueError('Restored baseline schema differs; no stamp applied')
                     command.stamp(config,'0001_accounts')
                 connection.commit()
                 command.upgrade(config,'head')
                 differences = compare_metadata(MigrationContext.configure(connection,
-                    opts={'compare_type':True}), [Base.metadata, WebhookBase.metadata])
+                    opts={'compare_type':True}), [Base.metadata, WebhookBase.metadata, AdminBase.metadata])
                 if differences:
                     raise ValueError('Cloud schema validation failed')
                 connection.commit()

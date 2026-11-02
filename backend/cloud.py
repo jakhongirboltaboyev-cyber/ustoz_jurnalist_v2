@@ -18,7 +18,7 @@ from backend.cloud_transport import (CloudTransportMiddleware, DIRECT_HTTPS, REN
                                      public_origin, transport_mode)
 from backend.telegram_webhook import TelegramSender, webhook_router
 
-MIGRATION_HEAD = '0002_webhook'
+MIGRATION_HEAD = '0003_account_admin'
 
 
 def schema_ready(engine):
@@ -28,6 +28,9 @@ def schema_ready(engine):
             raise RuntimeError('Cloud migrations required')
         connection.execute(text('SELECT update_id FROM telegram_updates LIMIT 0'))
         connection.execute(text('SELECT id FROM users LIMIT 0'))
+        connection.execute(text('SELECT user_id FROM user_roles LIMIT 0'))
+        connection.execute(text('SELECT id FROM admin_audit LIMIT 0'))
+        connection.execute(text('SELECT content_key FROM admin_contents LIMIT 0'))
 
 
 def create_app(*, settings=None, sender=None, testing=False, web_root=None):

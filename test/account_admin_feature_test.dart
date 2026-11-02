@@ -1,0 +1,114 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:ustoz_jurnalist/data/catalog.dart';
+import 'package:ustoz_jurnalist/features/accounts/page.dart';
+import 'package:ustoz_jurnalist/features/accounts/service.dart';
+import 'package:ustoz_jurnalist/features/admin/admin_page.dart';
+
+void main() {
+  test('AccountController role and identity getters evaluate correctly', () {
+    final controller = AccountController(DemoState());
+    addTearDown(controller.dispose);
+
+    expect(controller.isSuperAdmin, isFalse);
+    expect(controller.isAdmin, isFalse);
+    expect(controller.isEditor, isFalse);
+    expect(controller.isGoogleLinked, isFalse);
+    expect(controller.isTelegramLinked, isFalse);
+
+    // Editor role
+    controller.roles = ['editor'];
+    expect(controller.isEditor, isTrue);
+    expect(controller.isAdmin, isFalse);
+    expect(controller.isSuperAdmin, isFalse);
+
+    // Admin role
+    controller.roles = ['admin'];
+    expect(controller.isEditor, isTrue);
+    expect(controller.isAdmin, isTrue);
+    expect(controller.isSuperAdmin, isFalse);
+
+    // Superadmin role
+    controller.roles = ['superadmin'];
+    expect(controller.isEditor, isTrue);
+    expect(controller.isAdmin, isTrue);
+    expect(controller.isSuperAdmin, isTrue);
+
+    // Identity checks
+    controller.identities = [
+      {'provider': 'google', 'linked_at': 1700000000},
+    ];
+    expect(controller.isGoogleLinked, isTrue);
+    expect(controller.isTelegramLinked, isFalse);
+
+    controller.identities = [
+      {'provider': 'google', 'linked_at': 1700000000},
+      {'provider': 'telegram', 'linked_at': 1700000100},
+    ];
+    expect(controller.isGoogleLinked, isTrue);
+    expect(controller.isTelegramLinked, isTrue);
+  });
+
+  test('Unlink rejects if only 1 identity is linked', () async {
+    final controller = AccountController(DemoState());
+    addTearDown(controller.dispose);
+    controller.token = 'test-token';
+    controller.identities = [
+      {'provider': 'google', 'linked_at': 1700000000},
+    ];
+
+    expect(
+      () => controller.unlinkIdentity('google'),
+      throwsA(isA<AccountBadRequest>()),
+    );
+  });
+
+  testWidgets('AccountPage displays linked accounts and admin entrance for admin user', (
+    tester,
+  ) async {
+    final controller = AccountController(DemoState());
+    addTearDown(controller.dispose);
+    controller.uid = '00000000-0000-0000-0000-000000000001';
+    controller.token = 'mock-valid-token';
+    controller.bound = true;
+    controller.roles = ['admin'];
+    controller.identities = [
+      {'provider': 'google', 'linked_at': 1700000000},
+      {'provider': 'telegram', 'linked_at': 1700000100},
+    ];
+
+    await tester.pumpWidget(
+      MaterialApp(home: AccountPage(controller: controller)),
+    );
+    await tester.pumpAndSettle();
+
+    // Verify sections
+    expect(find.text('Bog‘langan hisoblar'), findsOneWidget);
+    expect(find.text('Google hisobi'), findsOneWidget);
+    expect(find.text('Telegram hisobi'), findsOneWidget);
+    expect(find.text('Boshqaruv paneli'), findsOneWidget);
+    expect(find.text('Administrator'), findsOneWidget);
+
+    // Both are linked, so both have "Uzish" button
+    expect(find.text('Uzish'), findsNWidgets(2));
+  });
+
+  testWidgets('AdminPage blocks unauthorized user without admin or editor role', (
+    tester,
+  ) async {
+    final controller = AccountController(DemoState());
+    addTearDown(controller.dispose);
+    controller.uid = '00000000-0000-0000-0000-000000000002';
+    controller.token = 'mock-user-token';
+    controller.roles = ['user']; // not admin, not editor
+
+    await tester.pumpWidget(
+      MaterialApp(home: AdminPage(controller: controller)),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Ruxsat yo‘q'), findsOneWidget);
+    expect(find.text('Foydalanuvchilar'), findsNothing);
+  });
+}
+

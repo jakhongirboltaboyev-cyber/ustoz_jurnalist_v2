@@ -4,6 +4,8 @@ from alembic.autogenerate import compare_metadata
 from alembic.migration import MigrationContext
 from backend.app import Base
 from backend.webhook_models import WebhookBase
+from backend.admin_models import AdminBase
+from backend.baseline_models import BaselineBase
 from backend.cloud_migrate import migrate
 from backend.cloud_config import CloudSettings, validate_database_url
 
@@ -13,14 +15,14 @@ def test_empty_upgrade_is_repeatable_and_matches_models(deployment_url):
     migrate(deployment_url,testing=True)
     engine=create_engine(deployment_url)
     with engine.connect() as c:
-        assert c.execute(text('SELECT version_num FROM alembic_version')).scalar()=='0002_webhook'
-        assert compare_metadata(MigrationContext.configure(c),[Base.metadata,WebhookBase.metadata])==[]
+        assert c.execute(text('SELECT version_num FROM alembic_version')).scalar()=='0003_account_admin'
+        assert compare_metadata(MigrationContext.configure(c),[Base.metadata,WebhookBase.metadata,AdminBase.metadata])==[]
     engine.dispose()
 
 
 def test_restored_schema_requires_adoption_and_keeps_data(deployment_url):
     engine=create_engine(deployment_url)
-    Base.metadata.create_all(engine)
+    BaselineBase.metadata.create_all(engine)
     with engine.begin() as c:
         c.execute(text("INSERT INTO users(id) VALUES ('preserved-test-user')"))
     with pytest.raises(ValueError,match='adopt-existing'): migrate(deployment_url,testing=True)
@@ -32,7 +34,7 @@ def test_restored_schema_requires_adoption_and_keeps_data(deployment_url):
 
 def test_schema_drift_refuses_baseline_stamp(deployment_url):
     engine=create_engine(deployment_url)
-    Base.metadata.create_all(engine)
+    BaselineBase.metadata.create_all(engine)
     with engine.begin() as c:
         c.execute(text('ALTER TABLE profiles ADD COLUMN unexpected TEXT'))
     with pytest.raises(ValueError,match='schema differs'):

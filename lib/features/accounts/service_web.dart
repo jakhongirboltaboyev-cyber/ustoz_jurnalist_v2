@@ -49,9 +49,19 @@ class AccountApi {
       final body = await streamed.stream.bytesToString().timeout(
         const Duration(seconds: 15),
       );
-      if (streamed.statusCode == 409) throw const AccountConflict();
+      if (streamed.statusCode == 409) {
+        throw AccountConflict(body.isNotEmpty ? body : null);
+      }
       if (streamed.statusCode == 401) throw const AccountExpired();
-      if (streamed.statusCode >= 300) throw StateError('Server request failed');
+      if (streamed.statusCode == 403) {
+        throw AccountForbidden(body.isNotEmpty ? body : null);
+      }
+      if (streamed.statusCode == 400) {
+        throw AccountBadRequest(body.isNotEmpty ? body : null);
+      }
+      if (streamed.statusCode >= 300) {
+        throw StateError('Server request failed: ${streamed.statusCode}');
+      }
       return body.isEmpty
           ? {}
           : Map<String, dynamic>.from(jsonDecode(body) as Map);
@@ -62,11 +72,28 @@ class AccountApi {
 }
 
 class AccountConflict implements Exception {
-  const AccountConflict();
+  final String? message;
+  const AccountConflict([this.message]);
+  @override
+  String toString() => message ?? 'AccountConflict';
 }
 
 class AccountExpired implements Exception {
   const AccountExpired();
+}
+
+class AccountForbidden implements Exception {
+  final String? message;
+  const AccountForbidden([this.message]);
+  @override
+  String toString() => message ?? 'AccountForbidden';
+}
+
+class AccountBadRequest implements Exception {
+  final String? message;
+  const AccountBadRequest([this.message]);
+  @override
+  String toString() => message ?? 'AccountBadRequest';
 }
 
 class QueuedAccountRepository implements LocalRepository {
@@ -97,6 +124,9 @@ class AccountController extends ChangeNotifier {
   final DemoState guest;
   late DemoState active;
   String? uid, token, nickname, avatar;
+  List<Map<String, dynamic>> identities = [];
+  List<String> roles = [];
+  String status = 'active';
   bool bound = false, busy = false, conflict = false;
   String message = 'Mehmon rejimi. Ma’lumotlar shu qurilmada.';
   Timer? timer;
@@ -109,6 +139,11 @@ class AccountController extends ChangeNotifier {
       base.startsWith('https://') && telegramInitData.isNotEmpty;
   bool get signedIn => uid != null && token != null;
   bool get accountActive => bound && signedIn;
+  bool get isSuperAdmin => roles.contains('superadmin');
+  bool get isAdmin => isSuperAdmin || roles.contains('admin');
+  bool get isEditor => isAdmin || roles.contains('editor');
+  bool get isGoogleLinked => identities.any((i) => i['provider'] == 'google');
+  bool get isTelegramLinked => identities.any((i) => i['provider'] == 'telegram');
   AccountController(this.guest) {
     active = guest;
   }
@@ -171,6 +206,7 @@ class AccountController extends ChangeNotifier {
         );
       }
       await _meta((prior?['revision'] as int?) ?? 0);
+      await fetchAccountDetails();
       message = bound
           ? 'Akkaunt ochildi.'
           : 'Akkaunt ochildi. Ma’lumotlarni bog‘lash usulini tanlang.';
@@ -193,6 +229,152 @@ class AccountController extends ChangeNotifier {
     final m = await metadata!.read();
     await _meta(m?['revision'] ?? 0);
     notifyListeners();
+  }
+
+  Future<void> fetchAccountDetails() async {
+    if (token == null) return;
+    try {
+      final accountRes = await AccountApi(base).call('GET', '/v1/me/account', token: token);
+      status = (accountRes['status'] as String?) ?? 'active';
+      roles = (accountRes['roles'] as List?)?.map((e) => e.toString()).toList() ?? [];
+      nickname = (accountRes['nickname'] as String?) ?? nickname;
+      avatar = (accountRes['avatar'] as String?) ?? avatar;
+
+      final idRes = await AccountApi(base).call('GET', '/v1/me/identities', token: token);
+      final idList = idRes['identities'] as List?;
+      if (idList != null) {
+        identities = idList.map((e) => Map<String, dynamic>.from(e as Map)).toList();
+      }
+      notifyListeners();
+    } catch (_) {
+      // Offline fallback: keep existing identities / roles
+    }
+  }
+
+  Future<void> linkGoogle(String idToken) async {
+    if (token == null) throw const AccountExpired();
+    await AccountApi(base).call(
+      'POST',
+      '/v1/auth/link/google',
+      token: token,
+      data: {'id_token': idToken},
+    );
+    await fetchAccountDetails();
+    message = 'Google hisobi muvaffaqiyatli bog‘landi.';
+    notifyListeners();
+  }
+
+  Future<void> linkGoogleInteractive() async {
+    throw UnsupportedError('Veb muhitda Google Sign-In hozircha qo‘llab-quvvatlanmaydi');
+  }
+
+  Future<void> linkTelegram(String initData) async {
+    if (token == null) throw const AccountExpired();
+    await AccountApi(base).call(
+      'POST',
+      '/v1/auth/link/telegram',
+      token: token,
+      data: {'init_data': initData},
+    );
+    await fetchAccountDetails();
+    message = 'Telegram hisobi muvaffaqiyatli bog‘landi.';
+    notifyListeners();
+  }
+
+  Future<void> linkTelegramCurrent() async {
+    if (telegramInitData.isEmpty) {
+      throw const FormatException('Telegram initData topilmadi');
+    }
+    await linkTelegram(telegramInitData);
+  }
+
+  Future<void> unlinkIdentity(String provider) async {
+    if (token == null) throw const AccountExpired();
+    if (identities.length <= 1) {
+      throw const AccountBadRequest('Oxirgi kirish usulini uzib bo‘lmaydi');
+    }
+    await AccountApi(base).call(
+      'DELETE',
+      '/v1/auth/link/$provider',
+      token: token,
+    );
+    await fetchAccountDetails();
+    message = '$provider hisobi uzildi.';
+    notifyListeners();
+  }
+
+  Future<Map<String, dynamic>> fetchAdminUsers({
+    int limit = 50,
+    int offset = 0,
+    String? search,
+  }) async {
+    var path = '/v1/admin/users?limit=$limit&offset=$offset';
+    if (search != null && search.trim().isNotEmpty) {
+      path += '&search=${Uri.encodeQueryComponent(search.trim())}';
+    }
+    return AccountApi(base).call('GET', path, token: token);
+  }
+
+  Future<Map<String, dynamic>> setAdminUserStatus(String targetUid, String status) async {
+    return AccountApi(base).call(
+      'POST',
+      '/v1/admin/users/$targetUid/status',
+      token: token,
+      data: {'status': status},
+    );
+  }
+
+  Future<Map<String, dynamic>> grantAdminRole(String targetUid, String role) async {
+    return AccountApi(base).call(
+      'POST',
+      '/v1/admin/roles',
+      token: token,
+      data: {'target_user_id': targetUid, 'role': role},
+    );
+  }
+
+  Future<Map<String, dynamic>> revokeAdminRole(String targetUid, String role) async {
+    return AccountApi(base).call(
+      'DELETE',
+      '/v1/admin/roles/$targetUid/$role',
+      token: token,
+    );
+  }
+
+  Future<Map<String, dynamic>> fetchAdminAudit({int limit = 50, int offset = 0}) async {
+    return AccountApi(base).call(
+      'GET',
+      '/v1/admin/audit?limit=$limit&offset=$offset',
+      token: token,
+    );
+  }
+
+  Future<Map<String, dynamic>> fetchAdminStats() async {
+    return AccountApi(base).call('GET', '/v1/admin/stats', token: token);
+  }
+
+  Future<Map<String, dynamic>> fetchAdminContent({int limit = 50, int offset = 0}) async {
+    return AccountApi(base).call(
+      'GET',
+      '/v1/admin/content?limit=$limit&offset=$offset',
+      token: token,
+    );
+  }
+
+  Future<Map<String, dynamic>> updateAdminContent(
+    String contentKey, {
+    String? status,
+    Map<String, dynamic>? payload,
+  }) async {
+    final data = <String, dynamic>{};
+    if (status != null) data['status'] = status;
+    if (payload != null) data['payload'] = payload;
+    return AccountApi(base).call(
+      'PUT',
+      '/v1/admin/content/$contentKey',
+      token: token,
+      data: data,
+    );
   }
 
   Future<Map<String, dynamic>> remote() =>
@@ -326,6 +508,9 @@ class AccountController extends ChangeNotifier {
     conflict = false;
     nickname = null;
     avatar = null;
+    identities = [];
+    roles = [];
+    status = 'active';
     active = guest;
     message =
         'Akkaunt yopildi. Mehmon ma’lumotlari va lokal nusxalar saqlandi.';

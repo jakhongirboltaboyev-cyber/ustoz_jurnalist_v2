@@ -18,7 +18,7 @@ from google.auth.transport.requests import Request as GoogleRequest
 from google.oauth2 import id_token
 from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import (JSON, BigInteger, ForeignKey, Integer, String, UniqueConstraint,
-                        create_engine, delete, select, update)
+                        create_engine, delete, func, inspect, select, update)
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column
 
@@ -30,6 +30,8 @@ class Base(DeclarativeBase):
 class User(Base):
     __tablename__ = 'users'
     id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    created_at: Mapped[int] = mapped_column(BigInteger, default=lambda: int(time.time()), server_default='0')
+    status: Mapped[str] = mapped_column(String(16), default='active', server_default='active')
 
 
 class Identity(Base):
@@ -39,6 +41,7 @@ class Identity(Base):
     user_id: Mapped[str] = mapped_column(ForeignKey('users.id', ondelete='CASCADE'))
     provider: Mapped[str] = mapped_column(String(16))
     subject: Mapped[str] = mapped_column(String(255))
+    linked_at: Mapped[int] = mapped_column(BigInteger, default=lambda: int(time.time()), server_default='0')
 
 
 class Profile(Base):
@@ -82,6 +85,9 @@ class UserSession(Base):
     expires: Mapped[int] = mapped_column(BigInteger)
 
 
+from backend.admin_models import AdminBase, UserRole, AdminAudit, AdminContent
+
+
 class Input(BaseModel):
     model_config = ConfigDict(extra='forbid')
 
@@ -102,6 +108,48 @@ class Sync(Input):
     base_revision: int = Field(ge=0)
     mutation_id: str = Field(min_length=16, max_length=64, pattern=r'^[a-zA-Z0-9_-]+$')
     snapshot: dict
+
+
+class UserStatusUpdate(Input):
+    status: str = Field(pattern=r'^(active|blocked)$')
+    reason: str | None = Field(default=None, max_length=200)
+
+
+class RoleGrant(Input):
+    user_id: str = Field(min_length=36, max_length=36)
+    role: str = Field(pattern=r'^(editor|admin)$')
+
+
+class ContentUpdate(Input):
+    status: str = Field(pattern=r'^(draft|published|archived)$')
+    payload: dict
+
+
+ROLE_LEVELS = {'user': 10, 'editor': 20, 'admin': 30, 'superadmin': 40}
+
+
+def get_user_roles(session: Session, user_id: str) -> set[str]:
+    try:
+        if 'user_roles' not in inspect(session.bind).get_table_names():
+            return {'user'}
+        roles = set(session.scalars(select(UserRole.role).where(UserRole.user_id == user_id)))
+        return roles | {'user'}
+    except Exception:
+        return {'user'}
+
+
+def record_audit(session: Session, actor_id: str, action: str, target_type: str,
+                 target_id: str | None = None, metadata: dict | None = None):
+    audit = AdminAudit(
+        id=str(uuid.uuid4()),
+        actor_user_id=actor_id,
+        action=action,
+        target_type=target_type,
+        target_id=target_id,
+        occurred_at=int(time.time()),
+        metadata_redacted=metadata
+    )
+    session.add(audit)
 
 
 def digest(value):
@@ -178,7 +226,20 @@ def create_app(database_url=None, audience=None, verifier=verify_google, *, test
         entry = session.get(UserSession, token_hash)
         if entry is None or entry.expires <= int(time.time()):
             raise HTTPException(401, 'Sessiya tugagan')
+        user = session.get(User, entry.user_id)
+        if user is None or user.status == 'blocked':
+            raise HTTPException(403, 'Hisob bloklangan yoki mavjud emas')
         return entry
+
+    def require_role(min_role: str):
+        min_level = ROLE_LEVELS[min_role]
+        def checker(who=Depends(auth), session: Session = Depends(db)):
+            roles = get_user_roles(session, who.user_id)
+            user_level = max(ROLE_LEVELS.get(r, 0) for r in roles)
+            if user_level < min_level:
+                raise HTTPException(403, 'Ushbu amal uchun yetarli huquq yo‘q')
+            return who
+        return checker
 
     @app.get('/health')
     def health():
@@ -189,10 +250,11 @@ def create_app(database_url=None, audience=None, verifier=verify_google, *, test
             Identity.provider == provider, Identity.subject == subject))
         if identity is None:
             uid = str(uuid.uuid4())
-            session.add(User(id=uid))
+            now = int(time.time())
+            session.add(User(id=uid, created_at=now, status='active'))
             session.flush()
             session.add_all([Identity(id=str(uuid.uuid4()), user_id=uid,
-                                     provider=provider, subject=subject),
+                                     provider=provider, subject=subject, linked_at=now),
                              Profile(user_id=uid), SyncRecord(user_id=uid, revision=0)])
             try:
                 session.commit()
@@ -205,6 +267,9 @@ def create_app(database_url=None, audience=None, verifier=verify_google, *, test
                 uid = identity.user_id
         else:
             uid = identity.user_id
+            user = session.get(User, uid)
+            if user and user.status == 'blocked':
+                raise HTTPException(403, 'Hisob bloklangan')
         return uid
 
     @app.post('/v1/auth/google')
@@ -247,10 +312,250 @@ def create_app(database_url=None, audience=None, verifier=verify_google, *, test
         return {'session_token': token, 'expires_at': expires, 'user_id': uid}
 
     @app.get('/v1/me')
-    def me(who=Depends(auth), session: Session = Depends(db)):
+    def me(roles: bool = False, who=Depends(auth), session: Session = Depends(db)):
         profile = session.get(Profile, who.user_id)
-        return {'user_id': who.user_id, 'nickname': profile.nickname,
-                'avatar': profile.avatar}
+        res = {'user_id': who.user_id, 'nickname': profile.nickname if profile else None,
+               'avatar': profile.avatar if profile else None}
+        if roles:
+            user = session.get(User, who.user_id)
+            user_roles = get_user_roles(session, who.user_id)
+            res.update({
+                'roles': sorted(list(user_roles)),
+                'status': user.status if user else 'active',
+                'created_at': user.created_at if user else 0,
+            })
+        return res
+
+    @app.get('/v1/me/account')
+    def me_account(who=Depends(auth), session: Session = Depends(db)):
+        profile = session.get(Profile, who.user_id)
+        user = session.get(User, who.user_id)
+        user_roles = get_user_roles(session, who.user_id)
+        return {
+            'user_id': who.user_id,
+            'nickname': profile.nickname if profile else None,
+            'avatar': profile.avatar if profile else None,
+            'roles': sorted(list(user_roles)),
+            'status': user.status if user else 'active',
+            'created_at': user.created_at if user else 0,
+        }
+
+    @app.get('/v1/me/identities')
+    def me_identities(who=Depends(auth), session: Session = Depends(db)):
+        identities = session.scalars(
+            select(Identity).where(Identity.user_id == who.user_id).order_by(Identity.linked_at.asc())
+        ).all()
+        return {'identities': [{'provider': i.provider, 'linked_at': i.linked_at} for i in identities]}
+
+    @app.post('/v1/auth/link/google')
+    def link_google(body: Login, who=Depends(auth), session: Session = Depends(db)):
+        if not audience:
+            raise HTTPException(503, 'Google OAuth hali sozlanmagan')
+        try:
+            claims = verifier(body.id_token, audience)
+        except Exception:
+            raise HTTPException(401, 'Google tasdig‘i yaroqsiz') from None
+        subject = claims.get('sub')
+        if not subject or len(subject) > 255:
+            raise HTTPException(401, 'Google tasdig‘i yaroqsiz')
+        existing = session.scalar(
+            select(Identity).where(Identity.provider == 'google', Identity.subject == subject).with_for_update()
+        )
+        if existing is not None:
+            if existing.user_id == who.user_id:
+                return {'status': 'already_linked', 'provider': 'google'}
+            raise HTTPException(409, 'Ushbu Google hisobi boshqa profilga bog‘langan.')
+        now = int(time.time())
+        session.add(Identity(id=str(uuid.uuid4()), user_id=who.user_id,
+                             provider='google', subject=subject, linked_at=now))
+        picture = claims.get('picture', '')
+        profile = session.get(Profile, who.user_id)
+        if profile and not profile.avatar and isinstance(picture, str) and picture.startswith('https://lh3.googleusercontent.com/') and len(picture) <= 2048:
+            profile.avatar = picture
+        record_audit(session, who.user_id, 'link_google', 'user', who.user_id)
+        session.commit()
+        return {'status': 'linked', 'provider': 'google'}
+
+    @app.post('/v1/auth/link/telegram')
+    def link_telegram(body: TelegramLogin, who=Depends(auth), session: Session = Depends(db)):
+        if not telegram_token:
+            raise HTTPException(503, 'Telegram bot hali ulanmagan')
+        try:
+            tg_user = verify_telegram(body.init_data, telegram_token)
+        except (ValueError, TypeError, KeyError):
+            raise HTTPException(401, 'Telegram tasdig‘i yaroqsiz; botni qayta oching') from None
+        subject = str(tg_user['id'])
+        existing = session.scalar(
+            select(Identity).where(Identity.provider == 'telegram', Identity.subject == subject).with_for_update()
+        )
+        if existing is not None:
+            if existing.user_id == who.user_id:
+                return {'status': 'already_linked', 'provider': 'telegram'}
+            raise HTTPException(409, 'Ushbu Telegram hisobi boshqa profilga bog‘langan.')
+        now = int(time.time())
+        session.add(Identity(id=str(uuid.uuid4()), user_id=who.user_id,
+                             provider='telegram', subject=subject, linked_at=now))
+        record_audit(session, who.user_id, 'link_telegram', 'user', who.user_id)
+        session.commit()
+        return {'status': 'linked', 'provider': 'telegram'}
+
+    @app.delete('/v1/auth/link/{provider}', status_code=204)
+    def unlink_provider(provider: str, who=Depends(auth), session: Session = Depends(db)):
+        if provider not in ('google', 'telegram'):
+            raise HTTPException(400, 'Noma’lum login provayderi')
+        identities = session.scalars(select(Identity).where(Identity.user_id == who.user_id)).all()
+        if len(identities) <= 1:
+            raise HTTPException(400, 'Oxirgi kirish usulini uzib bo‘lmaydi. Kamida bitta login usuli qolishi shart.')
+        target = next((i for i in identities if i.provider == provider), None)
+        if target is None:
+            raise HTTPException(404, 'Ushbu provayder hisobga ulanmagan.')
+        session.delete(target)
+        record_audit(session, who.user_id, f'unlink_{provider}', 'user', who.user_id)
+        session.commit()
+        return Response(status_code=204)
+
+    @app.get('/v1/admin/users')
+    def admin_list_users(limit: int = 20, offset: int = 0, query: str = '',
+                         who=Depends(require_role('admin')), session: Session = Depends(db)):
+        limit = min(max(limit, 1), 50)
+        offset = max(offset, 0)
+        stmt = select(User, Profile).join(Profile, User.id == Profile.user_id, isouter=True)
+        if query:
+            clean = query.strip().lower()
+            stmt = stmt.where((User.id.ilike(f'%{clean}%')) | (Profile.nickname.ilike(f'%{clean}%')))
+        total = session.scalar(select(func.count(User.id))) or 0
+        rows = session.execute(stmt.order_by(User.created_at.desc()).limit(limit).offset(offset)).all()
+        items = []
+        for u, p in rows:
+            roles = sorted(list(get_user_roles(session, u.id)))
+            items.append({
+                'id': u.id,
+                'nickname': p.nickname if p else None,
+                'avatar': p.avatar if p else None,
+                'status': u.status,
+                'created_at': u.created_at,
+                'roles': roles,
+            })
+        return {'items': items, 'total': total, 'limit': limit, 'offset': offset}
+
+    @app.post('/v1/admin/users/{user_id}/status')
+    def admin_set_user_status(user_id: str, body: UserStatusUpdate,
+                              who=Depends(require_role('admin')), session: Session = Depends(db)):
+        if user_id == who.user_id:
+            raise HTTPException(400, 'O‘z hisobingiz holatini o‘zgartira olmaysiz.')
+        target_user = session.get(User, user_id)
+        if target_user is None:
+            raise HTTPException(404, 'Foydalanuvchi topilmadi.')
+        target_roles = get_user_roles(session, user_id)
+        actor_roles = get_user_roles(session, who.user_id)
+        if 'superadmin' in target_roles:
+            raise HTTPException(403, 'Superadmin hisobini bloklash taqiqlanadi.')
+        if 'admin' in target_roles and 'superadmin' not in actor_roles:
+            raise HTTPException(403, 'Admin hisobini faqat Superadmin bloklashi mumkin.')
+        old_status = target_user.status
+        target_user.status = body.status
+        record_audit(session, who.user_id, f'user_status_{body.status}', 'user', user_id,
+                     {'previous_status': old_status, 'new_status': body.status, 'reason': body.reason})
+        session.commit()
+        return {'user_id': user_id, 'status': body.status}
+
+    @app.post('/v1/admin/roles')
+    def admin_grant_role(body: RoleGrant, who=Depends(require_role('superadmin')), session: Session = Depends(db)):
+        target_user = session.get(User, body.user_id)
+        if target_user is None:
+            raise HTTPException(404, 'Foydalanuvchi topilmadi.')
+        existing = session.scalar(select(UserRole).where(
+            UserRole.user_id == body.user_id, UserRole.role == body.role))
+        if existing is not None:
+            return {'user_id': body.user_id, 'role': body.role, 'status': 'already_granted'}
+        now = int(time.time())
+        session.add(UserRole(user_id=body.user_id, role=body.role, granted_by=who.user_id, granted_at=now))
+        record_audit(session, who.user_id, f'role_grant_{body.role}', 'user_role', body.user_id, {'role': body.role})
+        session.commit()
+        return {'user_id': body.user_id, 'role': body.role, 'status': 'granted'}
+
+    @app.delete('/v1/admin/roles/{user_id}/{role}', status_code=204)
+    def admin_revoke_role(user_id: str, role: str, who=Depends(require_role('superadmin')), session: Session = Depends(db)):
+        if role == 'superadmin':
+            superadmins = session.scalars(select(UserRole).where(UserRole.role == 'superadmin')).all()
+            if len(superadmins) <= 1 and any(s.user_id == user_id for s in superadmins):
+                raise HTTPException(400, 'Oxirgi Superadmin rolini bekor qilib bo‘lmaydi.')
+        existing = session.scalar(select(UserRole).where(
+            UserRole.user_id == user_id, UserRole.role == role))
+        if existing is None:
+            raise HTTPException(404, 'Ushbu rol foydalanuvchida yo‘q.')
+        session.delete(existing)
+        record_audit(session, who.user_id, f'role_revoke_{role}', 'user_role', user_id, {'role': role})
+        session.commit()
+        return Response(status_code=204)
+
+    @app.get('/v1/admin/audit')
+    def admin_audit_log(limit: int = 20, offset: int = 0, who=Depends(require_role('admin')), session: Session = Depends(db)):
+        limit = min(max(limit, 1), 100)
+        offset = max(offset, 0)
+        total = session.scalar(select(func.count(AdminAudit.id))) or 0
+        entries = session.scalars(select(AdminAudit).order_by(AdminAudit.occurred_at.desc()).limit(limit).offset(offset)).all()
+        items = [{
+            'id': a.id,
+            'actor_user_id': a.actor_user_id,
+            'action': a.action,
+            'target_type': a.target_type,
+            'target_id': a.target_id,
+            'occurred_at': a.occurred_at,
+            'metadata': a.metadata_redacted,
+        } for a in entries]
+        return {'items': items, 'total': total, 'limit': limit, 'offset': offset}
+
+    @app.get('/v1/admin/content')
+    def admin_list_content(who=Depends(require_role('editor')), session: Session = Depends(db)):
+        contents = session.scalars(select(AdminContent).order_by(AdminContent.updated_at.desc())).all()
+        return {'items': [{'content_key': c.content_key, 'status': c.status, 'updated_by': c.updated_by, 'updated_at': c.updated_at} for c in contents]}
+
+    @app.get('/v1/admin/content/{content_key}')
+    def admin_get_content(content_key: str, who=Depends(require_role('editor')), session: Session = Depends(db)):
+        c = session.get(AdminContent, content_key)
+        if c is None:
+            raise HTTPException(404, 'Kontent topilmadi')
+        return {'content_key': c.content_key, 'status': c.status, 'payload': c.payload, 'updated_by': c.updated_by, 'updated_at': c.updated_at}
+
+    @app.put('/v1/admin/content/{content_key}')
+    def admin_update_content(content_key: str, body: ContentUpdate, who=Depends(require_role('editor')), session: Session = Depends(db)):
+        roles = get_user_roles(session, who.user_id)
+        actor_level = max(ROLE_LEVELS.get(r, 0) for r in roles)
+        if body.status in ('published', 'archived') and actor_level < ROLE_LEVELS['admin']:
+            raise HTTPException(403, 'Nashr qilish yoki arxivlash uchun kamida Admin roli talab qilinadi.')
+        c = session.get(AdminContent, content_key)
+        now = int(time.time())
+        old_status = c.status if c else None
+        if c is None:
+            c = AdminContent(content_key=content_key, status=body.status, payload=body.payload, updated_by=who.user_id, updated_at=now)
+            session.add(c)
+        else:
+            c.status = body.status
+            c.payload = body.payload
+            c.updated_by = who.user_id
+            c.updated_at = now
+        record_audit(session, who.user_id, f'content_{body.status}', 'content', content_key, {'previous_status': old_status, 'new_status': body.status})
+        session.commit()
+        return {'content_key': content_key, 'status': body.status, 'updated_at': now}
+
+    @app.get('/v1/admin/stats')
+    def admin_stats(who=Depends(require_role('admin')), session: Session = Depends(db)):
+        now = int(time.time())
+        total_users = session.scalar(select(func.count(User.id))) or 0
+        active_users = session.scalar(select(func.count(User.id)).where(User.status == 'active')) or 0
+        blocked_users = session.scalar(select(func.count(User.id)).where(User.status == 'blocked')) or 0
+        active_sessions = session.scalar(select(func.count(UserSession.token_hash)).where(UserSession.expires > now)) or 0
+        synced_records = session.scalar(select(func.count(SyncRecord.user_id)).where(SyncRecord.snapshot.is_not(None))) or 0
+        audit_count = session.scalar(select(func.count(AdminAudit.id))) or 0
+        return {
+            'total_users': total_users,
+            'active_users': active_users,
+            'blocked_users': blocked_users,
+            'active_sessions': active_sessions,
+            'synced_records': synced_records,
+            'audit_events': audit_count,
+        }
 
     @app.put('/v1/me/nickname')
     def nickname(body: Nickname, who=Depends(auth), session: Session = Depends(db)):
@@ -313,6 +618,8 @@ def create_app(database_url=None, audience=None, verifier=verify_google, *, test
         # Explicit deletion also works in test SQLite without relying on FK pragma.
         for model in (UserSession, CVData, Learning, TestResults, SyncRecord, Profile, Identity):
             session.execute(delete(model).where(model.user_id == who.user_id))
+        if 'user_roles' in inspect(session.bind).get_table_names():
+            session.execute(delete(UserRole).where(UserRole.user_id == who.user_id))
         session.execute(delete(User).where(User.id == who.user_id))
         session.commit()
         return Response(status_code=204)

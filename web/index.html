@@ -3,13 +3,31 @@
 <base href="$FLUTTER_BASE_HREF">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <meta name="theme-color" content="#ffffff">
 <meta name="description" content="Ustoz jurnalist — Yana bir qadam.">
 <title>Ustoz jurnalist</title>
 <style>html,body{margin:0;background:#fff}#loading{font:18px system-ui;color:#071138;padding:32px}</style>
 <script src="https://telegram.org/js/telegram-web-app.js?64"></script>
+<script>
+// Safe cache cleanup without touching localStorage (preserves user progress).
+try {
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.getRegistrations().then(function(registrations) {
+      for (var r of registrations) { r.unregister(); }
+    });
+  }
+  if ('caches' in window) {
+    caches.keys().then(function(names) {
+      for (var n of names) { caches.delete(n); }
+    });
+  }
+} catch (e) {}
+</script>
 </head><body>
 <div id="loading" role="status">Ustoz jurnalist — yuklanmoqda…</div>
 <script>window.addEventListener('flutter-first-frame',function(){document.getElementById('loading')?.remove();});</script>
-<script src="flutter_bootstrap.js" async></script>
+<script src="flutter_bootstrap.js?v=20261102" async></script>
 </body></html>
