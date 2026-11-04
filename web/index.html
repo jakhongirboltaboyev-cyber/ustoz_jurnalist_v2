@@ -12,22 +12,37 @@
 <style>html,body{margin:0;background:#fff}#loading{font:18px system-ui;color:#071138;padding:32px}</style>
 <script src="https://telegram.org/js/telegram-web-app.js?64"></script>
 <script>
-// Safe cache cleanup without touching localStorage (preserves user progress).
-try {
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.getRegistrations().then(function(registrations) {
-      for (var r of registrations) { r.unregister(); }
-    });
-  }
-  if ('caches' in window) {
-    caches.keys().then(function(names) {
-      for (var n of names) { caches.delete(n); }
-    });
-  }
-} catch (e) {}
+// Retire only Flutter's old worker/cache; retain drafts and other application storage.
+window.ustozCacheRetired = (async function () {
+  try {
+    if ('serviceWorker' in navigator) {
+      const registrations = await navigator.serviceWorker.getRegistrations();
+      for (const r of registrations) {
+        const worker = r.active || r.waiting || r.installing;
+        if (worker && new URL(worker.scriptURL).pathname === '/flutter_service_worker.js') {
+          await r.unregister();
+        }
+      }
+    }
+    if ('caches' in window) {
+      for (const name of await caches.keys()) {
+        if (['flutter-app-cache','flutter-temp-cache','flutter-app-manifest'].includes(name)) {
+          await caches.delete(name);
+        }
+      }
+    }
+  } catch (_) { /* Offline tools stay available; do not force a reload. */ }
+})();
 </script>
 </head><body>
 <div id="loading" role="status">Ustoz jurnalist — yuklanmoqda…</div>
 <script>window.addEventListener('flutter-first-frame',function(){document.getElementById('loading')?.remove();});</script>
-<script src="flutter_bootstrap.js?v=20261102" async></script>
+<script>
+Promise.resolve(window.ustozCacheRetired).then(function () {
+  const script = document.createElement('script');
+  script.src = 'flutter_bootstrap.js';
+  script.async = true;
+  document.body.appendChild(script);
+});
+</script>
 </body></html>

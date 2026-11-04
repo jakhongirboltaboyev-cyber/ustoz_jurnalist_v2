@@ -270,6 +270,9 @@ def create_app(database_url=None, audience=None, verifier=verify_google, *, test
             user = session.get(User, uid)
             if user and user.status == 'blocked':
                 raise HTTPException(403, 'Hisob bloklangan')
+        user = session.get(User, uid)
+        if user is None or user.status != 'active':
+            raise HTTPException(403, 'Hisob faol emas')
         return uid
 
     @app.post('/v1/auth/google')
@@ -349,6 +352,7 @@ def create_app(database_url=None, audience=None, verifier=verify_google, *, test
 
     @app.post('/v1/auth/link/google')
     def link_google(body: Login, who=Depends(auth), session: Session = Depends(db)):
+        session.scalar(select(User).where(User.id == who.user_id).with_for_update())
         if not audience:
             raise HTTPException(503, 'Google OAuth hali sozlanmagan')
         try:
@@ -373,11 +377,16 @@ def create_app(database_url=None, audience=None, verifier=verify_google, *, test
         if profile and not profile.avatar and isinstance(picture, str) and picture.startswith('https://lh3.googleusercontent.com/') and len(picture) <= 2048:
             profile.avatar = picture
         record_audit(session, who.user_id, 'link_google', 'user', who.user_id)
-        session.commit()
+        try:
+            session.commit()
+        except IntegrityError:
+            session.rollback()
+            raise HTTPException(409, 'Hisob allaqachon bog‘langan; yangilang') from None
         return {'status': 'linked', 'provider': 'google'}
 
     @app.post('/v1/auth/link/telegram')
     def link_telegram(body: TelegramLogin, who=Depends(auth), session: Session = Depends(db)):
+        session.scalar(select(User).where(User.id == who.user_id).with_for_update())
         if not telegram_token:
             raise HTTPException(503, 'Telegram bot hali ulanmagan')
         try:
@@ -396,11 +405,16 @@ def create_app(database_url=None, audience=None, verifier=verify_google, *, test
         session.add(Identity(id=str(uuid.uuid4()), user_id=who.user_id,
                              provider='telegram', subject=subject, linked_at=now))
         record_audit(session, who.user_id, 'link_telegram', 'user', who.user_id)
-        session.commit()
+        try:
+            session.commit()
+        except IntegrityError:
+            session.rollback()
+            raise HTTPException(409, 'Hisob allaqachon bog‘langan; yangilang') from None
         return {'status': 'linked', 'provider': 'telegram'}
 
     @app.delete('/v1/auth/link/{provider}', status_code=204)
     def unlink_provider(provider: str, who=Depends(auth), session: Session = Depends(db)):
+        session.scalar(select(User).where(User.id == who.user_id).with_for_update())
         if provider not in ('google', 'telegram'):
             raise HTTPException(400, 'Noma’lum login provayderi')
         identities = session.scalars(select(Identity).where(Identity.user_id == who.user_id)).all()
@@ -423,7 +437,7 @@ def create_app(database_url=None, audience=None, verifier=verify_google, *, test
         if query:
             clean = query.strip().lower()
             stmt = stmt.where((User.id.ilike(f'%{clean}%')) | (Profile.nickname.ilike(f'%{clean}%')))
-        total = session.scalar(select(func.count(User.id))) or 0
+        total = session.scalar(select(func.count()).select_from(stmt.subquery())) or 0
         rows = session.execute(stmt.order_by(User.created_at.desc()).limit(limit).offset(offset)).all()
         items = []
         for u, p in rows:
@@ -477,7 +491,7 @@ def create_app(database_url=None, audience=None, verifier=verify_google, *, test
     @app.delete('/v1/admin/roles/{user_id}/{role}', status_code=204)
     def admin_revoke_role(user_id: str, role: str, who=Depends(require_role('superadmin')), session: Session = Depends(db)):
         if role == 'superadmin':
-            superadmins = session.scalars(select(UserRole).where(UserRole.role == 'superadmin')).all()
+            superadmins = session.scalars(select(UserRole).where(UserRole.role == 'superadmin').order_by(UserRole.user_id).with_for_update()).all()
             if len(superadmins) <= 1 and any(s.user_id == user_id for s in superadmins):
                 raise HTTPException(400, 'Oxirgi Superadmin rolini bekor qilib bo‘lmaydi.')
         existing = session.scalar(select(UserRole).where(
@@ -524,7 +538,9 @@ def create_app(database_url=None, audience=None, verifier=verify_google, *, test
         actor_level = max(ROLE_LEVELS.get(r, 0) for r in roles)
         if body.status in ('published', 'archived') and actor_level < ROLE_LEVELS['admin']:
             raise HTTPException(403, 'Nashr qilish yoki arxivlash uchun kamida Admin roli talab qilinadi.')
-        c = session.get(AdminContent, content_key)
+        c = session.get(AdminContent, content_key, with_for_update=True)
+        if c is not None and c.status != 'draft' and actor_level < ROLE_LEVELS['admin']:
+            raise HTTPException(403, 'Nashr qilingan kontentni faqat Admin o‘zgartiradi')
         now = int(time.time())
         old_status = c.status if c else None
         if c is None:

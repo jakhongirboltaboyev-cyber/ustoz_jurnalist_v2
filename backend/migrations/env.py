@@ -2,11 +2,12 @@
 from alembic import context
 from backend.app import Base
 from backend.webhook_models import WebhookBase
+from backend.admin_models import AdminBase
 
 connection = context.config.attributes.get('connection')
 if connection is None:
     raise RuntimeError('Use python -m backend.cloud_migrate with explicit migration target')
 context.configure(connection=connection,
-                  target_metadata=[Base.metadata, WebhookBase.metadata], compare_type=True)
+                  target_metadata=[Base.metadata, WebhookBase.metadata, AdminBase.metadata], compare_type=True)
 with context.begin_transaction():
     context.run_migrations()

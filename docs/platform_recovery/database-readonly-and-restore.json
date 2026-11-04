@@ -1,0 +1,24 @@
+{
+  "backup_path": "/Users/macbookpro/Documents/ustoz_jurnalist_backups/neon_recovery_20261104_114337/before.dump",
+  "backup_bytes": 15951,
+  "read_only_snapshot": true,
+  "direct_tls": true,
+  "sslmode": "verify-full",
+  "hostname_verified": true,
+  "channel_binding": "require",
+  "revision": "0002_webhook",
+  "table_counts": {
+    "alembic_version": 1,
+    "auth_identities": 0,
+    "cv_data": 0,
+    "learning_progress": 0,
+    "profiles": 0,
+    "sync_records": 0,
+    "telegram_updates": 30,
+    "test_results": 0,
+    "user_sessions": 0,
+    "users": 0
+  },
+  "restore_verified": true,
+  "production_written": false
+}

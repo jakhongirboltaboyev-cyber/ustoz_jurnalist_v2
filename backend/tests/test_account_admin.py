@@ -212,3 +212,39 @@ def test_user_blocking_and_immediate_revocation(app_and_db):
     assert audit_r.status_code == 200
     actions = [a['action'] for a in audit_r.json()['items']]
     assert 'user_status_blocked' in actions
+
+
+def test_editor_cannot_overwrite_published_content_as_draft(app_and_db):
+    client, url = app_and_db
+    uid, headers = login_google(client, 'editor-security-test')
+    engine = create_engine(url)
+    from sqlalchemy.orm import Session
+    with Session(engine) as session:
+        session.add(UserRole(user_id=uid, role='editor', granted_by='fixture'))
+        session.add(AdminContent(content_key='protected-lesson', status='published',
+                                 payload={'body': 'preserve-original'}, updated_by='fixture'))
+        session.commit()
+    response = client.put('/v1/admin/content/protected-lesson', headers=headers,
+                          json={'status': 'draft', 'payload': {'body': 'replacement'}})
+    assert response.status_code == 403
+    with Session(engine) as session:
+        saved = session.get(AdminContent, 'protected-lesson')
+        assert saved.status == 'published'
+        assert saved.payload == {'body': 'preserve-original'}
+    engine.dispose()
+
+
+def test_blocked_existing_session_cannot_link_or_admin(app_and_db):
+    client, url = app_and_db
+    uid, headers = login_google(client, 'blocked-session-test')
+    from backend.app import User
+    from sqlalchemy.orm import Session
+    engine = create_engine(url)
+    with Session(engine) as session:
+        session.get(User, uid).status = 'blocked'
+        session.commit()
+    assert client.get('/v1/me/account', headers=headers).status_code == 403
+    assert client.post('/v1/auth/link/telegram', headers=headers,
+                       json={'init_data': tg_launch(9876)}).status_code == 403
+    assert client.get('/v1/admin/users', headers=headers).status_code == 403
+    engine.dispose()

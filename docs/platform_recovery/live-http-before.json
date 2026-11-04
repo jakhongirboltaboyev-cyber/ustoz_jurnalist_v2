@@ -1,0 +1,73 @@
+[
+  {
+    "path": "/",
+    "status": 200
+  },
+  {
+    "path": "/ready",
+    "status": 200
+  },
+  {
+    "path": "/v1/me",
+    "status": 401
+  },
+  {
+    "path": "/v1/admin/stats",
+    "status": 404
+  },
+  {
+    "path": "/assets/assets/admission/swipe/04_suhbat/suhbat_40_savol.json",
+    "status": 200,
+    "sha256_matches_local": true
+  },
+  {
+    "path": "/assets/assets/admission/swipe/01_assets/journalists/sherzod_asadov.jpeg",
+    "status": 200,
+    "sha256_matches_local": true
+  },
+  {
+    "path": "/assets/assets/admission/swipe/01_assets/journalists/jahongir_olimov.jpg",
+    "status": 200,
+    "sha256_matches_local": true
+  },
+  {
+    "path": "/assets/assets/admission/swipe/01_assets/journalists/ilyos_safarov.jpeg",
+    "status": 200,
+    "sha256_matches_local": true
+  },
+  {
+    "path": "/assets/assets/admission/swipe/01_assets/journalists/jaloliddin_yusopov.jpeg",
+    "status": 200,
+    "sha256_matches_local": true
+  },
+  {
+    "path": "/assets/assets/admission/swipe/01_assets/journalists/anora_sodiqova.jpg",
+    "status": 200,
+    "sha256_matches_local": true
+  },
+  {
+    "path": "/assets/assets/admission/swipe/01_assets/journalists/sanjar_shams.jpeg",
+    "status": 200,
+    "sha256_matches_local": true
+  },
+  {
+    "path": "/assets/assets/admission/swipe/01_assets/journalists/jahongir_boltaboyev.jpg",
+    "status": 200,
+    "sha256_matches_local": true
+  },
+  {
+    "path": "/assets/assets/admission/swipe/01_assets/journalists/shirin_gofurova.jpeg",
+    "status": 200,
+    "sha256_matches_local": true
+  },
+  {
+    "path": "/assets/assets/admission/swipe/01_assets/journalists/dildora_sadullayeva.jpeg",
+    "status": 200,
+    "sha256_matches_local": true
+  },
+  {
+    "path": "/assets/assets/admission/swipe/01_assets/journalists/umid_sulaymonov.jpeg",
+    "status": 200,
+    "sha256_matches_local": true
+  }
+]

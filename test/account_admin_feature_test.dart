@@ -5,7 +5,26 @@ import 'package:ustoz_jurnalist/features/accounts/page.dart';
 import 'package:ustoz_jurnalist/features/accounts/service.dart';
 import 'package:ustoz_jurnalist/features/admin/admin_page.dart';
 
+class VerifiedAccountFixture extends AccountController {
+  VerifiedAccountFixture() : super(DemoState());
+  @override
+  Future<void> fetchAccountDetails() async {}
+}
+
 void main() {
+  test(
+    'Failed account verification removes cached administrator affordances',
+    () async {
+      final c = AccountController(DemoState());
+      c.token = 'fixture-token';
+      c.uid = '00000000-0000-0000-0000-000000000001';
+      c.roles = ['admin'];
+      await c.fetchAccountDetails();
+      expect(c.roles, isEmpty);
+      c.dispose();
+    },
+  );
+
   test('AccountController role and identity getters evaluate correctly', () {
     final controller = AccountController(DemoState());
     addTearDown(controller.dispose);
@@ -63,52 +82,53 @@ void main() {
     );
   });
 
-  testWidgets('AccountPage displays linked accounts and admin entrance for admin user', (
-    tester,
-  ) async {
-    final controller = AccountController(DemoState());
-    addTearDown(controller.dispose);
-    controller.uid = '00000000-0000-0000-0000-000000000001';
-    controller.token = 'mock-valid-token';
-    controller.bound = true;
-    controller.roles = ['admin'];
-    controller.identities = [
-      {'provider': 'google', 'linked_at': 1700000000},
-      {'provider': 'telegram', 'linked_at': 1700000100},
-    ];
+  testWidgets(
+    'AccountPage displays linked accounts and admin entrance for admin user',
+    (tester) async {
+      final controller = VerifiedAccountFixture();
+      addTearDown(controller.dispose);
+      controller.uid = '00000000-0000-0000-0000-000000000001';
+      controller.token = 'mock-valid-token';
+      controller.bound = true;
+      controller.roles = ['admin'];
+      controller.identities = [
+        {'provider': 'google', 'linked_at': 1700000000},
+        {'provider': 'telegram', 'linked_at': 1700000100},
+      ];
 
-    await tester.pumpWidget(
-      MaterialApp(home: AccountPage(controller: controller)),
-    );
-    await tester.pumpAndSettle();
+      await tester.pumpWidget(
+        MaterialApp(home: AccountPage(controller: controller)),
+      );
+      await tester.pumpAndSettle();
 
-    // Verify sections
-    expect(find.text('Bog‘langan hisoblar'), findsOneWidget);
-    expect(find.text('Google hisobi'), findsOneWidget);
-    expect(find.text('Telegram hisobi'), findsOneWidget);
-    expect(find.text('Boshqaruv paneli'), findsOneWidget);
-    expect(find.text('Administrator'), findsOneWidget);
+      // Verify sections
+      expect(find.text('Bog‘langan hisoblar'), findsOneWidget);
+      expect(find.text('Google hisobi'), findsOneWidget);
+      expect(find.text('Telegram hisobi'), findsOneWidget);
+      expect(find.text('Boshqaruv paneli'), findsOneWidget);
+      expect(find.text('Administrator'), findsOneWidget);
 
-    // Both are linked, so both have "Uzish" button
-    expect(find.text('Uzish'), findsNWidgets(2));
-  });
+      // Both are linked, so both have "Uzish" button
+      expect(find.text('Uzish'), findsNWidgets(2));
+    },
+  );
 
-  testWidgets('AdminPage blocks unauthorized user without admin or editor role', (
-    tester,
-  ) async {
-    final controller = AccountController(DemoState());
-    addTearDown(controller.dispose);
-    controller.uid = '00000000-0000-0000-0000-000000000002';
-    controller.token = 'mock-user-token';
-    controller.roles = ['user']; // not admin, not editor
+  testWidgets(
+    'AdminPage blocks unauthorized user without admin or editor role',
+    (tester) async {
+      final controller = AccountController(DemoState());
+      addTearDown(controller.dispose);
+      controller.uid = '00000000-0000-0000-0000-000000000002';
+      controller.token = 'mock-user-token';
+      controller.roles = ['user']; // not admin, not editor
 
-    await tester.pumpWidget(
-      MaterialApp(home: AdminPage(controller: controller)),
-    );
-    await tester.pumpAndSettle();
+      await tester.pumpWidget(
+        MaterialApp(home: AdminPage(controller: controller)),
+      );
+      await tester.pumpAndSettle();
 
-    expect(find.text('Ruxsat yo‘q'), findsOneWidget);
-    expect(find.text('Foydalanuvchilar'), findsNothing);
-  });
+      expect(find.text('Ruxsat yo‘q'), findsOneWidget);
+      expect(find.text('Foydalanuvchilar'), findsNothing);
+    },
+  );
 }
-

@@ -60,6 +60,6 @@ if __name__ == '__main__':
         raise SystemExit('DATABASE_URL or MIGRATION_DATABASE_URL environment variable is required.')
     try:
         bootstrap_superadmin(db_url, args.user_id, force=args.force)
-    except Exception as exc:
-        raise SystemExit(f'Bootstrap failed: {exc}') from None
+    except Exception:
+        raise SystemExit('Bootstrap failed; private connection details suppressed') from None
 

@@ -27,7 +27,8 @@ def schema_ready(engine):
         if revision != MIGRATION_HEAD:
             raise RuntimeError('Cloud migrations required')
         connection.execute(text('SELECT update_id FROM telegram_updates LIMIT 0'))
-        connection.execute(text('SELECT id FROM users LIMIT 0'))
+        connection.execute(text('SELECT id, created_at, status FROM users LIMIT 0'))
+        connection.execute(text('SELECT linked_at FROM auth_identities LIMIT 0'))
         connection.execute(text('SELECT user_id FROM user_roles LIMIT 0'))
         connection.execute(text('SELECT id FROM admin_audit LIMIT 0'))
         connection.execute(text('SELECT content_key FROM admin_contents LIMIT 0'))
