@@ -76,6 +76,7 @@ flutter:
   # the material Icons class.
   uses-material-design: true
   assets:
+    - assets/home_feed/
     - assets/admission/swipe/01_assets/
     - assets/admission/swipe/03_esse/
     - assets/admission/swipe/04_suhbat/

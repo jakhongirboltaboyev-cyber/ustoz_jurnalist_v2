@@ -1,0 +1,21 @@
+{
+  "input_zip": "Ustoz_Jurnalist_SVAYP_PROMO_KUNLIK_TEST_CV_CODEX_TO_LIQ.zip",
+  "zip_sha256": "2fa1506adbc682c3d5c756b4c8e1bd268952e86ae73e7730579b48e3c2b2405c",
+  "zip_files": 36,
+  "manifest_entries_verified": 35,
+  "crc_valid": true,
+  "protected_files_unchanged": 52,
+  "original_promo_sha256": "92e7a1226d259ed9be5a6670048acc9af9b69579d197ac71c5285bdf344c622c",
+  "matching_original_portraits": 10,
+  "duplicate_portrait_files_added": 0,
+  "flutter_tests_passed": 313,
+  "backend_tests_passed": 146,
+  "build_script_tests_passed": 11,
+  "analyze": "clean",
+  "web_build": "passed; safe bootstrap and worker verified",
+  "web_e2e_checks_passed": 11,
+  "android_device": "not connected; not run",
+  "ios_device": "not connected; not run",
+  "production_live_baseline": "44e0153b56bc57f09cb3e7173472b2908d906c03",
+  "production_deployed": false
+}

@@ -1,0 +1,56 @@
+{
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "origin": "isolated localhost preview",
+  "checks": [
+    {
+      "assertion": "1/30",
+      "passed": true
+    },
+    {
+      "assertion": "Abituriyent jurnalist",
+      "passed": true
+    },
+    {
+      "assertion": "2/30",
+      "passed": true
+    },
+    {
+      "assertion": "Kunlik test",
+      "passed": true
+    },
+    {
+      "assertion": "1 / 5",
+      "passed": true
+    },
+    {
+      "assertion": "3/30",
+      "passed": true
+    },
+    {
+      "assertion": "Professional hikoyangiz",
+      "passed": true
+    },
+    {
+      "assertion": "4/30",
+      "passed": true
+    },
+    {
+      "assertion": "To\u2018g\u2018ri javob: Oriat Dono",
+      "passed": true
+    },
+    {
+      "persistence": {
+        "schemaVersion": 1,
+        "assignments": 1,
+        "answers": 1
+      },
+      "passed": true
+    },
+    {
+      "reload_retains_answers": true
+    }
+  ]
+}

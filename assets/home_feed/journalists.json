@@ -1,0 +1,235 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "sanjar_shams",
+      "name": "Sanjar Shams",
+      "category": "radio",
+      "description_attributed_to_user": "«Oriat Dono» radiosi va «Onlayn King» YouTube podkasti boshlovchisi",
+      "portrait": "assets/admission/swipe/01_assets/journalists/sanjar_shams.jpeg",
+      "question": "Sanjar Shams qaysi radio bilan bog‘liq?",
+      "options": [
+        "Avto Radio",
+        "Oriat Dono",
+        "Grand",
+        "Yoshlar"
+      ],
+      "correct_index": 1,
+      "answer_explanation": "«Oriat Dono» radiosi va «Onlayn King» YouTube podkasti boshlovchisi",
+      "cta": {
+        "label": "Abituriyent jurnalist kursiga o‘tish",
+        "route_intent": "existing_abituriyent_jurnalist_course"
+      },
+      "once_per_user": true,
+      "content_review": "User attributed; verify public role before publication",
+      "image_rights": "Rights/permission to publish not confirmed; confirm before public release"
+    },
+    {
+      "id": "shirin_gofurova",
+      "name": "Shirin G‘ofurova",
+      "category": "radio",
+      "description_attributed_to_user": "«Avto Radio» boshlovchisi",
+      "portrait": "assets/admission/swipe/01_assets/journalists/shirin_gofurova.jpeg",
+      "question": "Shirin G‘ofurova qaysi radioda ishlaydi?",
+      "options": [
+        "Oriat Dono",
+        "Grand",
+        "Avto Radio",
+        "Yoshlar"
+      ],
+      "correct_index": 2,
+      "answer_explanation": "«Avto Radio» boshlovchisi",
+      "cta": {
+        "label": "Abituriyent jurnalist kursiga o‘tish",
+        "route_intent": "existing_abituriyent_jurnalist_course"
+      },
+      "once_per_user": true,
+      "content_review": "User attributed; verify public role before publication",
+      "image_rights": "Rights/permission to publish not confirmed; confirm before public release"
+    },
+    {
+      "id": "dildora_sadullayeva",
+      "name": "Dildora Sadullayeva",
+      "category": "televideniye",
+      "description_attributed_to_user": "«Zo‘r TV» telekanalidagi «Bu kun» informatsion dasturi boshlovchisi",
+      "portrait": "assets/admission/swipe/01_assets/journalists/dildora_sadullayeva.jpeg",
+      "question": "Dildora Sadullayeva qaysi dastur boshlovchisi?",
+      "options": [
+        "Zamon",
+        "Bu kun",
+        "Davr",
+        "Axborot"
+      ],
+      "correct_index": 1,
+      "answer_explanation": "«Zo‘r TV» telekanalidagi «Bu kun» informatsion dasturi boshlovchisi",
+      "cta": {
+        "label": "Abituriyent jurnalist kursiga o‘tish",
+        "route_intent": "existing_abituriyent_jurnalist_course"
+      },
+      "once_per_user": true,
+      "content_review": "User attributed; verify public role before publication",
+      "image_rights": "Rights/permission to publish not confirmed; confirm before public release"
+    },
+    {
+      "id": "jahongir_olimov",
+      "name": "Jahongir Olimov",
+      "category": "televideniye",
+      "description_attributed_to_user": "«Sevimli TV» telekanalidagi «Zamon» informatsion dasturi boshlovchisi",
+      "portrait": "assets/admission/swipe/01_assets/journalists/jahongir_olimov.jpg",
+      "question": "Jahongir Olimov qaysi dastur boshlovchisi?",
+      "options": [
+        "Bu kun",
+        "Axborot",
+        "Zamon",
+        "Davr"
+      ],
+      "correct_index": 2,
+      "answer_explanation": "«Sevimli TV» telekanalidagi «Zamon» informatsion dasturi boshlovchisi",
+      "cta": {
+        "label": "Abituriyent jurnalist kursiga o‘tish",
+        "route_intent": "existing_abituriyent_jurnalist_course"
+      },
+      "once_per_user": true,
+      "content_review": "User attributed; verify public role before publication",
+      "image_rights": "Rights/permission to publish not confirmed; confirm before public release"
+    },
+    {
+      "id": "ilyos_safarov",
+      "name": "Ilyos Safarov",
+      "category": "internet",
+      "description_attributed_to_user": "«Kun.uz», «Vaqt.uz» va boshqa internet nashrlarida faoliyat yuritgan",
+      "portrait": "assets/admission/swipe/01_assets/journalists/ilyos_safarov.jpeg",
+      "question": "Ilyos Safarov qaysi jurnalistika yo‘nalishida tanilgan?",
+      "options": [
+        "Radiojurnalistika",
+        "Internet jurnalistikasi",
+        "Teleboshlovchilik",
+        "Matbuot kotibligi"
+      ],
+      "correct_index": 1,
+      "answer_explanation": "«Kun.uz», «Vaqt.uz» va boshqa internet nashrlarida faoliyat yuritgan",
+      "cta": {
+        "label": "Abituriyent jurnalist kursiga o‘tish",
+        "route_intent": "existing_abituriyent_jurnalist_course"
+      },
+      "once_per_user": true,
+      "content_review": "User attributed; verify public role before publication",
+      "image_rights": "Rights/permission to publish not confirmed; confirm before public release"
+    },
+    {
+      "id": "anora_sodiqova",
+      "name": "Anora Sodiqova",
+      "category": "internet",
+      "description_attributed_to_user": "«Rost24.uz» orqali tanilgan, boshqa internet nashrlarida ham faoliyat yuritgan",
+      "portrait": "assets/admission/swipe/01_assets/journalists/anora_sodiqova.jpg",
+      "question": "Anora Sodiqova qaysi nashr orqali tanilgan?",
+      "options": [
+        "Gazeta.uz",
+        "Rost24.uz",
+        "Daryo.uz",
+        "Qalampir.uz"
+      ],
+      "correct_index": 1,
+      "answer_explanation": "«Rost24.uz» orqali tanilgan, boshqa internet nashrlarida ham faoliyat yuritgan",
+      "cta": {
+        "label": "Abituriyent jurnalist kursiga o‘tish",
+        "route_intent": "existing_abituriyent_jurnalist_course"
+      },
+      "once_per_user": true,
+      "content_review": "User attributed; verify public role before publication",
+      "image_rights": "Rights/permission to publish not confirmed; confirm before public release"
+    },
+    {
+      "id": "umid_sulaymonov",
+      "name": "Umid Sulaymonov",
+      "category": "internet",
+      "description_attributed_to_user": "«Qalampir.uz» jurnalisti",
+      "portrait": "assets/admission/swipe/01_assets/journalists/umid_sulaymonov.jpeg",
+      "question": "Umid Sulaymonov qaysi nashr jurnalisti?",
+      "options": [
+        "Kun.uz",
+        "Daryo.uz",
+        "Qalampir.uz",
+        "Gazeta.uz"
+      ],
+      "correct_index": 2,
+      "answer_explanation": "«Qalampir.uz» jurnalisti",
+      "cta": {
+        "label": "Abituriyent jurnalist kursiga o‘tish",
+        "route_intent": "existing_abituriyent_jurnalist_course"
+      },
+      "once_per_user": true,
+      "content_review": "User attributed; verify public role before publication",
+      "image_rights": "Rights/permission to publish not confirmed; confirm before public release"
+    },
+    {
+      "id": "jaloliddin_yusopov",
+      "name": "Jaloliddin Yusopov",
+      "category": "matbuot_kotibi",
+      "description_attributed_to_user": "O‘zbekiston boks federatsiyasi matbuot kotibi",
+      "portrait": "assets/admission/swipe/01_assets/journalists/jaloliddin_yusopov.jpeg",
+      "question": "Jaloliddin Yusopovning asosiy kasbiy vazifasi qaysi?",
+      "options": [
+        "Sportchilarni tayyorlash",
+        "Federatsiyaning OAV bilan aloqasini yuritish",
+        "Hakamlik qilish",
+        "Tibbiy ko‘rik o‘tkazish"
+      ],
+      "correct_index": 1,
+      "answer_explanation": "O‘zbekiston boks federatsiyasi matbuot kotibi",
+      "cta": {
+        "label": "Abituriyent jurnalist kursiga o‘tish",
+        "route_intent": "existing_abituriyent_jurnalist_course"
+      },
+      "once_per_user": true,
+      "content_review": "User attributed; verify public role before publication",
+      "image_rights": "Rights/permission to publish not confirmed; confirm before public release"
+    },
+    {
+      "id": "sherzod_asadov",
+      "name": "Sherzod Asadov",
+      "category": "matbuot_kotibi",
+      "description_attributed_to_user": "O‘zbekiston Respublikasi Prezidenti matbuot kotibi (foydalanuvchi taqdim etgan ma’lumot)",
+      "portrait": "assets/admission/swipe/01_assets/journalists/sherzod_asadov.jpeg",
+      "question": "Sherzod Asadov qaysi lavozim bilan tanilgan?",
+      "options": [
+        "Telejurnalist",
+        "Sport sharhlovchisi",
+        "Prezident matbuot kotibi",
+        "Radio boshlovchisi"
+      ],
+      "correct_index": 2,
+      "answer_explanation": "O‘zbekiston Respublikasi Prezidenti matbuot kotibi (foydalanuvchi taqdim etgan ma’lumot)",
+      "cta": {
+        "label": "Abituriyent jurnalist kursiga o‘tish",
+        "route_intent": "existing_abituriyent_jurnalist_course"
+      },
+      "once_per_user": true,
+      "content_review": "User attributed; verify public role before publication",
+      "image_rights": "Rights/permission to publish not confirmed; confirm before public release"
+    },
+    {
+      "id": "jahongir_boltaboyev",
+      "name": "Jahongir Boltaboyev",
+      "category": "jurnal_muharriri",
+      "description_attributed_to_user": "«Millat minbari» jurnali bosh muharriri",
+      "portrait": "assets/admission/swipe/01_assets/journalists/jahongir_boltaboyev.jpg",
+      "question": "Jahongir Boltaboyev «Millat minbari» jurnalida qanday vazifada?",
+      "options": [
+        "Muxbir",
+        "Matbuot kotibi",
+        "Bosh muharrir",
+        "Radio boshlovchisi"
+      ],
+      "correct_index": 2,
+      "answer_explanation": "«Millat minbari» jurnali bosh muharriri",
+      "cta": {
+        "label": "Abituriyent jurnalist kursiga o‘tish",
+        "route_intent": "existing_abituriyent_jurnalist_course"
+      },
+      "once_per_user": true,
+      "content_review": "User attributed; verify public role before publication",
+      "image_rights": "Rights/permission to publish not confirmed; confirm before public release"
+    }
+  ]
+}

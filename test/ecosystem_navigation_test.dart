@@ -41,8 +41,8 @@ void main() {
         const Offset(0, 600),
       );
       await tester.pumpAndSettle();
-      await tester.ensureVisible(find.text('CV yaratish'));
-      await tester.tap(find.text('CV yaratish'));
+      await tester.ensureVisible(find.byKey(const ValueKey('home-cv')));
+      await tester.tap(find.byKey(const ValueKey('home-cv')));
       await tester.pumpAndSettle();
       expect(find.text('Professional hikoyangiz'), findsOneWidget);
     },

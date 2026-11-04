@@ -1,8 +1,7 @@
-import '../pages/courses.dart';
 import 'admission/page.dart';
 import 'core_step.dart';
 
-import 'admission/daily_feed.dart';
+import 'home_feed/view.dart';
 
 import 'package:flutter/material.dart';
 
@@ -83,14 +82,7 @@ class _EcosystemHomeState extends State<EcosystemHome> {
                     padding: EdgeInsets.all(16),
                     child: AdmissionHomeCard(),
                   ),
-                  DailyPeopleFeed(
-                    courseDestination: (_) => CoursePage(
-                      course: courses.firstWhere(
-                        (c) => c.id == 'course-applicant',
-                      ),
-                      state: widget.state,
-                    ),
-                  ),
+                  HomeLearningFeed(state: widget.state),
                   Padding(
                     padding: const EdgeInsets.all(16),
                     child: Wrap(
@@ -104,12 +96,6 @@ class _EcosystemHomeState extends State<EcosystemHome> {
                           ),
                           icon: const Icon(Icons.newspaper_outlined),
                           label: const Text('Fake News'),
-                        ),
-                        OutlinedButton.icon(
-                          onPressed: () =>
-                              openPage(context, CvPage(state: widget.state)),
-                          icon: const Icon(Icons.description_outlined),
-                          label: const Text('CV yaratish'),
                         ),
                       ],
                     ),

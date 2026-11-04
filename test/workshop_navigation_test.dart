@@ -1,4 +1,4 @@
-import 'package:ustoz_jurnalist/features/admission/daily_feed.dart';
+import 'package:ustoz_jurnalist/features/home_feed/view.dart';
 
 import 'dart:io';
 
@@ -88,7 +88,7 @@ void main() {
       );
       await tester.pumpAndSettle();
       final home = tester.state(find.byType(EcosystemHome));
-      final feed = tester.state(find.byType(DailyPeopleFeed));
+      final feed = tester.state(find.byType(HomeLearningFeed));
       for (final dismiss in ['outside', 'close', 'back', 'escape']) {
         await openWorkshop(tester);
         for (final service in WorkshopService.values) {
@@ -114,7 +114,7 @@ void main() {
           reason: dismiss,
         );
         expect(tester.state(find.byType(EcosystemHome)), same(home));
-        expect(tester.state(find.byType(DailyPeopleFeed)), same(feed));
+        expect(tester.state(find.byType(HomeLearningFeed)), same(feed));
       }
     },
   );
