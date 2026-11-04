@@ -24,7 +24,8 @@ MIGRATION_HEAD = '0002_webhook'
 def schema_ready(engine):
     with engine.connect() as connection:
         revision = connection.execute(text('SELECT version_num FROM alembic_version')).scalar()
-        if revision != MIGRATION_HEAD:
+        # Transitional release: old account queries remain valid with additive v3 columns.
+        if revision not in (MIGRATION_HEAD, '0003_account_admin'):
             raise RuntimeError('Cloud migrations required')
         connection.execute(text('SELECT update_id FROM telegram_updates LIMIT 0'))
         connection.execute(text('SELECT id FROM users LIMIT 0'))
