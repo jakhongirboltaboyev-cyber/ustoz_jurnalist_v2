@@ -1,4 +1,3 @@
-import 'admission/page.dart';
 import 'core_step.dart';
 
 import 'home_feed/view.dart';
@@ -77,10 +76,6 @@ class _EcosystemHomeState extends State<EcosystemHome> {
                       onCv: () =>
                           openPage(context, CvPage(state: widget.state)),
                     ),
-                  ),
-                  const Padding(
-                    padding: EdgeInsets.all(16),
-                    child: AdmissionHomeCard(),
                   ),
                   HomeLearningFeed(state: widget.state),
                   Padding(

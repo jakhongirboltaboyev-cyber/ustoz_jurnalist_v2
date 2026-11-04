@@ -39,6 +39,22 @@ class FailingFeedStore extends MemoryRepository {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  test('Removing the obsolete home wrapper preserves the entire existing admission course', () {
+    final page = File('lib/features/admission/page.dart').readAsStringSync();
+    final course = page.substring(
+      page.indexOf('Future<AdmissionScores> loadScores()'),
+    );
+    expect(
+      sha256.convert(utf8.encode(course)).toString(),
+      'b171d6e14f100e03cc44c3a65d0d7d5ca85b1e305b56b5b16f94c19a4e5a4002',
+    );
+    expect(page.contains('class AdmissionHomeCard'), isFalse);
+    expect(page.contains('loadCardScores'), isFalse);
+    expect(
+      File('assets/admission/bosh_sahifa_kartasi.json').existsSync(),
+      isFalse,
+    );
+  });
   test('Registry discovery really loads new source; drafts/missing sources and invalid quizzes excluded', () async {
     const source = 'assets/home_feed/new-lesson.json';
     const noQuiz = 'assets/home_feed/without-quiz.json';

@@ -22,6 +22,18 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Yana bir qadam.'), findsWidgets);
       expect(
+        find.text(
+          'Jurnalistikaga kirish uchun qaysi fanlardan tayyorlanish kerak?',
+        ),
+        findsNothing,
+      );
+      expect(find.text('Ijodiy imtihonga tayyorlanish'), findsNothing);
+      expect(find.text('Ijodiy imtihon — 93 ball'), findsNothing);
+      expect(find.text('Chet tili — 63 ball'), findsNothing);
+      expect(find.text('Majburiy fanlar — 33 ball'), findsNothing);
+      expect(find.text('Jami — 189 ball'), findsNothing);
+
+      expect(
         find.byWidgetPredicate(
           (w) =>
               w is Image &&

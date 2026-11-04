@@ -14,7 +14,7 @@ import 'package:ustoz_jurnalist/ui/design.dart';
 void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   testWidgets(
-    'Offline native admission card, real lesson practice, essay draft and restart',
+    'Offline native admission course, real lesson practice, essay draft and restart',
     (tester) async {
       final support = await getApplicationSupportDirectory();
       final dir = Directory(
@@ -44,14 +44,7 @@ void main() {
             child: MaterialApp(
               key: ValueKey(id++),
               theme: appTheme(),
-              home: Scaffold(
-                body: SingleChildScrollView(
-                  child: AdmissionHomeCard(
-                    destination: (_) =>
-                        AdmissionHost(repositoryOpener: (_) async => repo),
-                  ),
-                ),
-              ),
+              home: AdmissionHost(repositoryOpener: (_) async => repo),
             ),
           ),
         );
@@ -76,8 +69,7 @@ void main() {
       await mount();
       await binding.convertFlutterSurfaceToImage();
       await tester.pumpAndSettle();
-      await shot('01-admission-card');
-      await tapText('Ijodiy imtihonga tayyorlanish');
+      await shot('01-admission-guide');
       expect(find.byType(AdmissionVideoTile), findsNWidgets(2));
       await tapText('Esse: chuqurroq yondashuv');
       await fill(
@@ -104,7 +96,6 @@ void main() {
       await tester.pumpWidget(const SizedBox());
       await tester.pumpAndSettle();
       await mount();
-      await tapText('Ijodiy imtihonga tayyorlanish');
       await tapText('Amaliy esse yozish ustaxonasi');
       expect(
         find.text(
@@ -115,7 +106,6 @@ void main() {
       await tester.pumpWidget(const SizedBox());
       await tester.pumpAndSettle();
       await mount();
-      await tapText('Ijodiy imtihonga tayyorlanish');
       await tapText('Savol-javob trenajyori — 40 savol');
       await tapText(
         'Nega aynan jurnalist bo‘lmoqchisiz? Bu tanlov kimning ta’sirida bo‘ldi?',
