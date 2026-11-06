@@ -1,3 +1,4 @@
+import 'package:ustoz_jurnalist/features/maqola/model.dart';
 import 'package:ustoz_jurnalist/features/reportaj/registry.dart';
 import 'package:ustoz_jurnalist/features/lesson_one/model.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -211,6 +212,7 @@ void main() {
               (x) =>
                   x.id == firstJournalismLessonId ||
                   reportajLesson(x.id) != null ||
+                  maqolaLesson(x.id) != null ||
                   miniLessons.any((l) => l.id == x.id),
             ),
         true,

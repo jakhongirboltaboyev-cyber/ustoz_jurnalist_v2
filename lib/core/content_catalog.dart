@@ -1,3 +1,4 @@
+import '../features/maqola/model.dart';
 import '../features/reportaj/registry.dart';
 import '../features/lesson_one/model.dart';
 import '../data/lesson_content.dart';
@@ -7,6 +8,15 @@ import 'models.dart';
 
 /// Reviewed IDs refer to implemented screens; authored first lesson included.
 List<ContentMetadata> coreCatalog({bool cvIncomplete = true}) => [
+  for (final lesson in maqolaLessons)
+    ContentMetadata(
+      id: lesson.id,
+      title: 'Maqola: ${lesson.title}',
+      kind: ActivityKind.lesson,
+      topics: {'article-writing'},
+      minutes: 4,
+      demo: false,
+    ),
   for (final lesson in reportajLessons)
     ContentMetadata(
       id: lesson.id,

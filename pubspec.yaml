@@ -76,6 +76,9 @@ flutter:
   # the material Icons class.
   uses-material-design: true
   assets:
+    - assets/maqola/
+    - assets/maqola/darslar/
+    - assets/maqola/integratsiya/
     - assets/reportaj/
     - assets/reportaj/darslar/
     - assets/reportaj/media/

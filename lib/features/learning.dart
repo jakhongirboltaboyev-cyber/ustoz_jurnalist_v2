@@ -1,3 +1,5 @@
+import 'maqola/page.dart';
+import 'maqola/model.dart';
 import 'reportaj/page.dart';
 import 'reportaj/registry.dart';
 import 'lesson_one/model.dart';
@@ -256,7 +258,8 @@ class ProgressPage extends StatelessWidget {
             title: Text(
               p.lessonId == firstJournalismLessonId
                   ? '1-dars. Jurnalistika nima?'
-                  : reportajLesson(p.lessonId)?.title ??
+                  : maqolaLesson(p.lessonId)?.title ??
+                        reportajLesson(p.lessonId)?.title ??
                         miniLessons
                             .where((x) => x.id == p.lessonId)
                             .firstOrNull
@@ -267,6 +270,8 @@ class ProgressPage extends StatelessWidget {
             onTap: p.lessonId == firstJournalismLessonId
                 ? () =>
                       openPage(context, FirstJournalismLessonPage(state: state))
+                : maqolaLesson(p.lessonId) != null
+                ? () => openPage(context, maqolaDestination(p.lessonId, state))
                 : reportajLesson(p.lessonId) != null
                 ? () =>
                       openPage(context, reportajDestination(p.lessonId, state))

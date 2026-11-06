@@ -1,3 +1,4 @@
+import 'maqola/page.dart';
 import 'reportaj/page.dart';
 import '../core/journey/scope.dart';
 import '../core/journey/ui.dart';
@@ -43,6 +44,8 @@ Future<void> openRecommendedStep(
     case ActivityKind.lesson:
       if (content.id == firstJournalismLessonId) {
         page = FirstJournalismLessonPage(state: state);
+      } else if (content.id.startsWith('maqola:')) {
+        page = maqolaDestination(content.id, state);
       } else if (content.id.startsWith('reportaj:')) {
         page = reportajDestination(content.id, state);
       } else if (miniLessons.any((l) => l.id == content.id)) {
