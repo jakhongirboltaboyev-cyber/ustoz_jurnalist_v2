@@ -1,3 +1,4 @@
+import '../features/reportaj/registry.dart';
 import '../features/lesson_one/model.dart';
 import '../data/lesson_content.dart';
 import '../features/fake_news/scenarios.dart';
@@ -6,6 +7,15 @@ import 'models.dart';
 
 /// Reviewed IDs refer to implemented screens; authored first lesson included.
 List<ContentMetadata> coreCatalog({bool cvIncomplete = true}) => [
+  for (final lesson in reportajLessons)
+    ContentMetadata(
+      id: lesson.id,
+      title: 'Reportaj: ${lesson.title}',
+      kind: ActivityKind.lesson,
+      topics: {'reporting'},
+      minutes: lesson.outline ? 1 : 4,
+      demo: false,
+    ),
   const ContentMetadata(
     id: firstJournalismLessonId,
     title: '1-dars. Jurnalistika nima?',

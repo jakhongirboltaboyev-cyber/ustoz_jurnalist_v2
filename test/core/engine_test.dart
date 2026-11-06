@@ -1,3 +1,4 @@
+import 'package:ustoz_jurnalist/features/reportaj/registry.dart';
 import 'package:ustoz_jurnalist/features/lesson_one/model.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ustoz_jurnalist/core/models.dart';
@@ -161,7 +162,7 @@ void main() {
     final e = RecommendationEngine(m);
     final catalog = coreCatalog();
     final seen = <String>{};
-    for (var i = 0; i < 20; i++) {
+    for (var i = 0; i < catalog.length; i++) {
       final d = e.decide(catalog, now);
       if (d == null) break;
       expect(seen.add(d.contentId), true);
@@ -209,6 +210,7 @@ void main() {
             .every(
               (x) =>
                   x.id == firstJournalismLessonId ||
+                  reportajLesson(x.id) != null ||
                   miniLessons.any((l) => l.id == x.id),
             ),
         true,

@@ -40,6 +40,10 @@ void main() {
         home: ModulePage(title: 'Reportyorlik', state: state),
       ),
     );
+    await tester.ensureVisible(find.text('Oldingi namunaviy mashg‘ulotlar'));
+    await tester.tap(find.text('Oldingi namunaviy mashg‘ulotlar'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Asosiy tushunchalar'));
     await tester.tap(find.text('Asosiy tushunchalar'));
     await tester.pumpAndSettle();
     await tester.ensureVisible(find.text('Darsni yakunlash'));

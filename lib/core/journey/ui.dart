@@ -1,3 +1,4 @@
+import '../../features/reportaj/page.dart';
 import '../../features/admission/page.dart';
 import '../../pages/courses.dart';
 
@@ -32,6 +33,7 @@ Future<void> journeyAction(
 
 class JourneyCoordinator {
   static Widget? route(String id, DemoState state) {
+    if (id.startsWith('reportaj:')) return reportajDestination(id, state);
     if (id.startsWith('admission:')) {
       return AdmissionHost(
         initial: id.startsWith('admission:person:')

@@ -1,3 +1,4 @@
+import 'reportaj/page.dart';
 import '../core/journey/scope.dart';
 import '../core/journey/ui.dart';
 import 'lesson_one/page.dart';
@@ -42,6 +43,8 @@ Future<void> openRecommendedStep(
     case ActivityKind.lesson:
       if (content.id == firstJournalismLessonId) {
         page = FirstJournalismLessonPage(state: state);
+      } else if (content.id.startsWith('reportaj:')) {
+        page = reportajDestination(content.id, state);
       } else if (miniLessons.any((l) => l.id == content.id)) {
         page = MiniLessonPage(state: state, lessonId: content.id);
       }

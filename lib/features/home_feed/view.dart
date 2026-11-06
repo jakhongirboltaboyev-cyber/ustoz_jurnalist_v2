@@ -1,3 +1,5 @@
+import '../reportaj/page.dart';
+
 import 'dart:async';
 import 'dart:math' as math;
 
@@ -178,6 +180,7 @@ class _HomeLearningFeedState extends State<HomeLearningFeed>
     required String action,
     required VoidCallback? onTap,
     Color color = const Color(0xffEAF2FD),
+    String? image,
   }) => Material(
     color: color,
     child: InkWell(
@@ -198,6 +201,15 @@ class _HomeLearningFeedState extends State<HomeLearningFeed>
                       title,
                       style: Theme.of(context).textTheme.headlineSmall,
                     ),
+                    if (image != null)
+                      Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 12),
+                        child: Image.asset(
+                          image,
+                          fit: BoxFit.contain,
+                          semanticLabel: title,
+                        ),
+                      ),
                     const SizedBox(height: 12),
                     Text(body, style: Theme.of(context).textTheme.titleMedium),
                   ],
@@ -217,6 +229,17 @@ class _HomeLearningFeedState extends State<HomeLearningFeed>
   );
   Widget item(FeedEntry entry) {
     switch (entry.type) {
+      case 'reportaj_snippet':
+        final snippet = entry.reportaj!;
+        return tile(
+          icon: Icons.article_outlined,
+          title: snippet.headline,
+          body: snippet.excerpt,
+          action: snippet.cta,
+          image: snippet.images.firstOrNull,
+          onTap: () =>
+              openPage(context, reportajDestination(snippet.id, widget.state)),
+        );
       case 'promo_admission':
         return Semantics(
           button: true,
@@ -398,7 +421,7 @@ class _HomeLearningFeedState extends State<HomeLearningFeed>
       );
     }
     return ListenableBuilder(
-      listenable: controller!,
+      listenable: Listenable.merge([controller!, widget.state]),
       builder: (context, _) {
         if (controller!.readOnly) {
           return Padding(
@@ -406,7 +429,10 @@ class _HomeLearningFeedState extends State<HomeLearningFeed>
             child: Text(controller!.error!),
           );
         }
-        final entries = catalog!.entries;
+        final entries = catalog!.entriesFor(
+          widget.state.completed,
+          DateTime.now(),
+        );
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

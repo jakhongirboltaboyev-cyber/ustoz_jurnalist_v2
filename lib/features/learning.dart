@@ -1,3 +1,5 @@
+import 'reportaj/page.dart';
+import 'reportaj/registry.dart';
 import 'lesson_one/model.dart';
 import 'lesson_one/page.dart';
 import 'fake_news/screen.dart';
@@ -254,7 +256,8 @@ class ProgressPage extends StatelessWidget {
             title: Text(
               p.lessonId == firstJournalismLessonId
                   ? '1-dars. Jurnalistika nima?'
-                  : miniLessons
+                  : reportajLesson(p.lessonId)?.title ??
+                        miniLessons
                             .where((x) => x.id == p.lessonId)
                             .firstOrNull
                             ?.title ??
@@ -264,6 +267,9 @@ class ProgressPage extends StatelessWidget {
             onTap: p.lessonId == firstJournalismLessonId
                 ? () =>
                       openPage(context, FirstJournalismLessonPage(state: state))
+                : reportajLesson(p.lessonId) != null
+                ? () =>
+                      openPage(context, reportajDestination(p.lessonId, state))
                 : null,
           ),
         const Section('Testlar'),

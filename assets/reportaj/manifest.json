@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "course_slug": "reportaj",
+  "course_title": "Reportaj",
+  "status": "content_package_not_installed",
+  "lessons": [
+    {
+      "order": 1,
+      "slug": "01_reportaj_nima",
+      "title": "Hamma voqea ham reportajmi?",
+      "article_path": "darslar/01_reportaj_nima.md",
+      "content_status": "author_content_edited_for_readability",
+      "media": [
+        "media/doniyor_tosh_karikatura.jpeg"
+      ],
+      "video_url": "https://youtu.be/NKJk3tCVvUs"
+    },
+    {
+      "order": 2,
+      "slug": "02_stand_up",
+      "title": "Stand-up — muxbirning kamera oldida gapirishi",
+      "article_path": "darslar/02_stand_up.md",
+      "content_status": "author_content_edited_for_readability",
+      "media": [],
+      "video_url": null
+    },
+    {
+      "order": 3,
+      "slug": "03_kadr_orti_matni",
+      "title": "Kadr orti matni",
+      "article_path": "darslar/03_kadr_orti_matni.md",
+      "content_status": "author_content_edited_for_readability",
+      "media": [],
+      "video_url": null
+    },
+    {
+      "order": 4,
+      "slug": "04_sinxron_xatolar",
+      "title": "Sinxron va reportaj intervyusida xatolar",
+      "article_path": "darslar/04_sinxron_xatolar.md",
+      "content_status": "author_content_edited_for_readability",
+      "media": [],
+      "video_url": null
+    },
+    {
+      "order": 5,
+      "slug": "05_voks_pop",
+      "title": "Voks-pop — qisqa so‘rovnoma",
+      "article_path": "darslar/05_voks_pop.md",
+      "content_status": "author_content_edited_for_readability",
+      "media": [],
+      "video_url": "https://youtu.be/UryulxsS1po"
+    },
+    {
+      "order": 6,
+      "slug": "06_sinopsis",
+      "title": "Qisqa reja tuzib olish — sinopsis",
+      "article_path": "darslar/06_sinopsis.md",
+      "content_status": "author_content_edited_for_readability",
+      "media": [
+        "media/sinopsis_namuna.jpeg"
+      ],
+      "video_url": null
+    },
+    {
+      "order": 7,
+      "slug": "07_reportajni_taxlash",
+      "title": "Reportajni to‘ldirish va taxlash",
+      "article_path": "darslar/07_reportajni_taxlash.md",
+      "content_status": "author_content_edited_for_readability",
+      "media": [],
+      "video_url": null
+    },
+    {
+      "order": 8,
+      "slug": "08_ocherk",
+      "title": "Ocherk",
+      "article_path": "darslar/08_ocherk.md",
+      "content_status": "author_outline_only",
+      "media": [],
+      "video_url": null
+    },
+    {
+      "order": 9,
+      "slug": "09_insert_intershum_fishka",
+      "title": "Insert, intershum va fishka",
+      "article_path": "darslar/09_insert_intershum_fishka.md",
+      "content_status": "author_outline_only",
+      "media": [],
+      "video_url": null
+    }
+  ]
+}

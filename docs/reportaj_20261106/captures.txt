@@ -1,0 +1,4 @@
+00:00 +0: loading /private/tmp/reportaj_capture_test.dart
+00:00 +0: Actual Reportaj render 390.0
+00:05 +1: Actual Reportaj render 1280.0
+00:07 +2: All tests passed!

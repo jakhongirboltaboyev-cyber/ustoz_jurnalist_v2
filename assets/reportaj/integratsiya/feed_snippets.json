@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "destination": "existing_reportaj_course_route_resolved_in_repo",
+  "items": [
+    {
+      "id": "feed_reportaj_01",
+      "headline": "Doniyor toshga qoqildi. Xabar shu yerda tugaydimi?",
+      "excerpt": "Oddiy voqeadan reportajga o‘tish uchun «nega» va «bu kimga taalluqli» savollarini tekshiring.",
+      "lesson_order": 1,
+      "image": "media/doniyor_tosh_karikatura.jpeg",
+      "cta": "Reportaj darsiga o‘tish",
+      "requires_route_resolution": true,
+      "source_course": "reportaj"
+    },
+    {
+      "id": "feed_reportaj_02",
+      "headline": "Stand-up qachon kerak?",
+      "excerpt": "Kamera oldida turishning o‘zi yetarli emas — muxbir voqea joyidan yangi ma’lumot berishi kerak.",
+      "lesson_order": 2,
+      "image": null,
+      "cta": "Reportaj darsiga o‘tish",
+      "requires_route_resolution": true,
+      "source_course": "reportaj"
+    },
+    {
+      "id": "feed_reportaj_03",
+      "headline": "Kadr orti matni tasvirga mosmi?",
+      "excerpt": "Statistika, faktlar va kadr mosligi: reportajning ishonchliligi nimaga bog‘liq?",
+      "lesson_order": 3,
+      "image": null,
+      "cta": "Reportaj darsiga o‘tish",
+      "requires_route_resolution": true,
+      "source_course": "reportaj"
+    },
+    {
+      "id": "feed_reportaj_04",
+      "headline": "Sinxron — qisqa, lekin mazmunli",
+      "excerpt": "Intervyuning eng muhim fikrini tanlash va fonni to‘g‘ri qo‘llashni o‘rganing.",
+      "lesson_order": 4,
+      "image": null,
+      "cta": "Reportaj darsiga o‘tish",
+      "requires_route_resolution": true,
+      "source_course": "reportaj"
+    },
+    {
+      "id": "feed_reportaj_05",
+      "headline": "Bir savol, turli fikrlar",
+      "excerpt": "Voks-popda ochiq savol, respondent xilma-xilligi va natijani halol ko‘rsatish muhim.",
+      "lesson_order": 5,
+      "image": null,
+      "cta": "Reportaj darsiga o‘tish",
+      "requires_route_resolution": true,
+      "source_course": "reportaj"
+    },
+    {
+      "id": "feed_reportaj_06",
+      "headline": "Reportajni avval rejalashtiring",
+      "excerpt": "Stand-up, sinxron va kadr orti matnini soniyalar bo‘yicha joylashtirish — sinopsis.",
+      "lesson_order": 6,
+      "image": "media/sinopsis_namuna.jpeg",
+      "cta": "Reportaj darsiga o‘tish",
+      "requires_route_resolution": true,
+      "source_course": "reportaj"
+    },
+    {
+      "id": "feed_reportaj_07",
+      "headline": "Fakt + vaziyat = mazmunli reportaj",
+      "excerpt": "Voqeani jonlantiradigan «fishka» bilan tekshirilgan dalillar birga ishlasin.",
+      "lesson_order": 7,
+      "image": null,
+      "cta": "Reportaj darsiga o‘tish",
+      "requires_route_resolution": true,
+      "source_course": "reportaj"
+    },
+    {
+      "id": "feed_reportaj_08",
+      "headline": "Qahramon orqali mavzuni oching",
+      "excerpt": "Ocherkda mavzuni inson va uning hikoyasi orqali ko‘rsatish.",
+      "lesson_order": 8,
+      "image": null,
+      "cta": "Reportaj darsiga o‘tish",
+      "requires_route_resolution": true,
+      "source_course": "reportaj"
+    },
+    {
+      "id": "feed_reportaj_09",
+      "headline": "Insert, intershum, fishka",
+      "excerpt": "Montajni bog‘lash, asli tovushni saqlash va qiziqarli nuqtadan boshlash.",
+      "lesson_order": 9,
+      "image": null,
+      "cta": "Reportaj darsiga o‘tish",
+      "requires_route_resolution": true,
+      "source_course": "reportaj"
+    }
+  ]
+}

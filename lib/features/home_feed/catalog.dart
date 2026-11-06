@@ -1,3 +1,5 @@
+import '../reportaj/registry.dart';
+
 import 'dart:convert';
 
 import 'package:flutter/services.dart';
@@ -63,13 +65,15 @@ class FeedLesson {
 class FeedEntry {
   final String id, type;
   final FeedLesson? lesson;
-  const FeedEntry(this.id, this.type, [this.lesson]);
+  final ReportajLesson? reportaj;
+  const FeedEntry(this.id, this.type, [this.lesson, this.reportaj]);
 }
 
 /// Only registered published source adapters enter the feed. No prose-to-MCQ generator.
 class HomeFeedCatalog {
   final List<FeedLesson> lessons;
-  HomeFeedCatalog(Iterable<FeedLesson> input)
+  final bool includeReportaj;
+  HomeFeedCatalog(Iterable<FeedLesson> input, {this.includeReportaj = false})
     : lessons = List.unmodifiable(
         input.where(
           (l) =>
@@ -80,13 +84,20 @@ class HomeFeedCatalog {
               l.sourceRef.isNotEmpty,
         ),
       );
-  List<FeedEntry> get entries {
+  List<FeedEntry> get entries => entriesFor(const {}, DateTime(2026));
+  List<FeedEntry> entriesFor(Set<String> completed, DateTime day) {
     final result = <FeedEntry>[
       const FeedEntry('journalism_entrance_promo', 'promo_admission'),
       const FeedEntry('daily_lesson_test', 'daily_test'),
       const FeedEntry('cv_entry', 'cv_entry'),
       const FeedEntry('journalist_day', 'journalist_of_day'),
     ];
+    if (includeReportaj) {
+      final snippet = selectReportajSnippet(completed, day);
+      result.add(
+        FeedEntry(snippet.snippetId, 'reportaj_snippet', null, snippet),
+      );
+    }
     final seen = <String>{};
     for (final l in lessons) {
       if (!seen.add(l.id)) continue;
@@ -309,7 +320,7 @@ class HomeFeedCatalog {
       ),
     );
     result.addAll(await discoverPublished(rootBundle));
-    return HomeFeedCatalog(result);
+    return HomeFeedCatalog(result, includeReportaj: true);
   }
 }
 

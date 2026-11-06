@@ -1,3 +1,5 @@
+import '../features/reportaj/page.dart';
+import '../features/reportaj/registry.dart';
 import '../features/admission/page.dart';
 import '../features/notiqlik/session.dart';
 import '../features/lesson_one/page.dart';
@@ -101,6 +103,8 @@ class CoursePage extends StatelessWidget {
                       ? '1 ta asosiy dars + 3 ta namunaviy mashg‘ulot'
                       : module == 'Notiqlik'
                       ? '5 ta interaktiv dars • lokal mashqlar'
+                      : module == 'Reportyorlik'
+                      ? '9 ta mualliflik maqolasi • Reportaj'
                       : '3 ta namunaviy dars • 20 daqiqa',
                   label: 'Birinchi dars bepul',
                   icon: course.icon,
@@ -163,7 +167,7 @@ class CoursePage extends StatelessWidget {
             builder: (context, _) => Content(
               children: [
                 Text(
-                  '${state.completed.where((e) => (course.id == 'course-journalism' && e == firstJournalismLessonId) || course.modules.any((m) => e.startsWith('lesson-v2:$m:')) || miniLessons.any((l) => l.id == e && l.courseId == course.id)).length} ta dars yakunlandi',
+                  '${state.completed.where((e) => (course.id == 'course-journalism' && (e == firstJournalismLessonId || reportajLesson(e) != null)) || course.modules.any((m) => e.startsWith('lesson-v2:$m:')) || miniLessons.any((l) => l.id == e && l.courseId == course.id)).length} ta dars yakunlandi',
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
                 const SizedBox(height: 16),
@@ -191,6 +195,12 @@ class ModulePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) => title == 'Notiqlik'
       ? NotiqlikHost(state: state)
+      : title == 'Reportyorlik'
+      ? ReportajCoursePage(
+          state: state,
+          legacyLessonBuilder: (lesson) =>
+              LessonPage(title: lesson, module: title, state: state),
+        )
       : PageFrame(
           title: title,
           children: [
