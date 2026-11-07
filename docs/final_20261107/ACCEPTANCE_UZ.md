@@ -1,36 +1,30 @@
-# Qabul mezonlari — 2026-11-07
+# Qabul mezonlari — mustaqil tekshiruv
 
-O‘TDI = ko‘rsatilgan test darajasida; haqiqiy hisob/qurilma o‘rnini bosmaydi.
+**O'TDI** faqat ko'rsatilgan test darajasini anglatadi. Avtomatlashtirilgan fixture haqiqiy akkaunt/qurilma sinovi emas.
 
-| Band | Holat va dalil |
-|---|---|
-| Ikki aniq variant | O‘TDI: USTOZ_VARIANT, product_variant_test.dart |
-| Mini App ikki tab | Widget sinovi O‘TDI; brauzer dalili BROWSER_RESULTS.json |
-| CV/Media/Profil/chat/admin eski navigatsiya | Umumiy type guard va nomli route fallback; widget/brauzer sinovlari |
-| Mini App xizmat akkaunt menyusi | Kod mavjud; real Telegram login/o‘chirish MUHIT YETISHMAYDI |
-| Store to‘liq navigatsiya | 5 tab va mavjud xizmatlar widget regressiyasi O‘TDI |
-| Intro → login → shell | Startup state-machine O‘TDI; real provider login MUHIT YETISHMAYDI |
-| Sessiya tiklash/expiry | Native secure storage saqlangan; expiry tokenni bekor qiladi, lokal draft qoladi. Real qurilma sinovi MUHIT YETISHMAYDI |
-| Akkauntsiz/offline vositalar | Aniq tanlov orqali cheklangan Ustaxona/Kurslar; server huquqi berilmaydi |
-| Telegram HMAC/Google verifier | Mavjud backend regressiyalari O‘TDI; real provider sinovi bajarilmadi |
-| Apple login | O‘TMADI: Sign in with Apple tugallanmagan, iOS sozlamalari yo‘q |
-| Hisob bog‘lash/logout/o‘chirish/blok | Backend fixture regressiyalari O‘TDI; real hisob o‘chirilmadi |
-| Superadmin | Read-only 1 rol bor; qayta berilmadi/o‘zgartirilmadi |
-| Ikonka | Android/adaptive/iOS/PWA vektor manbadan render; 1024 PNG RGB. Real launcher sinovi MUHIT YETISHMAYDI |
-| Intro offline/reduced-motion | Widget testlari O‘TDI; original HTML/ZIP nusxalari saqlangan |
-| Chat 2 haqiqiy hisob | MUHIT YETISHMAYDI; fixture ikki foydalanuvchi testi o‘tdi, real deb e’lon qilinmaydi |
-| Chat retry/pagination/RAM | Retry ID unit va backend before/after/limit testlari O‘TDI; 200 xabar RAM cap |
-| Chat UI/klaviatura | Alohida pastki composer, bounded ListView; real telefon klaviatura sinovi bajarilmadi |
-| Chat moderatsiya | Report/block/admin/5 soniya limit fixture testlari O‘TDI; inson javob berish tartibi ochiq |
-| Filtr | 5 tokenli boshlang‘ich denylist, punctuation/case/zero-width testi O‘TDI; to‘liq o‘zbekcha haqorat filtri emas |
-| Kurs/progress | Mavjud darslar va ID saqlangan; regressiyalar O‘TDI. Hamma alohida ombor cloud sync’i to‘liq emas |
-| Til yadrosi | Algoritm/litsenziya bazasi o‘zgarmagan; umumiy testlar ichida til regressiyalari O‘TDI |
-| CV 3 bosqich/10 PDF | Mavjud exporter qayta test qilindi, yangi test PDFlar arxivda; real iOS export MUHIT YETISHMAYDI |
-| Media | Mavjud haqiqiy kanal snapshot/URL oqimi saqlangan; tashqi xizmat uzilishi mumkin |
-| Android | Yangi store release build natijasi TEST_RESULTS.json; real qurilma topilmadi |
-| iOS | Xcode/Developer/provisioning yo‘q: archive/IPA MUHIT YETISHMAYDI |
-| Do‘kon review | O‘TMADI: Apple 4.8, haqiqiy login/device, moderation xizmat tartibi, Console metadata/Data Safety ochiq |
-| Nashr | Production deploy, bot sozlamasi, Neon migratsiyasi BAJARILMADI |
-| Yakuniy arxiv | Source, lockfile, existing migrations, ikonka, original manba, qo‘llanma, testlar, SHA-256; natija tashqi manifestda |
+| Talab | Holat | Dalil / cheklov |
+|---|---|---|
+| Mini App faqat Ustaxona va Kurslar | O'TDI | Variant testi, Chrome smoke, eski CV deep-link rad etildi |
+| Eski URL/marshrut olib tashlangan bo'limni ochmasin | O'TDI | Umumiy route guard testi va `#/cv` browser testi |
+| Store ilovasining haqiqiy funksiyalari saqlanishi | QISMAN O'TDI | To'liq variant Flutter suite o'tdi; qurilma/provider sinovi yo'q |
+| Logo introda ko'rinishi | O'TDI | Mini App brauzer skrinshotlari; store Android/iOS splash vizual sinovi yo'q |
+| Telefon ikonka/splash | TEKSHIRILMADI | Android UI ANR va Xcode yo'qligi sabab qurilmada ko'rilmadi |
+| Intro → kirish → sessiyani tiklash | QISMAN O'TDI | State-machine regressiyalari o'tdi; real Google/Telegram kirish bajarilmadi |
+| Sessiya expiry/403 | O'TDI (avtotest) | Token/role faolsizlanishi testlandi; real provider expiration TEKSHIRILMADI |
+| Ishlamaydigan provider-link tugmalari | O'TDI | Qo'llab-quvvatlanmagan amallar UI'da yo'q; widget regression testi |
+| Soxta akkaunt/chat/reyting bo'lmasligi | O'TDI (kod/test darajasi) | Fixture akkauntlar faqat testda; production admin huquqi o'zgartirilmadi |
+| Chat ikki haqiqiy akkaunt, shikoyat/blok/moderatsiya | TEKSHIRILMADI | Backend ikki fixture bilan O'TDI; haqiqiy provider/account yo'q |
+| Hisob bog'lash tasdig'i, konflikt va ma'lumot ajratilishi | TEKSHIRILMADI | Ikki haqiqiy provider hisobi bilan tekshirilmagan |
+| Barcha modul progressi qurilmalararo sync | O'TMADI | Notiqlik/Abituriyent/Journey omborlari server snapshot'iga ulanmagan |
+| CV uch bosqichi va 10 shablon | QISMAN O'TDI | 10 PDF va uzun lotin/kirill matn eksporti testlandi; real UI/share sheet yo'q |
+| CV haqiqiy PDF yuklash/ulashish | TEKSHIRILMADI | Backend vaqtinchalik `no-store` yetkazish testi o'tdi; qurilma yo'q |
+| Yangiliklar va tashqi rasmlar | O'TDI (read-only sample) | Endpoint 200; Telegram linklar 200; bir rasm 206 `image/jpeg`; boshqa barcha linklar tekshirilmagan |
+| Vaqtinchalik web cache | O'TDI | Chrome'da eski Flutter worker/cache olib tashlandi, user cache va unrelated worker saqlandi |
+| Kichik ekran/offline | O'TDI (Mini App browser) | 320×568, offline'da kurs tab ishladi; sekin tarmoq cold-start TEKSHIRILMADI |
+| Katta shrift/klaviatura | TEKSHIRILMADI | Haqiqiy Android/iOS font scaling va IME yo'q |
+| Android release APK/AAB | O'TMADI | Yangi imzo uchun tashqi signing properties va app ID yo'q |
+| iOS build, login va eksport | O'TMADI | Xcode/Apple hisob/provisioning yo'q; Apple login to'liq emas |
+| Do'kon uchun tayyorlik | O'TMADI | Android imzo, iOS login, haqiqiy hisob/moderatsiya va cross-device sync ochiq |
+| Production deploy/Neon/bot mutatsiyasi | BAJARILMADI | Faqat read-only yangilik GET bajarildi; deploy va yozuv yo'q |
 
-Bu nomzodni barcha platformalarda yakuniy do‘kon relizi deb atash mumkin emas. Tashqi hisob/qurilma va review bandlari yopilmaguncha ommaga chiqarilmasin.
+Xulosa: Mini App web build va avtomatlashtirilgan tekshiruvlar tayyor, lekin nomzod barcha mahsulot mezonlarini bajarmaydi. Android/iOS do'kon relizi, haqiqiy akkauntlar va to'liq sinxronlash yopilmaguncha “hammasi tayyor” deyish mumkin emas.

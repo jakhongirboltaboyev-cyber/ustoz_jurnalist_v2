@@ -1,0 +1,28 @@
+{
+  "seed": {
+    "registrations": [
+      "/other/other-worker.js"
+    ],
+    "caches": [
+      "flutter-app-cache",
+      "flutter-temp-cache",
+      "flutter-app-manifest",
+      "ustoz-user-drafts"
+    ]
+  },
+  "cache_retirement": {
+    "registrations": [
+      "/other/other-worker.js"
+    ],
+    "caches": [
+      "ustoz-user-drafts"
+    ]
+  },
+  "flutter_worker_removed": true,
+  "unrelated_worker_retained": true,
+  "private_draft_cache_retained": true,
+  "flutter_caches_removed": true,
+  "small_screen_offline_courses_visible": true,
+  "javascript_errors": [],
+  "passed": true
+}
