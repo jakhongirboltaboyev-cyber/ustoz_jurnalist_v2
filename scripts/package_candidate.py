@@ -10,7 +10,7 @@ import subprocess
 import zipfile
 
 root=Path(__file__).resolve().parents[1]
-p=argparse.ArgumentParser();p.add_argument('output',type=Path);a=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('output',type=Path);p.add_argument('--report-dir',type=Path,default=Path('docs/final_20261107'));a=p.parse_args()
 output=a.output.resolve()
 if output.exists():p.error('Output already exists; choose a new file')
 files={}
@@ -24,7 +24,7 @@ tracked=subprocess.check_output(['git','ls-files','-z'],cwd=root).decode().split
 for f in filter(None,tracked):
     path=root/f
     if path.is_file() and permitted(path):files['source/'+f]=path
-for folder,prefix in [(root/'docs/final_20261107','report'),(root/'docs/release_20261107/cv','cv-samples'),(root/'build/products','products')]:
+for folder,prefix in [(root/a.report_dir,'report'),(root/'docs/release_20261107/cv','cv-samples'),(root/'build/products','products')]:
     if folder.exists():
         for path in folder.rglob('*'):
             if path.is_file() and permitted(path):files[prefix+'/'+path.relative_to(folder).as_posix()]=path

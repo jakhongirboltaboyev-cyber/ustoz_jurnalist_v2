@@ -219,8 +219,7 @@ class AccountController extends ChangeNotifier {
   });
   Future<void> login() async {
     if (!configured) {
-      message =
-          'Telegram va HTTPS server hali sozlanmagan. Mehmon rejimi ishlaydi.';
+      message = 'Hisobga kirish hozir mavjud emas. Mehmon rejimi ishlaydi.';
       notifyListeners();
       return;
     }

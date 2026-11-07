@@ -179,7 +179,7 @@ class AccountController extends ChangeNotifier {
   String get providerLabel => 'Google';
   String get loginLabel => 'Google bilan kirish';
   String get setupMessage =>
-      'Google OAuth va HTTPS server hali sozlanmagan. Lokal xizmatlar ishlaydi.';
+      'Bu qurilmada hisobga kirish hali sozlanmagan. Lokal xizmatlar ishlaydi.';
   bool get configured =>
       base.isNotEmpty &&
       ((clientId.isNotEmpty && (!Platform.isIOS || iosClientId.isNotEmpty)) ||
@@ -302,7 +302,7 @@ class AccountController extends ChangeNotifier {
   });
   Future<void> login() async {
     if (!configured) {
-      message = 'Google OAuth va HTTPS server hali sozlanmagan. Mehmon rejimi ishlaydi.';
+      message = 'Bu qurilmada hisobga kirish hali sozlanmagan. Mehmon rejimi ishlaydi.';
       notifyListeners();
       return;
     }
