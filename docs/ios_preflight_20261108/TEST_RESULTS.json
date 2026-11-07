@@ -1,0 +1,82 @@
+{
+  "bundle": {
+    "CFBundleIdentifier": "uz.ustozjurnalist.app",
+    "CFBundleDisplayName": "Ustoz jurnalist",
+    "CFBundleShortVersionString": "1.2.0",
+    "CFBundleVersion": "3",
+    "MinimumOSVersion": "15.0",
+    "UIDeviceFamily": [
+      1,
+      2
+    ]
+  },
+  "release": {
+    "actionTitle": "Build \"Runner\"",
+    "analyzerWarningCount": 0,
+    "analyzerWarnings": [],
+    "destination": {
+      "architecture": "undefined_arch",
+      "deviceId": "dvtdevice-DVTiPhonePlaceholder-iphoneos:placeholder",
+      "deviceName": "Any iOS Device",
+      "modelName": "GenericiOS",
+      "osVersion": "",
+      "platform": "iOS"
+    },
+    "endTime": 1794088710.879,
+    "errorCount": 0,
+    "errors": [],
+    "startTime": 1794088602.119,
+    "status": "succeeded",
+    "warningCount": 0,
+    "warnings": []
+  },
+  "xctest": {
+    "devicesAndConfigurations": [
+      {
+        "device": {
+          "architecture": "x86_64",
+          "deviceId": "3B6CFB4F-BEFB-42F1-BB45-B1C8BF742368",
+          "deviceName": "Ustoz iOS Preflight 20261108",
+          "modelName": "iPhone 17 Pro Max",
+          "osBuildNumber": "23D8133",
+          "osVersion": "26.3.1",
+          "platform": "iOS Simulator"
+        },
+        "expectedFailures": 0,
+        "failedTests": 0,
+        "passedTests": 5,
+        "skippedTests": 0,
+        "testPlanConfiguration": {
+          "configurationId": "1",
+          "configurationName": "Test Scheme Action"
+        }
+      }
+    ],
+    "environmentDescription": "Runner · Built with macOS 15.7.9",
+    "expectedFailures": 0,
+    "failedTests": 0,
+    "finishTime": 1794088531.936,
+    "passedTests": 5,
+    "result": "Passed",
+    "skippedTests": 0,
+    "startTime": 1794088434.086,
+    "statistics": [],
+    "testFailures": [],
+    "title": "Test - Runner",
+    "topInsights": [],
+    "totalTestCount": 5
+  },
+  "flutter_analyze": "No issues found",
+  "flutter_tests_passed": 399,
+  "python_tests_passed": 15,
+  "ios_native_integration_passed": 5,
+  "native_integration_interactive": true,
+  "root_privacy_matches_source": true,
+  "privacy_manifest_count": 21,
+  "manual_simulator_smoke": {
+    "iPhone_17_Pro_Max": "guest account, tools, spelling page, courses and back inspected",
+    "iPad_Pro_13_M5": "guest account, tools, courses inspected",
+    "runtime": "26.3.1",
+    "real_provider_login_tested": false
+  }
+}

@@ -1,0 +1,24 @@
+test_bad_digest_never_extracts (test_bootstrap_flutter_gradle.BootstrapTests.test_bad_digest_never_extracts) ... ok
+test_corrupt_or_html_downloads_are_retried_and_rejected (test_bootstrap_flutter_gradle.BootstrapTests.test_corrupt_or_html_downloads_are_retried_and_rejected) ... Gradle Wrapper download/verification retry 1/3
+Gradle Wrapper download/verification retry 2/3
+ok
+test_failed_download_does_not_write_stamp (test_bootstrap_flutter_gradle.BootstrapTests.test_failed_download_does_not_write_stamp) ... ok
+test_http_uses_identity_encoding_and_timeout (test_bootstrap_flutter_gradle.BootstrapTests.test_http_uses_identity_encoding_and_timeout) ... ok
+test_paths_and_symlinks_are_rejected_even_with_matching_digest (test_bootstrap_flutter_gradle.BootstrapTests.test_paths_and_symlinks_are_rejected_even_with_matching_digest) ... ok
+test_sdk_version_change_requires_review_before_network (test_bootstrap_flutter_gradle.BootstrapTests.test_sdk_version_change_requires_review_before_network) ... ok
+test_transient_network_failure_recovers (test_bootstrap_flutter_gradle.BootstrapTests.test_transient_network_failure_recovers) ... Gradle Wrapper download/verification retry 1/3
+ok
+test_verified_files_and_stamp_match_flutter_cache_contract (test_bootstrap_flutter_gradle.BootstrapTests.test_verified_files_and_stamp_match_flutter_cache_contract) ... Gradle Wrapper SHA-256 verified; Flutter build cache ready
+ok
+test_callback_matches_client_and_preserves_existing_deep_link (test_ios_oauth.IOSOAuthTests.test_callback_matches_client_and_preserves_existing_deep_link) ... ok
+test_missing_client_does_not_invent_callback_or_mutate (test_ios_oauth.IOSOAuthTests.test_missing_client_does_not_invent_callback_or_mutate) ... ok
+test_rejects_unsafe_invalid_or_identical_clients (test_ios_oauth.IOSOAuthTests.test_rejects_unsafe_invalid_or_identical_clients) ... ok
+test_repeated_prepare_is_idempotent_and_rotates_only_google_callback (test_ios_oauth.IOSOAuthTests.test_repeated_prepare_is_idempotent_and_rotates_only_google_callback) ... ok
+test_rejects_bootstrap_registering_legacy_worker (test_prepare_web_release.PrepareWebReleaseTests.test_rejects_bootstrap_registering_legacy_worker) ... ok
+test_rejects_worker_reloading_active_clients (test_prepare_web_release.PrepareWebReleaseTests.test_rejects_worker_reloading_active_clients) ... ok
+test_replaces_generated_worker_and_preserves_unrelated_files (test_prepare_web_release.PrepareWebReleaseTests.test_replaces_generated_worker_and_preserves_unrelated_files) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.032s
+
+OK

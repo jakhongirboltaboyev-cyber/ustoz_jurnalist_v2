@@ -1,0 +1,15 @@
+00:00 +0: loading /Users/macbookpro/Documents/ustoz_jurnalist_v2/integration_test/ios_preflight_device_test.dart
+Running Xcode build...
+Xcode build done.                                           74,3s
+00:00 +0: (setUpAll)
+00:00 +0: iOS Keychain, private Unicode files, local CV PDF, notification initialization and AAC capability
+00:02 +1: iOS offline spelling and transliteration widgets use bundled assets
+00:06 +2: iOS all four suflyor directions, pause, local wake lock and return
+00:24 +3: iOS actual course navigation retains published lessons
+00:26 +4: iOS native Files export and share dialog with a synthetic local PDF
+IOS_PREFLIGHT:EXPORT_DIALOG
+IOS_PREFLIGHT:EXPORT_CANCELLED
+IOS_PREFLIGHT:SHARE_DIALOG
+IOS_PREFLIGHT:SHARE_DISMISSED_WITHOUT_SENDING
+02:31 +5: (tearDownAll)
+02:32 +5: All tests passed!

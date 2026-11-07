@@ -1,1 +1,3 @@
 #include "Generated.xcconfig"
+// Prepared only after real public iOS OAuth IDs are supplied.
+#include? "OAuth.generated.xcconfig"

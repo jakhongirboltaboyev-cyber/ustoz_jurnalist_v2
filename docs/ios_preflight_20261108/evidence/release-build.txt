@@ -1,0 +1,2 @@
+Writing result bundle at path:
+	/private/tmp/ustoz-ios-preflight-release.xcresult

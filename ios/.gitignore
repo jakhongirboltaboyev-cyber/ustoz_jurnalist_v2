@@ -32,3 +32,6 @@ Runner/GeneratedPluginRegistrant.*
 !default.mode2v3
 !default.pbxuser
 !default.perspectivev3
+
+# Derived from real public IDs by scripts/configure_ios_oauth.py.
+Flutter/OAuth.generated.xcconfig

@@ -331,11 +331,18 @@ class AccountController extends ChangeNotifier {
       );
     } on GoogleSignInException catch (error) {
       message = switch (error.code) {
-        GoogleSignInExceptionCode.canceled => 'Google akkaunt tanlanmadi. Android qurilmaga Google hisobini qo‘shing va qayta urinib ko‘ring.',
+        GoogleSignInExceptionCode.canceled =>
+          Platform.isIOS
+              ? 'Google akkaunt tanlanmadi. Qayta urinib ko‘rishingiz mumkin.'
+              : 'Google akkaunt tanlanmadi. Android qurilmaga Google hisobini qo‘shing va qayta urinib ko‘ring.',
         GoogleSignInExceptionCode.clientConfigurationError =>
-          'Google Android OAuth package va SHA sozlamalarini tekshirish kerak.',
+          Platform.isIOS
+              ? 'Google orqali kirish sozlamalari mos emas. Yordamga murojaat qiling.'
+              : 'Google Android OAuth package va SHA sozlamalarini tekshirish kerak.',
         GoogleSignInExceptionCode.providerConfigurationError =>
-          'Google Play xizmatlari yoki Google hisob sozlamalari tayyor emas.',
+          Platform.isIOS
+              ? 'Google orqali kirish hozir mavjud emas. Keyinroq qayta urinib ko‘ring.'
+              : 'Google Play xizmatlari yoki Google hisob sozlamalari tayyor emas.',
         _ => 'Google orqali kirish bajarilmadi. Qurilmadagi Google hisobini tekshiring.',
       };
     } on HandshakeException {

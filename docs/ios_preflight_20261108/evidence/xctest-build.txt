@@ -1,0 +1,491 @@
+Writing result bundle at path:
+	/private/tmp/ustoz-ios-preflight-xctests-final.xcresult
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/GTMAppAuth_GTMAppAuth.bundle' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/GTMSessionFetcher_GTMSessionFetcherCore.bundle' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/GTMSessionFetcher_GTMSessionFetcherCore.bundle/Info.plist' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/GTMSessionFetcher_GTMSessionFetcherCore.bundle/PrivacyInfo.xcprivacy' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/AppAuth_AppAuth.bundle' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/AppAuth_AppAuthCore.bundle' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/AppAuth_AppAuth.bundle/Info.plist' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/AppAuth_AppAuthCore.bundle/Info.plist' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/AppAuth_AppAuth.bundle/PrivacyInfo.xcprivacy' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/AppAuth_AppAuthCore.bundle/PrivacyInfo.xcprivacy' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/GTMAppAuth_GTMAppAuth.bundle/Info.plist' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/GTMAppAuth_GTMAppAuth.bundle/PrivacyInfo.xcprivacy' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/GoogleSignIn_GoogleSignIn.bundle' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/GoogleSignIn_GoogleSignIn.bundle/Info.plist' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/GoogleSignIn_GoogleSignIn.bundle/PrivacyInfo.xcprivacy' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/GoogleSignIn_GoogleSignIn.bundle/Roboto-Bold.ttf' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/GoogleSignIn_GoogleSignIn.bundle/ar.lproj/GoogleSignIn.strings' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/GoogleSignIn_GoogleSignIn.bundle/ca.lproj/GoogleSignIn.strings' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/GoogleSignIn_GoogleSignIn.bundle/cs.lproj/GoogleSignIn.strings' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/Promises_FBLPromises.bundle' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/GoogleSignIn_GoogleSignIn.bundle/da.lproj/GoogleSignIn.strings' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/Promises_FBLPromises.bundle/Info.plist' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/Promises_FBLPromises.bundle/PrivacyInfo.xcprivacy' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/GoogleSignIn_GoogleSignIn.bundle/de.lproj/GoogleSignIn.strings' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/GoogleUtilities_GoogleUtilities-Logger.bundle' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/GoogleSignIn_GoogleSignIn.bundle/el.lproj/GoogleSignIn.strings' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/GoogleSignIn_GoogleSignIn.bundle/en.lproj/GoogleSignIn.strings' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/GoogleUtilities_GoogleUtilities-Logger.bundle/Info.plist' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/GoogleSignIn_GoogleSignIn.bundle/en_GB.lproj/GoogleSignIn.strings' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/GoogleUtilities_GoogleUtilities-Logger.bundle/PrivacyInfo.xcprivacy' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/GoogleSignIn_GoogleSignIn.bundle/es.lproj/GoogleSignIn.strings' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/GoogleUtilities_GoogleUtilities-UserDefaults.bundle' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/GoogleSignIn_GoogleSignIn.bundle/es_MX.lproj/GoogleSignIn.strings' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/GoogleUtilities_GoogleUtilities-UserDefaults.bundle/Info.plist' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/GoogleSignIn_GoogleSignIn.bundle/fi.lproj/GoogleSignIn.strings' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/GoogleUtilities_GoogleUtilities-UserDefaults.bundle/PrivacyInfo.xcprivacy' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/GoogleSignIn_GoogleSignIn.bundle/fr.lproj/GoogleSignIn.strings' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/GoogleUtilities_GoogleUtilities-Environment.bundle' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/GoogleSignIn_GoogleSignIn.bundle/fr_CA.lproj/GoogleSignIn.strings' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/GoogleSignIn_GoogleSignIn.bundle/google.png' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/GoogleUtilities_GoogleUtilities-Environment.bundle/Info.plist' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/GoogleSignIn_GoogleSignIn.bundle/google@2x.png' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/GoogleUtilities_GoogleUtilities-Environment.bundle/PrivacyInfo.xcprivacy' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/GoogleSignIn_GoogleSignIn.bundle/google@3x.png' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/GoogleSignIn_GoogleSignIn.bundle/he.lproj/GoogleSignIn.strings' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/GoogleSignIn_GoogleSignIn.bundle/hi.lproj/GoogleSignIn.strings' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/GoogleSignIn_GoogleSignIn.bundle/hr.lproj/GoogleSignIn.strings' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/GoogleSignIn_GoogleSignIn.bundle/hu.lproj/GoogleSignIn.strings' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/GoogleSignIn_GoogleSignIn.bundle/id.lproj/GoogleSignIn.strings' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/GoogleSignIn_GoogleSignIn.bundle/it.lproj/GoogleSignIn.strings' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/GoogleSignIn_GoogleSignIn.bundle/ja.lproj/GoogleSignIn.strings' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/GoogleSignIn_GoogleSignIn.bundle/ko.lproj/GoogleSignIn.strings' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/GoogleSignIn_GoogleSignIn.bundle/ms.lproj/GoogleSignIn.strings' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/GoogleSignIn_GoogleSignIn.bundle/nb.lproj/GoogleSignIn.strings' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/flutter_timezone_flutter_timezone.bundle' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/GoogleSignIn_GoogleSignIn.bundle/nl.lproj/GoogleSignIn.strings' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/flutter_local_notifications_flutter_local_notifications.bundle' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/GoogleSignIn_GoogleSignIn.bundle/pl.lproj/GoogleSignIn.strings' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/flutter_timezone_flutter_timezone.bundle/Info.plist' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/flutter_local_notifications_flutter_local_notifications.bundle/Info.plist' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/GoogleSignIn_GoogleSignIn.bundle/pt.lproj/GoogleSignIn.strings' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/flutter_timezone_flutter_timezone.bundle/PrivacyInfo.xcprivacy' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/GoogleSignIn_GoogleSignIn.bundle/pt_BR.lproj/GoogleSignIn.strings' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/flutter_local_notifications_flutter_local_notifications.bundle/PrivacyInfo.xcprivacy' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/GoogleSignIn_GoogleSignIn.bundle/pt_PT.lproj/GoogleSignIn.strings' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/GoogleSignIn_GoogleSignIn.bundle/ro.lproj/GoogleSignIn.strings' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/GoogleSignIn_GoogleSignIn.bundle/ru.lproj/GoogleSignIn.strings' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/GoogleSignIn_GoogleSignIn.bundle/sk.lproj/GoogleSignIn.strings' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/GoogleSignIn_GoogleSignIn.bundle/sv.lproj/GoogleSignIn.strings' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/GoogleSignIn_GoogleSignIn.bundle/th.lproj/GoogleSignIn.strings' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/GoogleSignIn_GoogleSignIn.bundle/tr.lproj/GoogleSignIn.strings' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/google_sign_in_ios_google_sign_in_ios.bundle' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/GoogleSignIn_GoogleSignIn.bundle/uk.lproj/GoogleSignIn.strings' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/google_sign_in_ios_google_sign_in_ios.bundle/Info.plist' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/GoogleSignIn_GoogleSignIn.bundle/vi.lproj/GoogleSignIn.strings' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/flutter_secure_storage_darwin_flutter_secure_storage_darwin.bundle' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/google_sign_in_ios_google_sign_in_ios.bundle/PrivacyInfo.xcprivacy' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/GoogleSignIn_GoogleSignIn.bundle/zh_CN.lproj/GoogleSignIn.strings' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/flutter_secure_storage_darwin_flutter_secure_storage_darwin.bundle/Info.plist' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/GoogleSignIn_GoogleSignIn.bundle/zh_TW.lproj/GoogleSignIn.strings' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/flutter_secure_storage_darwin_flutter_secure_storage_darwin.bundle/PrivacyInfo.xcprivacy' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/file_picker_darwin_file_picker_darwin.bundle' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/file_picker_darwin_file_picker_darwin.bundle/Info.plist' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/file_picker_darwin_file_picker_darwin.bundle/PrivacyInfo.xcprivacy' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/record_ios_record_ios.bundle' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/share_plus_share_plus.bundle' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/record_ios_record_ios.bundle/Info.plist' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/share_plus_share_plus.bundle/Info.plist' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/share_plus_share_plus.bundle/PrivacyInfo.xcprivacy' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/package_info_plus_package_info_plus.bundle' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/record_ios_record_ios.bundle/PrivacyInfo.xcprivacy' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/package_info_plus_package_info_plus.bundle/Info.plist' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/package_info_plus_package_info_plus.bundle/PrivacyInfo.xcprivacy' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/url_launcher_ios_url_launcher_ios.bundle' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/url_launcher_ios_url_launcher_ios.bundle/Info.plist' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/url_launcher_ios_url_launcher_ios.bundle/PrivacyInfo.xcprivacy' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/GoogleUtilities-Logger.o' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/wakelock_plus_wakelock_plus.bundle' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/wakelock_plus_wakelock_plus.bundle/Info.plist' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/wakelock_plus_wakelock_plus.bundle/PrivacyInfo.xcprivacy' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/GoogleUtilities-Environment.o' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/AppAuth.o' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/FlutterGeneratedPluginSwiftPackage.o' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/FlutterGeneratedPluginSwiftPackage.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/GTMSessionFetcherCore.o' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/FlutterGeneratedPluginSwiftPackage.swiftmodule/x86_64-apple-ios-simulator.abi.json' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/FlutterGeneratedPluginSwiftPackage.swiftmodule/x86_64-apple-ios-simulator.swiftdoc' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/AppAuthCore.o' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/FlutterFramework.o' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/FlutterGeneratedPluginSwiftPackage.swiftmodule/x86_64-apple-ios-simulator.swiftmodule' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/AppCheckCore.o' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/FlutterFramework.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/FlutterFramework.swiftmodule/x86_64-apple-ios-simulator.abi.json' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/FlutterFramework.swiftmodule/x86_64-apple-ios-simulator.swiftdoc' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/FlutterFramework.swiftmodule/x86_64-apple-ios-simulator.swiftmodule' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/FBLPromises.o' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/GoogleSignIn.o' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/GTMAppAuth.o' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/GTMAppAuth.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/GTMAppAuth.swiftmodule/x86_64-apple-ios-simulator.abi.json' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/GTMAppAuth.swiftmodule/x86_64-apple-ios-simulator.swiftdoc' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/GTMAppAuth.swiftmodule/x86_64-apple-ios-simulator.swiftmodule' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/flutter_local_notifications.o' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/GoogleUtilities-UserDefaults.o' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/file_picker_darwin.o' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/share_plus.o' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/file_picker_darwin.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/file_picker_darwin.swiftmodule/x86_64-apple-ios-simulator.abi.json' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/file_picker_darwin.swiftmodule/x86_64-apple-ios-simulator.swiftdoc' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/third-party-IsAppEncrypted.o' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/file_picker_darwin.swiftmodule/x86_64-apple-ios-simulator.swiftmodule' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/Runner.app/PlugIns/RunnerTests.xctest' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/audioplayers_darwin.o' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/sign_in_with_apple.o' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/Runner.app/PlugIns/RunnerTests.xctest/AppAuth_AppAuth.bundle' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/audioplayers_darwin.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/sign_in_with_apple.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/audioplayers_darwin.swiftmodule/x86_64-apple-ios-simulator.abi.json' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/Runner.app/PlugIns/RunnerTests.xctest/AppAuth_AppAuthCore.bundle' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/sign_in_with_apple.swiftmodule/x86_64-apple-ios-simulator.abi.json' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/audioplayers_darwin.swiftmodule/x86_64-apple-ios-simulator.swiftdoc' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/Runner.app/PlugIns/RunnerTests.xctest/GTMAppAuth_GTMAppAuth.bundle' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/package_info_plus.o' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/sign_in_with_apple.swiftmodule/x86_64-apple-ios-simulator.swiftdoc' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/audioplayers_darwin.swiftmodule/x86_64-apple-ios-simulator.swiftmodule' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/Runner.app/PlugIns/RunnerTests.xctest/GTMSessionFetcher_GTMSessionFetcherCore.bundle' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/sign_in_with_apple.swiftmodule/x86_64-apple-ios-simulator.swiftmodule' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/Runner.app/PlugIns/RunnerTests.xctest/GoogleSignIn_GoogleSignIn.bundle' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/integration_test.o' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/Runner.app/PlugIns/RunnerTests.xctest/GoogleUtilities_GoogleUtilities-Environment.bundle' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/Runner.app/PlugIns/RunnerTests.xctest/GoogleUtilities_GoogleUtilities-Logger.bundle' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/Runner.app/PlugIns/RunnerTests.xctest/GoogleUtilities_GoogleUtilities-UserDefaults.bundle' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/Runner.app/PlugIns/RunnerTests.xctest/Info.plist' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/Runner.app/PlugIns/RunnerTests.xctest/Promises_FBLPromises.bundle' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/Runner.app/PlugIns/RunnerTests.xctest/RunnerTests' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/flutter_timezone.o' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/Runner.app/PlugIns/RunnerTests.xctest/file_picker_darwin_file_picker_darwin.bundle' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/Runner.app/PlugIns/RunnerTests.xctest/flutter_local_notifications_flutter_local_notifications.bundle' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/Runner.app/PlugIns/RunnerTests.xctest/flutter_secure_storage_darwin_flutter_secure_storage_darwin.bundle' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/Runner.app/PlugIns/RunnerTests.xctest/flutter_timezone_flutter_timezone.bundle' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/Runner.app/PlugIns/RunnerTests.xctest/google_sign_in_ios_google_sign_in_ios.bundle' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/Runner.app/PlugIns/RunnerTests.xctest/package_info_plus_package_info_plus.bundle' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/Runner.app/PlugIns/RunnerTests.xctest/record_ios_record_ios.bundle' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/printing.o' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/record_ios.o' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/Runner.app/PlugIns/RunnerTests.xctest/share_plus_share_plus.bundle' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/printing.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/record_ios.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/Runner.app/PlugIns/RunnerTests.xctest/url_launcher_ios_url_launcher_ios.bundle' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/printing.swiftmodule/x86_64-apple-ios-simulator.abi.json' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/record_ios.swiftmodule/x86_64-apple-ios-simulator.abi.json' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/Runner.app/PlugIns/RunnerTests.xctest/wakelock_plus_wakelock_plus.bundle' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/printing.swiftmodule/x86_64-apple-ios-simulator.swiftdoc' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/record_ios.swiftmodule/x86_64-apple-ios-simulator.swiftdoc' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/google_sign_in_ios.o' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/printing.swiftmodule/x86_64-apple-ios-simulator.swiftmodule' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/record_ios.swiftmodule/x86_64-apple-ios-simulator.swiftmodule' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/RunnerTests.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/google_sign_in_ios.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/RunnerTests.swiftmodule/x86_64-apple-ios-simulator.abi.json' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/RunnerTests.swiftmodule/x86_64-apple-ios-simulator.swiftdoc' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/google_sign_in_ios.swiftmodule/x86_64-apple-ios-simulator.abi.json' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/flutter_secure_storage_darwin.o' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/RunnerTests.swiftmodule/x86_64-apple-ios-simulator.swiftmodule' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/google_sign_in_ios.swiftmodule/x86_64-apple-ios-simulator.swiftdoc' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/flutter_secure_storage_darwin.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/google_sign_in_ios.swiftmodule/x86_64-apple-ios-simulator.swiftmodule' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/flutter_secure_storage_darwin.swiftmodule/x86_64-apple-ios-simulator.abi.json' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/wakelock_plus.o' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/flutter_secure_storage_darwin.swiftmodule/x86_64-apple-ios-simulator.swiftdoc' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/flutter_secure_storage_darwin.swiftmodule/x86_64-apple-ios-simulator.swiftmodule' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/url_launcher_ios.o' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/url_launcher_ios.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/url_launcher_ios.swiftmodule/x86_64-apple-ios-simulator.abi.json' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/url_launcher_ios.swiftmodule/x86_64-apple-ios-simulator.swiftdoc' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/url_launcher_ios.swiftmodule/x86_64-apple-ios-simulator.swiftmodule' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/Runner.app' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/Runner.app/AppAuth_AppAuth.bundle' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/Runner.app/AppAuth_AppAuthCore.bundle' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/Runner.app/AppFrameworkInfo.plist' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/Runner.app/Assets.car' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/Runner.app/Base.lproj/LaunchScreen.storyboardc' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/Runner.app/Base.lproj/Main.storyboardc' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/Runner.app/Frameworks' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/Runner.app/Frameworks/Testing.framework' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/Runner.app/Frameworks/XCTAutomationSupport.framework' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/Runner.app/Frameworks/XCTest.framework' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/Runner.app/Frameworks/XCTestCore.framework' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/Runner.app/Frameworks/XCTestSupport.framework' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/Runner.app/Frameworks/XCUIAutomation.framework' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/Runner.app/Frameworks/XCUnit.framework' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/Runner.app/Frameworks/libXCTestBundleInject.dylib' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/Runner.app/Frameworks/libXCTestSwiftSupport.dylib' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/Runner.app/GTMAppAuth_GTMAppAuth.bundle' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/Runner.app/GTMSessionFetcher_GTMSessionFetcherCore.bundle' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/Runner.app/GoogleSignIn_GoogleSignIn.bundle' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/Runner.app/GoogleUtilities_GoogleUtilities-Environment.bundle' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/Runner.app/GoogleUtilities_GoogleUtilities-Logger.bundle' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/Runner.app/GoogleUtilities_GoogleUtilities-UserDefaults.bundle' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/Runner.app/Info.plist' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/Runner.app/PkgInfo' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/Runner.app/PlugIns' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/Runner.app/PrivacyInfo.xcprivacy' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/Runner.app/Promises_FBLPromises.bundle' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/Runner.app/Runner' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/Runner.app/Runner.debug.dylib' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/Runner.app/__preview.dylib' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/Runner.app/file_picker_darwin_file_picker_darwin.bundle' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/Runner.app/flutter_local_notifications_flutter_local_notifications.bundle' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/Runner.app/flutter_secure_storage_darwin_flutter_secure_storage_darwin.bundle' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/Runner.app/flutter_timezone_flutter_timezone.bundle' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/Runner.app/google_sign_in_ios_google_sign_in_ios.bundle' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/Runner.app/package_info_plus_package_info_plus.bundle' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/Runner.app/record_ios_record_ios.bundle' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/Runner.app/share_plus_share_plus.bundle' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/Runner.app/url_launcher_ios_url_launcher_ios.bundle' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/Runner.app/wakelock_plus_wakelock_plus.bundle' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/Runner.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/Runner.swiftmodule/x86_64-apple-ios-simulator.abi.json' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/Runner.swiftmodule/x86_64-apple-ios-simulator.swiftdoc' is located outside of the allowed root paths.
+
+warning: Stale file '/Users/macbookpro/Documents/ustoz_jurnalist_v2/build/ios/Debug-iphonesimulator/Runner.swiftmodule/x86_64-apple-ios-simulator.swiftmodule' is located outside of the allowed root paths.
+
+note: Run script build phase 'Run Script' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'Runner' from project 'Runner')
+note: Run script build phase 'Thin Binary' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'Runner' from project 'Runner')
+2026-11-08 02:55:31.919 xcodebuild[79469:453733] [MT] IDETestOperationsObserverDebug: 19.114 elapsed -- Testing started completed.
+2026-11-08 02:55:31.919 xcodebuild[79469:453733] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-11-08 02:55:31.919 xcodebuild[79469:453733] [MT] IDETestOperationsObserverDebug: 19.114 sec, +19.114 sec -- end
+Testing started
