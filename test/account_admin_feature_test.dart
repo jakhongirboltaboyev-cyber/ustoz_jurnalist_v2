@@ -11,16 +11,34 @@ class VerifiedAccountFixture extends AccountController {
   Future<void> fetchAccountDetails() async {}
 }
 
+class ExpiredAccountApi extends AccountApi {
+  ExpiredAccountApi(super.base);
+
+  @override
+  Future<Map<String, dynamic>> call(
+    String method,
+    String path, {
+    String? token,
+    Map<String, dynamic>? data,
+  }) async {
+    throw const AccountExpired();
+  }
+}
+
 void main() {
   test(
     'Failed account verification removes cached administrator affordances',
     () async {
-      final c = AccountController(DemoState());
+      final c = AccountController(
+        DemoState(),
+        apiFactory: ExpiredAccountApi.new,
+      );
       c.token = 'fixture-token';
       c.uid = '00000000-0000-0000-0000-000000000001';
       c.roles = ['admin'];
       await c.fetchAccountDetails();
       expect(c.roles, isEmpty);
+      expect(c.token, isNull);
       c.dispose();
     },
   );
@@ -34,6 +52,8 @@ void main() {
     expect(controller.isEditor, isFalse);
     expect(controller.isGoogleLinked, isFalse);
     expect(controller.isTelegramLinked, isFalse);
+    expect(controller.canLinkGoogle, isFalse);
+    expect(controller.canLinkTelegram, isFalse);
 
     // Editor role
     controller.roles = ['editor'];
@@ -110,6 +130,25 @@ void main() {
 
       // Both are linked, so both have "Uzish" button
       expect(find.text('Uzish'), findsNWidgets(2));
+    },
+  );
+
+  testWidgets(
+    'AccountPage hides provider linking actions unsupported by this app',
+    (tester) async {
+      final controller = VerifiedAccountFixture();
+      addTearDown(controller.dispose);
+      controller.uid = '00000000-0000-0000-0000-000000000003';
+      controller.token = 'mock-valid-token';
+      controller.bound = true;
+
+      await tester.pumpWidget(
+        MaterialApp(home: AccountPage(controller: controller)),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Bog‘lash'), findsNothing);
+      expect(find.text('Bu ilovada bog‘lash mavjud emas'), findsNWidgets(2));
     },
   );
 

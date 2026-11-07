@@ -188,7 +188,7 @@ class _AccountPageState extends State<AccountPage> {
           ),
           const SizedBox(height: 4),
           const Text(
-            'Google va Telegram hisoblaringizni bitta profilga bog‘lang. Istalgan qurilmadan o‘z akkauntingizga kirishingiz mumkin.',
+            'Faqat shu ilovada qo‘llab-quvvatlanadigan hisob bog‘lash amallari ko‘rsatiladi. Bog‘langan hisoblar bitta profilga kirish uchun xizmat qiladi.',
             style: TextStyle(fontSize: 13, color: Palette.muted),
           ),
           const SizedBox(height: 10),
@@ -207,7 +207,11 @@ class _AccountPageState extends State<AccountPage> {
                 style: TextStyle(fontWeight: FontWeight.w600),
               ),
               subtitle: Text(
-                c.isGoogleLinked ? 'Bog‘langan' : 'Bog‘lanmagan',
+                c.isGoogleLinked
+                    ? 'Bog‘langan'
+                    : c.canLinkGoogle
+                    ? 'Bog‘lanmagan'
+                    : 'Bu ilovada bog‘lash mavjud emas',
                 style: TextStyle(
                   color: c.isGoogleLinked ? Colors.green : Palette.muted,
                   fontWeight: c.isGoogleLinked
@@ -228,7 +232,8 @@ class _AccountPageState extends State<AccountPage> {
                             }),
                       child: const Text('Uzish'),
                     )
-                  : FilledButton.tonal(
+                  : c.canLinkGoogle
+                  ? FilledButton.tonal(
                       onPressed: working || c.busy
                           ? null
                           : () => action(() async {
@@ -244,7 +249,8 @@ class _AccountPageState extends State<AccountPage> {
                               }
                             }),
                       child: const Text('Bog‘lash'),
-                    ),
+                    )
+                  : null,
             ),
           ),
           Card(
@@ -262,7 +268,11 @@ class _AccountPageState extends State<AccountPage> {
                 style: TextStyle(fontWeight: FontWeight.w600),
               ),
               subtitle: Text(
-                c.isTelegramLinked ? 'Bog‘langan' : 'Bog‘lanmagan',
+                c.isTelegramLinked
+                    ? 'Bog‘langan'
+                    : c.canLinkTelegram
+                    ? 'Bog‘lanmagan'
+                    : 'Bu ilovada bog‘lash mavjud emas',
                 style: TextStyle(
                   color: c.isTelegramLinked ? Colors.green : Palette.muted,
                   fontWeight: c.isTelegramLinked
@@ -283,7 +293,8 @@ class _AccountPageState extends State<AccountPage> {
                             }),
                       child: const Text('Uzish'),
                     )
-                  : FilledButton.tonal(
+                  : c.canLinkTelegram
+                  ? FilledButton.tonal(
                       onPressed: working || c.busy
                           ? null
                           : () => action(() async {
@@ -299,7 +310,8 @@ class _AccountPageState extends State<AccountPage> {
                               }
                             }),
                       child: const Text('Bog‘lash'),
-                    ),
+                    )
+                  : null,
             ),
           ),
           if (c.identities.length <= 1)

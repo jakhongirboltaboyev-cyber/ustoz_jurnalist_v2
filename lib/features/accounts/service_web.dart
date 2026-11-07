@@ -124,6 +124,8 @@ class QueuedAccountRepository implements LocalRepository {
   }
 }
 
+typedef AccountApiFactory = AccountApi Function(String base);
+
 class AccountController extends ChangeNotifier {
   static final base = const String.fromEnvironment('USTOZ_API_URL').isNotEmpty
       ? const String.fromEnvironment('USTOZ_API_URL')
@@ -148,6 +150,8 @@ class AccountController extends ChangeNotifier {
       'Ilovani @ustozjurnalistbot orqali oching. HTTPS server sozlangan bo‘lishi kerak.';
   bool get configured =>
       base.startsWith('https://') && telegramInitData.isNotEmpty;
+  bool get canLinkGoogle => false;
+  bool get canLinkTelegram => configured;
   bool get signedIn => uid != null && token != null;
   bool get accountActive => bound && signedIn;
   bool get isSuperAdmin => roles.contains('superadmin');
@@ -156,9 +160,12 @@ class AccountController extends ChangeNotifier {
   bool get isGoogleLinked => identities.any((i) => i['provider'] == 'google');
   bool get isTelegramLinked =>
       identities.any((i) => i['provider'] == 'telegram');
-  AccountController(this.guest) {
+  final AccountApiFactory _apiFactory;
+  AccountController(this.guest, {AccountApiFactory? apiFactory})
+    : _apiFactory = apiFactory ?? ((base) => AccountApi(base)) {
     active = guest;
   }
+  AccountApi _api() => _apiFactory(base);
   Future<void> initialize() async {
     initializeTelegram();
     // Sessions are memory-only; fresh signed Telegram launch data is exchanged
@@ -252,10 +259,16 @@ class AccountController extends ChangeNotifier {
     final requestedToken = token, requestedUid = uid;
     if (requestedToken == null) return;
     try {
-      final accountRes = await AccountApi(base)
-          .call('GET', '/v1/me/account', token: requestedToken);
-      final idRes = await AccountApi(base)
-          .call('GET', '/v1/me/identities', token: requestedToken);
+      final accountRes = await _api().call(
+        'GET',
+        '/v1/me/account',
+        token: requestedToken,
+      );
+      final idRes = await _api().call(
+        'GET',
+        '/v1/me/identities',
+        token: requestedToken,
+      );
       if (_disposed || token != requestedToken || uid != requestedUid) return;
       status = (accountRes['status'] as String?) ?? 'active';
       roles = List<String>.from(accountRes['roles'] as List? ?? []);
@@ -266,22 +279,34 @@ class AccountController extends ChangeNotifier {
           .toList();
       notifyListeners();
     } on AccountExpired {
-      if (_disposed || token != requestedToken || uid != requestedUid) return;
-      token = null;
-      roles = [];
-      message = 'Sessiya tugagan. Qayta kiring. Lokal qoralamalar saqlandi.';
-      notifyListeners();
+      _invalidateSession(
+        requestedToken,
+        requestedUid,
+        'Sessiya tugagan. Qayta kiring. Lokal qoralamalar saqlandi.',
+      );
     } on AccountForbidden {
-      if (_disposed || token != requestedToken || uid != requestedUid) return;
-      token = null;
-      roles = [];
-      message = 'Hisobga kirish cheklangan. Lokal qoralamalar saqlandi.';
-      notifyListeners();
+      _invalidateSession(
+        requestedToken,
+        requestedUid,
+        'Hisobga kirish cheklangan. Lokal qoralamalar saqlandi.',
+      );
     } catch (_) {
       if (_disposed || token != requestedToken || uid != requestedUid) return;
       roles = [];
       notifyListeners();
     }
+  }
+
+  void _invalidateSession(
+    String? requestedToken,
+    String? requestedUid,
+    String reason,
+  ) {
+    if (_disposed || token != requestedToken || uid != requestedUid) return;
+    token = null;
+    roles = [];
+    message = reason;
+    notifyListeners();
   }
 
   Future<void> linkGoogle(String idToken) async {
@@ -487,6 +512,7 @@ class AccountController extends ChangeNotifier {
 
   Future<void> sync() async {
     if (busy || !configured) return;
+    final requestedToken = token, requestedUid = uid;
     busy = true;
     try {
       if (!accountActive || conflict) return;
@@ -505,7 +531,7 @@ class AccountController extends ChangeNotifier {
       final result = await AccountApi(base).call(
         'PUT',
         '/v1/sync',
-        token: token,
+        token: requestedToken,
         data: {
           'base_revision': meta?['revision'] ?? 0,
           'mutation_id': outbox!['mutation'],
@@ -523,8 +549,17 @@ class AccountController extends ChangeNotifier {
       message =
           'Telefonda va serverda turli nusxalar bor. Tanlov talab qilinadi.';
     } on AccountExpired {
-      message =
-          'Sessiya tugagan. Botni qayta ochib kiring. Lokal nusxa saqlandi.';
+      _invalidateSession(
+        requestedToken,
+        requestedUid,
+        'Sessiya tugagan. Botni qayta ochib kiring. Lokal nusxa saqlandi.',
+      );
+    } on AccountForbidden {
+      _invalidateSession(
+        requestedToken,
+        requestedUid,
+        'Hisobga kirish cheklangan. Lokal nusxa saqlandi.',
+      );
     } catch (_) {
       message =
           'Serverga ulanilmadi. Lokal xizmatlar ishlaydi; navbat saqlandi.';
