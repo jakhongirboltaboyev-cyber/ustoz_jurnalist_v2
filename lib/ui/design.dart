@@ -57,23 +57,26 @@ class PageFrame extends StatelessWidget {
   final String title;
   final List<Widget> children;
   final bool showDemo;
+  final Widget? footer;
   const PageFrame({
     super.key,
     required this.title,
     required this.children,
-    this.showDemo = true,
+    this.showDemo = false,
+    this.footer,
   });
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(title: Text(title)),
     body: Content(showDemo: showDemo, children: children),
+    bottomNavigationBar: footer == null ? null : SafeArea(child: footer!),
   );
 }
 
 class Content extends StatelessWidget {
   final List<Widget> children;
   final bool showDemo;
-  const Content({super.key, required this.children, this.showDemo = true});
+  const Content({super.key, required this.children, this.showDemo = false});
   @override
   Widget build(BuildContext context) => SingleChildScrollView(
     child: Center(
@@ -83,10 +86,7 @@ class Content extends StatelessWidget {
           padding: const EdgeInsets.all(20),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              if (showDemo) ...[const DemoLabel(), const SizedBox(height: 20)],
-              ...children,
-            ],
+            children: [...children],
           ),
         ),
       ),
@@ -97,15 +97,7 @@ class Content extends StatelessWidget {
 class DemoLabel extends StatelessWidget {
   const DemoLabel({super.key});
   @override
-  Widget build(BuildContext context) => const Text(
-    'DEMO • Namunaviy kontent',
-    style: TextStyle(
-      color: Palette.muted,
-      fontSize: 11,
-      letterSpacing: 1.3,
-      fontWeight: FontWeight.w700,
-    ),
-  );
+  Widget build(BuildContext context) => const SizedBox.shrink();
 }
 
 class Brand extends StatelessWidget {

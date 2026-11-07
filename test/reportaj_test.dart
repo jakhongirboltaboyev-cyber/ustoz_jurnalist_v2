@@ -177,7 +177,7 @@ void main() {
   }
 
   testWidgets(
-    'Existing Reportyorlik opens nine articles, preserves old demo access',
+    'Existing Reportyorlik opens nine real articles without placeholders',
     (t) async {
       await t.runAsync(() async {
         for (final l in reportajLessons) {
@@ -193,7 +193,7 @@ void main() {
       );
       expect(find.byType(ReportajCoursePage), findsOneWidget);
       expect(find.text('1. Hamma voqea ham reportajmi?'), findsOneWidget);
-      expect(find.text('Oldingi namunaviy mashg‘ulotlar'), findsOneWidget);
+      expect(find.text('Oldingi namunaviy mashg‘ulotlar'), findsNothing);
       expect(find.text('9. Insert, intershum va fishka'), findsOneWidget);
       await t.tap(find.text('1. Hamma voqea ham reportajmi?'));
       await t.pump();

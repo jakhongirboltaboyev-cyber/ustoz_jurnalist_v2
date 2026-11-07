@@ -19,9 +19,9 @@ void main() {
     await tester.pumpWidget(const UstozApp());
     for (final entry in [
       (1, 'O‘rgan. Amalda qo‘lla. O‘z yo‘lingni boshla.'),
-      (2, 'Media markazi'),
-      (3, 'Birgalikda o‘rganamiz va tajriba almashamiz.'),
-      (4, 'Profilni tahrirlash'),
+      (2, 'Yangiliklar'),
+      (3, 'Chat faqat akkaunt bilan kirgan ishtirokchilarga ochiq.'),
+      (4, 'Akkauntga kirilmagan'),
       (0, 'Yana bir qadam.'),
     ]) {
       await tester.tap(find.byType(NavigationDestination).at(entry.$1));
@@ -30,32 +30,19 @@ void main() {
       expect(tester.takeException(), isNull);
     }
   });
-  testWidgets('Course lesson completion updates demo state and back works', (
+  testWidgets('Only published Journalism lesson is shown in its module', (
     tester,
   ) async {
-    final state = DemoState();
     await tester.pumpWidget(
       MaterialApp(
         theme: appTheme(),
-        home: ModulePage(title: 'Reportyorlik', state: state),
+        home: ModulePage(title: 'Jurnalistik darslar', state: DemoState()),
       ),
     );
-    await tester.ensureVisible(find.text('Oldingi namunaviy mashg‘ulotlar'));
-    await tester.tap(find.text('Oldingi namunaviy mashg‘ulotlar'));
     await tester.pumpAndSettle();
-    await tester.ensureVisible(find.text('Asosiy tushunchalar'));
-    await tester.tap(find.text('Asosiy tushunchalar'));
-    await tester.pumpAndSettle();
-    await tester.ensureVisible(find.text('Darsni yakunlash'));
-    await tester.tap(find.text('Darsni yakunlash'));
-    await tester.pumpAndSettle();
-    expect(
-      state.completed,
-      contains('lesson-v2:Reportyorlik:Asosiy tushunchalar'),
-    );
-    await tester.pageBack();
-    await tester.pumpAndSettle();
-    expect(find.text('Amaliy misol'), findsOneWidget);
+    expect(find.text('1-dars. Jurnalistika nima?'), findsOneWidget);
+    expect(find.text('Asosiy tushunchalar'), findsNothing);
+    expect(find.text('Amaliy misol'), findsNothing);
   });
   testWidgets('Spelling scope is limited and stale results clear', (
     tester,
@@ -96,8 +83,8 @@ void main() {
     await tester.ensureVisible(find.text('Saqlash'));
     await tester.tap(find.text('Saqlash'));
     await tester.pumpAndSettle();
-    expect(find.text('Maydonni to‘ldiring'), findsOneWidget);
-    expect(state.name, 'Jahongir');
+    expect(find.text('Maydonni to‘ldiring'), findsWidgets);
+    expect(state.name, '');
   });
   testWidgets('Layouts fit compact phones, tablets and enlarged text', (
     tester,
@@ -152,6 +139,7 @@ void main() {
       ),
     );
     await tester.enterText(find.byType(TextFormField).first, 'Aziza Karimova');
+    await tester.enterText(find.byType(TextFormField).at(1), 'Muharrir');
     await tester.ensureVisible(find.text('Keyingi qadam'));
     await tester.tap(find.text('Keyingi qadam'));
     await tester.pumpAndSettle();

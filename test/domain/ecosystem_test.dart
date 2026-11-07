@@ -75,6 +75,7 @@ void main() {
   );
   test('Public DTO excludes private data; visibility defaults off', () {
     final s = DemoState();
+    s.updateProfile('Private Full Name', 'Jurnalist', 'Toshkent');
     s.cv.email = 'private@example.test';
     s.cv.phone = '12345';
     s.updateLego('skill', 'action', 'interest');
@@ -91,7 +92,7 @@ void main() {
     expect(p.values, isNot(contains(s.name)));
     s.visibility(false);
     expect(s.ownPublicProfile, isNull);
-    expect(s.setNickname('qalam_01'), false);
+    expect(s.setNickname('qalam_01'), true);
     expect(s.setNickname('two words'), false);
   });
   test('Rating levels respect bounds', () {

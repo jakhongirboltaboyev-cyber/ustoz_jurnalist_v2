@@ -141,9 +141,9 @@ class User {
   String name, profession, city;
   User({
     this.id = 'local-user-1',
-    this.name = 'Jahongir',
-    this.profession = 'Jurnalist',
-    this.city = 'Toshkent',
+    this.name = '',
+    this.profession = '',
+    this.city = '',
   });
   Map<String, dynamic> toJson() => {
     'id': id,
@@ -214,9 +214,9 @@ class CVProfile {
   int template;
   CVProfile({
     this.userId = 'local-user-1',
-    this.fullName = 'Jahongir',
-    this.profession = 'Jurnalist',
-    this.city = 'Toshkent',
+    this.fullName = '',
+    this.profession = '',
+    this.city = '',
     this.email = '',
     this.phone = '',
     this.about = '',

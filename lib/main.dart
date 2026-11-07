@@ -15,6 +15,8 @@ import 'ui/design.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  PaintingBinding.instance.imageCache.maximumSizeBytes = 12 * 1024 * 1024;
+  PaintingBinding.instance.imageCache.maximumSize = 24;
   DemoState state;
   try {
     state = await DemoState.restore(await FileRepository.open());
@@ -138,7 +140,7 @@ class _AppShellState extends State<AppShell> {
                 ),
                 CoursesPage(state: state),
                 MediaPage(state: state),
-                CommunityPage(state: state),
+                CommunityPage(state: state, active: index == 3),
                 ProfilePage(state: state),
               ],
             ),

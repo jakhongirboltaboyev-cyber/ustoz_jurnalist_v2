@@ -1,3 +1,4 @@
+import '../news/view.dart';
 import '../reportaj/page.dart';
 
 import 'dart:async';
@@ -44,6 +45,7 @@ class _HomeLearningFeedState extends State<HomeLearningFeed>
   String? owner, error;
   Timer? midnight;
   int page = 0;
+  List<NewsCardData> newsCards = [];
   @override
   void initState() {
     super.initState();
@@ -84,6 +86,7 @@ class _HomeLearningFeedState extends State<HomeLearningFeed>
       );
       await candidate.load();
       final loaded = await HomeFeedCatalog.load();
+      final latest = await loadNewsSnapshot();
       if (!mounted || owner != key) {
         candidate.dispose();
         return;
@@ -92,8 +95,18 @@ class _HomeLearningFeedState extends State<HomeLearningFeed>
       setState(() {
         controller = candidate;
         catalog = loaded;
+        newsCards = latest.take(3).toList();
         error = null;
       });
+      unawaited(
+        loadNews().then((fresh) {
+          if (mounted && owner == key) {
+            setState(() {
+              newsCards = fresh.take(3).toList();
+            });
+          }
+        }),
+      );
       scheduleMidnight();
     } catch (_) {
       candidate?.dispose();
@@ -229,6 +242,11 @@ class _HomeLearningFeedState extends State<HomeLearningFeed>
   );
   Widget item(FeedEntry entry) {
     switch (entry.type) {
+      case 'news':
+        return NewsTile(
+          item: newsCards.firstWhere((n) => n.id == entry.id),
+          compact: true,
+        );
       case 'reportaj_snippet':
         final snippet = entry.reportaj!;
         return tile(
@@ -429,10 +447,15 @@ class _HomeLearningFeedState extends State<HomeLearningFeed>
             child: Text(controller!.error!),
           );
         }
-        final entries = catalog!.entriesFor(
-          widget.state.completed,
-          DateTime.now(),
-        );
+        final entries = [
+          ...catalog!
+              .entriesFor(widget.state.completed, DateTime.now())
+              .take(1),
+          for (final card in newsCards) FeedEntry(card.id, 'news'),
+          ...catalog!
+              .entriesFor(widget.state.completed, DateTime.now())
+              .skip(1),
+        ];
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [

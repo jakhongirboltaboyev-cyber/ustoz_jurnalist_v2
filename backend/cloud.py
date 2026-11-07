@@ -18,7 +18,7 @@ from backend.cloud_transport import (CloudTransportMiddleware, DIRECT_HTTPS, REN
                                      public_origin, transport_mode)
 from backend.telegram_webhook import TelegramSender, webhook_router
 
-MIGRATION_HEAD = '0003_account_admin'
+MIGRATION_HEAD = '0004_community'
 
 
 def schema_ready(engine):
@@ -32,6 +32,9 @@ def schema_ready(engine):
         connection.execute(text('SELECT user_id FROM user_roles LIMIT 0'))
         connection.execute(text('SELECT id FROM admin_audit LIMIT 0'))
         connection.execute(text('SELECT content_key FROM admin_contents LIMIT 0'))
+        connection.execute(text('SELECT id FROM community_messages LIMIT 0'))
+        connection.execute(text('SELECT message_id FROM community_reports LIMIT 0'))
+        connection.execute(text('SELECT blocked_id FROM community_blocks LIMIT 0'))
 
 
 def create_app(*, settings=None, sender=None, testing=False, web_root=None):

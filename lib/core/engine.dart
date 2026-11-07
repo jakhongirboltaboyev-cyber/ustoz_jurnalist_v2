@@ -148,7 +148,7 @@ class RecommendationEngine implements LocalRecommendationStrategy {
         reason = 'Mos bepul dars yakunlangan va mavzuga bir necha tashrifda qiziqish bildirgansiz. Kurs tavsifini ixtiyoriy ko‘ring.';
         evidence.addAll(c.topics.expand(a.evidenceFor).map((e) => e.id));
       } else if (c.kind == ActivityKind.fakeNews) {
-        reason = 'Mavjud demo vaziyatda manbani tekshirishni mashq qiling.';
+        reason = 'Vaziyatda manbani tekshirishni mashq qiling.';
       } else if (c.kind == ActivityKind.cv) {
         reason = 'CVning ixtiyoriy bo‘limlarini davom ettirishingiz mumkin.';
       } else if (interest > 0) {

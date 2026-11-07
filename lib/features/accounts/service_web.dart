@@ -26,7 +26,14 @@ Uri accountEndpoint(String base, String path) {
       uri.hasFragment) {
     throw const FormatException('HTTPS server manzili kerak');
   }
-  return uri.replace(path: path);
+  final relative = Uri.parse(path);
+  if (!path.startsWith('/') || relative.hasAuthority || relative.hasFragment) {
+    throw const FormatException('Invalid API path');
+  }
+  return uri.replace(
+    path: relative.path,
+    query: relative.hasQuery ? relative.query : null,
+  );
 }
 
 class AccountApi {

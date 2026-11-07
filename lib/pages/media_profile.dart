@@ -1,3 +1,5 @@
+import '../features/news/view.dart';
+import '../features/community/page.dart';
 import '../features/notiqlik/session.dart';
 import '../features/accounts/page.dart';
 import '../features/accounts/service.dart';
@@ -22,21 +24,7 @@ class MediaPage extends StatelessWidget {
   final DemoState state;
   const MediaPage({super.key, required this.state});
   @override
-  Widget build(BuildContext context) => Content(
-    children: [
-      Text('Media markazi', style: Theme.of(context).textTheme.headlineMedium),
-      const Text('Muhim materiallar va amaliy qo‘llanmalar.'),
-      const SizedBox(height: 24),
-      for (final title in materialTitles)
-        EditorialCard(
-          title: title,
-          subtitle: 'Tahririyat tanlovi • 5 daqiqa o‘qish',
-          icon: Icons.newspaper_rounded,
-          onTap: () =>
-              openPage(context, MaterialPage(title: title, state: state)),
-        ),
-    ],
-  );
+  Widget build(BuildContext context) => const NewsFeed();
 }
 
 class MaterialPage extends StatelessWidget {
@@ -61,7 +49,7 @@ class MaterialPage extends StatelessWidget {
       Text(title, style: Theme.of(context).textTheme.headlineMedium),
       const Section('Ishonchli jurnalistika manbadan boshlanadi'),
       const Text(
-        'Bu namunaviy material. Axborotni chop etishdan oldin muallifni, sanani, birlamchi manbani va dalillarni tekshiring. Bir nechta mustaqil manbani solishtiring. Fakt va fikrni ajrating.',
+        'Bu avval saqlangan material havolasi. Asl manbani Media bo‘limidan oching.',
       ),
       const SizedBox(height: 24),
       ListenableBuilder(
@@ -79,86 +67,10 @@ class MaterialPage extends StatelessWidget {
 
 class CommunityPage extends StatelessWidget {
   final DemoState state;
-  const CommunityPage({super.key, required this.state});
+  final bool active;
+  const CommunityPage({super.key, required this.state, this.active = true});
   @override
-  Widget build(BuildContext context) => Content(
-    children: [
-      Text('Hamjamiyat', style: Theme.of(context).textTheme.headlineMedium),
-      const Text('Birgalikda o‘rganamiz va tajriba almashamiz.'),
-      const SizedBox(height: 24),
-      EditorialCard(
-        title: 'Haftaning muhokamasi',
-        subtitle: 'Jurnalistning manba oldidagi mas’uliyati qanday?',
-        label: 'Demo muhokama',
-        icon: Icons.forum_outlined,
-        color: Palette.red,
-        onTap: () => openPage(context, DiscussionPage(state: state)),
-      ),
-      EditorialCard(
-        title: 'Media ustaxonasi',
-        subtitle: 'Shanba • namunaviy tadbir',
-        label: 'Onlayn uchrashuv',
-        icon: Icons.groups_outlined,
-        color: Palette.green,
-        onTap: () =>
-            notice(context, 'Demo: tadbirga ro‘yxatdan o‘tish ulanmagan.'),
-      ),
-    ],
-  );
-}
-
-class DiscussionPage extends StatefulWidget {
-  final DemoState state;
-  const DiscussionPage({super.key, required this.state});
-  @override
-  State<DiscussionPage> createState() => _DiscussionPageState();
-}
-
-class _DiscussionPageState extends State<DiscussionPage> {
-  final controller = TextEditingController();
-  List<String> get replies => widget.state.discussionReplies;
-  @override
-  void dispose() {
-    controller.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) => PageFrame(
-    title: 'Muhokama',
-    children: [
-      const Section('Manba oldidagi mas’uliyat'),
-      const Text(
-        'Aziza • Demo\nManbaning so‘zlarini kontekstdan uzmaslik muhim.',
-      ),
-      const SizedBox(height: 20),
-      for (final reply in replies)
-        Card(
-          child: ListTile(
-            title: Text(reply),
-            subtitle: const Text('Siz • mahalliy demo javob'),
-          ),
-        ),
-      TextField(
-        controller: controller,
-        maxLength: 500,
-        decoration: const InputDecoration(labelText: 'Fikringiz'),
-      ),
-      PrimaryButton(
-        'Demo javob qo‘shish',
-        onPressed: () {
-          if (controller.text.trim().isEmpty) {
-            notice(context, 'Fikringizni yozing.');
-            return;
-          }
-          setState(() {
-            widget.state.addDiscussionReply(controller.text);
-            controller.clear();
-          });
-        },
-      ),
-    ],
-  );
+  Widget build(BuildContext context) => CommunityChat(active: active);
 }
 
 class ProfilePage extends StatelessWidget {
@@ -169,84 +81,107 @@ class ProfilePage extends StatelessWidget {
     listenable: state,
     builder: (context, _) => Content(
       children: [
-        Text('Profil', style: Theme.of(context).textTheme.headlineMedium),
-        if (AccountScope.of(context) case final accounts?)
-          TextButton.icon(
-            onPressed: () =>
-                openPage(context, AccountPage(controller: accounts)),
-            icon: const Icon(Icons.manage_accounts_outlined),
-            label: Text(
-              accounts.signedIn
-                  ? 'Mening ${accounts.providerLabel} akkauntim'
-                  : accounts.loginLabel,
-            ),
+        if (AccountScope.of(context)?.accountActive != true) ...[
+          Text('Profil', style: Theme.of(context).textTheme.headlineMedium),
+          const Icon(Icons.person_outline, size: 60),
+          const Text('Akkauntga kirilmagan'),
+          const Text(
+            'Darslar, til vositalari va CV’dan mehmon sifatida foydalanishingiz mumkin.',
           ),
-        const SizedBox(height: 24),
-        Row(
-          children: [
-            CircleAvatar(
-              radius: 34,
-              backgroundColor: const Color(0xffE4ECFA),
-              child: Text(
-                state.name.characters.first,
-                style: const TextStyle(fontSize: 28, color: Palette.blue),
-              ),
+          if (AccountScope.of(context) case final accounts?)
+            FilledButton(
+              onPressed: () =>
+                  openPage(context, AccountPage(controller: accounts)),
+              child: Text(accounts.loginLabel),
             ),
-            const SizedBox(width: 18),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    state.name,
-                    style: Theme.of(context).textTheme.titleLarge,
-                  ),
-                  Text('${state.profession} • ${state.city}'),
-                ],
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 20),
-        TextButton.icon(
-          onPressed: () => openPage(context, EditProfilePage(state: state)),
-          icon: const Icon(Icons.edit_outlined),
-          label: const Text('Profilni tahrirlash'),
-        ),
-        for (final item in [
-          (
-            'Notiqlik — mening yo‘lim',
-            Icons.record_voice_over,
-            NotiqlikHost(state: state, entry: NotiqlikEntry.profile),
-          ),
-          ('Portfolio', Icons.folder_outlined, PortfolioPage(state: state)),
-          ('Reyting', Icons.bar_chart_rounded, RankingBoard(state: state)),
-          ('Mening CV’im', Icons.description_outlined, CvPage(state: state)),
-          (
-            'Saqlangan materiallar',
-            Icons.bookmark_outline,
-            SavedPage(state: state),
-          ),
-        ])
+          const Section('Shaxsiy vositalar'),
           Card(
             child: ListTile(
-              title: Text(item.$1),
-              leading: Icon(item.$2, color: Palette.blue),
-              trailing: const Icon(Icons.chevron_right),
-              onTap: () => openPage(context, item.$3),
+              title: const Text('CV yaratish'),
+              leading: const Icon(Icons.description_outlined),
+              onTap: () => openPage(context, CvPage(state: state)),
             ),
           ),
-        PersonalLego(state: state),
-        TextButton(
-          onPressed: () => openPage(context, ProgressPage(state: state)),
-          child: const Text('Rivojlanish tarixi'),
-        ),
-        const Section('Mening natijam'),
-        Text('${state.completed.length} ta demo dars yakunlangan'),
-        const SizedBox(height: 12),
-        const Text(
-          'Akkaunt va sinxronlash holatini akkaunt bo‘limida ko‘ring. Lokal ma’lumotlar telefonda saqlanadi.',
-        ),
+        ] else ...[
+          Text('Profil', style: Theme.of(context).textTheme.headlineMedium),
+          if (AccountScope.of(context) case final accounts?)
+            TextButton.icon(
+              onPressed: () =>
+                  openPage(context, AccountPage(controller: accounts)),
+              icon: const Icon(Icons.manage_accounts_outlined),
+              label: Text(
+                accounts.signedIn
+                    ? 'Mening ${accounts.providerLabel} akkauntim'
+                    : accounts.loginLabel,
+              ),
+            ),
+          const SizedBox(height: 24),
+          Row(
+            children: [
+              CircleAvatar(
+                radius: 34,
+                backgroundColor: const Color(0xffE4ECFA),
+                child: Text(
+                  state.name.isEmpty ? '?' : state.name.characters.first,
+                  style: const TextStyle(fontSize: 28, color: Palette.blue),
+                ),
+              ),
+              const SizedBox(width: 18),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      state.name,
+                      style: Theme.of(context).textTheme.titleLarge,
+                    ),
+                    Text('${state.profession} • ${state.city}'),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 20),
+          TextButton.icon(
+            onPressed: () => openPage(context, EditProfilePage(state: state)),
+            icon: const Icon(Icons.edit_outlined),
+            label: const Text('Profilni tahrirlash'),
+          ),
+          for (final item in [
+            (
+              'Notiqlik — mening yo‘lim',
+              Icons.record_voice_over,
+              NotiqlikHost(state: state, entry: NotiqlikEntry.profile),
+            ),
+            ('Portfolio', Icons.folder_outlined, PortfolioPage(state: state)),
+
+            ('Mening CV’im', Icons.description_outlined, CvPage(state: state)),
+            (
+              'Saqlangan materiallar',
+              Icons.bookmark_outline,
+              SavedPage(state: state),
+            ),
+          ])
+            Card(
+              child: ListTile(
+                title: Text(item.$1),
+                leading: Icon(item.$2, color: Palette.blue),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () => openPage(context, item.$3),
+              ),
+            ),
+          PersonalLego(state: state),
+          TextButton(
+            onPressed: () => openPage(context, ProgressPage(state: state)),
+            child: const Text('Rivojlanish tarixi'),
+          ),
+          const Section('Mening natijam'),
+          Text('${state.completed.length} ta dars yakunlangan'),
+          const SizedBox(height: 12),
+          const Text(
+            'Akkaunt va sinxronlash holatini akkaunt bo‘limida ko‘ring. Lokal ma’lumotlar telefonda saqlanadi.',
+          ),
+        ],
       ],
     ),
   );
@@ -329,20 +264,14 @@ class PortfolioPage extends StatelessWidget {
         SelectableText(state.cv.portfolio),
         const Text('Foydalanuvchi kiritgan • server tasdiqlamagan'),
       ],
-      const Text('Quyidagi kartalar namunaviy materiallar.'),
+      const Text('Portfolioga o‘z materiallaringizni kiriting.'),
       const SizedBox(height: 20),
-      for (final item in [
-        ('Telegram', 'Shahar transporti: yangi yo‘nalishlar'),
-        ('YouTube', 'Bir kunlik reportyor hayoti'),
-        ('Sayt', 'Mahalladagi o‘zgarishlar'),
-      ])
-        EditorialCard(
-          title: item.$2,
-          subtitle: '${item.$1} • Demo material',
-          icon: Icons.article_outlined,
-          onTap: () =>
-              openPage(context, MaterialPage(title: item.$2, state: state)),
-        ),
+      if (state.cv.portfolio.isEmpty)
+        const Text('Hozircha material kiritilmagan.'),
+      FilledButton(
+        onPressed: () => openPage(context, CvPage(state: state)),
+        child: const Text('Portfolio ma’lumotlarini kiritish'),
+      ),
     ],
   );
 }

@@ -316,130 +316,100 @@ class CvPdfExporter {
     List<pw.Widget> body() {
       final out = <pw.Widget>[];
       for (final entry in visible.indexed) {
-        final i = entry.$1;
-        final title = entry.$2.$1;
-        final ps = paragraphs(entry.$2.$2);
-        if (style == 1) {
-          out.add(pw.SizedBox(height: 16));
-          for (final p in ps.indexed) {
-            out.add(
-              pw.Padding(
-                padding: const pw.EdgeInsets.only(bottom: 6),
-                child: pw.Row(
-                  crossAxisAlignment: pw.CrossAxisAlignment.start,
-                  children: [
-                    pw.SizedBox(
-                      width: 110,
-                      child: text(
-                        p.$1 == 0 ? title : '',
-                        strong: true,
-                        size: 10,
-                      ),
-                    ),
-                    pw.Expanded(child: text(p.$2)),
-                  ],
-                ),
-              ),
-            );
-          }
-        } else if (style == 6) {
-          out.add(pw.SizedBox(height: 14));
-          out.add(
-            pw.Container(
-              width: double.infinity,
-              color: pale,
-              padding: const pw.EdgeInsets.all(8),
-              child: text(title, strong: true),
-            ),
+        final title = entry.$2.$1, ps = paragraphs(entry.$2.$2);
+        if (ps.isEmpty) continue;
+        pw.Widget heading;
+        if (style == 6) {
+          heading = pw.Container(
+            width: double.infinity,
+            color: pale,
+            padding: const pw.EdgeInsets.all(8),
+            child: text(title, strong: true),
           );
-          for (final p in ps) {
-            out.add(
-              pw.Container(
-                width: double.infinity,
-                padding: const pw.EdgeInsets.all(8),
-                decoration: pw.BoxDecoration(
-                  border: pw.Border.all(color: pale),
-                ),
-                child: text(p),
-              ),
-            );
-          }
         } else if (style == 3 || style == 7) {
-          out.add(pw.SizedBox(height: 18));
-          out.add(
-            pw.Row(
-              children: [
-                pw.Container(
-                  width: 28,
-                  height: 28,
-                  color: blue,
-                  alignment: pw.Alignment.center,
-                  child: text('${i + 1}', color: PdfColors.white, strong: true),
+          heading = pw.Row(
+            children: [
+              pw.Container(
+                width: 24,
+                height: 24,
+                color: blue,
+                alignment: pw.Alignment.center,
+                child: text(
+                  '${entry.$1 + 1}',
+                  color: PdfColors.white,
+                  strong: true,
                 ),
-                pw.SizedBox(width: 12),
-                pw.Expanded(child: text(title, size: 15, strong: true)),
-              ],
-            ),
-          );
-          for (final p in ps) {
-            out.add(
-              pw.Padding(
-                padding: const pw.EdgeInsets.only(left: 40, top: 8),
-                child: text(p),
               ),
-            );
-          }
+              pw.SizedBox(width: 12),
+              pw.Expanded(child: text(title, size: 14, strong: true)),
+            ],
+          );
         } else if (style == 2) {
-          out.add(pw.SizedBox(height: 18));
-          out.add(
-            pw.Container(
-              decoration: pw.BoxDecoration(
-                border: pw.Border(left: pw.BorderSide(color: blue, width: 4)),
-              ),
-              padding: const pw.EdgeInsets.only(left: 10),
-              child: text(title, size: 15, strong: true),
+          heading = pw.Container(
+            decoration: pw.BoxDecoration(
+              border: pw.Border(left: pw.BorderSide(color: blue, width: 4)),
             ),
+            padding: const pw.EdgeInsets.only(left: 10),
+            child: text(title, size: 14, strong: true),
           );
-          for (final p in ps) {
-            out.add(
-              pw.Padding(
-                padding: const pw.EdgeInsets.only(left: 14, top: 8),
-                child: text(p),
-              ),
-            );
-          }
         } else {
-          out.add(pw.SizedBox(height: style == 8 ? 24 : 16));
-          out.add(
-            pw.Align(
-              alignment: style == 8
-                  ? pw.Alignment.center
-                  : pw.Alignment.centerLeft,
-              child: text(
-                style == 5 ? '${i + 1}. $title' : title,
-                size: style == 4 ? 16 : 13,
+          heading = pw.Column(
+            crossAxisAlignment: style == 8
+                ? pw.CrossAxisAlignment.center
+                : pw.CrossAxisAlignment.start,
+            children: [
+              text(
+                style == 5 ? '${entry.$1 + 1}. $title' : title,
+                size: 13,
                 strong: true,
                 color: style == 4 ? blue : ink,
               ),
-            ),
+              if (style == 0 || style == 8) pw.Divider(color: pale),
+            ],
           );
-          if (style == 0 || style == 8) {
-            out.add(pw.Divider(color: pale));
-          }
-          for (final p in ps) {
-            out.add(
-              pw.Padding(
-                padding: const pw.EdgeInsets.only(top: 7),
-                child: style == 4
-                    ? pw.Container(
-                        padding: const pw.EdgeInsets.all(10),
-                        color: pale,
-                        child: text(p),
-                      )
-                    : text(p),
-              ),
+        }
+        pw.Widget paragraph(String value, {bool first = false}) {
+          if (style == 1) {
+            return pw.Row(
+              crossAxisAlignment: pw.CrossAxisAlignment.start,
+              children: [
+                pw.SizedBox(
+                  width: 100,
+                  child: text(first ? title : '', strong: true, size: 10),
+                ),
+                pw.Expanded(child: text(value)),
+              ],
             );
           }
+          return pw.Container(
+            width: double.infinity,
+            padding: pw.EdgeInsets.fromLTRB(
+              style == 3 || style == 7
+                  ? 36
+                  : style == 4 || style == 6
+                  ? 8
+                  : 0,
+              5,
+              0,
+              5,
+            ),
+            color: style == 4 || style == 6 ? pale : null,
+            child: text(value),
+          );
+        }
+
+        out.add(pw.SizedBox(height: style == 8 ? 20 : 12));
+        out.add(
+          pw.Column(
+            crossAxisAlignment: pw.CrossAxisAlignment.start,
+            children: [
+              if (style != 1) heading,
+              paragraph(ps.first, first: true),
+            ],
+          ),
+        );
+        for (final value in ps.skip(1)) {
+          out.add(paragraph(value));
         }
       }
       return out;

@@ -6,7 +6,7 @@ import 'package:ustoz_jurnalist/domain/ecosystem.dart';
 import 'package:ustoz_jurnalist/features/learning.dart';
 import 'package:ustoz_jurnalist/features/cv_editor.dart';
 import 'package:ustoz_jurnalist/features/cv_pdf.dart';
-import 'package:ustoz_jurnalist/features/ranking.dart';
+import 'package:ustoz_jurnalist/pages/media_profile.dart';
 import 'package:ustoz_jurnalist/features/lego.dart';
 import 'package:ustoz_jurnalist/features/language_reference.dart';
 import 'package:ustoz_jurnalist/ui/design.dart';
@@ -92,21 +92,17 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Qayta sinov'), findsOneWidget);
   });
-  testWidgets('LEGO appears on own profile only', (tester) async {
-    await tester.pumpWidget(const UstozApp());
-    await tester.runAsync(
-      () => Future<void>.delayed(const Duration(milliseconds: 200)),
-    );
-    expect(find.byType(PersonalLego), findsNothing);
-    await tester.tap(find.byType(NavigationDestination).last);
-    await tester.pumpAndSettle();
-    expect(find.byType(PersonalLego), findsOneWidget);
+  testWidgets('Guest profile never impersonates an account', (tester) async {
     await tester.pumpWidget(
-      MaterialApp(home: PublicAccountPage(profile: demoRanking.first)),
+      MaterialApp(
+        theme: appTheme(),
+        home: ProfilePage(state: DemoState()),
+      ),
     );
     await tester.pumpAndSettle();
+    expect(find.text('Akkauntga kirilmagan'), findsOneWidget);
     expect(find.byType(PersonalLego), findsNothing);
-    expect(find.text('Ism-familiya'), findsNothing);
+    expect(find.text('Jahongir'), findsNothing);
   });
   testWidgets('CV template switching retains form data', (tester) async {
     final state = DemoState();
@@ -117,6 +113,7 @@ void main() {
       ),
     );
     await tester.enterText(find.byType(TextFormField).first, 'Aziza Test');
+    await tester.enterText(find.byType(TextFormField).at(1), 'Muharrir');
     for (var i = 0; i < 2; i++) {
       await tester.ensureVisible(find.text('Keyingi qadam'));
       await tester.tap(find.text('Keyingi qadam'));

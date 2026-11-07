@@ -195,7 +195,7 @@ void main() {
   }
 
   testWidgets(
-    'Existing module opens eight lessons and retains old demo access; back works',
+    'Existing module opens eight real lessons and removes placeholders; back works',
     (t) async {
       await load(t, maqolaLessons[1]);
       await t.pumpWidget(
@@ -218,9 +218,8 @@ void main() {
       await t.pageBack();
       await t.pumpAndSettle();
       expect(find.text('8. Ijodiy maqola'), findsOneWidget);
-      await tap(t, find.text('Oldingi namunaviy mashg‘ulotlar'));
-      await tap(t, find.text('Asosiy tushunchalar'));
-      expect(find.byType(LessonPage), findsOneWidget);
+      expect(find.text('Oldingi namunaviy mashg‘ulotlar'), findsNothing);
+      expect(find.text('Asosiy tushunchalar'), findsNothing);
     },
   );
   for (final width in [320.0, 768.0]) {

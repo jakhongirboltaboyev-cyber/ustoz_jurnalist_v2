@@ -50,21 +50,6 @@ class ReportajCoursePage extends StatelessWidget {
               ),
             ),
           ),
-        if (legacyLessonBuilder != null)
-          ExpansionTile(
-            title: const Text('Oldingi namunaviy mashg‘ulotlar'),
-            children: [
-              for (final title in [
-                'Asosiy tushunchalar',
-                'Amaliy misol',
-                'Mustaqil mashq',
-              ])
-                ListTile(
-                  title: Text(title),
-                  onTap: () => openPage(context, legacyLessonBuilder!(title)),
-                ),
-            ],
-          ),
       ],
     ),
   );

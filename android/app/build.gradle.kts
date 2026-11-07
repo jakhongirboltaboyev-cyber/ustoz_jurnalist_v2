@@ -1,4 +1,5 @@
 import java.util.Properties
+import java.io.File
 
 plugins {
     id("com.android.application")
@@ -7,14 +8,18 @@ plugins {
 }
 
 val releaseRequested = gradle.startParameter.taskNames.any { it.contains("release", ignoreCase = true) }
-val signingFile = rootProject.file("key.properties")
+val signingFile = System.getenv("USTOZ_SIGNING_PROPERTIES")?.let { File(it) } ?: rootProject.file("key.properties")
 val signingData = Properties().apply { if (signingFile.exists()) signingFile.inputStream().use { load(it) } }
 val signingReady = listOf("storeFile", "storePassword", "keyAlias", "keyPassword").all { !signingData.getProperty(it).isNullOrBlank() }
+val configuredStoreFile = signingData.getProperty("storeFile")?.let { path ->
+    val raw = File(path)
+    if (raw.isAbsolute) raw else File(signingFile.parentFile, "app/$path")
+}
 val productionId = System.getenv("USTOZ_APPLICATION_ID")
 if (releaseRequested && (!signingReady || productionId.isNullOrBlank() || productionId.startsWith("com.example."))) {
     throw GradleException("Release uchun android/key.properties va USTOZ_APPLICATION_ID sozlanishi kerak. Debug kalit bilan release yig‘ilmaydi.")
 }
-if (releaseRequested && (!file(signingData.getProperty("storeFile")).exists() || file(signingData.getProperty("storeFile")).name == "debug.keystore")) {
+if (releaseRequested && (configuredStoreFile?.exists() != true || configuredStoreFile?.name == "debug.keystore")) {
     throw GradleException("Release uchun alohida mavjud signing kaliti kerak.")
 }
 
@@ -47,7 +52,7 @@ android {
     signingConfigs {
         if (signingReady) {
             create("production") {
-                storeFile = file(signingData.getProperty("storeFile"))
+                storeFile = configuredStoreFile
                 storePassword = signingData.getProperty("storePassword")
                 keyAlias = signingData.getProperty("keyAlias")
                 keyPassword = signingData.getProperty("keyPassword")

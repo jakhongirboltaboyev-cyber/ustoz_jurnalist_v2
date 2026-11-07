@@ -8,7 +8,6 @@ import '../data/catalog.dart';
 import '../ui/design.dart';
 import '../pages/tools.dart';
 import 'learning.dart';
-import 'ranking.dart';
 import 'workshop.dart';
 import 'notiqlik/session.dart';
 
@@ -102,39 +101,7 @@ class _EcosystemHomeState extends State<EcosystemHome> {
                       builder: (context, _) => Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const DemoLabel(),
-                          const SizedBox(height: 12),
                           TodayStep(state: widget.state),
-                          const Section('TOP-5 • namunaviy reyting'),
-                          const Text(
-                            'Bu namuna akkauntlar. Haqiqiy server reytingi yo‘q.',
-                          ),
-                          for (final p in demoRanking)
-                            ListTile(
-                              leading: Text(
-                                '#${p.rank}',
-                                style: const TextStyle(
-                                  color: Palette.blue,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                              title: Text('@${p.nickname}'),
-                              subtitle: Text(p.level),
-                              trailing: Text('${p.score} / 100'),
-                              onTap: () => openPage(
-                                context,
-                                PublicAccountPage(profile: p),
-                              ),
-                            ),
-                          TextButton(
-                            onPressed: () => openPage(
-                              context,
-                              RankingBoard(state: widget.state),
-                            ),
-                            child: const Text(
-                              'To‘liq reyting va ko‘rinish sozlamalari',
-                            ),
-                          ),
                           const Section('Media markazi'),
                           EditorialCard(
                             title: 'Muhim materiallar',

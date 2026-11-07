@@ -135,7 +135,7 @@ class DemoState extends ChangeNotifier {
           Map<String, dynamic>.from(j['cv'] as Map),
         );
         if (state.cv.userId != state.user.id ||
-            state.user.name.trim().isEmpty) {
+            state.user.id.trim().isEmpty) {
           throw const FormatException('Invalid user identity');
         }
         state.quarantined.addAll(
@@ -756,9 +756,7 @@ class DemoState extends ChangeNotifier {
     if (primary &&
         attempt.correct == 5 &&
         !achievements.any((a) => a.id == 'first-perfect-demo')) {
-      achievements.add(
-        Achievement('first-perfect-demo', userId, 'Demo test: 5/5'),
-      );
+      achievements.add(Achievement('first-perfect-demo', userId, 'Test: 5/5'));
     }
     if (primary) {
       event('daily:$userId:$dateKey', attempt.id, 'daily_completed');
@@ -930,10 +928,4 @@ class DemoState extends ChangeNotifier {
   }
 }
 
-const demoRanking = [
-  PublicProfile('qalam_01', 1, 94, 'Jurnalist'),
-  PublicProfile('media_yol', 2, 87, 'Jurnalist'),
-  PublicProfile('izlanuvchi', 3, 76, 'Jurnalist'),
-  PublicProfile('yosh_muxbir', 4, 62, 'Xabardor'),
-  PublicProfile('ilk_qadam', 5, 38, 'O‘rganuvchi'),
-];
+const demoRanking = <PublicProfile>[];

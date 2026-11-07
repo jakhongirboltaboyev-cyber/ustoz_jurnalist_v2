@@ -47,7 +47,7 @@ class _DailyTestPageState extends State<DailyTestPage> {
         ),
         const SizedBox(height: 12),
         const Text(
-          '5 ta tekshirilgan demo savol. Hozir bitta demo to‘plam bor; keyingi kunlar uchun yangi savollar hali qo‘shilmagan.',
+          '5 ta savol: fakt, manba, yangilik tuzilishi, etika va imlo.',
         ),
         const SizedBox(height: 20),
         LinearProgressIndicator(value: (index + 1) / 5),
@@ -132,7 +132,7 @@ class TestResultPage extends StatelessWidget {
       ),
       Text(
         attempt.primary
-            ? 'Bugungi asosiy lokal demo natija saqlandi.'
+            ? 'Bugungi asosiy lokal natija saqlandi.'
             : 'Mashq natijasi saqlandi. Takroriy reyting balli berilmaydi.',
       ),
       const Text(
@@ -204,7 +204,7 @@ class MiniLessonPage extends StatelessWidget {
     return PageFrame(
       title: lesson.title,
       children: [
-        const Text('Bepul mini-dars • demo'),
+        const Text('Bepul mini-dars'),
         const SizedBox(height: 20),
         Text(lesson.text, style: Theme.of(context).textTheme.titleMedium),
         const SizedBox(height: 24),

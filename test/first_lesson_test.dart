@@ -150,12 +150,6 @@ void main() {
     );
     await tester.tap(find.text('Jurnalistika — ilk qadam'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('1-dars. Jurnalistika nima?'));
-    await tester.pumpAndSettle();
-    expect(find.byType(FirstJournalismLessonPage), findsOneWidget);
-    expect(find.text('Jahongir Boltaboyev'), findsOneWidget);
-    await tester.pageBack();
-    await tester.pumpAndSettle();
     await tester.ensureVisible(find.text('Jurnalistik darslar'));
     await tester.tap(find.text('Jurnalistik darslar'));
     await tester.pumpAndSettle();

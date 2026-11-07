@@ -15,7 +15,7 @@ def test_empty_upgrade_is_repeatable_and_matches_models(deployment_url):
     migrate(deployment_url,testing=True)
     engine=create_engine(deployment_url)
     with engine.connect() as c:
-        assert c.execute(text('SELECT version_num FROM alembic_version')).scalar()=='0003_account_admin'
+        assert c.execute(text('SELECT version_num FROM alembic_version')).scalar()=='0004_community'
         assert compare_metadata(MigrationContext.configure(c),[Base.metadata,WebhookBase.metadata,AdminBase.metadata])==[]
     engine.dispose()
 

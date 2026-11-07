@@ -27,7 +27,7 @@ class PublicAccountPage extends StatelessWidget {
       Text(
         profile.serverVerified
             ? 'Server tasdiqlagan natija'
-            : 'Lokal demo / namunaviy profil. Server tasdig‘i yo‘q.',
+            : 'Shaxsiy o‘quv profili. Ommaviy reyting hali mavjud emas.',
       ),
       const Text('Daraja rasmiy jurnalistlik maqomi emas.'),
     ],
@@ -72,15 +72,6 @@ class RankingBoard extends StatelessWidget {
           TextButton(
             onPressed: () => openPage(context, PublicAccountPage(profile: p)),
             child: const Text('Ochiq profilimni ko‘rish'),
-          ),
-        const Section('TOP-5 • faqat namunaviy'),
-        for (final p in demoRanking)
-          ListTile(
-            title: Text('@${p.nickname}'),
-            subtitle: Text(p.level),
-            leading: Text('#${p.rank}'),
-            trailing: Text('${p.score} / 100'),
-            onTap: () => openPage(context, PublicAccountPage(profile: p)),
           ),
         const Section('Hisoblash hodisalari'),
         if (state.ratingEvents.isEmpty) const Text('Hali hodisa yo‘q.'),

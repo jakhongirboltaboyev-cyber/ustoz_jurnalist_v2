@@ -86,6 +86,7 @@ class UserSession(Base):
 
 
 from backend.admin_models import AdminBase, UserRole, AdminAudit, AdminContent
+from backend.community_models import ChatMessage, ChatBlock, ChatReport
 
 
 class Input(BaseModel):
@@ -534,6 +535,10 @@ def create_app(database_url=None, audience=None, verifier=verify_google, *, test
 
     @app.put('/v1/admin/content/{content_key}')
     def admin_update_content(content_key: str, body: ContentUpdate, who=Depends(require_role('editor')), session: Session = Depends(db)):
+        if content_key.startswith('news:'):
+            from backend.release_features import validate_news
+            try: validate_news(body.payload)
+            except (ValueError, TypeError): raise HTTPException(422, 'Yangilik sarlavhasi va HTTPS havolalarini tekshiring') from None
         roles = get_user_roles(session, who.user_id)
         actor_level = max(ROLE_LEVELS.get(r, 0) for r in roles)
         if body.status in ('published', 'archived') and actor_level < ROLE_LEVELS['admin']:
@@ -631,7 +636,12 @@ def create_app(database_url=None, audience=None, verifier=verify_google, *, test
 
     @app.delete('/v1/me', status_code=204)
     def remove(who=Depends(auth), session: Session = Depends(db)):
+        app.state.pdf_store.purge_owner(who.user_id)
         # Explicit deletion also works in test SQLite without relying on FK pragma.
+        if 'community_messages' in inspect(session.bind).get_table_names():
+            session.execute(delete(ChatMessage).where(ChatMessage.user_id == who.user_id))
+            session.execute(delete(ChatBlock).where((ChatBlock.user_id == who.user_id) | (ChatBlock.blocked_id == who.user_id)))
+            session.execute(delete(ChatReport).where(ChatReport.user_id == who.user_id))
         for model in (UserSession, CVData, Learning, TestResults, SyncRecord, Profile, Identity):
             session.execute(delete(model).where(model.user_id == who.user_id))
         if 'user_roles' in inspect(session.bind).get_table_names():
@@ -639,6 +649,11 @@ def create_app(database_url=None, audience=None, verifier=verify_google, *, test
         session.execute(delete(User).where(User.id == who.user_id))
         session.commit()
         return Response(status_code=204)
+
+    from backend.release_features import install_release_routes
+    install_release_routes(app, db, auth, require_role)
+    from backend.cv_delivery import install_pdf_routes
+    install_pdf_routes(app, auth)
 
     web_root = Path(__file__).resolve().parent.parent / 'build' / 'web'
     if serve_web and web_root.is_dir():

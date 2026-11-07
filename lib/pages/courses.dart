@@ -16,6 +16,15 @@ import '../ui/design.dart';
 import '../features/learning.dart';
 import '../domain/ecosystem.dart';
 
+const availableModules = {
+  'Jurnalistik darslar',
+  'Notiqlik',
+  'Reportyorlik',
+  'Maqola yozish',
+  'Esse',
+  'Suhbat',
+};
+
 class CoursesPage extends StatelessWidget {
   final DemoState state;
   const CoursesPage({super.key, required this.state});
@@ -40,7 +49,7 @@ class CoursesPage extends StatelessWidget {
               ? 'Bepul tanishtiruv • Esse va Suhbat'
               : course.free
               ? 'Bepul • boshlang‘ich'
-              : 'Pullik • demo ko‘rish',
+              : 'Tez kunda',
           icon: course.icon,
           color: course.color,
           onTap: () =>
@@ -78,39 +87,28 @@ class CoursePage extends StatelessWidget {
         children: [
           Content(
             children: [
-              if (course.id == 'course-journalism')
-                ListenableBuilder(
-                  listenable: state,
-                  builder: (context, _) => EditorialCard(
-                    title: '1-dars. Jurnalistika nima?',
-                    subtitle:
-                        'Jahongir Boltaboyev • video, 9 bob va dalil o‘yini',
-                    label: state.completed.contains(firstJournalismLessonId)
-                        ? 'Bepul • yakunlangan'
-                        : 'Bepul • hozir boshlang',
-                    icon: Icons.play_lesson_outlined,
-                    color: Palette.blue,
-                    onTap: () => openPage(
-                      context,
-                      FirstJournalismLessonPage(state: state),
-                    ),
-                  ),
+              if (!course.modules.any(availableModules.contains))
+                const Padding(
+                  padding: EdgeInsets.symmetric(vertical: 40),
+                  child: Text('Tez kunda'),
                 ),
-              for (final module in course.modules)
+              for (final module in course.modules.where(
+                (m) => availableModules.contains(m),
+              ))
                 EditorialCard(
                   title: module,
                   subtitle: course.id == 'course-applicant'
                       ? '3 ta interaktiv dars • lokal mashqlar'
                       : module == 'Jurnalistik darslar'
-                      ? '1 ta asosiy dars + 3 ta namunaviy mashg‘ulot'
+                      ? '1-dars. Jurnalistika nima?'
                       : module == 'Notiqlik'
                       ? '5 ta interaktiv dars • lokal mashqlar'
                       : module == 'Reportyorlik'
                       ? '9 ta mualliflik maqolasi • Reportaj'
                       : module == 'Maqola yozish'
                       ? '8 ta dars • video, maqola va Lid mashqi'
-                      : '3 ta namunaviy dars • 20 daqiqa',
-                  label: 'Birinchi dars bepul',
+                      : 'Tez kunda',
+                  label: 'Darslar',
                   icon: course.icon,
                   color: course.color,
                   onTap: () => openPage(
@@ -140,30 +138,9 @@ class CoursePage extends StatelessWidget {
                 course.id == 'course-applicant'
                     ? 'Esse va Suhbat: oltita interaktiv dars va 40 savolli trenajyor. Avvalgi darslar va progress saqlangan. To‘lov tizimi ulanmagan.'
                     : course.id == 'course-journalism'
-                    ? 'Birinchi dars video havolasi, o‘quv matni va offline o‘yin bilan ochiq. Qolgan mashg‘ulotlar namunaviy; haqiqiy xarid ulanmagan.'
-                    : 'Bu demo kurs katalogi. Darslar va narxlar namunaviy. Haqiqiy xarid va video darslar keyingi bosqichda ulanadi.',
+                    ? 'Jurnalistik darslar, Notiqlik, Reportaj va Maqola: mavjud darslar va amaliy mashqlar.'
+                    : 'Yangi darslar tez kunda qo‘shiladi.',
               ),
-              if (!course.free) ...[
-                TextButton.icon(
-                  icon: const Icon(Icons.bookmark_add_outlined),
-                  label: const Text('Kursga qiziqish bildirish'),
-                  onPressed: () {
-                    state.courseInterest(course.id);
-                    notice(
-                      context,
-                      'Qiziqish faqat shu qurilmada saqlandi. Xarid bajarilmadi.',
-                    );
-                  },
-                ),
-                const SizedBox(height: 20),
-                PrimaryButton(
-                  'Pullik kurs haqida',
-                  onPressed: () => notice(
-                    context,
-                    'Lokal demo tavsif. Haqiqiy xarid uchun internet va to‘lov tizimi kerak; hozir ulanmagan.',
-                  ),
-                ),
-              ],
             ],
           ),
           ListenableBuilder(
@@ -176,7 +153,7 @@ class CoursePage extends StatelessWidget {
                 ),
                 const SizedBox(height: 16),
                 const Text(
-                  'Lokal demo natijalar shu qurilmada saqlanadi. Server tasdig‘i yo‘q.',
+                  'O‘quv natijalaringiz shu qurilmada saqlanadi. Akkaunt orqali sinxronlash mumkin.',
                 ),
                 TextButton(
                   onPressed: () =>
@@ -200,17 +177,9 @@ class ModulePage extends StatelessWidget {
   Widget build(BuildContext context) => title == 'Notiqlik'
       ? NotiqlikHost(state: state)
       : title == 'Reportyorlik'
-      ? ReportajCoursePage(
-          state: state,
-          legacyLessonBuilder: (lesson) =>
-              LessonPage(title: lesson, module: title, state: state),
-        )
+      ? ReportajCoursePage(state: state)
       : title == 'Maqola yozish'
-      ? MaqolaCoursePage(
-          state: state,
-          legacyLessonBuilder: (lesson) =>
-              LessonPage(title: lesson, module: title, state: state),
-        )
+      ? MaqolaCoursePage(state: state)
       : PageFrame(
           title: title,
           children: [
@@ -222,32 +191,6 @@ class ModulePage extends StatelessWidget {
                 icon: Icons.play_lesson_outlined,
                 onTap: () =>
                     openPage(context, FirstJournalismLessonPage(state: state)),
-              ),
-            for (final lesson in [
-              'Asosiy tushunchalar',
-              'Amaliy misol',
-              'Mustaqil mashq',
-            ])
-              ListenableBuilder(
-                listenable: state,
-                builder: (context, _) => Card(
-                  child: ListTile(
-                    contentPadding: const EdgeInsets.all(16),
-                    leading: Icon(
-                      state.completed.contains(moduleLessonId(title, lesson))
-                          ? Icons.check_circle
-                          : Icons.play_circle_outline,
-                      color: Palette.blue,
-                    ),
-                    title: Text(lesson),
-                    subtitle: const Text('Bepul demo • 7 daqiqa'),
-                    trailing: const Icon(Icons.chevron_right),
-                    onTap: () => openPage(
-                      context,
-                      LessonPage(title: lesson, module: title, state: state),
-                    ),
-                  ),
-                ),
               ),
           ],
         );
@@ -275,7 +218,7 @@ class LessonPage extends StatelessWidget {
         title: module,
         subtitle: 'Namunaviy o‘quv materiali',
         icon: Icons.school_outlined,
-        onTap: () => notice(context, 'Bu matnli demo dars.'),
+        onTap: () => notice(context, 'Dars matni quyida.'),
       ),
       Section(moduleContent[module]!.title),
       Text(
@@ -302,7 +245,7 @@ class LessonPage extends StatelessWidget {
               ? null
               : () {
                   state.complete(moduleLessonId(module, title));
-                  notice(context, 'Demo natijangiz yangilandi.');
+                  notice(context, 'Natijangiz saqlandi.');
                 },
         ),
       ),

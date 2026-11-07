@@ -28,7 +28,14 @@ Uri accountEndpoint(String base, String path) {
       uri.hasFragment) {
     throw const FormatException('HTTPS server manzili kerak');
   }
-  return uri.replace(path: path);
+  final relative = Uri.parse(path);
+  if (!path.startsWith('/') || relative.hasAuthority || relative.hasFragment) {
+    throw const FormatException('Invalid API path');
+  }
+  return uri.replace(
+    path: relative.path,
+    query: relative.hasQuery ? relative.query : null,
+  );
 }
 
 class AccountApi {
@@ -140,7 +147,10 @@ class QueuedAccountRepository implements LocalRepository {
 }
 
 class AccountController extends ChangeNotifier {
-  static const base = String.fromEnvironment('USTOZ_API_URL');
+  static const base = String.fromEnvironment(
+    'USTOZ_API_URL',
+    defaultValue: 'https://ustoz-jurnalist-v2.onrender.com',
+  );
   static const clientId = String.fromEnvironment('GOOGLE_WEB_CLIENT_ID');
   static const iosClientId = String.fromEnvironment('GOOGLE_IOS_CLIENT_ID');
   final secure = const FlutterSecureStorage();

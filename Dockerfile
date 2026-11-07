@@ -13,13 +13,14 @@ RUN flutter config --no-analytics
 WORKDIR /src
 COPY pubspec.yaml pubspec.lock ./
 RUN flutter pub get --enforce-lockfile
+COPY config/release.public.json ./config/release.public.json
 COPY lib ./lib
 COPY web ./web
 COPY assets ./assets
 COPY data/uzbek_language ./data/uzbek_language
 COPY language_data ./language_data
 COPY scripts/prepare_web_release.py /tmp/prepare_web_release.py
-RUN flutter build web --release --no-web-resources-cdn && python3 /tmp/prepare_web_release.py build/web
+RUN flutter build web --release --no-web-resources-cdn --dart-define-from-file=config/release.public.json && python3 /tmp/prepare_web_release.py build/web
 
 FROM python:3.12-slim-bookworm AS runtime
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
@@ -27,6 +28,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates
 WORKDIR /app
 COPY backend/requirements.lock.txt backend/requirements-cloud.txt ./backend/
 RUN pip install --no-cache-dir -r backend/requirements-cloud.txt
+COPY assets/news ./assets/news
 COPY backend/*.py ./backend/
 COPY backend/migrations ./backend/migrations
 COPY alembic.ini ./

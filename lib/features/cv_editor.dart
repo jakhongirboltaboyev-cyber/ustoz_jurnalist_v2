@@ -1,6 +1,10 @@
-import '../core/activity_boundary.dart';
+import 'dart:convert';
 
-import 'dart:typed_data';
+import 'package:flutter/foundation.dart';
+
+import 'accounts/service.dart';
+import 'telegram/download.dart';
+import '../core/activity_boundary.dart';
 
 import 'package:flutter/material.dart';
 
@@ -38,6 +42,8 @@ class _CvPageState extends State<CvPage> {
   late int template = widget.state.cv.template;
   int step = 0;
   bool busy = false;
+  Uint8List? preparedPdf;
+  int? preparedTemplate;
   String? savedPath;
   @override
   void dispose() {
@@ -73,6 +79,8 @@ class _CvPageState extends State<CvPage> {
     template: template,
   );
   void saveDraft() {
+    preparedPdf = null;
+    preparedTemplate = null;
     if (name.text.trim().isNotEmpty && role.text.trim().isNotEmpty) {
       widget.state.updateCv(draft());
     }
@@ -92,36 +100,84 @@ class _CvPageState extends State<CvPage> {
       maxLength: multiline ? 20000 : 200,
       decoration: InputDecoration(labelText: label),
       onChanged: (_) => saveDraft(),
-      validator: required
-          ? (v) =>
-                v == null || v.trim().isEmpty ? 'Bu maydonni to‘ldiring' : null
-          : null,
+      validator: (v) {
+        if (required && (v == null || v.trim().isEmpty)) {
+          return 'Bu maydonni to‘ldiring';
+        }
+        if (label == 'Email (ixtiyoriy)' &&
+            v != null &&
+            v.isNotEmpty &&
+            !RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$').hasMatch(v.trim())) {
+          return 'Email manzilini tekshiring';
+        }
+        return null;
+      },
     ),
   );
   Future<Uint8List> bytes() async {
     saveDraft();
     final exporter = await CvPdfExporter.fromAssets();
-    return exporter.generate(
-      draft(),
-      learningResults: [
-        ...widget.state.attempts.map(
-          (a) =>
-              '${a.day}: ${a.correct}/5 (${a.primary ? 'Kunlik test' : 'Mashq'}, lokal demo)',
-        ),
-        ...widget.state.progress.map(
-          (p) =>
-              '${miniLessons.where((l) => l.id == p.lessonId).firstOrNull?.title ?? p.lessonId} - ${p.completedAt.split('T').first}',
-        ),
-      ],
-    );
+    return exporter.generate(draft());
   }
 
   Future<void> export(String mode) async {
+    if (name.text.trim().isEmpty || role.text.trim().isEmpty) {
+      notice(context, 'Ism va kasbni kiriting.');
+      return;
+    }
     setState(() => busy = true);
     try {
-      final data = await bytes();
+      final data = preparedPdf != null && preparedTemplate == template
+          ? preparedPdf!
+          : await bytes();
+      preparedPdf = data;
+      preparedTemplate = template;
       final filename = 'ustoz-cv-${template + 1}.pdf';
-      if (mode == 'share') {
+      if (mode == 'prepare') {
+        if (mounted) setState(() {});
+      } else if (mode == 'telegram') {
+        if (!mounted) return;
+        final accounts = AccountScope.of(context);
+        if (accounts?.accountActive != true) {
+          if (mounted) {
+            notice(
+              context,
+              'Telegram orqali PDF olish uchun avval akkauntga kiring.',
+            );
+          }
+          return;
+        }
+        final confirm = await showDialog<bool>(
+          context: context,
+          builder: (context) => AlertDialog(
+            title: const Text('Telegram orqali PDF olish'),
+            content: const Text(
+              'PDF yuklash uchun server xotirasiga vaqtincha yuboriladi va 5 daqiqada o‘chadi. Davom etilsinmi?',
+            ),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(context, false),
+                child: const Text('Bekor qilish'),
+              ),
+              FilledButton(
+                onPressed: () => Navigator.pop(context, true),
+                child: const Text('Davom etish'),
+              ),
+            ],
+          ),
+        );
+        if (confirm != true) return;
+        final reply = await AccountApi(AccountController.base).call(
+          'POST',
+          '/v1/cv/downloads',
+          token: accounts!.token,
+          data: {'pdf_base64': base64Encode(data)},
+        );
+        final url = Uri.parse(AccountController.base)
+            .replace(path: reply['path'] as String)
+            .toString();
+        await openTelegramDownload(url, filename);
+      } else if (mode == 'share') {
         await Printing.sharePdf(bytes: data, filename: filename);
       } else if (mode == 'preview') {
         await Printing.layoutPdf(
@@ -160,13 +216,44 @@ class _CvPageState extends State<CvPage> {
   );
   Widget _buildContent(BuildContext context) => PageFrame(
     title: 'CV yaratish',
+    footer: Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+      child: Wrap(
+        alignment: WrapAlignment.spaceBetween,
+        spacing: 12,
+        runSpacing: 8,
+        children: [
+          if (step > 0)
+            OutlinedButton(
+              onPressed: busy ? null : () => setState(() => step--),
+              child: const Text('Oldingi'),
+            ),
+          Text('${step + 1} / 3'),
+          if (step < 2)
+            FilledButton(
+              onPressed: () {
+                if (form.currentState!.validate()) {
+                  saveDraft();
+                  setState(() => step++);
+                }
+              },
+              child: const Text('Keyingi qadam'),
+            )
+          else
+            FilledButton(
+              onPressed: busy ? null : () => export('save'),
+              child: Text(busy ? 'Tayyorlanmoqda…' : 'PDF yuklash'),
+            ),
+        ],
+      ),
+    ),
     children: [
       Text(
         'Professional hikoyangiz',
         style: Theme.of(context).textTheme.headlineMedium,
       ),
       const Text(
-        'Bepul • Shaxsiy ma’lumotlar qurilmada saqlanadi. Eksport uchun server ishlatilmaydi.',
+        'Shaxsiy ma’lumotlaringiz qurilmada saqlanadi. Oddiy PDF eksporti internet talab qilmaydi.',
       ),
       const SizedBox(height: 20),
       LinearProgressIndicator(value: (step + 1) / 3, color: Palette.blue),
@@ -238,20 +325,6 @@ class _CvPageState extends State<CvPage> {
                       Section(item.$1),
                       Text(item.$2),
                     ],
-                  const Section('O‘quv natijalari'),
-                  Text(
-                    '${widget.state.completed.length} ta lokal dars. Server tasdiqlamagan.',
-                  ),
-                  Text(
-                    '${widget.state.attempts.length} ta test/mashq natijasi lokal saqlangan.',
-                  ),
-                  for (final a in widget.state.attempts.take(5))
-                    Text(
-                      '${a.day}: ${a.correct}/5 • ${a.primary ? 'Kunlik natija' : 'Mashq'}',
-                    ),
-                  for (final a in widget.state.achievements)
-                    Text('${a.title} • lokal demo yutuq'),
-                  const Text('Haqiqiy kasbiy ball: hisoblanmagan.'),
                 ],
               ),
             ),
@@ -261,6 +334,20 @@ class _CvPageState extends State<CvPage> {
           onPressed: () => openPage(context, ProgressPage(state: widget.state)),
           child: const Text('Rivojlanish tarixini ko‘rish'),
         ),
+        if (kIsWeb) ...[
+          if (preparedPdf == null)
+            PrimaryButton(
+              'PDF tayyorlash',
+              onPressed: busy ? null : () => export('prepare'),
+            ),
+          if (preparedPdf != null)
+            const Text('PDF tayyor. Endi yuklash yoki ulashishni tanlang.'),
+          TextButton.icon(
+            onPressed: busy ? null : () => export('telegram'),
+            icon: const Icon(Icons.telegram),
+            label: const Text('Telegram orqali PDF olish'),
+          ),
+        ],
         PrimaryButton(
           busy ? 'PDF tayyorlanmoqda…' : 'PDF ko‘rish / chop etish',
           onPressed: busy ? null : () => export('preview'),
@@ -278,21 +365,6 @@ class _CvPageState extends State<CvPage> {
         if (savedPath != null) SelectableText('Saqlangan manzil: $savedPath'),
       ],
       const SizedBox(height: 20),
-      if (step < 2)
-        PrimaryButton(
-          'Keyingi qadam',
-          onPressed: () {
-            if (form.currentState!.validate()) {
-              saveDraft();
-              setState(() => step++);
-            }
-          },
-        ),
-      if (step > 0)
-        TextButton(
-          onPressed: () => setState(() => step--),
-          child: const Text('Oldingi qadam'),
-        ),
     ],
   );
 }

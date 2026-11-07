@@ -49,7 +49,7 @@ List<ContentMetadata> coreCatalog({bool cvIncomplete = true}) => [
   ),
   const ContentMetadata(
     id: 'source-v1',
-    title: 'Fake News: oldingi demo',
+    title: 'Fake News: avvalgi mashq',
     available: false,
     kind: ActivityKind.fakeNews,
     topics: {'source'},
