@@ -50,3 +50,5 @@ Apple a’zoligi, SDK/lug‘at litsenziyasi va review tasdig‘i uchta alohida m
 
 ## Keyingi nashr
 Avval qo‘shimcha real qurilma/login/chat tekshiruvlari va ochiq do‘kon bandlari bajarilsin. Keyin aynan Mini App variantiga tegishli commit uchun production deploy tasdiqlansin. Neon sxemasiga bu o‘zgarishlar yangi migratsiya talab qilmaydi: faqat existing chat SELECT pagination’i kengaydi. Mavjud superadmin huquqi qayta berilmadi yoki o‘zgartirilmadi.
+
+Qo‘shimcha ochiq bandlar: iOS project bundle identifier hali template qiymatda; Xcode/Apple profiliga mos yakuniy ID va capabilities tekshiruvi kerak. Google↔Telegram hisoblarini turli platformalarda tokensiz interaktiv bog‘lash oqimi to‘liq tasdiqlanmagan; texnik token kiritish oynasi qaytarilmadi. Bu holatlar tayyor autentifikatsiya sifatida ko‘rsatilmaydi.

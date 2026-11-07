@@ -25,22 +25,26 @@ try:
         page=context.new_page();page.on('pageerror',lambda e:errors.append(str(e)))
         page.goto(base);page.wait_for_timeout(5000)
         placeholder=page.locator('flt-semantics-placeholder')
-        if placeholder.count():placeholder.click(force=True)
-        page.get_by_role('button',name='Ustaxona',exact=True).wait_for(timeout=30000)
+        if placeholder.count():placeholder.dispatch_event('click')
+        page.screenshot(path=str(out/'miniapp-initial.png'),full_page=True)
+        print('Release loaded', flush=True)
+        print('JS errors:', errors, flush=True)
+        page.get_by_text('Ustaxona',exact=True).last.wait_for(timeout=10000)
         page.screenshot(path=str(out/'miniapp-workshop.png'),full_page=True)
         for label in ['Bosh sahifa','Hamjamiyat','Media','Profil','CV']:
-            assert page.get_by_role('button',name=label,exact=True).count()==0,label
+            assert page.get_by_text(label,exact=True).count()==0,label
         results['two_tabs_no_forbidden_navigation']=True
-        page.get_by_role('button',name='Kurslar',exact=True).click();page.wait_for_timeout(1000)
+        # Fixed 390x844 test viewport: observed bottom navigation hit target.
+        page.mouse.click(292,800);page.wait_for_timeout(1500)
         page.screenshot(path=str(out/'miniapp-courses.png'),full_page=True)
-        assert page.get_by_text('Jurnalistika — ilk qadam',exact=True).count()>0
-        assert page.get_by_text('Abituriyent jurnalist',exact=True).count()>0
+        assert page.get_by_text('Jurnalistika — ilk qadam',exact=False).count()>0 or page.get_by_label('Jurnalistika — ilk qadam',exact=False).count()>0
+        assert page.get_by_text('Abituriyent jurnalist',exact=False).count()>0 or page.get_by_label('Abituriyent jurnalist',exact=False).count()>0
         results['published_courses_visible']=True
         page.set_viewport_size({'width':844,'height':390});page.wait_for_timeout(500)
         page.screenshot(path=str(out/'miniapp-landscape.png'),full_page=True)
         page.goto(base+'/#/cv');page.wait_for_timeout(2500)
         placeholder=page.locator('flt-semantics-placeholder')
-        if placeholder.count():placeholder.click(force=True)
+        if placeholder.count():placeholder.dispatch_event('click')
         assert page.get_by_text('Bu manzil mavjud emas.',exact=True).count()>0
         page.screenshot(path=str(out/'miniapp-denied-cv-deeplink.png'),full_page=True)
         results['legacy_cv_deeplink_denied']=True

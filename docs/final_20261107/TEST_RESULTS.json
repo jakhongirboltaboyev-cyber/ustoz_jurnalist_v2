@@ -1,0 +1,70 @@
+{
+  "date": "2026-11-07",
+  "timezone": "Asia/Tashkent",
+  "code_commit": "02d44c1e22a4dcd6e47f06daeea160e0f9693250",
+  "branch": "feat/final-product-variants-20261107",
+  "analyze": {
+    "command": "flutter analyze",
+    "result": "No issues found"
+  },
+  "flutter": {
+    "command": "flutter test --reporter expanded",
+    "passed": 389
+  },
+  "miniapp": {
+    "command": "flutter test --dart-define=USTOZ_VARIANT=miniapp test/product_variant_test.dart",
+    "passed": 8
+  },
+  "backend_and_scripts": {
+    "command": "python -B -m pytest backend/tests scripts/tests -q",
+    "passed": 167,
+    "subtests_passed": 2,
+    "warnings": 1,
+    "warning": "Starlette TestClient httpx deprecation; no production dependency upgrade performed"
+  },
+  "browser_cache": {
+    "command": "node --test test/browser_cache_retirement.mjs",
+    "passed": 1
+  },
+  "release_browser": {
+    "two_tabs_no_forbidden_navigation": true,
+    "published_courses_visible": true,
+    "legacy_cv_deeplink_denied": true,
+    "javascript_errors": []
+  },
+  "android": {
+    "apk_built": true,
+    "aab_built": true,
+    "application_id": "uz.ustozjurnalist.app",
+    "version": "1.1.0+2",
+    "apk_signature_v2_verified": true,
+    "aab_jar_signature_verified": true,
+    "real_device_verified": false
+  },
+  "ios": {
+    "xcode_available": false,
+    "archive_built": false,
+    "real_device_verified": false,
+    "apple_login_complete": false,
+    "google_ios_client_configured": false,
+    "bundle_identifier_release_ready": false
+  },
+  "real_provider_login_tested": false,
+  "two_real_chat_accounts_tested": false,
+  "production_deployed": false,
+  "production_data_modified": false,
+  "source_original_preserved": true,
+  "store_review_ready": false,
+  "cv_pdf_samples_generated": 10,
+  "cv_long_unicode_pdf_generated": true,
+  "remaining": [
+    "real Android Google release OAuth/login and phone flow",
+    "Xcode, Apple account, iOS bundle/provisioning and appropriate Apple login",
+    "real Telegram login and two real chat accounts",
+    "cross-platform Google/Telegram interactive linking",
+    "moderator response operations",
+    "confirmed server ranking policy",
+    "complete cross-device sync of separate local stores",
+    "Play/App Store metadata, Data Safety and review"
+  ]
+}

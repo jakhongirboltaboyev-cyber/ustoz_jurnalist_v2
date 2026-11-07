@@ -1,0 +1,667 @@
+[
+  {
+    "package": "android_file_picker",
+    "file": "android_file_picker_LICENSE",
+    "sha256": "12f7222de745bab3710ba88b59f33484ca423aa5e1deac9e56ed946706d5abab"
+  },
+  {
+    "package": "archive",
+    "file": "archive_LICENSE",
+    "sha256": "32f97d332eae7453ec4079858e6f1d74be85beeb6d3881068b47d02a379cccea"
+  },
+  {
+    "package": "args",
+    "file": "args_LICENSE",
+    "sha256": "dfb09c74e29386cd3e2719f32d4995d59526179753931d31840757c77fbf2791"
+  },
+  {
+    "package": "async",
+    "file": "async_LICENSE",
+    "sha256": "ff15faa32a2e638107b7789592b14426162a75ba620044ee2340a20ec6ce5e73"
+  },
+  {
+    "package": "audioplayers",
+    "file": "audioplayers_LICENSE",
+    "sha256": "d6c0bdbc83e6bb5f02eed5caf25e6edf174cb56d0ecd6fe19a2cd05b62bbda41"
+  },
+  {
+    "package": "audioplayers_android",
+    "file": "audioplayers_android_LICENSE",
+    "sha256": "d6c0bdbc83e6bb5f02eed5caf25e6edf174cb56d0ecd6fe19a2cd05b62bbda41"
+  },
+  {
+    "package": "audioplayers_darwin",
+    "file": "audioplayers_darwin_LICENSE",
+    "sha256": "d6c0bdbc83e6bb5f02eed5caf25e6edf174cb56d0ecd6fe19a2cd05b62bbda41"
+  },
+  {
+    "package": "audioplayers_linux",
+    "file": "audioplayers_linux_LICENSE",
+    "sha256": "d6c0bdbc83e6bb5f02eed5caf25e6edf174cb56d0ecd6fe19a2cd05b62bbda41"
+  },
+  {
+    "package": "audioplayers_platform_interface",
+    "file": "audioplayers_platform_interface_LICENSE",
+    "sha256": "d6c0bdbc83e6bb5f02eed5caf25e6edf174cb56d0ecd6fe19a2cd05b62bbda41"
+  },
+  {
+    "package": "audioplayers_web",
+    "file": "audioplayers_web_LICENSE",
+    "sha256": "d6c0bdbc83e6bb5f02eed5caf25e6edf174cb56d0ecd6fe19a2cd05b62bbda41"
+  },
+  {
+    "package": "audioplayers_windows",
+    "file": "audioplayers_windows_LICENSE",
+    "sha256": "d6c0bdbc83e6bb5f02eed5caf25e6edf174cb56d0ecd6fe19a2cd05b62bbda41"
+  },
+  {
+    "package": "barcode",
+    "file": "barcode_LICENSE",
+    "sha256": "cc4d4de0920b0d3912203b5d9aa76728ac4a11087f55da9ea00576db7d1e34e2"
+  },
+  {
+    "package": "bidi",
+    "file": "bidi_LICENSE",
+    "sha256": "55a7db11d87de5d70e7de04e41abec1d25f4f7dc12d67261ed747403a2280d3e"
+  },
+  {
+    "package": "boolean_selector",
+    "file": "boolean_selector_LICENSE",
+    "sha256": "b71519245009a3b8f126196a5408ec031e216e8e0d985085958c6543f82a8a2a"
+  },
+  {
+    "package": "characters",
+    "file": "characters_LICENSE",
+    "sha256": "0371d1da6a57fb791db29d29b95333429205f51f3cb2eb3a0c12d91838a38744"
+  },
+  {
+    "package": "clock",
+    "file": "clock_LICENSE",
+    "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd"
+  },
+  {
+    "package": "code_assets",
+    "file": "code_assets_LICENSE",
+    "sha256": "21ae23b0b9ff67a2dc75ab085d1e8db8ac548c5faf370af17f28dd2ef3b52b7b"
+  },
+  {
+    "package": "collection",
+    "file": "collection_LICENSE",
+    "sha256": "ff15faa32a2e638107b7789592b14426162a75ba620044ee2340a20ec6ce5e73"
+  },
+  {
+    "package": "cross_file",
+    "file": "cross_file_LICENSE",
+    "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d"
+  },
+  {
+    "package": "crypto",
+    "file": "crypto_LICENSE",
+    "sha256": "ad6a71997da90924b2cfb1fb47ec46537f70faf469efe016168794ae45ed6888"
+  },
+  {
+    "package": "cupertino_icons",
+    "file": "cupertino_icons_LICENSE",
+    "sha256": "310d6ab6483280280c9db122bded0a63c09558bc5743720f61dbcbb494db370a"
+  },
+  {
+    "package": "dbus",
+    "file": "dbus_LICENSE",
+    "sha256": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5"
+  },
+  {
+    "package": "equatable",
+    "file": "equatable_LICENSE",
+    "sha256": "07720a43bdabe44206067a2bffd1089dcdc4cc5b0b7f8169308c2f8ba6ad0c86"
+  },
+  {
+    "package": "fake_async",
+    "file": "fake_async_LICENSE",
+    "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd"
+  },
+  {
+    "package": "ffi",
+    "file": "ffi_LICENSE",
+    "sha256": "0371d1da6a57fb791db29d29b95333429205f51f3cb2eb3a0c12d91838a38744"
+  },
+  {
+    "package": "ffi_leak_tracker",
+    "file": "ffi_leak_tracker_LICENSE",
+    "sha256": "332f290333e64ed007b4f59aeeebd8fd3ceaadfbfa226a6cf2a3ab1583281624"
+  },
+  {
+    "package": "file",
+    "file": "file_LICENSE",
+    "sha256": "f6df86b1412172537273e8e80ee2fb8a66aa7307ce0b39ea5ddab47ca41b8c49"
+  },
+  {
+    "package": "file_picker",
+    "file": "file_picker_LICENSE",
+    "sha256": "6278994817bd65fa32404e53c3a62a09d824d3f9a71f7fadcaca3e4f02641d66"
+  },
+  {
+    "package": "file_picker_darwin",
+    "file": "file_picker_darwin_LICENSE",
+    "sha256": "12f7222de745bab3710ba88b59f33484ca423aa5e1deac9e56ed946706d5abab"
+  },
+  {
+    "package": "file_picker_linux",
+    "file": "file_picker_linux_LICENSE",
+    "sha256": "12f7222de745bab3710ba88b59f33484ca423aa5e1deac9e56ed946706d5abab"
+  },
+  {
+    "package": "file_picker_platform_interface",
+    "file": "file_picker_platform_interface_LICENSE",
+    "sha256": "12f7222de745bab3710ba88b59f33484ca423aa5e1deac9e56ed946706d5abab"
+  },
+  {
+    "package": "file_picker_web",
+    "file": "file_picker_web_LICENSE",
+    "sha256": "12f7222de745bab3710ba88b59f33484ca423aa5e1deac9e56ed946706d5abab"
+  },
+  {
+    "package": "fixnum",
+    "file": "fixnum_LICENSE",
+    "sha256": "ff0b91d4f3c32b25cb6ec84985e8da89b0ba2a2b2f7eef353cda5e5423a20390"
+  },
+  {
+    "package": "flutter",
+    "file": "flutter_LICENSE",
+    "sha256": "a598db94b6290ffbe10b5ecf911057b6a943351c727fdda9e5f2891d68700a20"
+  },
+  {
+    "package": "flutter_lints",
+    "file": "flutter_lints_LICENSE",
+    "sha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9"
+  },
+  {
+    "package": "flutter_local_notifications",
+    "file": "flutter_local_notifications_LICENSE",
+    "sha256": "d6885e4633e08ec3a52cd90299b97831444d487f16721e5d092289bcfedfc511"
+  },
+  {
+    "package": "flutter_local_notifications_linux",
+    "file": "flutter_local_notifications_linux_LICENSE",
+    "sha256": "d6885e4633e08ec3a52cd90299b97831444d487f16721e5d092289bcfedfc511"
+  },
+  {
+    "package": "flutter_local_notifications_platform_interface",
+    "file": "flutter_local_notifications_platform_interface_LICENSE",
+    "sha256": "2d77e2f3421858873865cf0bb0afd2fcf6f5ad8df9bdab10a7d7503bcf8a1c44"
+  },
+  {
+    "package": "flutter_local_notifications_web",
+    "file": "flutter_local_notifications_web_LICENSE",
+    "sha256": "0573f66054d8a6a7c64be9378a07586516d533122812c4c2160dd398adc50c0c"
+  },
+  {
+    "package": "flutter_local_notifications_windows",
+    "file": "flutter_local_notifications_windows_LICENSE",
+    "sha256": "bfe6db9a3430334378d729fb52a0d29972383a41e09a1d2e41f73890dcf508ca"
+  },
+  {
+    "package": "flutter_secure_storage",
+    "file": "flutter_secure_storage_LICENSE",
+    "sha256": "55dafb084270616f95b9bea53654adda8bdcad95c022a83c4cf8769073f829fa"
+  },
+  {
+    "package": "flutter_secure_storage_darwin",
+    "file": "flutter_secure_storage_darwin_LICENSE",
+    "sha256": "3754c516086c62307896512b68024837bee5d2bea42a55cfd03f7448b92b06c8"
+  },
+  {
+    "package": "flutter_secure_storage_linux",
+    "file": "flutter_secure_storage_linux_LICENSE",
+    "sha256": "55dafb084270616f95b9bea53654adda8bdcad95c022a83c4cf8769073f829fa"
+  },
+  {
+    "package": "flutter_secure_storage_platform_interface",
+    "file": "flutter_secure_storage_platform_interface_LICENSE",
+    "sha256": "55dafb084270616f95b9bea53654adda8bdcad95c022a83c4cf8769073f829fa"
+  },
+  {
+    "package": "flutter_secure_storage_web",
+    "file": "flutter_secure_storage_web_LICENSE",
+    "sha256": "55dafb084270616f95b9bea53654adda8bdcad95c022a83c4cf8769073f829fa"
+  },
+  {
+    "package": "flutter_secure_storage_windows",
+    "file": "flutter_secure_storage_windows_LICENSE",
+    "sha256": "55dafb084270616f95b9bea53654adda8bdcad95c022a83c4cf8769073f829fa"
+  },
+  {
+    "package": "flutter_timezone",
+    "file": "flutter_timezone_LICENSE",
+    "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1"
+  },
+  {
+    "package": "google_identity_services_web",
+    "file": "google_identity_services_web_LICENSE",
+    "sha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9"
+  },
+  {
+    "package": "google_sign_in",
+    "file": "google_sign_in_LICENSE",
+    "sha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9"
+  },
+  {
+    "package": "google_sign_in_android",
+    "file": "google_sign_in_android_LICENSE",
+    "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d"
+  },
+  {
+    "package": "google_sign_in_ios",
+    "file": "google_sign_in_ios_LICENSE",
+    "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d"
+  },
+  {
+    "package": "google_sign_in_platform_interface",
+    "file": "google_sign_in_platform_interface_LICENSE",
+    "sha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9"
+  },
+  {
+    "package": "google_sign_in_web",
+    "file": "google_sign_in_web_LICENSE",
+    "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d"
+  },
+  {
+    "package": "hooks",
+    "file": "hooks_LICENSE",
+    "sha256": "21ae23b0b9ff67a2dc75ab085d1e8db8ac548c5faf370af17f28dd2ef3b52b7b"
+  },
+  {
+    "package": "http",
+    "file": "http_LICENSE",
+    "sha256": "3c32b53167c7dae9190c38dab5dd9fe1789c53623ebc7d1babcb29914c5b3f16"
+  },
+  {
+    "package": "http_parser",
+    "file": "http_parser_LICENSE",
+    "sha256": "3c32b53167c7dae9190c38dab5dd9fe1789c53623ebc7d1babcb29914c5b3f16"
+  },
+  {
+    "package": "image",
+    "file": "image_LICENSE",
+    "sha256": "f3c17da84e0780e1c334325c73098257c32221d62498ed55ef3c1361904925aa"
+  },
+  {
+    "package": "jni",
+    "file": "jni_LICENSE",
+    "sha256": "08a004aa8956c3cf3b24f7f69c966247233953e18e6afaa61191ea47b7eb70f6"
+  },
+  {
+    "package": "jni_flutter",
+    "file": "jni_flutter_LICENSE",
+    "sha256": "b1fcb475d67817411f335ac92872507011e574c4cb29cfdaaf7707b75641932c"
+  },
+  {
+    "package": "jni_util",
+    "file": "jni_util_LICENSE",
+    "sha256": "b1fcb475d67817411f335ac92872507011e574c4cb29cfdaaf7707b75641932c"
+  },
+  {
+    "package": "leak_tracker",
+    "file": "leak_tracker_LICENSE",
+    "sha256": "08a004aa8956c3cf3b24f7f69c966247233953e18e6afaa61191ea47b7eb70f6"
+  },
+  {
+    "package": "leak_tracker_flutter_testing",
+    "file": "leak_tracker_flutter_testing_LICENSE",
+    "sha256": "08a004aa8956c3cf3b24f7f69c966247233953e18e6afaa61191ea47b7eb70f6"
+  },
+  {
+    "package": "leak_tracker_testing",
+    "file": "leak_tracker_testing_LICENSE",
+    "sha256": "08a004aa8956c3cf3b24f7f69c966247233953e18e6afaa61191ea47b7eb70f6"
+  },
+  {
+    "package": "lints",
+    "file": "lints_LICENSE",
+    "sha256": "421fe78c3b5df297f8b4ab2c74f2450a274ee6d245a113091f6b9f90570af193"
+  },
+  {
+    "package": "logging",
+    "file": "logging_LICENSE",
+    "sha256": "dfb09c74e29386cd3e2719f32d4995d59526179753931d31840757c77fbf2791"
+  },
+  {
+    "package": "matcher",
+    "file": "matcher_LICENSE",
+    "sha256": "3c32b53167c7dae9190c38dab5dd9fe1789c53623ebc7d1babcb29914c5b3f16"
+  },
+  {
+    "package": "material_color_utilities",
+    "file": "material_color_utilities_LICENSE",
+    "sha256": "d103f246ef4c18dab8af0c1dcf6a8af884e5cff554da7261a48ac43c17d98f2e"
+  },
+  {
+    "package": "meta",
+    "file": "meta_LICENSE",
+    "sha256": "b71519245009a3b8f126196a5408ec031e216e8e0d985085958c6543f82a8a2a"
+  },
+  {
+    "package": "mime",
+    "file": "mime_LICENSE",
+    "sha256": "ff15faa32a2e638107b7789592b14426162a75ba620044ee2340a20ec6ce5e73"
+  },
+  {
+    "package": "objective_c",
+    "file": "objective_c_LICENSE",
+    "sha256": "1cda25a8de6880c5338de0b4a06ee89e8537c213eb1379c16a4c035bfd198b5c"
+  },
+  {
+    "package": "package_config",
+    "file": "package_config_LICENSE",
+    "sha256": "0371d1da6a57fb791db29d29b95333429205f51f3cb2eb3a0c12d91838a38744"
+  },
+  {
+    "package": "package_info_plus",
+    "file": "package_info_plus_LICENSE",
+    "sha256": "3b38d48befd0af70b892e13d10c9e34679416c24a9277f962629951c64d71f4c"
+  },
+  {
+    "package": "package_info_plus_platform_interface",
+    "file": "package_info_plus_platform_interface_LICENSE",
+    "sha256": "3b38d48befd0af70b892e13d10c9e34679416c24a9277f962629951c64d71f4c"
+  },
+  {
+    "package": "path",
+    "file": "path_LICENSE",
+    "sha256": "3c32b53167c7dae9190c38dab5dd9fe1789c53623ebc7d1babcb29914c5b3f16"
+  },
+  {
+    "package": "path_parsing",
+    "file": "path_parsing_LICENSE",
+    "sha256": "f4fc0fe1e273823b06540b3b948640ff81f3a5c5dc7088972eef662fe450ad77"
+  },
+  {
+    "package": "path_provider",
+    "file": "path_provider_LICENSE",
+    "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d"
+  },
+  {
+    "package": "path_provider_android",
+    "file": "path_provider_android_LICENSE",
+    "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d"
+  },
+  {
+    "package": "path_provider_foundation",
+    "file": "path_provider_foundation_LICENSE",
+    "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d"
+  },
+  {
+    "package": "path_provider_linux",
+    "file": "path_provider_linux_LICENSE",
+    "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d"
+  },
+  {
+    "package": "path_provider_platform_interface",
+    "file": "path_provider_platform_interface_LICENSE",
+    "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d"
+  },
+  {
+    "package": "path_provider_windows",
+    "file": "path_provider_windows_LICENSE",
+    "sha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9"
+  },
+  {
+    "package": "pdf",
+    "file": "pdf_LICENSE",
+    "sha256": "cc4d4de0920b0d3912203b5d9aa76728ac4a11087f55da9ea00576db7d1e34e2"
+  },
+  {
+    "package": "pdf_widget_wrapper",
+    "file": "pdf_widget_wrapper_LICENSE",
+    "sha256": "cc4d4de0920b0d3912203b5d9aa76728ac4a11087f55da9ea00576db7d1e34e2"
+  },
+  {
+    "package": "petitparser",
+    "file": "petitparser_LICENSE",
+    "sha256": "d2e8ffdbe89acbc10d5d1f2b03e7dbddf0a9f1742e809176682b62ef3d573b3e"
+  },
+  {
+    "package": "platform",
+    "file": "platform_LICENSE",
+    "sha256": "143839f62c9b7f88143ea9f688361c27050888acde7696b34e04414bd254fafc"
+  },
+  {
+    "package": "plugin_platform_interface",
+    "file": "plugin_platform_interface_LICENSE",
+    "sha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9"
+  },
+  {
+    "package": "posix",
+    "file": "posix_LICENSE",
+    "sha256": "aaf6271abd048deb3125828613f1797b7556472de6c7acd7103bd43e9cb6a84b"
+  },
+  {
+    "package": "printing",
+    "file": "printing_LICENSE",
+    "sha256": "cc4d4de0920b0d3912203b5d9aa76728ac4a11087f55da9ea00576db7d1e34e2"
+  },
+  {
+    "package": "process",
+    "file": "process_LICENSE",
+    "sha256": "5f018bbc25a55406d7a4e1d3229135439e315210b0050ca56dbb367a4934e85d"
+  },
+  {
+    "package": "pub_semver",
+    "file": "pub_semver_LICENSE",
+    "sha256": "3c32b53167c7dae9190c38dab5dd9fe1789c53623ebc7d1babcb29914c5b3f16"
+  },
+  {
+    "package": "qr",
+    "file": "qr_LICENSE",
+    "sha256": "1d6c0bc8208cd835577eeb9195dc646f092728b62803abd60c404d984524abf7"
+  },
+  {
+    "package": "record",
+    "file": "record_LICENSE",
+    "sha256": "5a21ee0d2585baccfde18aeb045037701172460213db723e9d189ca1922aaf79"
+  },
+  {
+    "package": "record_android",
+    "file": "record_android_LICENSE",
+    "sha256": "5a21ee0d2585baccfde18aeb045037701172460213db723e9d189ca1922aaf79"
+  },
+  {
+    "package": "record_ios",
+    "file": "record_ios_LICENSE",
+    "sha256": "5a21ee0d2585baccfde18aeb045037701172460213db723e9d189ca1922aaf79"
+  },
+  {
+    "package": "record_linux",
+    "file": "record_linux_LICENSE",
+    "sha256": "5a21ee0d2585baccfde18aeb045037701172460213db723e9d189ca1922aaf79"
+  },
+  {
+    "package": "record_macos",
+    "file": "record_macos_LICENSE",
+    "sha256": "5a21ee0d2585baccfde18aeb045037701172460213db723e9d189ca1922aaf79"
+  },
+  {
+    "package": "record_platform_interface",
+    "file": "record_platform_interface_LICENSE",
+    "sha256": "5a21ee0d2585baccfde18aeb045037701172460213db723e9d189ca1922aaf79"
+  },
+  {
+    "package": "record_use",
+    "file": "record_use_LICENSE",
+    "sha256": "1cda25a8de6880c5338de0b4a06ee89e8537c213eb1379c16a4c035bfd198b5c"
+  },
+  {
+    "package": "record_web",
+    "file": "record_web_LICENSE",
+    "sha256": "5a21ee0d2585baccfde18aeb045037701172460213db723e9d189ca1922aaf79"
+  },
+  {
+    "package": "record_windows",
+    "file": "record_windows_LICENSE",
+    "sha256": "b0cbe4a6717dc8286d44792bd905fdc49f179b80af8d1543e4194e61766803a3"
+  },
+  {
+    "package": "share_plus",
+    "file": "share_plus_LICENSE",
+    "sha256": "eb9741a672906ebd01fd9b3bef38f6c82eff250e91149cf404539ee7981079fd"
+  },
+  {
+    "package": "share_plus_platform_interface",
+    "file": "share_plus_platform_interface_LICENSE",
+    "sha256": "3b38d48befd0af70b892e13d10c9e34679416c24a9277f962629951c64d71f4c"
+  },
+  {
+    "package": "sky_engine",
+    "file": "sky_engine_LICENSE",
+    "sha256": "3c0040023a5789bf56d6bf41fd44f08b21758523d41f128fb7dd6beb398d1191"
+  },
+  {
+    "package": "source_span",
+    "file": "source_span_LICENSE",
+    "sha256": "3c32b53167c7dae9190c38dab5dd9fe1789c53623ebc7d1babcb29914c5b3f16"
+  },
+  {
+    "package": "stack_trace",
+    "file": "stack_trace_LICENSE",
+    "sha256": "ff0b91d4f3c32b25cb6ec84985e8da89b0ba2a2b2f7eef353cda5e5423a20390"
+  },
+  {
+    "package": "stream_channel",
+    "file": "stream_channel_LICENSE",
+    "sha256": "ff15faa32a2e638107b7789592b14426162a75ba620044ee2340a20ec6ce5e73"
+  },
+  {
+    "package": "string_scanner",
+    "file": "string_scanner_LICENSE",
+    "sha256": "3c32b53167c7dae9190c38dab5dd9fe1789c53623ebc7d1babcb29914c5b3f16"
+  },
+  {
+    "package": "sync_http",
+    "file": "sync_http_LICENSE",
+    "sha256": "b9b748d4dd6f725387bf69e96df4e4ebff167ae83547954242a731504d037644"
+  },
+  {
+    "package": "synchronized",
+    "file": "synchronized_LICENSE",
+    "sha256": "6d07c6bb60afb906049d507e19fcc4c6b59e35c0dd0f8a7302e87b3fb0576900"
+  },
+  {
+    "package": "term_glyph",
+    "file": "term_glyph_LICENSE",
+    "sha256": "ea97a7558a7bd7cee4e2355f7529e3cbebb0dcbb546ddb9a90f10c9eb6b08da5"
+  },
+  {
+    "package": "test_api",
+    "file": "test_api_LICENSE",
+    "sha256": "ff1b9f0df9036c04be424b1e3ce12789bea880ad5ffc3a48e069ae2d40a087a4"
+  },
+  {
+    "package": "timezone",
+    "file": "timezone_LICENSE",
+    "sha256": "d8f160d6dcdd4ec77522646d04c139d89d55910d6852792d2b441625763c012f"
+  },
+  {
+    "package": "typed_data",
+    "file": "typed_data_LICENSE",
+    "sha256": "ff15faa32a2e638107b7789592b14426162a75ba620044ee2340a20ec6ce5e73"
+  },
+  {
+    "package": "url_launcher",
+    "file": "url_launcher_LICENSE",
+    "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d"
+  },
+  {
+    "package": "url_launcher_android",
+    "file": "url_launcher_android_LICENSE",
+    "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d"
+  },
+  {
+    "package": "url_launcher_ios",
+    "file": "url_launcher_ios_LICENSE",
+    "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d"
+  },
+  {
+    "package": "url_launcher_linux",
+    "file": "url_launcher_linux_LICENSE",
+    "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d"
+  },
+  {
+    "package": "url_launcher_macos",
+    "file": "url_launcher_macos_LICENSE",
+    "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d"
+  },
+  {
+    "package": "url_launcher_platform_interface",
+    "file": "url_launcher_platform_interface_LICENSE",
+    "sha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9"
+  },
+  {
+    "package": "url_launcher_web",
+    "file": "url_launcher_web_LICENSE",
+    "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d"
+  },
+  {
+    "package": "url_launcher_windows",
+    "file": "url_launcher_windows_LICENSE",
+    "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d"
+  },
+  {
+    "package": "uuid",
+    "file": "uuid_LICENSE",
+    "sha256": "ad3e5523e51004e94ba9ce728805b1b4242dbccdb65e62b523800e35a8a7cfdc"
+  },
+  {
+    "package": "vector_math",
+    "file": "vector_math_LICENSE",
+    "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d"
+  },
+  {
+    "package": "vm_service",
+    "file": "vm_service_LICENSE",
+    "sha256": "ad6a71997da90924b2cfb1fb47ec46537f70faf469efe016168794ae45ed6888"
+  },
+  {
+    "package": "wakelock_plus",
+    "file": "wakelock_plus_LICENSE",
+    "sha256": "ebff92b2e4105e903605f70bac0030c20b7a1d9d43fd73f8b8aed08ab070fcb9"
+  },
+  {
+    "package": "wakelock_plus_platform_interface",
+    "file": "wakelock_plus_platform_interface_LICENSE",
+    "sha256": "1a95201dd1f509289fbbf929f72be2a25fd73c799697e30f5e7782a9cabf5102"
+  },
+  {
+    "package": "web",
+    "file": "web_LICENSE",
+    "sha256": "aa913ff50d7542eb8cc35b9f48a80928ac6819ba9057f85d424655e3e8dc271c"
+  },
+  {
+    "package": "webdriver",
+    "file": "webdriver_LICENSE",
+    "sha256": "74cb46b123c9fa918ea8e0a0f5be736a1cd661edf145ccc723dc7ce30324ebab"
+  },
+  {
+    "package": "win32",
+    "file": "win32_LICENSE",
+    "sha256": "87ef8bccdd619f2345ba5b9026cf1d6cccb305e36ab83849a8a3af9293abde7e"
+  },
+  {
+    "package": "windows_file_picker",
+    "file": "windows_file_picker_LICENSE",
+    "sha256": "12f7222de745bab3710ba88b59f33484ca423aa5e1deac9e56ed946706d5abab"
+  },
+  {
+    "package": "xdg_directories",
+    "file": "xdg_directories_LICENSE",
+    "sha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9"
+  },
+  {
+    "package": "xml",
+    "file": "xml_LICENSE",
+    "sha256": "0be767174b97278f17da4923a74169e8645631f03ea3d8482ec3523c9b1a0dd3"
+  },
+  {
+    "package": "yaml",
+    "file": "yaml_LICENSE",
+    "sha256": "d47b93335401b052d79a2f5a3710e4cf7b5aed782faedf84d40fbdd6eb934ec7"
+  }
+]
