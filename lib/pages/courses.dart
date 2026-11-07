@@ -25,6 +25,32 @@ const availableModules = {
   'Suhbat',
 };
 
+int completedCourseCount(Course course, DemoState state) {
+  final ids = state.completed
+      .where(
+        (e) =>
+            (course.id == 'course-journalism' &&
+                (e == firstJournalismLessonId ||
+                    reportajLesson(e) != null ||
+                    maqolaLesson(e) != null)) ||
+            course.modules.any((m) => e.startsWith('lesson-v2:$m:')) ||
+            miniLessons.any((l) => l.id == e && l.courseId == course.id),
+      )
+      .toSet();
+  if (course.id == 'course-journalism') {
+    for (final n in state.moduleStores['notiqlik']?['lessons'] as List? ?? []) {
+      ids.add('notiqlik:$n');
+    }
+  }
+  if (course.id == 'course-applicant') {
+    for (final id
+        in state.moduleStores['admission']?['completed'] as List? ?? []) {
+      ids.add('admission:$id');
+    }
+  }
+  return ids.length;
+}
+
 class CoursesPage extends StatelessWidget {
   final DemoState state;
   const CoursesPage({super.key, required this.state});
@@ -41,22 +67,29 @@ class CoursesPage extends StatelessWidget {
       Text('Kurslar', style: Theme.of(context).textTheme.headlineMedium),
       const Text('O‘rgan. Amalda qo‘lla. O‘z yo‘lingni boshla.'),
       const SizedBox(height: 24),
-      for (final course in courses.where(
-        (c) => c.modules.any(availableModules.contains),
-      ))
-        EditorialCard(
-          title: course.title,
-          subtitle: course.description,
-          label: course.id == 'course-applicant'
-              ? 'Bepul tanishtiruv • Esse va Suhbat'
-              : course.free
-              ? 'Bepul • boshlang‘ich'
-              : 'O‘quv materiallari',
-          icon: course.icon,
-          color: course.color,
-          onTap: () =>
-              openPage(context, CoursePage(course: course, state: state)),
-        ),
+      for (final course in courses)
+        if (!course.modules.any(availableModules.contains))
+          Card(
+            child: ListTile(
+              leading: Icon(course.icon),
+              title: Text(course.title),
+              subtitle: const Text('Tez kunda'),
+            ),
+          )
+        else
+          EditorialCard(
+            title: course.title,
+            subtitle: course.description,
+            label: course.id == 'course-applicant'
+                ? 'Bepul tanishtiruv • Esse va Suhbat'
+                : course.free
+                ? 'Bepul • boshlang‘ich'
+                : 'O‘quv materiallari',
+            icon: course.icon,
+            color: course.color,
+            onTap: () =>
+                openPage(context, CoursePage(course: course, state: state)),
+          ),
     ],
   );
 }
@@ -94,39 +127,46 @@ class CoursePage extends StatelessWidget {
                   padding: EdgeInsets.symmetric(vertical: 40),
                   child: Text('Tez kunda'),
                 ),
-              for (final module in course.modules.where(
-                (m) => availableModules.contains(m),
-              ))
-                EditorialCard(
-                  title: module,
-                  subtitle: course.id == 'course-applicant'
-                      ? '3 ta interaktiv dars • lokal mashqlar'
-                      : module == 'Jurnalistik darslar'
-                      ? '1-dars. Jurnalistika nima?'
-                      : module == 'Notiqlik'
-                      ? '5 ta interaktiv dars • lokal mashqlar'
-                      : module == 'Reportyorlik'
-                      ? '9 ta mualliflik maqolasi • Reportaj'
-                      : module == 'Maqola yozish'
-                      ? '8 ta dars • video, maqola va Lid mashqi'
-                      : 'O‘quv materiallari',
-                  label: 'Darslar',
-                  icon: course.icon,
-                  color: course.color,
-                  onTap: () => openPage(
-                    context,
-                    course.id == 'course-applicant' &&
-                            (module == 'Esse' || module == 'Suhbat')
-                        ? AdmissionHost(
-                            initial: module == 'Esse'
-                                ? 'essay-track'
-                                : 'interview-track',
-                          )
+              for (final module in course.modules)
+                if (!availableModules.contains(module))
+                  Card(
+                    child: ListTile(
+                      leading: Icon(course.icon),
+                      title: Text(module),
+                      subtitle: const Text('Tez kunda'),
+                    ),
+                  )
+                else
+                  EditorialCard(
+                    title: module,
+                    subtitle: course.id == 'course-applicant'
+                        ? '3 ta interaktiv dars • lokal mashqlar'
+                        : module == 'Jurnalistik darslar'
+                        ? '1-dars. Jurnalistika nima?'
                         : module == 'Notiqlik'
-                        ? NotiqlikHost(state: state)
-                        : ModulePage(title: module, state: state),
+                        ? '5 ta interaktiv dars • lokal mashqlar'
+                        : module == 'Reportyorlik'
+                        ? '9 ta mualliflik maqolasi • Reportaj'
+                        : module == 'Maqola yozish'
+                        ? '8 ta dars • video, maqola va Lid mashqi'
+                        : 'O‘quv materiallari',
+                    label: 'Darslar',
+                    icon: course.icon,
+                    color: course.color,
+                    onTap: () => openPage(
+                      context,
+                      course.id == 'course-applicant' &&
+                              (module == 'Esse' || module == 'Suhbat')
+                          ? AdmissionHost(
+                              initial: module == 'Esse'
+                                  ? 'essay-track'
+                                  : 'interview-track',
+                            )
+                          : module == 'Notiqlik'
+                          ? NotiqlikHost(state: state)
+                          : ModulePage(title: module, state: state),
+                    ),
                   ),
-                ),
             ],
           ),
           Content(
@@ -150,7 +190,7 @@ class CoursePage extends StatelessWidget {
             builder: (context, _) => Content(
               children: [
                 Text(
-                  '${state.completed.where((e) => (course.id == 'course-journalism' && (e == firstJournalismLessonId || reportajLesson(e) != null || maqolaLesson(e) != null)) || course.modules.any((m) => e.startsWith('lesson-v2:$m:')) || miniLessons.any((l) => l.id == e && l.courseId == course.id)).length} ta dars yakunlandi',
+                  '${completedCourseCount(course, state)} ta dars yakunlandi',
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
                 const SizedBox(height: 16),

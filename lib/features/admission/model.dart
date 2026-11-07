@@ -93,7 +93,9 @@ class AdmissionContent {
       await rootBundle.loadString('assets/admission/lessons.json'),
     ) as Map<String, dynamic>;
     final q = jsonDecode(
-      await rootBundle.loadString('assets/admission/swipe/04_suhbat/suhbat_40_savol.json'),
+      await rootBundle.loadString(
+        'assets/admission/swipe/04_suhbat/suhbat_40_savol.json',
+      ),
     ) as List;
     final v = jsonDecode(
       await rootBundle.loadString('assets/admission/videolar.json'),

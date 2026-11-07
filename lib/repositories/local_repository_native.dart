@@ -1,3 +1,5 @@
+import 'write_barrier.dart';
+
 import 'dart:convert';
 import 'dart:io';
 
@@ -54,6 +56,7 @@ class FileRepository implements LocalRepository {
 
   @override
   Future<void> write(Map<String, dynamic> data) async {
+    requireWritableStorage(file.path);
     await file.parent.create(recursive: true);
     final encoded = jsonEncode(data);
     _decode(encoded);
@@ -74,6 +77,10 @@ class FileRepository implements LocalRepository {
           '${file.path}.recovery-${DateTime.now().microsecondsSinceEpoch}',
         );
       }
+    }
+    if (storageRetired(file.path)) {
+      if (await pending.exists()) await pending.delete();
+      throw StateError('Account storage was deleted');
     }
     await pending.rename(file.path);
     recoveredFromBackup = false;

@@ -18,14 +18,17 @@ from backend.cloud_transport import (CloudTransportMiddleware, DIRECT_HTTPS, REN
                                      public_origin, transport_mode)
 from backend.telegram_webhook import TelegramSender, webhook_router
 
-MIGRATION_HEAD = '0004_community'
+MIGRATION_HEAD = '0005_apple_credentials'
+SUPPORTED_SCHEMAS = {'0004_community', MIGRATION_HEAD}
 
 
 def schema_ready(engine):
     with engine.connect() as connection:
         revision = connection.execute(text('SELECT version_num FROM alembic_version')).scalar()
-        if revision != MIGRATION_HEAD:
+        if revision not in SUPPORTED_SCHEMAS:
             raise RuntimeError('Cloud migrations required')
+        if os.environ.get('APPLE_ENABLED','0')=='1':
+            connection.execute(text('SELECT identity_id, encrypted_refresh FROM apple_credentials LIMIT 0'))
         connection.execute(text('SELECT update_id FROM telegram_updates LIMIT 0'))
         connection.execute(text('SELECT id, created_at, status FROM users LIMIT 0'))
         connection.execute(text('SELECT linked_at FROM auth_identities LIMIT 0'))

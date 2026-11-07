@@ -4,6 +4,8 @@ import 'product/config.dart';
 import 'product/intro.dart';
 import 'product/shell.dart';
 import 'features/accounts/page.dart';
+import 'features/accounts/link_page.dart';
+import 'features/accounts/module_sync.dart';
 
 import 'core/journey/scope.dart';
 import 'features/accounts/service.dart';
@@ -22,31 +24,105 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   PaintingBinding.instance.imageCache.maximumSizeBytes = 12 * 1024 * 1024;
   PaintingBinding.instance.imageCache.maximumSize = 24;
-  DemoState state;
-  try {
-    state = await DemoState.restore(await FileRepository.open());
-  } catch (_) {
-    state = DemoState();
-    state.saveError =
-        'Lokal saqlash ochilmadi. Natijalar faqat ushbu sessiyada.';
-    state.readOnly = true;
+  runApp(const StartupBootstrap());
+}
+
+/// Render a real Flutter frame before awaiting plugins or app-private storage.
+/// A stalled platform channel must never leave the native logo indefinitely.
+class StartupBootstrap extends StatefulWidget {
+  final Future<DemoState> Function()? load;
+  final Duration timeout;
+  const StartupBootstrap({
+    super.key,
+    this.load,
+    this.timeout = const Duration(seconds: 15),
+  });
+  @override
+  State<StartupBootstrap> createState() => _StartupBootstrapState();
+}
+
+class _StartupBootstrapState extends State<StartupBootstrap> {
+  DemoState? state;
+  AccountController? accounts;
+  @override
+  void initState() {
+    super.initState();
+    unawaited(_load());
   }
-  final accounts = AccountController(state);
-  runApp(
-    ListenableBuilder(
-      listenable: accounts,
+
+  Future<DemoState> _local() async {
+    final restored = await DemoState.restore(await FileRepository.open());
+    await captureExistingModules(restored, 'guest-local', localOnly: true);
+    return restored;
+  }
+
+  Future<void> _load() async {
+    DemoState restored;
+    try {
+      restored = await (widget.load?.call() ?? _local()).timeout(
+        widget.timeout,
+      );
+    } catch (_) {
+      restored = DemoState()
+        ..readOnly = true
+        ..saveError = 'Lokal xotira ochilmadi. Asl ma’lumotlar o‘zgartirilmadi. Hozirgi natijalar faqat ushbu sessiyada.';
+    }
+    if (!mounted) {
+      restored.dispose();
+      return;
+    }
+    final controller = AccountController(restored);
+    setState(() {
+      state = restored;
+      accounts = controller;
+    });
+    unawaited(controller.initialize().catchError((Object _) {}));
+  }
+
+  @override
+  void dispose() {
+    accounts?.dispose();
+    state?.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final c = accounts;
+    if (c == null) {
+      return MaterialApp(
+        debugShowCheckedModeBanner: false,
+        theme: appTheme(),
+        home: Scaffold(
+          body: Center(
+            child: Padding(
+              padding: const EdgeInsets.all(24),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Brand(),
+                  const SizedBox(height: 24),
+                  const CircularProgressIndicator(),
+                  const SizedBox(height: 16),
+                  Text(
+                    'Ilova ochilmoqda…',
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+    return ListenableBuilder(
+      listenable: c,
       builder: (context, _) => AccountScope(
-        controller: accounts,
-        child: UstozApp(state: accounts.active),
+        controller: c,
+        child: UstozApp(state: c.active),
       ),
-    ),
-  );
-  // Account restoration may need a server; guest tools and the local core open first.
-  unawaited(
-    accounts.initialize().catchError((Object _) {
-      /* Guest remains available. */
-    }),
-  );
+    );
+  }
 }
 
 class UstozApp extends StatefulWidget {
@@ -68,6 +144,7 @@ class _UstozAppState extends State<UstozApp> {
 
   @override
   Widget build(BuildContext context) => MaterialApp(
+    key: ObjectKey(active),
     title: 'Ustoz jurnalist',
     debugShowCheckedModeBanner: false,
     navigatorObservers: telegramNavigationObservers(),
@@ -75,16 +152,36 @@ class _UstozAppState extends State<UstozApp> {
       key: ObjectKey(active),
       state: active,
       child: ProductScope(
-        limited: productVariant == ProductVariant.miniApp || offline,
+        limited:
+            productVariant == ProductVariant.miniApp ||
+            (offline && AccountScope.of(context)?.accountActive != true),
         child: telegramSafeArea(context, child ?? const SizedBox.shrink()),
       ),
     ),
     theme: appTheme(),
     // Unknown legacy/deep links never instantiate a feature screen.
-    onGenerateRoute: (_) => MaterialPageRoute<void>(
-      builder: (_) =>
-          const Scaffold(body: Center(child: Text('Bu manzil mavjud emas.'))),
-    ),
+    onGenerateRoute: (settings) {
+      final uri = Uri.tryParse(settings.name ?? '');
+      final parts = uri?.pathSegments ?? const <String>[];
+      String? id;
+      if (parts.length == 2 && ['account-link', 'link'].contains(parts.first)) {
+        id = parts.last;
+      }
+      if (uri?.scheme == 'ustozjurnalist' &&
+          uri?.host == 'link' &&
+          parts.length == 1) {
+        id = parts.first;
+      }
+      if (id != null && RegExp(r'^[A-Za-z0-9_-]{32,64}$').hasMatch(id)) {
+        return MaterialPageRoute<void>(
+          builder: (_) => LinkOfferPage(requestId: id!),
+        );
+      }
+      return MaterialPageRoute<void>(
+        builder: (_) =>
+            const Scaffold(body: Center(child: Text('Bu manzil mavjud emas.'))),
+      );
+    },
     home: Builder(
       builder: (context) {
         final c = AccountScope.of(context);
@@ -98,7 +195,7 @@ class _UstozAppState extends State<UstozApp> {
         }
         if (productVariant == ProductVariant.store &&
             c != null &&
-            !c.signedIn &&
+            (!c.signedIn || !c.bound) &&
             !offline) {
           return Scaffold(
             body: SafeArea(
@@ -119,7 +216,7 @@ class _UstozAppState extends State<UstozApp> {
         }
         final limited =
             productVariant == ProductVariant.miniApp ||
-            (offline && c?.signedIn != true);
+            (offline && c?.accountActive != true);
         return ProductScope(
           limited: limited,
           child: limited

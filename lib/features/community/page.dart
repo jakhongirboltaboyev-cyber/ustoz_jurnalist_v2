@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import '../../repositories/local_repository_base.dart';
+
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -35,7 +37,9 @@ class _CommunityChatState extends State<CommunityChat>
     with WidgetsBindingObserver {
   final text = TextEditingController(), scroll = ScrollController();
   final submission = ChatSubmission();
-  Timer? timer;
+  Timer? timer, draftTimer;
+  LocalRepository? draftRepository;
+  bool suppressDraft = false;
   AccountController? account;
   String? owner, error;
   bool loading = false, sending = false, resumed = true, hasOlder = true;
@@ -44,6 +48,7 @@ class _CommunityChatState extends State<CommunityChat>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    text.addListener(queueDraft);
     timer = Timer.periodic(const Duration(seconds: 10), (_) => refresh());
   }
 
@@ -54,10 +59,20 @@ class _CommunityChatState extends State<CommunityChat>
     final key = c?.signedIn == true ? c!.uid : null;
     account = c;
     if (owner != key) {
+      final previous = draftRepository;
+      final snapshot = draftSnapshot();
+      draftTimer?.cancel();
+      if (previous != null) {
+        unawaited(previous.write(snapshot).catchError((Object _) {}));
+      }
+      draftRepository = null;
       owner = key;
       messages.clear();
+      suppressDraft = true;
       text.clear();
       submission.accepted();
+      suppressDraft = false;
+      if (key != null && c != null) unawaited(restoreDraft(key, c));
       hasOlder = true;
       error = null;
       unawaited(refresh());
@@ -79,10 +94,77 @@ class _CommunityChatState extends State<CommunityChat>
   @override
   void dispose() {
     timer?.cancel();
+    draftTimer?.cancel();
+    final local = draftRepository;
+    if (local != null) {
+      unawaited(local.write(draftSnapshot()).catchError((Object _) {}));
+    }
+    text.removeListener(queueDraft);
     text.dispose();
     scroll.dispose();
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
+  }
+
+  Map<String, dynamic> draftSnapshot() => {
+    'schemaVersion': 1,
+    'body': text.text,
+    'pendingBody': submission.body,
+    'pendingId': submission.id,
+  };
+  Future<void> restoreDraft(String key, AccountController c) async {
+    try {
+      final repo = await c.chatDraftRepository(key);
+      final saved = await repo.read();
+      if (!mounted || owner != key || c.uid != key) return;
+      draftRepository = repo;
+      if (saved != null && (saved['body'] as String? ?? '').length <= 1500) {
+        suppressDraft = true;
+        text.text = saved['body'] as String? ?? '';
+        submission.body = saved['pendingBody'] as String?;
+        submission.id = saved['pendingId'] as String?;
+        if ((submission.id == null) != (submission.body == null)) {
+          submission.accepted();
+        }
+        if (submission.id != null &&
+            !RegExp(r'^[a-zA-Z0-9_-]{16,64}$').hasMatch(submission.id!)) {
+          submission.accepted();
+        }
+        suppressDraft = false;
+      }
+    } catch (_) {
+      /* Draft remains in memory; never expose another scope. */
+    }
+  }
+
+  void queueDraft() {
+    if (suppressDraft) return;
+    draftTimer?.cancel();
+    draftTimer = Timer(
+      const Duration(milliseconds: 400),
+      () => unawaited(saveDraft()),
+    );
+  }
+
+  Future<void> saveDraft({bool required = false}) async {
+    final repo = draftRepository;
+    if (repo != null) {
+      try {
+        await repo.write(draftSnapshot());
+      } catch (_) {
+        if (required) {
+          rethrow;
+        }
+        if (mounted) {
+          setState(
+            () => error =
+                'Qoralamani qurilmaga saqlab bo‘lmadi. Matn oynada saqlangan.',
+          );
+        }
+      }
+    } else if (required) {
+      throw StateError('Draft storage is not ready');
+    }
   }
 
   Future<Map<String, dynamic>> request(
@@ -91,9 +173,8 @@ class _CommunityChatState extends State<CommunityChat>
     Map<String, dynamic>? data,
   }) async {
     final c = account;
-    if (c?.signedIn != true) throw const AccountExpired();
-    return AccountApi(AccountController.base)
-        .call(method, path, token: c!.token, data: data);
+    if (c?.signedIn != true || c!.uid != owner) throw const AccountExpired();
+    return c.callPrivate(method, path, data: data);
   }
 
   Future<void> refresh({bool older = false}) async {
@@ -173,14 +254,22 @@ class _CommunityChatState extends State<CommunityChat>
     final currentOwner = owner;
     setState(() => sending = true);
     try {
+      submission.forBody(body);
+      await saveDraft(required: true);
+      if (!mounted || owner != currentOwner || account?.uid != currentOwner) {
+        return;
+      }
       await request(
         'POST',
         '/v1/community/messages',
         data: {'body': body, 'client_id': submission.forBody(body)},
       );
-      if (!mounted || owner != currentOwner) return;
+      if (!mounted || owner != currentOwner || account?.uid != currentOwner) {
+        return;
+      }
       if (text.text.trim() == body) text.clear();
       submission.accepted();
+      await saveDraft();
       await refresh();
     } catch (_) {
       if (mounted) {
@@ -330,11 +419,19 @@ class _CommunityChatState extends State<CommunityChat>
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               if (!own)
-                                const Padding(
-                                  padding: EdgeInsets.only(right: 8),
+                                Padding(
+                                  padding: const EdgeInsets.only(right: 8),
                                   child: CircleAvatar(
                                     radius: 14,
-                                    child: Icon(Icons.person, size: 18),
+                                    backgroundImage:
+                                        m['avatar'] is String &&
+                                            Uri.tryParse(m['avatar'])?.scheme ==
+                                                'https'
+                                        ? NetworkImage(m['avatar'])
+                                        : null,
+                                    child: m['avatar'] == null
+                                        ? const Icon(Icons.person, size: 18)
+                                        : null,
                                   ),
                                 ),
                               Flexible(

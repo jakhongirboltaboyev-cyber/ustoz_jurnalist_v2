@@ -75,6 +75,8 @@ class DemoState extends ChangeNotifier {
   final LocalRepository repository;
   CoreMemory core = CoreMemory();
   User user = User();
+  bool moduleSyncConsent = false;
+  final Map<String, Map<String, dynamic>> moduleStores = {};
   UserPreferences preferences = UserPreferences();
   CVProfile cv = CVProfile();
   LegoProfile lego = LegoProfile();
@@ -130,12 +132,22 @@ class DemoState extends ChangeNotifier {
         if (j['schemaVersion'] != 1) {
           throw const FormatException('Snapshot version');
         }
+        state.moduleSyncConsent = j['moduleSyncConsent'] == true;
+        final modules = j['moduleStores'];
+        if (modules is Map) {
+          for (final name in ['notiqlik', 'admission', 'journey']) {
+            if (modules[name] is Map && modules[name]['schemaVersion'] == 1) {
+              state.moduleStores[name] = Map<String, dynamic>.from(
+                modules[name],
+              );
+            }
+          }
+        }
         state.user = User.fromJson(Map<String, dynamic>.from(j['user'] as Map));
         state.cv = CVProfile.fromJson(
           Map<String, dynamic>.from(j['cv'] as Map),
         );
-        if (state.cv.userId != state.user.id ||
-            state.user.id.trim().isEmpty) {
+        if (state.cv.userId != state.user.id || state.user.id.trim().isEmpty) {
           throw const FormatException('Invalid user identity');
         }
         state.quarantined.addAll(
@@ -331,6 +343,8 @@ class DemoState extends ChangeNotifier {
 
   Map<String, dynamic> toJson() => {
     'schemaVersion': 1,
+    'moduleSyncConsent': moduleSyncConsent,
+    'moduleStores': moduleStores,
     'journalismLessonOne': firstLesson.toJson(),
     'quarantined': quarantined,
     'discussionReplies': discussionReplies.toList(),

@@ -1,4 +1,6 @@
 import 'admin_contract.dart';
+import 'module_sync.dart';
+import 'private_cleanup.dart';
 
 import 'dart:async';
 import 'dart:convert';
@@ -118,7 +120,7 @@ class QueuedAccountRepository implements LocalRepository {
     await queue.write({
       'schemaVersion': 1,
       'mutation': newMutationId(),
-      'snapshot': data,
+      'snapshot': cloudSnapshot(data),
     });
     onQueued();
   }
@@ -150,10 +152,19 @@ class AccountController extends ChangeNotifier {
       'Ilovani @ustozjurnalistbot orqali oching. HTTPS server sozlangan bo‘lishi kerak.';
   bool get configured =>
       base.startsWith('https://') && telegramInitData.isNotEmpty;
-  bool get canLinkGoogle => false;
+  bool get canLoginPrimary => configured;
+  bool get canLoginApple => false;
+  bool get canLinkApple => false;
+  bool get isAppleLinked => identities.any((i) => i['provider'] == 'apple');
+  Future<void> loginApple() async => throw UnsupportedError('Native iOS only');
+  Future<void> linkAppleInteractive() async =>
+      throw UnsupportedError('Native iOS only');
+  bool get canLinkGoogle => configured && signedIn;
   bool get canLinkTelegram => configured;
   bool get signedIn => uid != null && token != null;
   bool get accountActive => bound && signedIn;
+  String? storageUid;
+  bool get hasLocalAccount => storageUid != null;
   bool get isSuperAdmin => roles.contains('superadmin');
   bool get isAdmin => isSuperAdmin || roles.contains('admin');
   bool get isEditor => isAdmin || roles.contains('editor');
@@ -164,18 +175,27 @@ class AccountController extends ChangeNotifier {
   AccountController(this.guest, {AccountApiFactory? apiFactory})
     : _apiFactory = apiFactory ?? ((base) => AccountApi(base)) {
     active = guest;
+    storageUid = null;
   }
   AccountApi _api() => _apiFactory(base);
   Future<void> initialize() async {
     initializeTelegram();
     // Sessions are memory-only; fresh signed Telegram launch data is exchanged
     // again on each launch. Guest data is never automatically uploaded.
+    if (hasLocalAccount) {
+      await captureExistingModules(
+        active,
+        'account:$base:$storageUid',
+        localOnly: true,
+      );
+    }
     timer = Timer.periodic(const Duration(seconds: 30), (_) => sync());
     initialized = true;
     notifyListeners();
   }
 
   void _queued() {
+    if (busy) return; // Do not publish a half-completed account transition.
     message = 'O‘zgarishlar telefonda saqlandi. Sinxronlash kutilmoqda.';
     notifyListeners();
   }
@@ -224,9 +244,19 @@ class AccountController extends ChangeNotifier {
       avatar = me['avatar'];
       final prior = await metadata!.read();
       bound = prior?['bound'] == true;
+      active = guest;
+      storageUid = null;
       if (bound) {
         active = await DemoState.restore(
           QueuedAccountRepository(local!, queue!, _queued),
+        );
+        storageUid = bound ? uid : null;
+      }
+      if (bound) {
+        await captureExistingModules(
+          active,
+          'account:$base:$uid',
+          localOnly: true,
         );
       }
       await _meta((prior?['revision'] as int?) ?? 0);
@@ -239,6 +269,7 @@ class AccountController extends ChangeNotifier {
       token = null;
       bound = false;
       active = guest;
+      storageUid = null;
       message = 'Telegram kirishi bajarilmadi. Botni yopib, qayta oching yoki keyinroq urinib ko‘ring. Lokal nusxa saqlandi.';
     }
     busy = false;
@@ -440,9 +471,36 @@ class AccountController extends ChangeNotifier {
     final data = <String, dynamic>{};
     if (status != null) data['status'] = status;
     if (payload != null) data['payload'] = payload;
-    return AccountApi(
-      base,
-    ).call('PUT', AdminContract.content(contentKey), token: token, data: data);
+    return _api().call(
+      'PUT',
+      AdminContract.content(contentKey),
+      token: token,
+      data: data,
+    );
+  }
+
+  Future<Map<String, dynamic>> callPrivate(
+    String method,
+    String path, {
+    Map<String, dynamic>? data,
+    bool authorized = true,
+  }) => _api().call(method, path, token: authorized ? token : null, data: data);
+  bool canOffer(String provider) => provider == 'telegram' && configured;
+  Future<void> offerProvider(String id, String provider) async {
+    if (!canOffer(provider)) throw UnsupportedError('Provider unavailable');
+    await callPrivate(
+      'POST',
+      '/v1/auth/link/requests/$id/offer',
+      authorized: false,
+      data: {'init_data': telegramInitData},
+    );
+  }
+
+  Future<LocalRepository> chatDraftRepository(String ownerId) async {
+    if (!RegExp(r'^[a-f0-9-]{36}$').hasMatch(ownerId)) {
+      throw const FormatException('Account scope');
+    }
+    return FileRepository('ustoz.account.$ownerId.chat-draft');
   }
 
   Future<Map<String, dynamic>> remote() =>
@@ -455,8 +513,13 @@ class AccountController extends ChangeNotifier {
     }
     // Preserve both variants before an explicit overwrite.
     await _backup('server', server);
+    await _backup('local', active.toJson());
+    active.moduleSyncConsent = true;
+    await captureExistingModules(
+      active,
+      accountActive ? 'account:$base:$uid' : 'guest-local',
+    );
     final snapshot = active.toJson();
-    await _backup('local', snapshot);
     bound = true;
     await local!.write(snapshot);
     await _meta(server['revision']);
@@ -468,7 +531,21 @@ class AccountController extends ChangeNotifier {
     active = await DemoState.restore(
       QueuedAccountRepository(local!, queue!, _queued),
     );
+    storageUid = bound ? uid : null;
     conflict = false;
+    notifyListeners();
+    await sync();
+  }
+
+  Future<void> enableModuleSync() async {
+    if (!signedIn || !bound) {
+      throw const AccountBadRequest(
+        'Avval lokal ma’lumotlarni akkauntga bog‘lang.',
+      );
+    }
+    await _backup('before-module-sync', active.toJson());
+    active.moduleSyncConsent = true;
+    await captureExistingModules(active, 'account:$base:$uid');
     notifyListeners();
     await sync();
   }
@@ -496,6 +573,7 @@ class AccountController extends ChangeNotifier {
     active = await DemoState.restore(
       QueuedAccountRepository(local!, queue!, _queued),
     );
+    storageUid = bound ? uid : null;
     conflict = false;
     message = 'Server nusxasi tiklandi. Oldingi nusxa saqlandi.';
     notifyListeners();
@@ -520,6 +598,7 @@ class AccountController extends ChangeNotifier {
       final outbox = await queue!.read();
       if (outbox?['snapshot'] == null) {
         final server = await remote();
+        if (_disposed || token != requestedToken || uid != requestedUid) return;
         final meta = await metadata!.read();
         if ((server['revision'] as int) > ((meta?['revision'] as int?) ?? 0)) {
           conflict = true;
@@ -538,6 +617,7 @@ class AccountController extends ChangeNotifier {
           'snapshot': outbox['snapshot'],
         },
       );
+      if (_disposed || token != requestedToken || uid != requestedUid) return;
       await _meta(result['revision']);
       final latest = await queue!.read();
       if (latest?['mutation'] == outbox['mutation']) {
@@ -570,8 +650,14 @@ class AccountController extends ChangeNotifier {
   }
 
   Future<void> logout({bool deleteAccount = false}) async {
-    if (busy) return;
+    if (busy) {
+      throw const AccountBadRequest(
+        'Sinxronlash tugashini kuting va qayta urining.',
+      );
+    }
     await active.flush();
+    final deletingUid = uid;
+    String? cleanupNotice;
     if (token != null) {
       // Require confirmation of server revocation before claiming logout.
       await AccountApi(base).call(
@@ -579,6 +665,13 @@ class AccountController extends ChangeNotifier {
         deleteAccount ? '/v1/me' : '/v1/auth/logout',
         token: token,
       );
+    }
+    if (deleteAccount && deletingUid != null) {
+      try {
+        await purgeAccountLocal('', deletingUid, base);
+      } catch (_) {
+        cleanupNotice = 'Server hisobi o‘chirildi; brauzerdagi ayrim nusxalarni tozalab bo‘lmadi.';
+      }
     }
     uid = null;
     token = null;
@@ -590,8 +683,12 @@ class AccountController extends ChangeNotifier {
     roles = [];
     status = 'active';
     active = guest;
+    storageUid = null;
     message =
-        'Akkaunt yopildi. Mehmon ma’lumotlari va lokal nusxalar saqlandi.';
+        cleanupNotice ??
+        (deleteAccount
+            ? 'Hisob va unga tegishli brauzer nusxalari o‘chirildi. Mehmon ma’lumotlari saqlandi.'
+            : 'Akkaunt yopildi. Lokal nusxalar saqlandi.');
     notifyListeners();
   }
 

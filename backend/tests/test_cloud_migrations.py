@@ -3,6 +3,7 @@ from sqlalchemy import create_engine, inspect, text
 from alembic.autogenerate import compare_metadata
 from alembic.migration import MigrationContext
 from backend.app import Base
+from backend.apple_auth import AppleBase
 from backend.webhook_models import WebhookBase
 from backend.admin_models import AdminBase
 from backend.baseline_models import BaselineBase
@@ -15,8 +16,8 @@ def test_empty_upgrade_is_repeatable_and_matches_models(deployment_url):
     migrate(deployment_url,testing=True)
     engine=create_engine(deployment_url)
     with engine.connect() as c:
-        assert c.execute(text('SELECT version_num FROM alembic_version')).scalar()=='0004_community'
-        assert compare_metadata(MigrationContext.configure(c),[Base.metadata,WebhookBase.metadata,AdminBase.metadata])==[]
+        assert c.execute(text('SELECT version_num FROM alembic_version')).scalar()=='0005_apple_credentials'
+        assert compare_metadata(MigrationContext.configure(c),[Base.metadata,WebhookBase.metadata,AdminBase.metadata,AppleBase.metadata])==[]
     engine.dispose()
 
 

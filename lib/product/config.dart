@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 
 import '../features/cv_editor.dart';
 import '../features/admin/admin_page.dart';
+import '../features/admin/news_page.dart';
 import '../features/community/page.dart';
 import '../features/home.dart';
 import '../features/ranking.dart';
@@ -48,6 +49,8 @@ bool limitedPageAllowed(Widget page) =>
         page is CommunityPage ||
         page is CommunityChat ||
         page is AdminPage ||
+        page is NewsAdminPage ||
+        page is CommunityModerationPage ||
         page is EcosystemHome ||
         page is JourneyHistory ||
         page is SavedPage ||

@@ -129,6 +129,13 @@ class ContentUpdate(Input):
 ROLE_LEVELS = {'user': 10, 'editor': 20, 'admin': 30, 'superadmin': 40}
 
 
+def lock_active_user(session,user_id,*,active=True):
+    user=session.scalar(select(User).where(User.id==user_id).with_for_update().execution_options(populate_existing=True))
+    if user is None:raise HTTPException(401,'Sessiya yaroqsiz')
+    if active and user.status!='active':raise HTTPException(403,'Hisob faol emas')
+    return user
+
+
 def get_user_roles(session: Session, user_id: str) -> set[str]:
     try:
         if 'user_roles' not in inspect(session.bind).get_table_names():
@@ -169,7 +176,7 @@ def verify_google(token, audience):
 
 
 def create_app(database_url=None, audience=None, verifier=verify_google, *, testing=False, telegram_token=None,
-               bootstrap=True, serve_web=True, engine_options=None, health_paths=('/health',), transport_policy='direct-https'):
+               bootstrap=True, serve_web=True, engine_options=None, health_paths=('/health',), transport_policy='direct-https', apple_gateway=None):
     # Only the cloud factory opts in; local policy never follows env/HTTP headers.
     if transport_policy not in ('direct-https', 'render-edge-https'):
         raise ValueError('Invalid transport policy')
@@ -275,6 +282,17 @@ def create_app(database_url=None, audience=None, verifier=verify_google, *, test
         if user is None or user.status != 'active':
             raise HTTPException(403, 'Hisob faol emas')
         return uid
+
+    def issue_session(session,uid,days=30):
+        token=secrets.token_urlsafe(32);expires=int(time.time())+days*86400
+        session.add(UserSession(token_hash=hashlib.sha256(token.encode()).hexdigest(),user_id=uid,expires=expires))
+        session.commit()
+        return {'session_token':token,'expires_at':expires,'user_id':uid}
+
+    from backend.link_handoff import install_link_routes
+    install_link_routes(app,db,auth,verifier,audience,telegram_token)
+    from backend.apple_auth import install_apple_routes
+    install_apple_routes(app,db,auth,identity_user,issue_session,testing=testing,gateway=apple_gateway)
 
     @app.post('/v1/auth/google')
     def login(body: Login, session: Session = Depends(db)):
@@ -416,7 +434,7 @@ def create_app(database_url=None, audience=None, verifier=verify_google, *, test
     @app.delete('/v1/auth/link/{provider}', status_code=204)
     def unlink_provider(provider: str, who=Depends(auth), session: Session = Depends(db)):
         session.scalar(select(User).where(User.id == who.user_id).with_for_update())
-        if provider not in ('google', 'telegram'):
+        if provider not in ('google', 'telegram', 'apple'):
             raise HTTPException(400, 'Noma’lum login provayderi')
         identities = session.scalars(select(Identity).where(Identity.user_id == who.user_id)).all()
         if len(identities) <= 1:
@@ -424,6 +442,7 @@ def create_app(database_url=None, audience=None, verifier=verify_google, *, test
         target = next((i for i in identities if i.provider == provider), None)
         if target is None:
             raise HTTPException(404, 'Ushbu provayder hisobga ulanmagan.')
+        if provider == 'apple': app.state.revoke_apple_user(session,who.user_id)
         session.delete(target)
         record_audit(session, who.user_id, f'unlink_{provider}', 'user', who.user_id)
         session.commit()
@@ -607,6 +626,7 @@ def create_app(database_url=None, audience=None, verifier=verify_google, *, test
                     [('cv', dict), ('user', dict), ('completed', list), ('attempts', list), ('progress', list)])):
             raise HTTPException(422, 'Snapshot versiyasi mos emas')
         # Lock existing row: a second request cannot overwrite a newer revision.
+        lock_active_user(session,who.user_id)
         record = session.scalar(select(SyncRecord).where(
             SyncRecord.user_id == who.user_id).with_for_update())
         content_hash = digest(body.snapshot)
@@ -616,14 +636,21 @@ def create_app(database_url=None, audience=None, verifier=verify_google, *, test
             return {'revision': record.revision}
         if record.revision != body.base_revision:
             raise HTTPException(409, 'Yangi nusxa mavjud. Tanlov talab qilinadi')
+        # Old clients do not know these fields. A legacy CV/progress update
+        # must not erase private module snapshots written by a newer client.
+        effective_snapshot = dict(body.snapshot)
+        prior_snapshot = record.snapshot or {}
+        for field in ('moduleStores','moduleSyncConsent'):
+            if field not in effective_snapshot and field in prior_snapshot:
+                effective_snapshot[field] = prior_snapshot[field]
         record.revision += 1
-        record.snapshot = body.snapshot
+        record.snapshot = effective_snapshot
         record.mutation_id = body.mutation_id
-        record.digest = content_hash
-        projections = [(CVData, body.snapshot.get('cv', {})),
-                       (Learning, {k: body.snapshot.get(k) for k in
-                                   ('completed', 'progress', 'journalismLessonOne')}),
-                       (TestResults, {k: body.snapshot.get(k) for k in
+        record.digest = content_hash  # Idempotency hashes the received request.
+        projections = [(CVData, effective_snapshot.get('cv', {})),
+                       (Learning, {k: effective_snapshot.get(k) for k in
+                                   ('completed', 'progress', 'journalismLessonOne', 'moduleStores')}),
+                       (TestResults, {k: effective_snapshot.get(k) for k in
                                       ('attempts', 'fakeNewsRounds', 'soloRecords')})]
         for model, data in projections:
             existing = session.get(model, who.user_id)
@@ -636,6 +663,9 @@ def create_app(database_url=None, audience=None, verifier=verify_google, *, test
 
     @app.delete('/v1/me', status_code=204)
     def remove(who=Depends(auth), session: Session = Depends(db)):
+        lock_active_user(session,who.user_id,active=False)
+        manual_apple=app.state.revoke_apple_user(session,who.user_id)
+        app.state.link_requests.purge_owner(who.user_id)
         app.state.pdf_store.purge_owner(who.user_id)
         # Explicit deletion also works in test SQLite without relying on FK pragma.
         if 'community_messages' in inspect(session.bind).get_table_names():
@@ -648,7 +678,7 @@ def create_app(database_url=None, audience=None, verifier=verify_google, *, test
             session.execute(delete(UserRole).where(UserRole.user_id == who.user_id))
         session.execute(delete(User).where(User.id == who.user_id))
         session.commit()
-        return Response(status_code=204)
+        return Response(status_code=204,headers={'X-Apple-Revocation':'manual'} if manual_apple else {})
 
     from backend.release_features import install_release_routes
     install_release_routes(app, db, auth, require_role)

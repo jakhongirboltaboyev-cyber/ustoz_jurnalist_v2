@@ -1,4 +1,8 @@
 import 'admin_contract.dart';
+import 'module_sync.dart';
+import 'private_cleanup.dart';
+
+import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 
 import 'dart:async';
 import 'dart:convert';
@@ -94,7 +98,10 @@ class AccountApi {
         );
       }
       return body.isEmpty
-          ? {}
+          ? {
+              'appleRevocationManual':
+                  response.headers.value('x-apple-revocation') == 'manual',
+            }
           : Map<String, dynamic>.from(jsonDecode(body) as Map);
     } finally {
       client.close(force: true);
@@ -140,7 +147,7 @@ class QueuedAccountRepository implements LocalRepository {
     await queue.write({
       'schemaVersion': 1,
       'mutation': newMutationId(),
-      'snapshot': data,
+      'snapshot': cloudSnapshot(data),
     });
     onQueued();
   }
@@ -175,12 +182,24 @@ class AccountController extends ChangeNotifier {
       'Google OAuth va HTTPS server hali sozlanmagan. Lokal xizmatlar ishlaydi.';
   bool get configured =>
       base.isNotEmpty &&
+      ((clientId.isNotEmpty && (!Platform.isIOS || iosClientId.isNotEmpty)) ||
+          canLoginApple);
+  bool get canLoginApple =>
+      Platform.isIOS && const bool.fromEnvironment('APPLE_LOGIN_ENABLED');
+  bool get canLoginPrimary =>
+      configured &&
       clientId.isNotEmpty &&
       (!Platform.isIOS || iosClientId.isNotEmpty);
-  bool get canLinkGoogle => configured;
-  bool get canLinkTelegram => false;
+  bool get canLinkApple => canLoginApple;
+  bool get canLinkGoogle => canLoginPrimary;
+  bool get isAppleLinked => identities.any((i) => i['provider'] == 'apple');
+  String sessionProvider = 'google';
+  String? appleSubject;
+  bool get canLinkTelegram => signedIn;
   bool get signedIn => uid != null && token != null;
   bool get accountActive => bound && signedIn;
+  String? storageUid;
+  bool get hasLocalAccount => storageUid != null;
   bool get isSuperAdmin => roles.contains('superadmin');
   bool get isAdmin => isSuperAdmin || roles.contains('admin');
   bool get isEditor => isAdmin || roles.contains('editor');
@@ -192,6 +211,7 @@ class AccountController extends ChangeNotifier {
   AccountController(this.guest, {AccountApiFactory? apiFactory})
     : _apiFactory = apiFactory ?? ((base) => AccountApi(base)) {
     active = guest;
+    storageUid = null;
   }
   AccountApi _api() => _apiFactory(base);
   Future<void> initialize() async {
@@ -205,6 +225,20 @@ class AccountController extends ChangeNotifier {
         }
         uid = s['uid'];
         token = s['token'];
+        sessionProvider = s['provider'] as String? ?? 'google';
+        appleSubject = s['appleSubject'] as String?;
+        if (Platform.isIOS &&
+            sessionProvider == 'apple' &&
+            appleSubject != null) {
+          final status = await SignInWithApple.getCredentialState(
+            appleSubject!,
+          );
+          if (status != CredentialState.authorized) {
+            await secure.delete(key: 'ustoz-session');
+            uid = null;
+            token = null;
+          }
+        }
         if (uid != null && RegExp(r'^[a-f0-9-]{36}$').hasMatch(uid!)) {
           await _repositories();
           final m = await metadata!.read();
@@ -215,6 +249,7 @@ class AccountController extends ChangeNotifier {
             active = await DemoState.restore(
               QueuedAccountRepository(local!, queue!, _queued),
             );
+            storageUid = bound ? uid : null;
           }
           await fetchAccountDetails();
         } else {
@@ -229,12 +264,20 @@ class AccountController extends ChangeNotifier {
       token = null;
       bound = false;
     }
+    if (hasLocalAccount) {
+      await captureExistingModules(
+        active,
+        'account:$base:$storageUid',
+        localOnly: true,
+      );
+    }
     timer = Timer.periodic(const Duration(seconds: 30), (_) => sync());
     initialized = true;
     notifyListeners();
   }
 
   void _queued() {
+    if (busy) return; // Do not publish a half-completed account transition.
     message = 'O‘zgarishlar telefonda saqlandi. Sinxronlash kutilmoqda.';
     notifyListeners();
   }
@@ -281,31 +324,11 @@ class AccountController extends ChangeNotifier {
       if (idToken == null) throw const AccountExpired();
       final response = await AccountApi(base)
           .call('POST', '/v1/auth/google', data: {'id_token': idToken});
-      roles = [];
-      identities = [];
-      status = 'active';
-      uid = response['user_id'];
-      token = response['session_token'];
-      await secure.write(
-        key: 'ustoz-session',
-        value: jsonEncode({'uid': uid, 'token': token, 'server': base}),
+      await _acceptSession(
+        response,
+        provider: 'google',
+        photo: google.photoUrl,
       );
-      await _repositories();
-      final me = await AccountApi(base).call('GET', '/v1/me', token: token);
-      nickname = me['nickname'];
-      avatar = google.photoUrl;
-      final prior = await metadata!.read();
-      bound = prior?['bound'] == true;
-      if (bound) {
-        active = await DemoState.restore(
-          QueuedAccountRepository(local!, queue!, _queued),
-        );
-      }
-      await _meta((prior?['revision'] as int?) ?? 0);
-      await fetchAccountDetails();
-      message = bound
-          ? 'Akkaunt ochildi.'
-          : 'Akkaunt ochildi. Ma’lumotlarni bog‘lash usulini tanlang.';
     } on GoogleSignInException catch (error) {
       message = switch (error.code) {
         GoogleSignInExceptionCode.canceled => 'Google akkaunt tanlanmadi. Android qurilmaga Google hisobini qo‘shing va qayta urinib ko‘ring.',
@@ -324,6 +347,120 @@ class AccountController extends ChangeNotifier {
     }
     busy = false;
     notifyListeners();
+  }
+
+  Future<void> _acceptSession(
+    Map<String, dynamic> response, {
+    required String provider,
+    String? subject,
+    String? photo,
+  }) async {
+    roles = [];
+    identities = [];
+    status = 'active';
+    uid = response['user_id'];
+    token = response['session_token'];
+    sessionProvider = provider;
+    appleSubject = subject;
+    await secure.write(
+      key: 'ustoz-session',
+      value: jsonEncode({
+        'uid': uid,
+        'token': token,
+        'server': base,
+        'provider': provider,
+        'appleSubject': subject,
+      }),
+    );
+    await _repositories();
+    final me = await _api().call('GET', '/v1/me', token: token);
+    nickname = me['nickname'];
+    avatar = me['avatar'] ?? photo;
+    final prior = await metadata!.read();
+    bound = prior?['bound'] == true;
+    active = bound
+        ? await DemoState.restore(
+            QueuedAccountRepository(local!, queue!, _queued),
+          )
+        : guest;
+    storageUid = bound ? uid : null;
+    if (bound) {
+      await captureExistingModules(
+        active,
+        'account:$base:$uid',
+        localOnly: true,
+      );
+    }
+    await _meta((prior?['revision'] as int?) ?? 0);
+    await fetchAccountDetails();
+    if (signedIn) {
+      message = bound
+          ? 'Akkaunt ochildi.'
+          : 'Akkaunt ochildi. Lokal yoki server ma’lumotini tanlang.';
+    }
+  }
+
+  Future<Map<String, dynamic>> _appleCredential() async {
+    if (!canLoginApple) {
+      throw UnsupportedError('Apple kirishi hali sozlanmagan');
+    }
+    final challenge = await _api().call('POST', '/v1/auth/apple/challenge');
+    final credential = await SignInWithApple.getAppleIDCredential(
+      scopes: [
+        AppleIDAuthorizationScopes.email,
+        AppleIDAuthorizationScopes.fullName,
+      ],
+      nonce: challenge['nonce_hash'] as String,
+      state: challenge['state'] as String,
+    );
+    if (credential.identityToken == null ||
+        credential.state != challenge['state']) {
+      throw const AccountExpired();
+    }
+    return {
+      'challenge_id': challenge['challenge_id'],
+      'state': credential.state,
+      'id_token': credential.identityToken,
+      'authorization_code': credential.authorizationCode,
+    };
+  }
+
+  Future<void> loginApple() async {
+    if (busy) return;
+    busy = true;
+    notifyListeners();
+    try {
+      final payload = await _appleCredential();
+      final response = await _api().call(
+        'POST',
+        '/v1/auth/apple',
+        data: payload,
+      );
+      await _acceptSession(
+        response,
+        provider: 'apple',
+        subject: response['apple_subject'] as String?,
+      );
+    } on SignInWithAppleAuthorizationException {
+      message = 'Apple kirishi bekor qilindi yoki Apple hisobi tayyor emas. Qoralamalar saqlandi.';
+    } catch (_) {
+      message = 'Apple kirishini bajarib bo‘lmadi. Hisob, internet va server sozlamalarini tekshiring.';
+    } finally {
+      busy = false;
+      notifyListeners();
+    }
+  }
+
+  Future<void> linkAppleInteractive() async {
+    if (!signedIn) throw const AccountExpired();
+    final payload = await _appleCredential();
+    await _api().call(
+      'POST',
+      '/v1/auth/link/apple',
+      token: token,
+      data: payload,
+    );
+    await fetchAccountDetails();
   }
 
   Future<void> setNickname(String value) async {
@@ -533,9 +670,46 @@ class AccountController extends ChangeNotifier {
     final data = <String, dynamic>{};
     if (status != null) data['status'] = status;
     if (payload != null) data['payload'] = payload;
-    return AccountApi(
-      base,
-    ).call('PUT', AdminContract.content(contentKey), token: token, data: data);
+    return _api().call(
+      'PUT',
+      AdminContract.content(contentKey),
+      token: token,
+      data: data,
+    );
+  }
+
+  Future<Map<String, dynamic>> callPrivate(
+    String method,
+    String path, {
+    Map<String, dynamic>? data,
+    bool authorized = true,
+  }) => _api().call(method, path, token: authorized ? token : null, data: data);
+  bool canOffer(String provider) => provider == 'google' && canLoginPrimary;
+  Future<void> offerProvider(String id, String provider) async {
+    if (!canOffer(provider)) throw UnsupportedError('Provider unavailable');
+    _googleInit ??= GoogleSignIn.instance.initialize(
+      serverClientId: clientId,
+      clientId: Platform.isIOS ? iosClientId : null,
+    );
+    await _googleInit;
+    final account = await GoogleSignIn.instance.authenticate();
+    final credential = account.authentication.idToken;
+    if (credential == null) throw const AccountExpired();
+    await callPrivate(
+      'POST',
+      '/v1/auth/link/requests/$id/offer',
+      authorized: false,
+      data: {'id_token': credential},
+    );
+  }
+
+  Future<LocalRepository> chatDraftRepository(String ownerId) async {
+    if (!RegExp(r'^[a-f0-9-]{36}$').hasMatch(ownerId)) {
+      throw const FormatException('Account scope');
+    }
+    return FileRepository(
+      File('${root.path}/accounts/$ownerId/chat-draft.json'),
+    );
   }
 
   Future<Map<String, dynamic>> remote() =>
@@ -548,8 +722,13 @@ class AccountController extends ChangeNotifier {
     }
     // Preserve both variants before an explicit overwrite.
     await _backup('server', server);
+    await _backup('local', active.toJson());
+    active.moduleSyncConsent = true;
+    await captureExistingModules(
+      active,
+      accountActive ? 'account:$base:$uid' : 'guest-local',
+    );
     final snapshot = active.toJson();
-    await _backup('local', snapshot);
     bound = true;
     await local!.write(snapshot);
     await _meta(server['revision']);
@@ -561,7 +740,21 @@ class AccountController extends ChangeNotifier {
     active = await DemoState.restore(
       QueuedAccountRepository(local!, queue!, _queued),
     );
+    storageUid = bound ? uid : null;
     conflict = false;
+    notifyListeners();
+    await sync();
+  }
+
+  Future<void> enableModuleSync() async {
+    if (!signedIn || !bound) {
+      throw const AccountBadRequest(
+        'Avval lokal ma’lumotlarni akkauntga bog‘lang.',
+      );
+    }
+    await _backup('before-module-sync', active.toJson());
+    active.moduleSyncConsent = true;
+    await captureExistingModules(active, 'account:$base:$uid');
     notifyListeners();
     await sync();
   }
@@ -589,6 +782,7 @@ class AccountController extends ChangeNotifier {
     active = await DemoState.restore(
       QueuedAccountRepository(local!, queue!, _queued),
     );
+    storageUid = bound ? uid : null;
     conflict = false;
     message = 'Server nusxasi tiklandi. Oldingi nusxa saqlandi.';
     notifyListeners();
@@ -612,6 +806,7 @@ class AccountController extends ChangeNotifier {
       final outbox = await queue!.read();
       if (outbox?['snapshot'] == null) {
         final server = await remote();
+        if (_disposed || token != requestedToken || uid != requestedUid) return;
         final meta = await metadata!.read();
         if ((server['revision'] as int) > ((meta?['revision'] as int?) ?? 0)) {
           conflict = true;
@@ -630,6 +825,7 @@ class AccountController extends ChangeNotifier {
           'snapshot': outbox['snapshot'],
         },
       );
+      if (_disposed || token != requestedToken || uid != requestedUid) return;
       await _meta(result['revision']);
       final latest = await queue!.read();
       if (latest?['mutation'] == outbox['mutation']) {
@@ -689,10 +885,25 @@ class AccountController extends ChangeNotifier {
   }
 
   Future<void> logout({bool deleteAccount = false}) async {
-    if (busy) return;
+    if (busy) {
+      throw const AccountBadRequest(
+        'Sinxronlash tugashini kuting va qayta urining.',
+      );
+    }
     await active.flush();
+    final deletingUid = uid;
+    String? cleanupNotice;
     if (deleteAccount) {
-      await AccountApi(base).call('DELETE', '/v1/me', token: token);
+      final deleted = await AccountApi(base)
+          .call('DELETE', '/v1/me', token: token);
+      if (deleted['appleRevocationManual'] == true) cleanupNotice = 'Hisob o‘chirildi. Apple ulanishini ham uzish uchun Sozlamalar → Apple hisobi → Sign in with Apple bo‘limidan Ustoz jurnalistni olib tashlang.';
+      if (deletingUid != null) {
+        try {
+          await purgeAccountLocal(root.path, deletingUid, base);
+        } catch (_) {
+          cleanupNotice = 'Server hisobi o‘chirildi; qurilmadagi ayrim fayllarni tozalab bo‘lmadi.';
+        }
+      }
     } else if (token != null) {
       final raw = await secure.read(key: 'ustoz-revocations');
       final pending = raw == null
@@ -716,6 +927,7 @@ class AccountController extends ChangeNotifier {
     roles = [];
     status = 'active';
     active = guest;
+    storageUid = null;
     try {
       if (configured) {
         _googleInit ??= GoogleSignIn.instance.initialize(
@@ -729,7 +941,8 @@ class AccountController extends ChangeNotifier {
       /* Local session is already removed. */
     }
     message = deleteAccount
-        ? 'Server akkaunti o‘chirildi. Lokal zaxiralar saqlandi.'
+        ? (cleanupNotice ??
+              'Hisob va shu hisobning qurilmadagi nusxalari o‘chirildi. Mehmon ma’lumotlari saqlandi.')
         : 'Mehmon rejimi. Server sessiyasini bekor qilish internetda yakunlanadi.';
     notifyListeners();
     unawaited(sync());

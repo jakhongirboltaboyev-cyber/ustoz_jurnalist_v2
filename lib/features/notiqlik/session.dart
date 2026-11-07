@@ -1,4 +1,5 @@
 import 'lesson.dart';
+import '../accounts/module_sync.dart';
 import '../../core/journey/scope.dart';
 
 import 'dart:async';
@@ -16,8 +17,8 @@ import 'reminders.dart';
 import 'pages.dart';
 
 String notiqlikAccount(DemoState state, AccountController? account) =>
-    account?.accountActive == true
-    ? 'account:${AccountController.base}:${account!.uid}'
+    account?.hasLocalAccount == true
+    ? 'account:${AccountController.base}:${account!.storageUid}'
     : 'guest:${state.userId}';
 
 class NotiqlikSession {
@@ -76,7 +77,11 @@ class _NotiqlikHostState extends State<NotiqlikHost>
   Future<NotiqlikSession> _load(String key) async {
     final scope = privateScope(key);
     final c = NotiqlikController(
-      repository: await openNotiqlikRepository(scope),
+      repository: SyncedModuleRepository(
+        await openNotiqlikRepository(scope),
+        widget.state,
+        'notiqlik',
+      ),
       voiceStore: notiqlikVoiceStore(scope),
       eraseFiles: () => eraseNotiqlik(scope),
       reminders: DevicePracticeReminders(),

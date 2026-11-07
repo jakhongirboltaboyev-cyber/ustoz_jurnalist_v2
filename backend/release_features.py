@@ -13,6 +13,10 @@ class MessageInput(BaseModel):
     model_config = ConfigDict(extra='forbid')
     body: str = Field(min_length=1, max_length=1500)
     client_id: str = Field(min_length=16, max_length=64, pattern=r'^[a-zA-Z0-9_-]+$')
+class PreviewInput(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    url: str = Field(min_length=10,max_length=2048)
+
 class ReportInput(BaseModel):
     reason: str = Field(min_length=1, max_length=300)
 
@@ -33,7 +37,7 @@ def public_url(value, *, image=False):
 
 
 def validate_news(payload):
-    if not isinstance(payload,dict) or set(payload)-{'title','summary','source_url','target_url','image_url','published_at'}:
+    if not isinstance(payload,dict) or set(payload)-{'title','summary','source_url','target_url','image_url','published_at','priority','show_on_home'}:
         raise ValueError('News schema')
     if not isinstance(payload.get('title'),str) or not 1<=len(payload['title'].strip())<=200:
         raise ValueError('Title required')
@@ -42,26 +46,45 @@ def validate_news(payload):
     public_url(payload.get('source_url'))
     public_url(payload.get('target_url') or payload['source_url'])
     if payload.get('image_url'):public_url(payload['image_url'],image=True)
+    if type(payload.get('priority',0)) is not int or not 0<=payload.get('priority',0)<=100:
+        raise ValueError('Priority must be 0..100')
+    if type(payload.get('show_on_home',True)) is not bool:
+        raise ValueError('Home flag must be boolean')
     if payload.get('published_at') is not None and type(payload['published_at']) is not int:
         raise ValueError('Timestamp must be integer')
 
 
 def install_release_routes(app, db, auth, require_role):
-    from backend.app import User, Identity, Profile, record_audit
+    from backend.app import User, Identity, Profile, record_audit, lock_active_user
+
+    @app.post('/v1/admin/news/preview')
+    def preview(body:PreviewInput,who=Depends(require_role('editor'))):
+        from backend.news_preview import preview_url
+        try:return preview_url(body.url)
+        except ValueError:raise HTTPException(422,'Instagram, YouTube yoki Telegram HTTPS havolasi kerak') from None
 
     @app.get('/v1/news')
-    def news(session=Depends(db)):
-        cards=session.scalars(select(AdminContent).where(AdminContent.status=='published',AdminContent.content_key.like('news:%')).order_by(AdminContent.updated_at.desc()).limit(30)).all()
-        from backend.telegram_news import channel_cards
-        all_status=session.scalars(select(AdminContent).where(AdminContent.content_key.like('news:%'))).all()
-        overrides={c.content_key for c in all_status}
-        items=[c for c in channel_cards() if c['id'] not in overrides]
-        for card in cards:
+    def news(home:bool=False,session=Depends(db)):
+        from backend.news_preview import platform_for
+        rows=session.scalars(select(AdminContent).where(AdminContent.content_key.like('news:%')).order_by(AdminContent.updated_at.desc()).limit(1000)).all()
+        items=[]
+        for card in rows:
+            if card.status!='published':continue
             try:validate_news(card.payload)
             except ValueError:continue
-            items.append({'id':card.content_key,**card.payload,'target_url':card.payload.get('target_url') or card.payload['source_url'],'published_at':card.payload.get('published_at') or card.updated_at})
-        items.sort(key=lambda c:c.get('published_at',0),reverse=True)
-        return {'items':items[:30],'channel_url':'https://t.me/ustozjurnalist'}
+            p=card.payload
+            if home and not p.get('show_on_home',True):continue
+            target=p.get('target_url') or p['source_url']
+            items.append({'id':card.content_key,**p,'target_url':target,'platform':platform_for(target),'priority':p.get('priority',0),'published_at':p.get('published_at') or card.updated_at})
+        items.sort(key=lambda c:(c.get('priority',0),c.get('published_at',0)),reverse=True)
+        # Preserve actual pre-existing channel materials only as a fallback when
+        # no administrator-managed publication exists. No live page scraping.
+        if not rows:
+            import json
+            from pathlib import Path
+            path=Path(__file__).resolve().parents[1]/'assets/news/channel.json'
+            if path.is_file():items=json.loads(path.read_text()).get('items',[])[:30]
+        return {'items':items[:30],'source':'administrator' if rows else 'channel_snapshot'}
 
     def verified(who,session):
         if session.scalar(select(Identity.id).where(Identity.user_id==who.user_id).limit(1)) is None:
@@ -80,13 +103,13 @@ def install_release_routes(app, db, auth, require_role):
             q=q.order_by(ChatMessage.id.desc())
         rows=list(session.scalars(q.limit(limit)))
         if not after:rows.reverse()
-        return {'items':[{'id':r.id,'user_id':r.user_id,'nickname':(session.get(Profile,r.user_id).nickname if session.get(Profile,r.user_id) else None) or 'Ishtirokchi','body':r.body,'created_at':r.created_at} for r in rows],'cursor':max([r.id for r in rows],default=after)}
+        return {'items':[{'id':r.id,'user_id':r.user_id,'nickname':(session.get(Profile,r.user_id).nickname if session.get(Profile,r.user_id) else None) or 'Ishtirokchi','body':r.body,'created_at':r.created_at,'avatar':(session.get(Profile,r.user_id).avatar if session.get(Profile,r.user_id) else None)} for r in rows],'cursor':max([r.id for r in rows],default=after)}
 
     @app.post('/v1/community/messages')
     def send(body:MessageInput,who=Depends(auth),session=Depends(db)):
         verified(who,session)
         # Lock the sender row so simultaneous sends cannot bypass the throttle.
-        session.scalar(select(User).where(User.id==who.user_id).with_for_update())
+        lock_active_user(session,who.user_id)
         existing=session.scalar(select(ChatMessage).where(ChatMessage.user_id==who.user_id,ChatMessage.client_id==body.client_id))
         if existing:return {'id':existing.id,'duplicate':True}
         text=unicodedata.normalize('NFC',body.body.strip())

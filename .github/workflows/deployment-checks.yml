@@ -28,7 +28,7 @@ jobs:
       - run: pip install -r backend/requirements-cloud-test.txt
       - run: python -m pytest backend/tests -q
       - name: PostgreSQL transaction and migration tests
-        run: python -m pytest backend/tests/test_webhook.py backend/tests/test_cloud_migrations.py -q
+        run: python -m pytest backend/tests/test_webhook.py backend/tests/test_cloud_migrations.py backend/tests/test_postgres_delivery.py -q
         env:
           DEPLOYMENT_TEST_DATABASE_URL: postgresql+psycopg://test:synthetic-ci-password@localhost:5432/ustoz_deployment_test
   web-and-container:

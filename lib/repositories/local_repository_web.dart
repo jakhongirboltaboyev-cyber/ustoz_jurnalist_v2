@@ -1,3 +1,5 @@
+import 'write_barrier.dart';
+
 import 'dart:convert';
 
 import 'package:web/web.dart' as web;
@@ -45,6 +47,7 @@ class FileRepository implements LocalRepository {
 
   @override
   Future<void> write(Map<String, dynamic> data) async {
+    requireWritableStorage(key);
     final encoded = jsonEncode(data);
     _decode(encoded);
     final old = web.window.localStorage.getItem(key);

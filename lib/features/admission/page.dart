@@ -1,4 +1,5 @@
 import 'tracks.dart';
+import '../accounts/module_sync.dart';
 import 'voice.dart';
 import '../../repositories/local_repository_base.dart';
 
@@ -71,8 +72,8 @@ class _AdmissionHostState extends State<AdmissionHost> {
   void didChangeDependencies() {
     super.didChangeDependencies();
     final account = AccountScope.of(context);
-    final key = account?.accountActive == true
-        ? 'account:${AccountController.base}:${account!.uid}'
+    final key = account?.hasLocalAccount == true
+        ? 'account:${AccountController.base}:${account!.storageUid}'
         : 'guest-local';
     if (key != owner) {
       owner = key;
@@ -87,11 +88,21 @@ class _AdmissionHostState extends State<AdmissionHost> {
   Future<(AdmissionController, AdmissionContent, AdmissionScores)> _load(
     String key,
   ) async {
-    final c = AdmissionController(
-      await (widget.repositoryOpener?.call(admissionActor(key)) ??
-          openAdmissionRepository(admissionActor(key))),
-      admissionActor(key),
-    );
+    final account = mounted ? AccountScope.of(context) : null;
+    final ownerState = account?.active;
+    final local =
+        await (widget.repositoryOpener?.call(admissionActor(key)) ??
+            openAdmissionRepository(admissionActor(key)));
+    if (!mounted || owner != key) throw StateError('Hisob almashdi');
+    final repository = ownerState == null
+        ? local
+        : SyncedModuleRepository(
+            local,
+            ownerState,
+            'admission',
+            actor: admissionActor(key),
+          );
+    final c = AdmissionController(repository, admissionActor(key));
     await c.load();
     final content = await AdmissionContent.load();
     final scores = await loadScores();
@@ -284,9 +295,8 @@ class _AdmissionCourseState extends State<AdmissionCourse> {
             padding: const EdgeInsets.symmetric(vertical: 8),
             child: SelectableText(
               widget.content.sampleOutline,
-              style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-                    height: 1.6,
-                  ),
+              style: Theme.of(context).textTheme.bodyLarge
+                  ?.copyWith(height: 1.6),
             ),
           ),
         ];

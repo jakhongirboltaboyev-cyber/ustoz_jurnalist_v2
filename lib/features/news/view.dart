@@ -57,7 +57,7 @@ Future<List<NewsCardData>> loadNewsSnapshot() async {
       .toList();
 }
 
-Future<List<NewsCardData>> loadNews() async {
+Future<List<NewsCardData>> loadNews({bool home = false}) async {
   List<NewsCardData> parse(String body) =>
       ((jsonDecode(body) as Map)['items'] as List)
           .map(NewsCardData.parse)
@@ -69,7 +69,10 @@ Future<List<NewsCardData>> loadNews() async {
     if (base.startsWith('https://')) {
       final response = await http
           .get(
-            Uri.parse(base).replace(path: '/v1/news'),
+            Uri.parse(base).replace(
+              path: '/v1/news',
+              queryParameters: home ? {'home': 'true'} : null,
+            ),
             headers: {'Accept': 'application/json'},
           )
           .timeout(const Duration(seconds: 12));
@@ -100,7 +103,7 @@ class _NewsFeedState extends State<NewsFeed> {
   }
 
   Future<void> update() async {
-    final fresh = await loadNews();
+    final fresh = await loadNews(home: widget.compact);
     if (mounted) {
       setState(() {
         news = Future.value(fresh);
@@ -131,13 +134,15 @@ class _NewsFeedState extends State<NewsFeed> {
             IconButton(
               tooltip: 'Yangilash',
               onPressed: () => setState(() {
-                news = loadNews();
+                news = loadNews(home: widget.compact);
               }),
               icon: const Icon(Icons.refresh),
             ),
           ],
         ),
-        const Text('@ustozjurnalist • Havolani bosib asl xabarni oching'),
+        const Text(
+          'Muharrir tanlovi • Asl manbani ochish uchun kartani bosing',
+        ),
         if (snapshot.connectionState == ConnectionState.waiting)
           const Text('Yangilanmoqda…'),
         if (snapshot.hasError)
@@ -181,14 +186,23 @@ class NewsTile extends StatelessWidget {
     clipBehavior: Clip.antiAlias,
     child: InkWell(
       onTap: () async {
-        final opened = await launchUrl(
-          Uri.parse(item.target),
-          mode: LaunchMode.externalApplication,
-        );
+        final uri = Uri.parse(item.target);
+        bool opened = false;
+        try {
+          opened = await launchUrl(
+            uri,
+            mode: LaunchMode.externalNonBrowserApplication,
+          );
+        } catch (_) {}
+        if (!opened) {
+          try {
+            opened = await launchUrl(uri, mode: LaunchMode.externalApplication);
+          } catch (_) {}
+        }
         if (!opened && context.mounted) {
           notice(
             context,
-            'Havola ochilmadi. Internet yoki Instagram/Telegram ilovasini tekshiring.',
+            'Havola ochilmadi. Internet yoki brauzerni tekshiring.',
           );
         }
       },
@@ -208,6 +222,21 @@ class NewsTile extends StatelessWidget {
                 height: 100,
                 color: const Color(0xffE7EFF8),
                 child: const Center(child: Icon(Icons.newspaper, size: 44)),
+              ),
+            ),
+          if (item.image.isEmpty)
+            Container(
+              height: compact ? 150 : 200,
+              width: double.infinity,
+              color: const Color(0xffE7EFF8),
+              child: const Center(
+                child: Padding(
+                  padding: EdgeInsets.all(16),
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: SizedBox(width: 280, child: Brand()),
+                  ),
+                ),
               ),
             ),
           Padding(
@@ -232,7 +261,9 @@ class NewsTile extends StatelessWidget {
                   children: [
                     Icon(
                       item.target.contains('instagram.com')
-                          ? Icons.open_in_new
+                          ? Icons.camera_alt_outlined
+                          : item.target.contains('youtu')
+                          ? Icons.play_circle_outline
                           : Icons.telegram,
                       size: 18,
                     ),
@@ -241,6 +272,8 @@ class NewsTile extends StatelessWidget {
                       child: Text(
                         item.target.contains('instagram.com')
                             ? 'Instagram’da ochish'
+                            : item.target.contains('youtu')
+                            ? 'YouTube’da ochish'
                             : 'Telegram’da ochish',
                       ),
                     ),

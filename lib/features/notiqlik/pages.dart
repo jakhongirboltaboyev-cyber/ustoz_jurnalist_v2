@@ -409,10 +409,15 @@ class _NotiqlikProfileState extends State<NotiqlikProfile> {
             ('Yakuniy audio', d.finalAudio),
           ])
             if (entry.$2 != null) ...[
+              if ((entry.$2!['path'] as String? ?? '').isEmpty)
+                const Text(
+                  'Audio asl qurilmada saqlangan; natija va matn sinxronlangan.',
+                ),
               Section(entry.$1),
               Text('${entry.$2!['createdAt']} • ${entry.$2!['format']}'),
               OutlinedButton.icon(
-                onPressed: working
+                onPressed:
+                    working || (entry.$2!['path'] as String? ?? '').isEmpty
                     ? null
                     : () => _run(() async {
                         await player.stop();

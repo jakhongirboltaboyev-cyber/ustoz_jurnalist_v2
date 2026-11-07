@@ -1,4 +1,3 @@
-import '../notiqlik/session.dart';
 import '../../product/config.dart';
 
 import 'package:url_launcher/url_launcher.dart';
@@ -10,6 +9,9 @@ import 'package:flutter/material.dart';
 import '../../ui/design.dart';
 import '../admin/admin_page.dart';
 import 'service.dart';
+import 'link_page.dart';
+
+import 'package:flutter/foundation.dart' show kIsWeb;
 
 class AccountPage extends StatefulWidget {
   final AccountController controller;
@@ -122,13 +124,59 @@ class _AccountPageState extends State<AccountPage> {
         Text(c.message),
         const SizedBox(height: 16),
         if (!c.configured) Text(c.setupMessage),
-        if (!c.signedIn)
+        if (!c.signedIn && c.canLoginPrimary)
           FilledButton.icon(
             onPressed: working || c.busy ? null : () => action(c.login),
             icon: const Icon(Icons.login),
             label: Text(c.loginLabel),
           ),
+        if (!c.signedIn && c.canLoginApple)
+          FilledButton.icon(
+            onPressed: working || c.busy ? null : () => action(c.loginApple),
+            icon: const Icon(Icons.apple),
+            label: const Text('Apple bilan kirish'),
+          ),
         if (c.signedIn) ...[
+          if (c.canLinkApple || c.isAppleLinked)
+            ListTile(
+              leading: const Icon(Icons.apple),
+              title: const Text('Apple hisobi'),
+              subtitle: Text(c.isAppleLinked ? 'Bog‘langan' : 'Bog‘lanmagan'),
+              trailing: c.isAppleLinked
+                  ? OutlinedButton(
+                      onPressed: working || c.busy || c.identities.length <= 1
+                          ? null
+                          : () => action(() async {
+                              if (await confirm('Apple hisobini uzasizmi?')) {
+                                await c.unlinkIdentity('apple');
+                              }
+                            }),
+                      child: const Text('Uzish'),
+                    )
+                  : FilledButton(
+                      onPressed: working || c.busy
+                          ? null
+                          : () => action(c.linkAppleInteractive),
+                      child: const Text('Bog‘lash'),
+                    ),
+            ),
+          if (c.bound)
+            SwitchListTile(
+              title: const Text('Barcha modul natijalarini sinxronlash'),
+              subtitle: const Text(
+                'Notiqlik, esse qoralamalari va Journey shaxsiy akkauntga saqlanadi. Ovoz fayllari qurilmada qoladi.',
+              ),
+              value: c.active.moduleSyncConsent,
+              onChanged: working || c.busy || c.active.moduleSyncConsent
+                  ? null
+                  : (_) => action(() async {
+                      if (await confirm(
+                        'Esse qoralamalari va barcha modul natijalarini shaxsiy akkauntingizga saqlaysizmi? Ovoz fayllari yuborilmaydi.',
+                      )) {
+                        await c.enableModuleSync();
+                      }
+                    }),
+            ),
           if (!ProductScope.limitedOf(context) && (c.isAdmin || c.isEditor))
             Card(
               margin: const EdgeInsets.symmetric(vertical: 8),
@@ -238,7 +286,17 @@ class _AccountPageState extends State<AccountPage> {
                           ? null
                           : () => action(() async {
                               try {
-                                await c.linkGoogleInteractive();
+                                if (kIsWeb) {
+                                  openPage(
+                                    context,
+                                    LinkRequestPage(
+                                      controller: c,
+                                      provider: 'google',
+                                    ),
+                                  );
+                                } else {
+                                  await c.linkGoogleInteractive();
+                                }
                               } on UnsupportedError {
                                 if (context.mounted) {
                                   notice(
@@ -299,7 +357,17 @@ class _AccountPageState extends State<AccountPage> {
                           ? null
                           : () => action(() async {
                               try {
-                                await c.linkTelegramCurrent();
+                                if (!kIsWeb) {
+                                  openPage(
+                                    context,
+                                    LinkRequestPage(
+                                      controller: c,
+                                      provider: 'telegram',
+                                    ),
+                                  );
+                                } else {
+                                  await c.linkTelegramCurrent();
+                                }
                               } catch (_) {
                                 if (context.mounted) {
                                   notice(
@@ -333,7 +401,7 @@ class _AccountPageState extends State<AccountPage> {
                   ? null
                   : () => action(() async {
                       if (await confirm(
-                        'Hozirgi lokal CV va natijalarni shu akkauntga yuborasizmi? Serverdagi nusxa mavjud bo‘lsa, alohida tasdiq so‘raladi.',
+                        'Hozirgi lokal CV, esse qoralamalari va barcha modul natijalarini shu akkauntga yuborasizmi? Ovoz fayllari yuborilmaydi. Serverdagi nusxa mavjud bo‘lsa, alohida tasdiq so‘raladi.',
                       )) {
                         try {
                           await c.bindLocal(replaceRemote: false);
@@ -391,12 +459,10 @@ class _AccountPageState extends State<AccountPage> {
                 ? null
                 : () => action(() async {
                     if (await confirm(
-                      'Serverdagi akkaunt va sessiyalar, ushbu akkauntning lokal Notiqlik audiolari, progressi va eslatmalari o‘chiriladi. Boshqa lokal zaxiralar va tashqariga eksport qilingan fayllar qoladi. Davom etasizmi?',
+                      'Serverdagi hisob va sessiyalar, shu hisobning lokal CV, qoralama, audio, progress va zaxira nusxalari o‘chiriladi. Mehmon ma’lumotlari va tashqariga eksport qilingan fayllar qoladi. Davom etasizmi?',
                     )) {
-                      final accountKey =
-                          'account:${AccountController.base}:${c.uid}';
                       await c.logout(deleteAccount: true);
-                      await clearNotiqlikForAccount(accountKey);
+                      await DevicePracticeReminders().cancel();
                     }
                   }),
             child: const Text('Server akkauntini o‘chirish'),

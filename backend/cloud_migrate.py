@@ -12,6 +12,7 @@ from sqlalchemy import create_engine, inspect, text
 from backend.app import Base
 from backend.webhook_models import WebhookBase
 from backend.admin_models import AdminBase
+from backend.apple_auth import AppleBase
 from backend.baseline_models import BaselineBase
 from backend.cloud_config import validate_database_url
 
@@ -45,7 +46,7 @@ def migrate(url, *, adopt_existing=False, testing=False):
                 connection.commit()
                 command.upgrade(config,'head')
                 differences = compare_metadata(MigrationContext.configure(connection,
-                    opts={'compare_type':True}), [Base.metadata, WebhookBase.metadata, AdminBase.metadata])
+                    opts={'compare_type':True}), [Base.metadata, WebhookBase.metadata, AdminBase.metadata, AppleBase.metadata])
                 if differences:
                     raise ValueError('Cloud schema validation failed')
                 connection.commit()

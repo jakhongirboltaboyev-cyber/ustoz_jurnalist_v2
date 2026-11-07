@@ -2,6 +2,9 @@ import '../../features/notiqlik/progress_adapter.dart';
 import '../../features/notiqlik/session.dart' show notiqlikAccount;
 
 import 'dart:async';
+
+import '../../features/accounts/module_sync.dart';
+
 import 'dart:convert';
 
 import 'package:crypto/crypto.dart';
@@ -55,8 +58,8 @@ class _JourneyHostState extends State<JourneyHost> with WidgetsBindingObserver {
   void didChangeDependencies() {
     super.didChangeDependencies();
     final account = AccountScope.of(context);
-    final key = account?.accountActive == true
-        ? 'account:${AccountController.base}:${account!.uid}'
+    final key = account?.hasLocalAccount == true
+        ? 'account:${AccountController.base}:${account!.storageUid}'
         : 'guest-local';
     if (owner != key) {
       owner = key;
@@ -70,13 +73,22 @@ class _JourneyHostState extends State<JourneyHost> with WidgetsBindingObserver {
     final scope = sha256.convert(utf8.encode(key)).toString();
     // A repository failure leaves all existing modules usable; no silent memory-only success.
     try {
-      final repo =
+      final local =
           await (widget.repositoryOpener?.call(scope) ??
               openActivityRepository(scope));
+      final repo = SyncedModuleRepository(
+        local,
+        widget.state,
+        'journey',
+        actor: scope,
+      );
       final c = JourneyController(
         repository: repo,
         actor: scope,
-        purge: (data) => purgeActivityHistory(scope, data),
+        purge: (data) async {
+          await repo.write(data);
+          await purgeActivityHistory(scope, data);
+        },
       );
       final recovered = widget.state.readOnly
           ? await widget.state.recoverActivityMemory()

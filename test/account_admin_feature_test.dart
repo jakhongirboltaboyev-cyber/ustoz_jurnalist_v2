@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ustoz_jurnalist/data/catalog.dart';
 import 'package:ustoz_jurnalist/features/accounts/page.dart';
+import 'package:ustoz_jurnalist/features/accounts/link_page.dart';
 import 'package:ustoz_jurnalist/features/accounts/service.dart';
 import 'package:ustoz_jurnalist/features/admin/admin_page.dart';
 
@@ -134,7 +135,7 @@ void main() {
   );
 
   testWidgets(
-    'AccountPage hides provider linking actions unsupported by this app',
+    'AccountPage offers safe Telegram handoff without technical token entry',
     (tester) async {
       final controller = VerifiedAccountFixture();
       addTearDown(controller.dispose);
@@ -147,8 +148,15 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('Bog‘lash'), findsNothing);
-      expect(find.text('Bu ilovada bog‘lash mavjud emas'), findsNWidgets(2));
+      expect(find.text('Bog‘lash'), findsOneWidget);
+      expect(find.text('Bu ilovada bog‘lash mavjud emas'), findsOneWidget);
+      await tester.ensureVisible(find.text('Bog‘lash'));
+      await tester.tap(find.text('Bog‘lash'));
+      await tester.pumpAndSettle();
+      expect(find.byType(LinkRequestPage), findsOneWidget);
+      expect(find.text('Google ID Token orqali bog‘lash'), findsNothing);
+      expect(find.text('Telegram init_data'), findsNothing);
+      await tester.pumpWidget(const SizedBox());
     },
   );
 

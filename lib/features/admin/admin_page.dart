@@ -1,4 +1,5 @@
 import 'news_page.dart';
+
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -329,6 +330,15 @@ class _AdminPageState extends State<AdminPage>
       return;
     }
     if (!mounted) return;
+    if (key.startsWith('news:')) {
+      await Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => NewsAdminPage(controller: c, existing: detail),
+        ),
+      );
+      await _loadContents();
+      return;
+    }
     item = detail;
     var status = item['status'] as String? ?? 'draft';
     final payloadJson = const JsonEncoder.withIndent('  ')
@@ -459,7 +469,20 @@ class _AdminPageState extends State<AdminPage>
     return Scaffold(
       appBar: AppBar(
         title: const Text('Boshqaruv paneli'),
-        actions: [IconButton(tooltip: 'Yangilik qo‘shish', icon: const Icon(Icons.add_link), onPressed: () => openPage(context, NewsAdminPage(controller: c))), if (c.isAdmin) IconButton(tooltip: 'Chat shikoyatlari', icon: const Icon(Icons.flag_outlined), onPressed: () => openPage(context, CommunityModerationPage(controller: c)))],
+        actions: [
+          IconButton(
+            tooltip: 'Yangilik qo‘shish',
+            icon: const Icon(Icons.add_link),
+            onPressed: () => openPage(context, NewsAdminPage(controller: c)),
+          ),
+          if (c.isAdmin)
+            IconButton(
+              tooltip: 'Chat shikoyatlari',
+              icon: const Icon(Icons.flag_outlined),
+              onPressed: () =>
+                  openPage(context, CommunityModerationPage(controller: c)),
+            ),
+        ],
         bottom: TabBar(
           controller: _tabController,
           isScrollable: true,

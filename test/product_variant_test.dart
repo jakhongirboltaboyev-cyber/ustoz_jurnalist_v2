@@ -138,6 +138,8 @@ void main() {
       expect(find.byType(NavigationDestination), findsNothing);
       c.uid = '00000000-0000-0000-0000-000000000001';
       c.token = 'unit-fixture-not-a-real-session';
+      c.bound = true;
+      c.storageUid = c.uid;
       // Unit state transition only: this does not claim provider login works.
       c.notifyListeners();
       await t.pumpAndSettle();

@@ -119,29 +119,28 @@ void main() {
       expect(r.convert(s, toCyrillic: true, convertUnknown: true).text, s);
     },
   );
-  testWidgets(
-    'Checker offers manual suggestions and clears stale result',
-    (tester) async {
-      await tester.pumpWidget(
-        MaterialApp(
-          theme: appTheme(),
-          home: AnalysisPage(reference: r),
-        ),
-      );
-      await tester.enterText(find.byType(TextField), 'kitb');
-      await tester.ensureVisible(find.text('Imlo tekshirish'));
-      await tester.tap(find.text('Imlo tekshirish'));
-      await tester.pumpAndSettle();
-      expect(find.text('Tekshiriladigan so‘zlar'), findsOneWidget);
-      expect(find.byType(SelectableText), findsNothing);
-      expect(find.text('kitob'), findsWidgets);
-      expect(find.byType(ListTile), findsNothing);
-      expect(find.widgetWithText(TextField, 'kitb'), findsOneWidget);
-      await tester.enterText(find.byType(TextField), 'boshqa');
-      await tester.pump();
-      expect(find.text('Tekshiriladigan so‘zlar'), findsNothing);
-    },
-  );
+  testWidgets('Checker offers manual suggestions and clears stale result', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: appTheme(),
+        home: AnalysisPage(reference: r),
+      ),
+    );
+    await tester.enterText(find.byType(TextField), 'kitb');
+    await tester.ensureVisible(find.text('Imlo tekshirish'));
+    await tester.tap(find.text('Imlo tekshirish'));
+    await tester.pumpAndSettle();
+    expect(find.text('Tekshiriladigan so‘zlar'), findsOneWidget);
+    expect(find.byType(SelectableText), findsNothing);
+    expect(find.text('kitob'), findsWidgets);
+    expect(find.byType(ListTile), findsNothing);
+    expect(find.widgetWithText(TextField, 'kitb'), findsOneWidget);
+    await tester.enterText(find.byType(TextField), 'boshqa');
+    await tester.pump();
+    expect(find.text('Tekshiriladigan so‘zlar'), findsNothing);
+  });
   testWidgets('Translator uses real bundled assets and can copy result', (
     tester,
   ) async {
@@ -166,7 +165,9 @@ void main() {
     );
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField), 'салом дунё');
-    await tester.ensureVisible(find.widgetWithText(PrimaryButton, 'Yozuvni o‘girish'));
+    await tester.ensureVisible(
+      find.widgetWithText(PrimaryButton, 'Yozuvni o‘girish'),
+    );
     await tester.tap(find.widgetWithText(PrimaryButton, 'Yozuvni o‘girish'));
     await tester.pumpAndSettle();
     expect(find.text('salom dunyo'), findsOneWidget);

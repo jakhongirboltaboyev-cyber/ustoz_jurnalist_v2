@@ -61,8 +61,8 @@ class _HomeLearningFeedState extends State<HomeLearningFeed>
       return;
     }
     final account = AccountScope.of(context);
-    final key = account?.accountActive == true
-        ? 'account:${AccountController.base}:${account!.uid}'
+    final key = account?.hasLocalAccount == true
+        ? 'account:${AccountController.base}:${account!.storageUid}'
         : 'guest-local';
     if (owner != key) {
       owner = key;
@@ -99,7 +99,7 @@ class _HomeLearningFeedState extends State<HomeLearningFeed>
         error = null;
       });
       unawaited(
-        loadNews().then((fresh) {
+        loadNews(home: true).then((fresh) {
           if (mounted && owner == key) {
             setState(() {
               newsCards = fresh.take(3).toList();

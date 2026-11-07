@@ -88,7 +88,8 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(home: AccountPage(controller: controller)),
     );
-    await tester.tap(find.text('Google bilan kirish'));
+    expect(find.text('Google bilan kirish'), findsNothing);
+    await controller.login();
     await tester.pumpAndSettle();
     expect(find.text('DEMO • Namunaviy kontent'), findsNothing);
     expect(controller.signedIn, false);
