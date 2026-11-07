@@ -1,0 +1,12 @@
+{
+  "original_head": "291c5280934e84713c024d9cb34d190b2ac1d19a",
+  "original_tracked_files_checked": 927,
+  "changed_original_tracked_files": [],
+  "input_zip_crc_ok": true,
+  "input_zip_entries": 959,
+  "input_zip_sha256": "3d56f7eca9dc42aa8f8a3542fc31f84d71b0a2d93ad8a6c83de6b0c9d01b7667",
+  "production_changed": false,
+  "neon_schema_readonly": "0004_community",
+  "neon_users_count_readonly": 1,
+  "neon_superadmin_count_readonly": 1
+}

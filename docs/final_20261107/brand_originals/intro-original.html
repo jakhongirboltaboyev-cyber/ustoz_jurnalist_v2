@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ustoz jurnalist — intro</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;800&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;height:100%;background:#fff;overflow:hidden;font-family:Montserrat,Arial,sans-serif}
+  svg{position:fixed;inset:0;width:100%;height:100%;display:block}
+  #replay{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));border:0;background:#0a2a6b;color:#fff;
+    font:600 14px Montserrat,Arial,sans-serif;padding:10px 18px;border-radius:999px;cursor:pointer;opacity:.85}
+</style>
+</head>
+<body>
+<svg viewBox="0 0 1280 853" preserveAspectRatio="xMidYMid meet" overflow="visible" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="cb"><path id="pb" d="M615 268 C530 295 460 340 460 405 L460 512 L560 478 C600 465 615 440 615 395 Z"/></clipPath>
+    <clipPath id="cr"><path id="pr" d="M812 128 L710 160 C665 175 640 200 640 240 L640 381 L740 345 C790 325 812 290 812 245 Z"/></clipPath>
+  </defs>
+  <g clip-path="url(#cb)"><rect x="-6000" y="-6000" width="12000" height="12000" fill="#0a2a6b"/></g>
+  <g clip-path="url(#cr)"><rect x="-6000" y="-6000" width="12000" height="12000" fill="#e31528"/></g>
+  <text id="t1" x="640" y="615" text-anchor="middle" font-size="88" font-weight="800" fill="#0a2a6b" letter-spacing="-2" opacity="0">Ustoz jurnalist</text>
+  <text id="t2" x="640" y="700" text-anchor="middle" font-size="40" font-weight="500" fill="#0a2a6b" letter-spacing="6" opacity="0">Yana bir qadam</text>
+</svg>
+<button id="replay">Qayta ko‘rish</button>
+<script>
+(function(){
+  var pb=document.getElementById('pb'), pr=document.getElementById('pr'),
+      t1=document.getElementById('t1'), t2=document.getElementById('t2');
+  var cx=640, cy=320, S0=26;
+  var ease=function(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+  var out=function(x){return 1-Math.pow(1-x,3)};
+  var clamp=function(v){return Math.max(0,Math.min(1,v))};
+  var start=0, raf;
+  function frame(now){
+    if(!start) start=now;
+    var t=now-start;
+    // 0–600ms: ikkiga bo'lingan ekran logo shakliga qisqaradi
+    var s=S0+(1-S0)*ease(clamp(t/600));
+    var tr='translate('+cx+' '+cy+') scale('+s+') translate('+(-cx)+' '+(-cy)+')';
+    pb.setAttribute('transform',tr); pr.setAttribute('transform',tr);
+    // 520–760ms: asosiy yozuv
+    var a=out(clamp((t-520)/240));
+    t1.setAttribute('opacity',a);
+    t1.setAttribute('transform','translate(0 '+(24*(1-a))+')');
+    // 680–900ms: shior
+    var b=out(clamp((t-680)/220));
+    t2.setAttribute('opacity',b);
+    t2.setAttribute('transform','translate(0 '+(18*(1-b))+')');
+    if(t<950) raf=requestAnimationFrame(frame);
+  }
+  function play(){ cancelAnimationFrame(raf); start=0; raf=requestAnimationFrame(frame); }
+  document.getElementById('replay').addEventListener('click',play);
+  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(play);
+})();
+</script>
+</body>
+</html>

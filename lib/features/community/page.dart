@@ -1,10 +1,28 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../accounts/service.dart';
 import '../accounts/page.dart';
 import '../../ui/design.dart';
+
+/// Same mutation ID is retried after an ambiguous network failure.
+class ChatSubmission {
+  String? body, id;
+  String forBody(String value) {
+    if (body != value) {
+      body = value;
+      id = newMutationId();
+    }
+    return id!;
+  }
+
+  void accepted() {
+    body = null;
+    id = null;
+  }
+}
 
 class CommunityChat extends StatefulWidget {
   final bool active;
@@ -15,11 +33,12 @@ class CommunityChat extends StatefulWidget {
 
 class _CommunityChatState extends State<CommunityChat>
     with WidgetsBindingObserver {
-  final text = TextEditingController();
+  final text = TextEditingController(), scroll = ScrollController();
+  final submission = ChatSubmission();
   Timer? timer;
   AccountController? account;
   String? owner, error;
-  bool loading = false, sending = false, resumed = true;
+  bool loading = false, sending = false, resumed = true, hasOlder = true;
   final messages = <Map<String, dynamic>>[];
   @override
   void initState() {
@@ -32,11 +51,14 @@ class _CommunityChatState extends State<CommunityChat>
   void didChangeDependencies() {
     super.didChangeDependencies();
     final c = AccountScope.of(context);
-    final key = c?.accountActive == true ? c!.uid : null;
+    final key = c?.signedIn == true ? c!.uid : null;
     account = c;
     if (owner != key) {
       owner = key;
       messages.clear();
+      text.clear();
+      submission.accepted();
+      hasOlder = true;
       error = null;
       unawaited(refresh());
     }
@@ -58,6 +80,7 @@ class _CommunityChatState extends State<CommunityChat>
   void dispose() {
     timer?.cancel();
     text.dispose();
+    scroll.dispose();
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }
@@ -68,35 +91,75 @@ class _CommunityChatState extends State<CommunityChat>
     Map<String, dynamic>? data,
   }) async {
     final c = account;
-    if (c?.accountActive != true) throw const AccountExpired();
+    if (c?.signedIn != true) throw const AccountExpired();
     return AccountApi(AccountController.base)
         .call(method, path, token: c!.token, data: data);
   }
 
-  Future<void> refresh() async {
+  Future<void> refresh({bool older = false}) async {
     if (!mounted || !widget.active || !resumed || owner == null || loading) {
       return;
     }
     final currentOwner = owner;
+    final first = messages.isEmpty ? null : messages.first['id'];
+    final wasAtBottom = !scroll.hasClients || scroll.position.extentAfter < 80;
+    final oldExtent = scroll.hasClients ? scroll.position.maxScrollExtent : 0.0;
+    final oldOffset = scroll.hasClients ? scroll.offset : 0.0;
     loading = true;
     try {
-      final r = await request('GET', '/v1/community/messages');
+      final path =
+          '/v1/community/messages?limit=40${older && first != null ? '&before=$first' : ''}';
+      final r = await request('GET', path);
       if (!mounted || owner != currentOwner) return;
       final items = (r['items'] as List? ?? [])
           .whereType<Map>()
-          .map((e) => Map<String, dynamic>.from(e))
+          .map((m) => Map<String, dynamic>.from(m))
           .toList();
       setState(() {
+        if (older) {
+          hasOlder = items.length == 40;
+        } else if (items.isNotEmpty) {
+          // Refresh newest range so deleted/moderated messages disappear too.
+          messages.removeWhere(
+            (m) => (m['id'] as int) >= (items.first['id'] as int),
+          );
+        } else {
+          messages.clear();
+          hasOlder = false;
+        }
+        final merged = {
+          for (final m in messages) m['id']: m,
+          for (final m in items) m['id']: m,
+        };
+        final sorted = merged.values.toList()
+          ..sort((a, b) => (a['id'] as int).compareTo(b['id'] as int));
+        // Bounded memory; older history can always be loaded again from server.
         messages
           ..clear()
-          ..addAll(items);
+          ..addAll(
+            older
+                ? sorted.take(200)
+                : sorted.skip((sorted.length - 200).clamp(0, sorted.length)),
+          );
         error = null;
+      });
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted || !scroll.hasClients) return;
+        if (older) {
+          scroll.jumpTo(
+            (oldOffset + scroll.position.maxScrollExtent - oldExtent).clamp(
+              0,
+              scroll.position.maxScrollExtent,
+            ),
+          );
+        } else if (wasAtBottom) {
+          scroll.jumpTo(scroll.position.maxScrollExtent);
+        }
       });
     } catch (_) {
       if (mounted && owner == currentOwner) {
         setState(
-          () => error =
-              'Chat yuklanmadi. Kirish holati va internetni tekshiring.',
+          () => error = 'Ulanish uzildi. Qayta urinib ko‘ring; yozgan matningiz saqlandi.',
         );
       }
     } finally {
@@ -107,21 +170,23 @@ class _CommunityChatState extends State<CommunityChat>
   Future<void> send() async {
     final body = text.text.trim();
     if (body.isEmpty || sending) return;
+    final currentOwner = owner;
     setState(() => sending = true);
     try {
       await request(
         'POST',
         '/v1/community/messages',
-        data: {'body': body, 'client_id': newMutationId()},
+        data: {'body': body, 'client_id': submission.forBody(body)},
       );
-      if (!mounted) return;
-      text.clear();
+      if (!mounted || owner != currentOwner) return;
+      if (text.text.trim() == body) text.clear();
+      submission.accepted();
       await refresh();
     } catch (_) {
       if (mounted) {
         notice(
           context,
-          'Xabar yuborilmadi. Havolasiz matn yozing va xabarlar orasida 5 soniya kuting.',
+          'Yuborilmadi. Matn saqlandi. Xabarlar orasida 5 soniya kuting va qayta yuboring.',
         );
       }
     } finally {
@@ -134,23 +199,66 @@ class _CommunityChatState extends State<CommunityChat>
       if (action == 'report') {
         await request(
           'POST',
-          '/v1/community/messages/${m['id']}/report',
+          "/v1/community/messages/${m['id']}/report",
           data: {'reason': 'Foydalanuvchi shikoyati'},
         );
-        if (mounted) notice(context, 'Shikoyatingiz moderatorga yuborildi.');
+        if (mounted) notice(context, 'Shikoyat moderatorga yuborildi.');
+      } else if (action == 'delete') {
+        await request('DELETE', "/v1/admin/community/messages/${m['id']}");
       } else {
-        await request('POST', '/v1/community/block/${m['user_id']}');
-        await refresh();
+        await request('POST', "/v1/community/block/${m['user_id']}");
+        if (mounted) {
+          setState(
+            () => messages.removeWhere((x) => x['user_id'] == m['user_id']),
+          );
+        }
       }
+      await refresh();
     } catch (_) {
       if (mounted) notice(context, 'Amal bajarilmadi. Qayta urinib ko‘ring.');
     }
   }
 
+  void rules() => showDialog<void>(
+    context: context,
+    builder: (context) => AlertDialog(
+      title: const Text('Hamjamiyat qoidalari'),
+      content: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Text(
+              'Hurmat bilan yozing. Haqorat, reklama, shaxsiy ma’lumot va noqonuniy kontent taqiqlanadi. Xabarlar serverda saqlanadi. Shikoyat va bloklash xabar menyusida. Avtomatik filtr cheklangan; inson moderatsiyasi zarur.',
+            ),
+            TextButton(
+              onPressed: () => launchUrl(
+                Uri.parse('https://t.me/ustozjurnalistbot'),
+                mode: LaunchMode.externalApplication,
+              ),
+              child: const Text('Moderator bilan bog‘lanish'),
+            ),
+            TextButton(
+              onPressed: () => launchUrl(
+                Uri.parse('${AccountController.base}/privacy.html'),
+                mode: LaunchMode.externalApplication,
+              ),
+              child: const Text('Maxfiylik'),
+            ),
+          ],
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: const Text('Yopish'),
+        ),
+      ],
+    ),
+  );
   @override
   Widget build(BuildContext context) {
     final c = AccountScope.of(context);
-    if (c?.accountActive != true) {
+    if (c?.signedIn != true) {
       return Content(
         children: [
           Text('Hamjamiyat', style: Theme.of(context).textTheme.headlineMedium),
@@ -163,66 +271,141 @@ class _CommunityChatState extends State<CommunityChat>
         ],
       );
     }
-    return Content(
+    return Column(
       children: [
-        Row(
-          children: [
-            Expanded(
-              child: Text(
-                'Hamjamiyat',
-                style: Theme.of(context).textTheme.headlineMedium,
+        ListTile(
+          leading: const CircleAvatar(child: Icon(Icons.forum_outlined)),
+          title: const Text('Ustoz jurnalist'),
+          subtitle: const Text('Hamjamiyat • matnli suhbat'),
+          trailing: IconButton(
+            tooltip: 'Qoidalar va maxfiylik',
+            onPressed: rules,
+            icon: const Icon(Icons.info_outline),
+          ),
+        ),
+        if (error != null)
+          MaterialBanner(
+            content: Text(error!),
+            actions: [
+              TextButton(
+                onPressed: refresh,
+                child: const Text('Qayta urinish'),
               ),
-            ),
-            IconButton(
-              onPressed: refresh,
-              icon: const Icon(Icons.refresh),
-              tooltip: 'Yangilash',
-            ),
-          ],
-        ),
-        const Text(
-          'Matnli suhbat. Hurmat bilan yozing, shaxsiy ma’lumot va reklama havolalarini yubormang.',
-        ),
-        if (error != null) Text(error!),
-        if (messages.isEmpty && error == null)
-          const Padding(
-            padding: EdgeInsets.all(20),
-            child: Text('Hozircha xabar yo‘q. Suhbatni boshlang.'),
+            ],
           ),
-        ...messages.map(
-          (m) => Card(
-            child: ListTile(
-              title: Text(m['nickname'] as String),
-              subtitle: Text(m['body'] as String),
-              trailing: m['user_id'] == c!.uid
-                  ? null
-                  : PopupMenuButton<String>(
-                      onSelected: (v) => moderate(m, v),
-                      itemBuilder: (_) => const [
-                        PopupMenuItem(
-                          value: 'report',
-                          child: Text('Shikoyat qilish'),
-                        ),
-                        PopupMenuItem(
-                          value: 'block',
-                          child: Text('Foydalanuvchini bloklash'),
-                        ),
-                      ],
+        Expanded(
+          child: ListView.builder(
+            controller: scroll,
+            padding: const EdgeInsets.all(12),
+            itemCount: messages.length + 1,
+            itemBuilder: (context, index) {
+              if (index == 0) {
+                return Center(
+                  child: hasOlder
+                      ? TextButton(
+                          onPressed: () => refresh(older: true),
+                          child: const Text('Oldingi xabarlar'),
+                        )
+                      : const Text('Suhbat boshi'),
+                );
+              }
+              final m = messages[index - 1], own = m['user_id'] == c!.uid;
+              final at = DateTime.fromMillisecondsSinceEpoch(
+                (m['created_at'] as int) * 1000,
+              ).toLocal();
+              final stamp =
+                  '${at.day}.${at.month}.${at.year} • ${at.hour.toString().padLeft(2, '0')}:${at.minute.toString().padLeft(2, '0')}';
+              return Align(
+                alignment: own ? Alignment.centerRight : Alignment.centerLeft,
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 520),
+                  child: Card(
+                    color: own ? const Color(0xffDFEAF9) : Colors.white,
+                    child: Padding(
+                      padding: const EdgeInsets.all(12),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              if (!own)
+                                const Padding(
+                                  padding: EdgeInsets.only(right: 8),
+                                  child: CircleAvatar(
+                                    radius: 14,
+                                    child: Icon(Icons.person, size: 18),
+                                  ),
+                                ),
+                              Flexible(
+                                child: Text(
+                                  own ? 'Siz' : m['nickname'] as String,
+                                  style: const TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              ),
+                              PopupMenuButton<String>(
+                                onSelected: (v) => moderate(m, v),
+                                itemBuilder: (_) => [
+                                  if (!own)
+                                    const PopupMenuItem(
+                                      value: 'report',
+                                      child: Text('Shikoyat qilish'),
+                                    ),
+                                  if (!own)
+                                    const PopupMenuItem(
+                                      value: 'block',
+                                      child: Text('Foydalanuvchini bloklash'),
+                                    ),
+                                  if (c.isAdmin)
+                                    const PopupMenuItem(
+                                      value: 'delete',
+                                      child: Text('Moderator: o‘chirish'),
+                                    ),
+                                ],
+                              ),
+                            ],
+                          ),
+                          Text(m['body'] as String),
+                          const SizedBox(height: 4),
+                          Text(stamp, style: const TextStyle(fontSize: 11)),
+                        ],
+                      ),
                     ),
-            ),
+                  ),
+                ),
+              );
+            },
           ),
         ),
-        TextField(
-          controller: text,
-          maxLength: 1500,
-          minLines: 1,
-          maxLines: 4,
-          decoration: const InputDecoration(labelText: 'Xabaringiz'),
-        ),
-        FilledButton.icon(
-          onPressed: sending ? null : send,
-          icon: const Icon(Icons.send),
-          label: Text(sending ? 'Yuborilmoqda…' : 'Yuborish'),
+        SafeArea(
+          top: false,
+          child: Padding(
+            padding: const EdgeInsets.all(8),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Expanded(
+                  child: TextField(
+                    controller: text,
+                    maxLength: 1500,
+                    minLines: 1,
+                    maxLines: 4,
+                    decoration: const InputDecoration(
+                      labelText: 'Xabaringiz',
+                      counterText: '',
+                    ),
+                  ),
+                ),
+                IconButton.filled(
+                  tooltip: 'Yuborish',
+                  onPressed: sending ? null : send,
+                  icon: Icon(sending ? Icons.hourglass_empty : Icons.send),
+                ),
+              ],
+            ),
+          ),
         ),
       ],
     );

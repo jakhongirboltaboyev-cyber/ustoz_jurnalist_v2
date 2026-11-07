@@ -137,6 +137,7 @@ class AccountController extends ChangeNotifier {
   List<String> roles = [];
   String status = 'active';
   bool _disposed = false;
+  bool initialized = false;
   bool bound = false, busy = false, conflict = false;
   String message = 'Mehmon rejimi. Ma’lumotlar shu qurilmada.';
   Timer? timer;
@@ -163,6 +164,8 @@ class AccountController extends ChangeNotifier {
     // Sessions are memory-only; fresh signed Telegram launch data is exchanged
     // again on each launch. Guest data is never automatically uploaded.
     timer = Timer.periodic(const Duration(seconds: 30), (_) => sync());
+    initialized = true;
+    notifyListeners();
   }
 
   void _queued() {
@@ -261,6 +264,18 @@ class AccountController extends ChangeNotifier {
       identities = (idRes['identities'] as List? ?? [])
           .map((e) => Map<String, dynamic>.from(e as Map))
           .toList();
+      notifyListeners();
+    } on AccountExpired {
+      if (_disposed || token != requestedToken || uid != requestedUid) return;
+      token = null;
+      roles = [];
+      message = 'Sessiya tugagan. Qayta kiring. Lokal qoralamalar saqlandi.';
+      notifyListeners();
+    } on AccountForbidden {
+      if (_disposed || token != requestedToken || uid != requestedUid) return;
+      token = null;
+      roles = [];
+      message = 'Hisobga kirish cheklangan. Lokal qoralamalar saqlandi.';
       notifyListeners();
     } catch (_) {
       if (_disposed || token != requestedToken || uid != requestedUid) return;

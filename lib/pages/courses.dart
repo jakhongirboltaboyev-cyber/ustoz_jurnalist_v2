@@ -41,7 +41,9 @@ class CoursesPage extends StatelessWidget {
       Text('Kurslar', style: Theme.of(context).textTheme.headlineMedium),
       const Text('O‘rgan. Amalda qo‘lla. O‘z yo‘lingni boshla.'),
       const SizedBox(height: 24),
-      for (final course in courses)
+      for (final course in courses.where(
+        (c) => c.modules.any(availableModules.contains),
+      ))
         EditorialCard(
           title: course.title,
           subtitle: course.description,
@@ -49,7 +51,7 @@ class CoursesPage extends StatelessWidget {
               ? 'Bepul tanishtiruv • Esse va Suhbat'
               : course.free
               ? 'Bepul • boshlang‘ich'
-              : 'Tez kunda',
+              : 'O‘quv materiallari',
           icon: course.icon,
           color: course.color,
           onTap: () =>
@@ -107,7 +109,7 @@ class CoursePage extends StatelessWidget {
                       ? '9 ta mualliflik maqolasi • Reportaj'
                       : module == 'Maqola yozish'
                       ? '8 ta dars • video, maqola va Lid mashqi'
-                      : 'Tez kunda',
+                      : 'O‘quv materiallari',
                   label: 'Darslar',
                   icon: course.icon,
                   color: course.color,

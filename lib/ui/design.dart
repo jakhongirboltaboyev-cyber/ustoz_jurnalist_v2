@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../product/config.dart';
+
 abstract final class Palette {
   static const ink = Color(0xff0B163B);
   static const blue = Color(0xff0D4788);
@@ -47,8 +49,14 @@ ThemeData appTheme() => ThemeData(
   ),
 );
 
-void openPage(BuildContext context, Widget page) =>
-    Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => page));
+void openPage(BuildContext context, Widget page) {
+  if (ProductScope.limitedOf(context) && !limitedPageAllowed(page)) {
+    notice(context, 'Bu bo‘lim ushbu variantda mavjud emas.');
+    return;
+  }
+  Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => page));
+}
+
 void notice(BuildContext context, String message) =>
     ScaffoldMessenger.of(context)
         .showSnackBar(SnackBar(content: Text(message)));

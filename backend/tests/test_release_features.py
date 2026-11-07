@@ -76,3 +76,30 @@ def test_pdf_delivery_auth_expiry_no_disk(system):
     key=path.rsplit('/',1)[-1];store=c.app.state.pdf_store
     deadline,owner,pdf=store.files[key];store.files[key]=(time.monotonic()-1,owner,pdf)
     assert c.get(path).status_code==404
+
+
+def test_chat_history_pagination_and_invalid_cursors(system):
+    c,e,login=system
+    uid,h=login('history-test-subject-111')
+    with Session(e) as s:
+        for i in range(90):
+            s.add(ChatMessage(user_id=uid,client_id=f'history_fixture_{i:04d}',
+                              body=f'Sinov xabari {i}',created_at=1700000000+i,deleted=False))
+        s.commit()
+    newest=c.get('/v1/community/messages?limit=40',headers=h).json()['items']
+    assert len(newest)==40
+    older=c.get(f"/v1/community/messages?before={newest[0]['id']}&limit=40",headers=h).json()['items']
+    assert len(older)==40
+    assert older[-1]['id']<newest[0]['id']
+    assert len({x['id'] for x in newest+older})==80
+    assert c.get('/v1/community/messages?before=2&after=1',headers=h).status_code==422
+    assert c.get('/v1/community/messages?before=-1',headers=h).status_code==422
+    assert c.get('/v1/community/messages?limit=51',headers=h).status_code==422
+
+
+@pytest.mark.parametrize('body',['PORNO!','(fuck)','порно.','po\u200brno'])
+def test_chat_basic_filter_handles_punctuation_case_and_zero_width(system,body):
+    c,e,login=system
+    uid,h=login('filter-test-subject-111')
+    assert c.post('/v1/community/messages',headers=h,json={
+        'body':body,'client_id':'filter_fixture_mutation_001'}).status_code==422

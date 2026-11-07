@@ -162,6 +162,7 @@ class AccountController extends ChangeNotifier {
   List<String> roles = [];
   String status = 'active';
   bool _disposed = false;
+  bool initialized = false;
   bool bound = false, busy = false, conflict = false;
   String message = 'Mehmon rejimi. Ma’lumotlar shu qurilmada.';
   Timer? timer;
@@ -205,7 +206,7 @@ class AccountController extends ChangeNotifier {
               QueuedAccountRepository(local!, queue!, _queued),
             );
           }
-          unawaited(fetchAccountDetails());
+          await fetchAccountDetails();
         } else {
           uid = null;
           token = null;
@@ -219,6 +220,7 @@ class AccountController extends ChangeNotifier {
       bound = false;
     }
     timer = Timer.periodic(const Duration(seconds: 30), (_) => sync());
+    initialized = true;
     notifyListeners();
   }
 
@@ -340,6 +342,18 @@ class AccountController extends ChangeNotifier {
       identities = (idRes['identities'] as List? ?? [])
           .map((e) => Map<String, dynamic>.from(e as Map))
           .toList();
+      notifyListeners();
+    } on AccountExpired {
+      if (_disposed || token != requestedToken || uid != requestedUid) return;
+      token = null;
+      roles = [];
+      message = 'Sessiya tugagan. Qayta kiring. Lokal qoralamalar saqlandi.';
+      notifyListeners();
+    } on AccountForbidden {
+      if (_disposed || token != requestedToken || uid != requestedUid) return;
+      token = null;
+      roles = [];
+      message = 'Hisobga kirish cheklangan. Lokal qoralamalar saqlandi.';
       notifyListeners();
     } catch (_) {
       if (_disposed || token != requestedToken || uid != requestedUid) return;

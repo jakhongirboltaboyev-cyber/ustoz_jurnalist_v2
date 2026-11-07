@@ -73,7 +73,9 @@ Future<List<NewsCardData>> loadNews() async {
             headers: {'Accept': 'application/json'},
           )
           .timeout(const Duration(seconds: 12));
-      if (response.statusCode == 200) return parse(response.body);
+      if (response.statusCode == 200) {
+        return parse(response.body);
+      }
     }
   } catch (_) {
     /* An actual channel snapshot is available, never fake news. */
@@ -99,10 +101,11 @@ class _NewsFeedState extends State<NewsFeed> {
 
   Future<void> update() async {
     final fresh = await loadNews();
-    if (mounted)
+    if (mounted) {
       setState(() {
         news = Future.value(fresh);
       });
+    }
   }
 
   @override

@@ -1,4 +1,8 @@
 import '../notiqlik/session.dart';
+import '../../product/config.dart';
+
+import 'package:url_launcher/url_launcher.dart';
+
 import '../notiqlik/reminders.dart';
 
 import 'package:flutter/material.dart';
@@ -73,10 +77,7 @@ class _AccountPageState extends State<AccountPage> {
       }
     } on AccountBadRequest catch (e) {
       if (mounted) {
-        notice(
-          context,
-          e.message ?? 'Amalni bajarib bo‘lmadi.',
-        );
+        notice(context, e.message ?? 'Amalni bajarib bo‘lmadi.');
       }
     } catch (_) {
       if (mounted) {
@@ -96,6 +97,14 @@ class _AccountPageState extends State<AccountPage> {
       title: 'Mening akkauntim',
       showDemo: false,
       children: [
+        TextButton.icon(
+          onPressed: () => launchUrl(
+            Uri.parse('${AccountController.base}/privacy.html'),
+            mode: LaunchMode.externalApplication,
+          ),
+          icon: const Icon(Icons.privacy_tip_outlined),
+          label: const Text('Maxfiylik va hisobni o‘chirish'),
+        ),
         Text(
           c.accountActive
               ? '${c.providerLabel} akkauntga bog‘langan'
@@ -120,23 +129,38 @@ class _AccountPageState extends State<AccountPage> {
             label: Text(c.loginLabel),
           ),
         if (c.signedIn) ...[
-          if (c.isAdmin || c.isEditor)
+          if (!ProductScope.limitedOf(context) && (c.isAdmin || c.isEditor))
             Card(
               margin: const EdgeInsets.symmetric(vertical: 8),
               color: const Color(0xffE8F0FE),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+              ),
               child: ListTile(
-                leading: const Icon(Icons.admin_panel_settings, color: Palette.blue),
-                title: const Text('Boshqaruv paneli', style: TextStyle(fontWeight: FontWeight.bold, color: Palette.ink)),
+                leading: const Icon(
+                  Icons.admin_panel_settings,
+                  color: Palette.blue,
+                ),
+                title: const Text(
+                  'Boshqaruv paneli',
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    color: Palette.ink,
+                  ),
+                ),
                 subtitle: Text(
                   c.isSuperAdmin
                       ? 'Boshqaruvchi (Superadmin)'
                       : c.isAdmin
-                          ? 'Administrator'
-                          : 'Muharrir (Editor)',
+                      ? 'Administrator'
+                      : 'Muharrir (Editor)',
                   style: const TextStyle(fontSize: 13, color: Palette.muted),
                 ),
-                trailing: const Icon(Icons.arrow_forward_ios, size: 16, color: Palette.blue),
+                trailing: const Icon(
+                  Icons.arrow_forward_ios,
+                  size: 16,
+                  color: Palette.blue,
+                ),
                 onTap: () => openPage(context, AdminPage(controller: c)),
               ),
             ),
@@ -158,7 +182,10 @@ class _AccountPageState extends State<AccountPage> {
           const SizedBox(height: 16),
 
           // Bog‘langan hisoblar bo‘limi
-          Text('Bog‘langan hisoblar', style: Theme.of(context).textTheme.titleLarge),
+          Text(
+            'Bog‘langan hisoblar',
+            style: Theme.of(context).textTheme.titleLarge,
+          ),
           const SizedBox(height: 4),
           const Text(
             'Google va Telegram hisoblaringizni bitta profilga bog‘lang. Istalgan qurilmadan o‘z akkauntingizga kirishingiz mumkin.',
@@ -166,15 +193,26 @@ class _AccountPageState extends State<AccountPage> {
           ),
           const SizedBox(height: 10),
           Card(
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+            ),
             child: ListTile(
-              leading: const Icon(Icons.account_circle_outlined, size: 36, color: Colors.red),
-              title: const Text('Google hisobi', style: TextStyle(fontWeight: FontWeight.w600)),
+              leading: const Icon(
+                Icons.account_circle_outlined,
+                size: 36,
+                color: Colors.red,
+              ),
+              title: const Text(
+                'Google hisobi',
+                style: TextStyle(fontWeight: FontWeight.w600),
+              ),
               subtitle: Text(
                 c.isGoogleLinked ? 'Bog‘langan' : 'Bog‘lanmagan',
                 style: TextStyle(
                   color: c.isGoogleLinked ? Colors.green : Palette.muted,
-                  fontWeight: c.isGoogleLinked ? FontWeight.bold : FontWeight.normal,
+                  fontWeight: c.isGoogleLinked
+                      ? FontWeight.bold
+                      : FontWeight.normal,
                 ),
               ),
               trailing: c.isGoogleLinked
@@ -182,64 +220,54 @@ class _AccountPageState extends State<AccountPage> {
                       onPressed: working || c.busy || c.identities.length <= 1
                           ? null
                           : () => action(() async {
-                                if (await confirm('Google hisobini profilingizdan uzmoqchimisiz?')) {
-                                  await c.unlinkIdentity('google');
-                                }
-                              }),
+                              if (await confirm(
+                                'Google hisobini profilingizdan uzmoqchimisiz?',
+                              )) {
+                                await c.unlinkIdentity('google');
+                              }
+                            }),
                       child: const Text('Uzish'),
                     )
                   : FilledButton.tonal(
                       onPressed: working || c.busy
                           ? null
                           : () => action(() async {
-                                try {
-                                  await c.linkGoogleInteractive();
-                                } on UnsupportedError {
-                                  if (context.mounted) {
-                                    final tokenController = TextEditingController();
-                                    final token = await showDialog<String>(
-                                      context: context,
-                                      builder: (ctx) => AlertDialog(
-                                        title: const Text('Google ID Token orqali bog‘lash'),
-                                        content: TextField(
-                                          controller: tokenController,
-                                          decoration: const InputDecoration(
-                                            labelText: 'Google id_token',
-                                            hintText: 'Tokenni kiriting',
-                                          ),
-                                        ),
-                                        actions: [
-                                          TextButton(
-                                            onPressed: () => Navigator.pop(ctx),
-                                            child: const Text('Bekor qilish'),
-                                          ),
-                                          FilledButton(
-                                            onPressed: () => Navigator.pop(ctx, tokenController.text.trim()),
-                                            child: const Text('Bog‘lash'),
-                                          ),
-                                        ],
-                                      ),
-                                    );
-                                    if (token != null && token.isNotEmpty) {
-                                      await c.linkGoogle(token);
-                                    }
-                                  }
+                              try {
+                                await c.linkGoogleInteractive();
+                              } on UnsupportedError {
+                                if (context.mounted) {
+                                  notice(
+                                    context,
+                                    'Google hisobini qo‘llab-quvvatlanadigan mobil ilovada bog‘lang. Token kiritish talab qilinmaydi.',
+                                  );
                                 }
-                              }),
+                              }
+                            }),
                       child: const Text('Bog‘lash'),
                     ),
             ),
           ),
           Card(
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+            ),
             child: ListTile(
-              leading: const Icon(Icons.send_rounded, size: 32, color: Colors.blue),
-              title: const Text('Telegram hisobi', style: TextStyle(fontWeight: FontWeight.w600)),
+              leading: const Icon(
+                Icons.send_rounded,
+                size: 32,
+                color: Colors.blue,
+              ),
+              title: const Text(
+                'Telegram hisobi',
+                style: TextStyle(fontWeight: FontWeight.w600),
+              ),
               subtitle: Text(
                 c.isTelegramLinked ? 'Bog‘langan' : 'Bog‘lanmagan',
                 style: TextStyle(
                   color: c.isTelegramLinked ? Colors.green : Palette.muted,
-                  fontWeight: c.isTelegramLinked ? FontWeight.bold : FontWeight.normal,
+                  fontWeight: c.isTelegramLinked
+                      ? FontWeight.bold
+                      : FontWeight.normal,
                 ),
               ),
               trailing: c.isTelegramLinked
@@ -247,50 +275,29 @@ class _AccountPageState extends State<AccountPage> {
                       onPressed: working || c.busy || c.identities.length <= 1
                           ? null
                           : () => action(() async {
-                                if (await confirm('Telegram hisobini profilingizdan uzmoqchimisiz?')) {
-                                  await c.unlinkIdentity('telegram');
-                                }
-                              }),
+                              if (await confirm(
+                                'Telegram hisobini profilingizdan uzmoqchimisiz?',
+                              )) {
+                                await c.unlinkIdentity('telegram');
+                              }
+                            }),
                       child: const Text('Uzish'),
                     )
                   : FilledButton.tonal(
                       onPressed: working || c.busy
                           ? null
                           : () => action(() async {
-                                try {
-                                  await c.linkTelegramCurrent();
-                                } catch (_) {
-                                  if (context.mounted) {
-                                    final initDataCtrl = TextEditingController();
-                                    final initData = await showDialog<String>(
-                                      context: context,
-                                      builder: (ctx) => AlertDialog(
-                                        title: const Text('Telegram hisobini bog‘lash'),
-                                        content: TextField(
-                                          controller: initDataCtrl,
-                                          decoration: const InputDecoration(
-                                            labelText: 'Telegram init_data',
-                                            helperText: '@ustozjurnalistbot orqali olingan ma’lumot',
-                                          ),
-                                        ),
-                                        actions: [
-                                          TextButton(
-                                            onPressed: () => Navigator.pop(ctx),
-                                            child: const Text('Bekor qilish'),
-                                          ),
-                                          FilledButton(
-                                            onPressed: () => Navigator.pop(ctx, initDataCtrl.text.trim()),
-                                            child: const Text('Bog‘lash'),
-                                          ),
-                                        ],
-                                      ),
-                                    );
-                                    if (initData != null && initData.isNotEmpty) {
-                                      await c.linkTelegram(initData);
-                                    }
-                                  }
+                              try {
+                                await c.linkTelegramCurrent();
+                              } catch (_) {
+                                if (context.mounted) {
+                                  notice(
+                                    context,
+                                    'Telegram hisobini bot ichidagi Mini App orqali bog‘lang. Maxfiy kirish ma’lumotini nusxalamang.',
+                                  );
                                 }
-                              }),
+                              }
+                            }),
                       child: const Text('Bog‘lash'),
                     ),
             ),

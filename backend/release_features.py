@@ -69,13 +69,15 @@ def install_release_routes(app, db, auth, require_role):
         return who
 
     @app.get('/v1/community/messages')
-    def messages(after:int=0,limit:int=40,who=Depends(auth),session=Depends(db)):
+    def messages(after:int=0,before:int=0,limit:int=40,who=Depends(auth),session=Depends(db)):
         verified(who,session)
-        if after<0 or not 1<=limit<=50:raise HTTPException(422,'Cursor/limit')
+        if after<0 or before<0 or (after and before) or not 1<=limit<=50:raise HTTPException(422,'Cursor/limit')
         blocked=select(ChatBlock.blocked_id).where(ChatBlock.user_id==who.user_id)
         q=select(ChatMessage).join(User,User.id==ChatMessage.user_id).where(ChatMessage.deleted==False,User.status=='active',~ChatMessage.user_id.in_(blocked))
         if after:q=q.where(ChatMessage.id>after).order_by(ChatMessage.id)
-        else:q=q.order_by(ChatMessage.id.desc())
+        else:
+            if before:q=q.where(ChatMessage.id<before)
+            q=q.order_by(ChatMessage.id.desc())
         rows=list(session.scalars(q.limit(limit)))
         if not after:rows.reverse()
         return {'items':[{'id':r.id,'user_id':r.user_id,'nickname':(session.get(Profile,r.user_id).nickname if session.get(Profile,r.user_id) else None) or 'Ishtirokchi','body':r.body,'created_at':r.created_at} for r in rows],'cursor':max([r.id for r in rows],default=after)}
@@ -91,7 +93,8 @@ def install_release_routes(app, db, auth, require_role):
         if not text or any(unicodedata.category(c)=='Cc' and c not in '\n\t' for c in text):raise HTTPException(422,'Xabar matni yaroqsiz')
         if re.search(r'https?://|www\.|t\.me/|@[a-zA-Z0-9_]{4,}',text,re.I):raise HTTPException(422,'Chatda tashqi havola va reklama yuborilmaydi')
         # Starter moderation filter complements, not replaces, report/block/admin tools.
-        if any(w in text.casefold().split() for w in ('porn','porno','fuck')):raise HTTPException(422,'Xabar hamjamiyat qoidalariga mos emas')
+        screen=''.join(c for c in unicodedata.normalize('NFKC',text).casefold() if unicodedata.category(c)!='Cf')
+        if {'porn','porno','fuck','порно','порнография'}.intersection(re.findall(r'[^\W_]+',screen,flags=re.UNICODE)):raise HTTPException(422,'Xabar hamjamiyat qoidalariga mos emas')
         last=session.scalar(select(ChatMessage.created_at).where(ChatMessage.user_id==who.user_id).order_by(ChatMessage.id.desc()).limit(1))
         now=int(time.time())
         if last is not None and now-last<5:raise HTTPException(429,'Xabarlar orasida 5 soniya kuting')
