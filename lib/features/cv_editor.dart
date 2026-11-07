@@ -241,8 +241,16 @@ class _CvPageState extends State<CvPage> {
             )
           else
             FilledButton(
-              onPressed: busy ? null : () => export('save'),
-              child: Text(busy ? 'Tayyorlanmoqda…' : 'PDF yuklash'),
+              onPressed: busy
+                  ? null
+                  : () => export(preparedPdf == null ? 'prepare' : 'save'),
+              child: Text(
+                busy
+                    ? 'Tayyorlanmoqda…'
+                    : preparedPdf == null
+                    ? 'PDF tayyorlash'
+                    : 'PDF yuklash',
+              ),
             ),
         ],
       ),

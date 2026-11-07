@@ -99,7 +99,10 @@ class _NewsFeedState extends State<NewsFeed> {
 
   Future<void> update() async {
     final fresh = await loadNews();
-    if (mounted) setState(() { news = Future.value(fresh); });
+    if (mounted)
+      setState(() {
+        news = Future.value(fresh);
+      });
   }
 
   @override
@@ -124,7 +127,9 @@ class _NewsFeedState extends State<NewsFeed> {
             ),
             IconButton(
               tooltip: 'Yangilash',
-              onPressed: () => setState(() { news = loadNews(); }),
+              onPressed: () => setState(() {
+                news = loadNews();
+              }),
               icon: const Icon(Icons.refresh),
             ),
           ],
@@ -195,6 +200,7 @@ class NewsTile extends StatelessWidget {
               width: double.infinity,
               fit: BoxFit.cover,
               cacheWidth: 800,
+              webHtmlElementStrategy: WebHtmlElementStrategy.prefer,
               errorBuilder: (_, _, _) => Container(
                 height: 100,
                 color: const Color(0xffE7EFF8),
