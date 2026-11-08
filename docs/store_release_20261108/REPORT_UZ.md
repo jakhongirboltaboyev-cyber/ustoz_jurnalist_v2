@@ -71,6 +71,11 @@ Android AVD logida `Timeout executing service: ... com.android.systemui/.SystemU
 
 ZIP’ga imzolash kaliti, `key.properties`, Apple sertifikati yoki maxfiy konfiguratsiya qo‘shilmaydi. AAB/APK do‘kon konsoliga yuklanmadi.
 
+## Do‘kon talablari — rasmiy manbalar
+
+- [Apple App Review Guidelines](https://developer.apple.com/app-store/review/guidelines/): 1.2-band UGC uchun nomaqbul materialni filtrlash, shikoyatga vaqtida javob berish, foydalanuvchini bloklash va e’lon qilingan aloqa ma’lumotini talab qiladi. 2.1-band hisobga bog‘liq funksiyalarni ko‘rib chiqish uchun faol demo hisob yoki to‘liq ishlaydigan demo rejimini so‘raydi. Haqiqiy provider sozlamasi va Review akkaunti yo‘qligi sabab bu talablar amalda tasdiqlanmadi.
+- [Google Play account deletion requirements](https://support.google.com/googleplay/android-developer/answer/13327111?hl=en): ilovada hisobni o‘chirish yo‘li bilan birga ilovadan tashqarida ishlaydigan, hisob va ma’lumotlarni o‘chirish so‘rovini yuborishga imkon beradigan veb-resurs hamda Play Console’dagi Data Safety javoblari kerak. Jonli `/delete-account.html` 404 qaytargani uchun bu talab hozircha bajarilgan deb bo‘lmaydi.
+
 ## Nashrdan oldin talab qilinadigan amallar
 
 1. iOS uchun Google OAuth client ID va Apple sign-in/provider sozlamalarini loyiha egasi tasdiqlashi, so‘ng haqiqiy iOS akkaunt bilan tekshirish.
