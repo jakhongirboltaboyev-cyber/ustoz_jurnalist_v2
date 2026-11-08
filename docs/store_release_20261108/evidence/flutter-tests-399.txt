@@ -1,0 +1,435 @@
+Resolving dependencies...
+Downloading packages...
+  android_file_picker 2.1.2 (2.1.3 available)
+  archive 4.5.2 (4.6.0 available)
+  code_assets 1.2.1 (2.2.0 available)
+  cross_file 0.3.5+5 (0.4.0 available)
+  cupertino_icons 1.0.9 (2.0.0 available)
+  file_picker 13.3.0 (13.3.2 available)
+  file_picker_darwin 2.4.0 (2.4.2 available)
+  file_picker_linux 2.0.2 (2.0.3 available)
+  flutter_local_notifications 22.3.3 (23.0.0 available)
+  flutter_local_notifications_linux 8.0.2 (9.0.0 available)
+  flutter_local_notifications_platform_interface 12.2.0 (13.0.0 available)
+  flutter_local_notifications_web 1.0.0 (2.0.0 available)
+  flutter_local_notifications_windows 3.1.1 (4.0.0 available)
+  google_sign_in_ios 6.3.8 (6.4.0 available)
+  hooks 2.0.2 (2.2.0 available)
+  jni 1.1.0 (1.1.2 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  meta 1.18.3 (1.19.0 available)
+  objective_c 9.5.0 (9.6.3 available)
+  petitparser 7.0.2 (7.1.0 available)
+  posix 6.5.2 (6.5.4 available)
+  qr 3.0.2 (4.0.1 available)
+  record_use 0.6.0 (1.1.1 available)
+  synchronized 3.5.0 (3.6.1 available)
+  test_api 0.7.12 (0.7.15 available)
+  vector_math 2.4.0 (2.4.4 available)
+  vm_service 15.3.0 (15.4.0 available)
+  xml 7.0.1 (7.1.0 available)
+Got dependencies!
+28 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+00:00 +0: loading /private/tmp/ustoz-flutter-check-81ac643/test/admin_contract_test.dart
+00:00 +0: /private/tmp/ustoz-flutter-check-81ac643/test/admin_contract_test.dart: Admin request matches FastAPI RoleGrant and query parameter contract
+00:33 +1: /private/tmp/ustoz-flutter-check-81ac643/test/product_variant_test.dart: Build variants are explicit and invalid configuration fails closed
+00:33 +2: /private/tmp/ustoz-flutter-check-81ac643/test/product_variant_test.dart: Limited routes deny shared sensitive pages but keep language tools
+00:34 +3: /private/tmp/ustoz-flutter-check-81ac643/test/product_variant_test.dart: Mini App has exactly two destinations and no CV shortcut
+00:37 +4: /private/tmp/ustoz-flutter-check-81ac643/test/product_variant_test.dart: Mini App has exactly two destinations and no CV shortcut
+00:38 +5: /private/tmp/ustoz-flutter-check-81ac643/test/product_variant_test.dart: Mini App has exactly two destinations and no CV shortcut
+00:38 +6: /private/tmp/ustoz-flutter-check-81ac643/test/product_variant_test.dart: Mini App has exactly two destinations and no CV shortcut
+00:39 +7: /private/tmp/ustoz-flutter-check-81ac643/test/product_variant_test.dart: Mini App has exactly two destinations and no CV shortcut
+00:39 +8: /private/tmp/ustoz-flutter-check-81ac643/test/product_variant_test.dart: Mini App has exactly two destinations and no CV shortcut
+00:40 +9: /private/tmp/ustoz-flutter-check-81ac643/test/product_variant_test.dart: Mini App has exactly two destinations and no CV shortcut
+00:40 +10: /private/tmp/ustoz-flutter-check-81ac643/test/product_variant_test.dart: Mini App has exactly two destinations and no CV shortcut
+00:47 +11: /private/tmp/ustoz-flutter-check-81ac643/test/account_sync_test.dart: Unconfigured Google account never pretends login succeeded
+00:48 +12: /private/tmp/ustoz-flutter-check-81ac643/test/account_sync_test.dart: Unconfigured Google account never pretends login succeeded
+00:48 +13: /private/tmp/ustoz-flutter-check-81ac643/test/account_sync_test.dart: Unconfigured Google account never pretends login succeeded
+00:48 +14: /private/tmp/ustoz-flutter-check-81ac643/test/account_sync_test.dart: Unconfigured Google account never pretends login succeeded
+00:48 +15: /private/tmp/ustoz-flutter-check-81ac643/test/account_sync_test.dart: Unconfigured Google account never pretends login succeeded
+00:48 +16: /private/tmp/ustoz-flutter-check-81ac643/test/account_sync_test.dart: Unconfigured Google account never pretends login succeeded
+00:48 +17: /private/tmp/ustoz-flutter-check-81ac643/test/account_sync_test.dart: Unconfigured Google account never pretends login succeeded
+00:49 +18: /private/tmp/ustoz-flutter-check-81ac643/test/account_sync_test.dart: Unconfigured Google account never pretends login succeeded
+00:49 +19: /private/tmp/ustoz-flutter-check-81ac643/test/account_sync_test.dart: Unconfigured Google account never pretends login succeeded
+00:49 +20: /private/tmp/ustoz-flutter-check-81ac643/test/account_sync_test.dart: Unconfigured Google account never pretends login succeeded
+00:49 +21: /private/tmp/ustoz-flutter-check-81ac643/test/account_sync_test.dart: Unconfigured Google account never pretends login succeeded
+00:49 +22: /private/tmp/ustoz-flutter-check-81ac643/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:51 +23: /private/tmp/ustoz-flutter-check-81ac643/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:51 +24: /private/tmp/ustoz-flutter-check-81ac643/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:51 +25: /private/tmp/ustoz-flutter-check-81ac643/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:51 +26: /private/tmp/ustoz-flutter-check-81ac643/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:51 +27: /private/tmp/ustoz-flutter-check-81ac643/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:55 +28: /private/tmp/ustoz-flutter-check-81ac643/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:55 +29: /private/tmp/ustoz-flutter-check-81ac643/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:55 +30: /private/tmp/ustoz-flutter-check-81ac643/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:55 +31: /private/tmp/ustoz-flutter-check-81ac643/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:55 +32: /private/tmp/ustoz-flutter-check-81ac643/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:55 +33: /private/tmp/ustoz-flutter-check-81ac643/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:56 +34: /private/tmp/ustoz-flutter-check-81ac643/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:56 +35: /private/tmp/ustoz-flutter-check-81ac643/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:56 +36: /private/tmp/ustoz-flutter-check-81ac643/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:56 +37: /private/tmp/ustoz-flutter-check-81ac643/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:56 +38: /private/tmp/ustoz-flutter-check-81ac643/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:56 +39: /private/tmp/ustoz-flutter-check-81ac643/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:56 +40: /private/tmp/ustoz-flutter-check-81ac643/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:57 +41: /private/tmp/ustoz-flutter-check-81ac643/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:57 +42: /private/tmp/ustoz-flutter-check-81ac643/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:58 +43: /private/tmp/ustoz-flutter-check-81ac643/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:58 +44: /private/tmp/ustoz-flutter-check-81ac643/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:58 +45: /private/tmp/ustoz-flutter-check-81ac643/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:58 +46: /private/tmp/ustoz-flutter-check-81ac643/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:58 +47: /private/tmp/ustoz-flutter-check-81ac643/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:58 +48: /private/tmp/ustoz-flutter-check-81ac643/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:58 +49: /private/tmp/ustoz-flutter-check-81ac643/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:58 +50: /private/tmp/ustoz-flutter-check-81ac643/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:58 +51: /private/tmp/ustoz-flutter-check-81ac643/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:58 +52: /private/tmp/ustoz-flutter-check-81ac643/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:58 +53: /private/tmp/ustoz-flutter-check-81ac643/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:58 +54: /private/tmp/ustoz-flutter-check-81ac643/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:58 +55: /private/tmp/ustoz-flutter-check-81ac643/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:59 +56: /private/tmp/ustoz-flutter-check-81ac643/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:59 +57: /private/tmp/ustoz-flutter-check-81ac643/test/workshop_navigation_test.dart: Three equal shortcuts expose the three real mini icons
+01:00 +58: /private/tmp/ustoz-flutter-check-81ac643/test/workshop_navigation_test.dart: Three equal shortcuts expose the three real mini icons
+01:00 +59: /private/tmp/ustoz-flutter-check-81ac643/test/workshop_navigation_test.dart: Three equal shortcuts expose the three real mini icons
+01:00 +60: /private/tmp/ustoz-flutter-check-81ac643/test/workshop_navigation_test.dart: Three equal shortcuts expose the three real mini icons
+01:00 +61: /private/tmp/ustoz-flutter-check-81ac643/test/workshop_navigation_test.dart: Three equal shortcuts expose the three real mini icons
+01:00 +62: /private/tmp/ustoz-flutter-check-81ac643/test/workshop_navigation_test.dart: Three equal shortcuts expose the three real mini icons
+01:00 +63: /private/tmp/ustoz-flutter-check-81ac643/test/workshop_navigation_test.dart: Three equal shortcuts expose the three real mini icons
+01:00 +64: /private/tmp/ustoz-flutter-check-81ac643/test/workshop_navigation_test.dart: Three equal shortcuts expose the three real mini icons
+01:00 +65: /private/tmp/ustoz-flutter-check-81ac643/test/workshop_navigation_test.dart: Three equal shortcuts expose the three real mini icons
+01:00 +66: /private/tmp/ustoz-flutter-check-81ac643/test/workshop_navigation_test.dart: Three equal shortcuts expose the three real mini icons
+01:00 +67: /private/tmp/ustoz-flutter-check-81ac643/test/workshop_navigation_test.dart: Three equal shortcuts expose the three real mini icons
+01:00 +68: /private/tmp/ustoz-flutter-check-81ac643/test/workshop_navigation_test.dart: Three equal shortcuts expose the three real mini icons
+01:00 +69: /private/tmp/ustoz-flutter-check-81ac643/test/workshop_navigation_test.dart: Three equal shortcuts expose the three real mini icons
+01:00 +70: /private/tmp/ustoz-flutter-check-81ac643/test/workshop_navigation_test.dart: Three equal shortcuts expose the three real mini icons
+01:00 +71: /private/tmp/ustoz-flutter-check-81ac643/test/workshop_navigation_test.dart: Three equal shortcuts expose the three real mini icons
+01:00 +72: /private/tmp/ustoz-flutter-check-81ac643/test/workshop_navigation_test.dart: Three equal shortcuts expose the three real mini icons
+01:00 +73: /private/tmp/ustoz-flutter-check-81ac643/test/workshop_navigation_test.dart: Three equal shortcuts expose the three real mini icons
+01:00 +74: /private/tmp/ustoz-flutter-check-81ac643/test/workshop_navigation_test.dart: Three equal shortcuts expose the three real mini icons
+01:00 +75: /private/tmp/ustoz-flutter-check-81ac643/test/workshop_navigation_test.dart: Three equal shortcuts expose the three real mini icons
+01:01 +76: /private/tmp/ustoz-flutter-check-81ac643/test/workshop_navigation_test.dart: Three equal shortcuts expose the three real mini icons
+01:01 +77: /private/tmp/ustoz-flutter-check-81ac643/test/workshop_navigation_test.dart: Three equal shortcuts expose the three real mini icons
+01:01 +78: /private/tmp/ustoz-flutter-check-81ac643/test/workshop_navigation_test.dart: Three equal shortcuts expose the three real mini icons
+01:01 +79: /private/tmp/ustoz-flutter-check-81ac643/test/workshop_navigation_test.dart: Three equal shortcuts expose the three real mini icons
+01:01 +80: /private/tmp/ustoz-flutter-check-81ac643/test/workshop_navigation_test.dart: Three equal shortcuts expose the three real mini icons
+01:01 +81: /private/tmp/ustoz-flutter-check-81ac643/test/workshop_navigation_test.dart: Three equal shortcuts expose the three real mini icons
+01:01 +82: /private/tmp/ustoz-flutter-check-81ac643/test/workshop_navigation_test.dart: Three equal shortcuts expose the three real mini icons
+01:01 +83: /private/tmp/ustoz-flutter-check-81ac643/test/workshop_navigation_test.dart: Three equal shortcuts expose the three real mini icons
+01:01 +84: /private/tmp/ustoz-flutter-check-81ac643/test/workshop_navigation_test.dart: Three equal shortcuts expose the three real mini icons
+01:01 +85: /private/tmp/ustoz-flutter-check-81ac643/test/workshop_navigation_test.dart: Three equal shortcuts expose the three real mini icons
+01:01 +86: /private/tmp/ustoz-flutter-check-81ac643/test/workshop_navigation_test.dart: Three equal shortcuts expose the three real mini icons
+01:01 +87: /private/tmp/ustoz-flutter-check-81ac643/test/workshop_navigation_test.dart: Three equal shortcuts expose the three real mini icons
+01:01 +88: /private/tmp/ustoz-flutter-check-81ac643/test/workshop_navigation_test.dart: Three equal shortcuts expose the three real mini icons
+01:02 +89: /private/tmp/ustoz-flutter-check-81ac643/test/workshop_navigation_test.dart: Three equal shortcuts expose the three real mini icons
+01:03 +90: /private/tmp/ustoz-flutter-check-81ac643/test/workshop_navigation_test.dart: Three equal shortcuts expose the three real mini icons
+01:04 +91: /private/tmp/ustoz-flutter-check-81ac643/test/workshop_navigation_test.dart: Three equal shortcuts expose the three real mini icons
+01:04 +92: /private/tmp/ustoz-flutter-check-81ac643/test/workshop_navigation_test.dart: Three equal shortcuts expose the three real mini icons
+01:04 +93: /private/tmp/ustoz-flutter-check-81ac643/test/workshop_navigation_test.dart: Three equal shortcuts expose the three real mini icons
+01:09 +94: /private/tmp/ustoz-flutter-check-81ac643/test/teleprompter_test.dart: Editor limits text, counts characters and enables open only for actual text
+01:10 +95: /private/tmp/ustoz-flutter-check-81ac643/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+01:11 +96: /private/tmp/ustoz-flutter-check-81ac643/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+01:11 +97: /private/tmp/ustoz-flutter-check-81ac643/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+01:11 +98: /private/tmp/ustoz-flutter-check-81ac643/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+01:11 +99: /private/tmp/ustoz-flutter-check-81ac643/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+01:11 +100: /private/tmp/ustoz-flutter-check-81ac643/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+01:11 +101: /private/tmp/ustoz-flutter-check-81ac643/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+01:11 +102: /private/tmp/ustoz-flutter-check-81ac643/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+01:11 +103: /private/tmp/ustoz-flutter-check-81ac643/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+01:11 +104: /private/tmp/ustoz-flutter-check-81ac643/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+01:11 +105: /private/tmp/ustoz-flutter-check-81ac643/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+01:11 +106: /private/tmp/ustoz-flutter-check-81ac643/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+01:11 +107: /private/tmp/ustoz-flutter-check-81ac643/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+01:11 +108: /private/tmp/ustoz-flutter-check-81ac643/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+01:11 +109: /private/tmp/ustoz-flutter-check-81ac643/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+01:11 +110: /private/tmp/ustoz-flutter-check-81ac643/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+01:11 +111: /private/tmp/ustoz-flutter-check-81ac643/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+01:11 +112: /private/tmp/ustoz-flutter-check-81ac643/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+01:11 +113: /private/tmp/ustoz-flutter-check-81ac643/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+01:11 +114: /private/tmp/ustoz-flutter-check-81ac643/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+01:11 +115: /private/tmp/ustoz-flutter-check-81ac643/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+01:11 +116: /private/tmp/ustoz-flutter-check-81ac643/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+01:11 +117: /private/tmp/ustoz-flutter-check-81ac643/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+01:11 +118: /private/tmp/ustoz-flutter-check-81ac643/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+01:11 +119: /private/tmp/ustoz-flutter-check-81ac643/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+01:11 +120: /private/tmp/ustoz-flutter-check-81ac643/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+01:11 +121: /private/tmp/ustoz-flutter-check-81ac643/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+01:11 +122: /private/tmp/ustoz-flutter-check-81ac643/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+01:11 +123: /private/tmp/ustoz-flutter-check-81ac643/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+01:11 +124: /private/tmp/ustoz-flutter-check-81ac643/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+01:11 +125: /private/tmp/ustoz-flutter-check-81ac643/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+01:11 +126: /private/tmp/ustoz-flutter-check-81ac643/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+01:11 +127: /private/tmp/ustoz-flutter-check-81ac643/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+01:13 +128: /private/tmp/ustoz-flutter-check-81ac643/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+01:13 +129: /private/tmp/ustoz-flutter-check-81ac643/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+01:13 +130: /private/tmp/ustoz-flutter-check-81ac643/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+01:14 +131: /private/tmp/ustoz-flutter-check-81ac643/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+01:15 +132: /private/tmp/ustoz-flutter-check-81ac643/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+01:15 +133: /private/tmp/ustoz-flutter-check-81ac643/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+01:15 +134: /private/tmp/ustoz-flutter-check-81ac643/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+01:16 +135: /private/tmp/ustoz-flutter-check-81ac643/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+01:17 +136: /private/tmp/ustoz-flutter-check-81ac643/test/maqola_test.dart: Existing module opens eight real lessons and removes placeholders; back works
+01:18 +137: /private/tmp/ustoz-flutter-check-81ac643/test/maqola_test.dart: Existing module opens eight real lessons and removes placeholders; back works
+01:18 +138: /private/tmp/ustoz-flutter-check-81ac643/test/maqola_test.dart: Existing module opens eight real lessons and removes placeholders; back works
+01:20 +139: /private/tmp/ustoz-flutter-check-81ac643/test/maqola_test.dart: Existing module opens eight real lessons and removes placeholders; back works
+01:21 +140: /private/tmp/ustoz-flutter-check-81ac643/test/maqola_test.dart: Existing module opens eight real lessons and removes placeholders; back works
+01:21 +141: /private/tmp/ustoz-flutter-check-81ac643/test/maqola_test.dart: Existing module opens eight real lessons and removes placeholders; back works
+01:21 +142: /private/tmp/ustoz-flutter-check-81ac643/test/maqola_test.dart: Existing module opens eight real lessons and removes placeholders; back works
+01:21 +143: /private/tmp/ustoz-flutter-check-81ac643/test/maqola_test.dart: Existing module opens eight real lessons and removes placeholders; back works
+01:22 +144: /private/tmp/ustoz-flutter-check-81ac643/test/maqola_test.dart: Existing module opens eight real lessons and removes placeholders; back works
+01:22 +145: /private/tmp/ustoz-flutter-check-81ac643/test/maqola_test.dart: Existing module opens eight real lessons and removes placeholders; back works
+01:22 +146: /private/tmp/ustoz-flutter-check-81ac643/test/maqola_test.dart: Existing module opens eight real lessons and removes placeholders; back works
+01:22 +147: /private/tmp/ustoz-flutter-check-81ac643/test/maqola_test.dart: Existing module opens eight real lessons and removes placeholders; back works
+01:22 +148: /private/tmp/ustoz-flutter-check-81ac643/test/accessibility_audit_test.dart: All main pages remain usable at 320px with large text
+01:22 +149: /private/tmp/ustoz-flutter-check-81ac643/test/accessibility_audit_test.dart: All main pages remain usable at 320px with large text
+01:22 +150: /private/tmp/ustoz-flutter-check-81ac643/test/accessibility_audit_test.dart: All main pages remain usable at 320px with large text
+01:22 +151: /private/tmp/ustoz-flutter-check-81ac643/test/accessibility_audit_test.dart: All main pages remain usable at 320px with large text
+01:22 +152: /private/tmp/ustoz-flutter-check-81ac643/test/accessibility_audit_test.dart: All main pages remain usable at 320px with large text
+01:23 +153: /private/tmp/ustoz-flutter-check-81ac643/test/accessibility_audit_test.dart: All main pages remain usable at 320px with large text
+01:23 +154: /private/tmp/ustoz-flutter-check-81ac643/test/accessibility_audit_test.dart: All main pages remain usable at 320px with large text
+01:23 +155: /private/tmp/ustoz-flutter-check-81ac643/test/accessibility_audit_test.dart: All main pages remain usable at 320px with large text
+01:24 +156: /private/tmp/ustoz-flutter-check-81ac643/test/accessibility_audit_test.dart: All main pages remain usable at 320px with large text
+01:24 +157: /private/tmp/ustoz-flutter-check-81ac643/test/accessibility_audit_test.dart: All main pages remain usable at 320px with large text
+01:25 +158: /private/tmp/ustoz-flutter-check-81ac643/test/accessibility_audit_test.dart: All main pages remain usable at 320px with large text
+01:25 +159: /private/tmp/ustoz-flutter-check-81ac643/test/accessibility_audit_test.dart: All main pages remain usable at 320px with large text
+01:25 +160: /private/tmp/ustoz-flutter-check-81ac643/test/accessibility_audit_test.dart: All main pages remain usable at 320px with large text
+01:25 +161: /private/tmp/ustoz-flutter-check-81ac643/test/accessibility_audit_test.dart: All main pages remain usable at 320px with large text
+01:26 +162: /private/tmp/ustoz-flutter-check-81ac643/test/accessibility_audit_test.dart: All main pages remain usable at 320px with large text
+01:27 +163: /private/tmp/ustoz-flutter-check-81ac643/test/accessibility_audit_test.dart: All main pages remain usable at 320px with large text
+01:28 +164: /private/tmp/ustoz-flutter-check-81ac643/test/accessibility_audit_test.dart: All main pages remain usable at 320px with large text
+01:29 +165: /private/tmp/ustoz-flutter-check-81ac643/test/accessibility_audit_test.dart: All main pages remain usable at 320px with large text
+01:29 +166: /private/tmp/ustoz-flutter-check-81ac643/test/accessibility_audit_test.dart: All main pages remain usable at 320px with large text
+01:30 +167: /private/tmp/ustoz-flutter-check-81ac643/test/accessibility_audit_test.dart: All main pages remain usable at 320px with large text
+01:30 +168: /private/tmp/ustoz-flutter-check-81ac643/test/accessibility_audit_test.dart: All main pages remain usable at 320px with large text
+01:31 +169: /private/tmp/ustoz-flutter-check-81ac643/test/accessibility_audit_test.dart: All main pages remain usable at 320px with large text
+01:31 +170: /private/tmp/ustoz-flutter-check-81ac643/test/accessibility_audit_test.dart: All main pages remain usable at 320px with large text
+01:32 +171: /private/tmp/ustoz-flutter-check-81ac643/test/accessibility_audit_test.dart: All main pages remain usable at 320px with large text
+01:32 +172: /private/tmp/ustoz-flutter-check-81ac643/test/accessibility_audit_test.dart: All main pages remain usable at 320px with large text
+01:32 +173: /private/tmp/ustoz-flutter-check-81ac643/test/accessibility_audit_test.dart: All main pages remain usable at 320px with large text
+01:33 +174: /private/tmp/ustoz-flutter-check-81ac643/test/accessibility_audit_test.dart: All main pages remain usable at 320px with large text
+01:33 +175: /private/tmp/ustoz-flutter-check-81ac643/test/accessibility_audit_test.dart: All main pages remain usable at 320px with large text
+01:33 +176: /private/tmp/ustoz-flutter-check-81ac643/test/accessibility_audit_test.dart: All main pages remain usable at 320px with large text
+01:34 +177: /private/tmp/ustoz-flutter-check-81ac643/test/accessibility_audit_test.dart: All main pages remain usable at 320px with large text
+01:34 +178: /private/tmp/ustoz-flutter-check-81ac643/test/accessibility_audit_test.dart: All main pages remain usable at 320px with large text
+01:34 +179: /private/tmp/ustoz-flutter-check-81ac643/test/accessibility_audit_test.dart: All main pages remain usable at 320px with large text
+01:34 +180: /private/tmp/ustoz-flutter-check-81ac643/test/workshop_navigation_test.dart: Suflyor opens its editor; courses and CV use existing routes
+01:34 +181: /private/tmp/ustoz-flutter-check-81ac643/test/workshop_navigation_test.dart: Suflyor opens its editor; courses and CV use existing routes
+01:36 +182: /private/tmp/ustoz-flutter-check-81ac643/test/workshop_navigation_test.dart: Suflyor opens its editor; courses and CV use existing routes
+01:37 +183: /private/tmp/ustoz-flutter-check-81ac643/test/workshop_navigation_test.dart: Suflyor opens its editor; courses and CV use existing routes
+01:37 +184: /private/tmp/ustoz-flutter-check-81ac643/test/workshop_navigation_test.dart: Suflyor opens its editor; courses and CV use existing routes
+01:37 +185: /private/tmp/ustoz-flutter-check-81ac643/test/workshop_navigation_test.dart: Suflyor opens its editor; courses and CV use existing routes
+01:45 +186: /private/tmp/ustoz-flutter-check-81ac643/test/workshop_navigation_test.dart: Suflyor opens its editor; courses and CV use existing routes
+01:45 +187: /private/tmp/ustoz-flutter-check-81ac643/test/workshop_navigation_test.dart: Suflyor opens its editor; courses and CV use existing routes
+01:45 +188: /private/tmp/ustoz-flutter-check-81ac643/test/workshop_navigation_test.dart: Suflyor opens its editor; courses and CV use existing routes
+01:46 +189: /private/tmp/ustoz-flutter-check-81ac643/test/admission_track_widgets_test.dart: New first lesson requires saved text and all four reflections
+01:47 +190: /private/tmp/ustoz-flutter-check-81ac643/test/admission_track_widgets_test.dart: New first lesson requires saved text and all four reflections
+01:48 +191: /private/tmp/ustoz-flutter-check-81ac643/test/admission_track_widgets_test.dart: New first lesson requires saved text and all four reflections
+01:49 +192: /private/tmp/ustoz-flutter-check-81ac643/test/admission_track_widgets_test.dart: New first lesson requires saved text and all four reflections
+01:50 +193: /private/tmp/ustoz-flutter-check-81ac643/test/admission_track_widgets_test.dart: New first lesson requires saved text and all four reflections
+01:50 +194: /private/tmp/ustoz-flutter-check-81ac643/test/admission_track_widgets_test.dart: New first lesson requires saved text and all four reflections
+01:50 +195: /private/tmp/ustoz-flutter-check-81ac643/test/admission_track_widgets_test.dart: New first lesson requires saved text and all four reflections
+01:50 +196: /private/tmp/ustoz-flutter-check-81ac643/test/admission_track_widgets_test.dart: New first lesson requires saved text and all four reflections
+01:50 +197: /private/tmp/ustoz-flutter-check-81ac643/test/admission_track_widgets_test.dart: New first lesson requires saved text and all four reflections
+01:50 +198: /private/tmp/ustoz-flutter-check-81ac643/test/admission_track_widgets_test.dart: New first lesson requires saved text and all four reflections
+01:51 +199: /private/tmp/ustoz-flutter-check-81ac643/test/admission_track_widgets_test.dart: New first lesson requires saved text and all four reflections
+01:52 +200: /private/tmp/ustoz-flutter-check-81ac643/test/admission_track_widgets_test.dart: New first lesson requires saved text and all four reflections
+01:52 +201: /private/tmp/ustoz-flutter-check-81ac643/test/admission_track_widgets_test.dart: New first lesson requires saved text and all four reflections
+01:52 +202: /private/tmp/ustoz-flutter-check-81ac643/test/admission_track_widgets_test.dart: New first lesson requires saved text and all four reflections
+01:52 +203: /private/tmp/ustoz-flutter-check-81ac643/test/admission_track_widgets_test.dart: New first lesson requires saved text and all four reflections
+01:53 +204: /private/tmp/ustoz-flutter-check-81ac643/test/admission_track_widgets_test.dart: New first lesson requires saved text and all four reflections
+01:53 +205: /private/tmp/ustoz-flutter-check-81ac643/test/admission_track_widgets_test.dart: New first lesson requires saved text and all four reflections
+01:53 +206: /private/tmp/ustoz-flutter-check-81ac643/test/admission_track_widgets_test.dart: New first lesson requires saved text and all four reflections
+01:53 +207: /private/tmp/ustoz-flutter-check-81ac643/test/admission_track_widgets_test.dart: New first lesson requires saved text and all four reflections
+01:54 +208: /private/tmp/ustoz-flutter-check-81ac643/test/admission_track_widgets_test.dart: New first lesson requires saved text and all four reflections
+01:54 +209: /private/tmp/ustoz-flutter-check-81ac643/test/admin_recovery_widget_test.dart: Editor opens moderation and saves fetched original payload
+01:55 +210: /private/tmp/ustoz-flutter-check-81ac643/test/admin_recovery_widget_test.dart: Editor opens moderation and saves fetched original payload
+01:55 +211: /private/tmp/ustoz-flutter-check-81ac643/test/admission_track_widgets_test.dart: Existing Courses applicant tile opens existing Esse/Suhbat paths
+01:56 +212: /private/tmp/ustoz-flutter-check-81ac643/test/admission_track_widgets_test.dart: Existing Courses applicant tile opens existing Esse/Suhbat paths
+01:56 +213: /private/tmp/ustoz-flutter-check-81ac643/test/admission_track_widgets_test.dart: Existing Courses applicant tile opens existing Esse/Suhbat paths
+01:57 +214: /private/tmp/ustoz-flutter-check-81ac643/test/admin_recovery_widget_test.dart: Admin stats use real API field and fit compact large-text screen
+01:57 +215: /private/tmp/ustoz-flutter-check-81ac643/test/reportaj_test.dart: Actual snippet CTA opens canonical article, back retains vertical feed position
+01:58 +216: /private/tmp/ustoz-flutter-check-81ac643/test/reportaj_test.dart: Actual snippet CTA opens canonical article, back retains vertical feed position
+01:58 +217: /private/tmp/ustoz-flutter-check-81ac643/test/reportaj_test.dart: Actual snippet CTA opens canonical article, back retains vertical feed position
+01:58 +218: /private/tmp/ustoz-flutter-check-81ac643/test/reportaj_test.dart: Actual snippet CTA opens canonical article, back retains vertical feed position
+01:58 +219: /private/tmp/ustoz-flutter-check-81ac643/test/reportaj_test.dart: Actual snippet CTA opens canonical article, back retains vertical feed position
+01:58 +220: /private/tmp/ustoz-flutter-check-81ac643/test/reportaj_test.dart: Actual snippet CTA opens canonical article, back retains vertical feed position
+01:58 +221: /private/tmp/ustoz-flutter-check-81ac643/test/reportaj_test.dart: Video UI exposes truthful offline message
+01:59 +222: /private/tmp/ustoz-flutter-check-81ac643/test/chat_draft_test.dart: Chat persists retry identity before sending and never sends after disk failure
+02:01 +223: /private/tmp/ustoz-flutter-check-81ac643/test/chat_draft_test.dart: Chat persists retry identity before sending and never sends after disk failure
+02:02 +224: /private/tmp/ustoz-flutter-check-81ac643/test/chat_draft_test.dart: Chat persists retry identity before sending and never sends after disk failure
+02:02 +225: /private/tmp/ustoz-flutter-check-81ac643/test/chat_draft_test.dart: Chat persists retry identity before sending and never sends after disk failure
+02:02 +226: /private/tmp/ustoz-flutter-check-81ac643/test/chat_draft_test.dart: Chat persists retry identity before sending and never sends after disk failure
+02:02 +227: /private/tmp/ustoz-flutter-check-81ac643/test/chat_draft_test.dart: Chat persists retry identity before sending and never sends after disk failure
+02:02 +228: /private/tmp/ustoz-flutter-check-81ac643/test/chat_draft_test.dart: Chat persists retry identity before sending and never sends after disk failure
+02:02 +229: /private/tmp/ustoz-flutter-check-81ac643/test/chat_draft_test.dart: Chat persists retry identity before sending and never sends after disk failure
+02:02 +230: /private/tmp/ustoz-flutter-check-81ac643/test/chat_draft_test.dart: Chat persists retry identity before sending and never sends after disk failure
+02:02 +231: /private/tmp/ustoz-flutter-check-81ac643/test/chat_draft_test.dart: Chat persists retry identity before sending and never sends after disk failure
+02:03 +232: /private/tmp/ustoz-flutter-check-81ac643/test/chat_draft_test.dart: Chat persists retry identity before sending and never sends after disk failure
+02:03 +233: /private/tmp/ustoz-flutter-check-81ac643/test/chat_draft_test.dart: Chat persists retry identity before sending and never sends after disk failure
+02:03 +234: /private/tmp/ustoz-flutter-check-81ac643/test/chat_draft_test.dart: Chat persists retry identity before sending and never sends after disk failure
+02:03 +235: /private/tmp/ustoz-flutter-check-81ac643/test/chat_draft_test.dart: Chat persists retry identity before sending and never sends after disk failure
+02:03 +236: /private/tmp/ustoz-flutter-check-81ac643/test/chat_draft_test.dart: Chat persists retry identity before sending and never sends after disk failure
+02:03 +237: /private/tmp/ustoz-flutter-check-81ac643/test/chat_draft_test.dart: Chat persists retry identity before sending and never sends after disk failure
+02:03 +238: /private/tmp/ustoz-flutter-check-81ac643/test/chat_draft_test.dart: Chat persists retry identity before sending and never sends after disk failure
+02:04 +239: /private/tmp/ustoz-flutter-check-81ac643/test/chat_draft_test.dart: Chat persists retry identity before sending and never sends after disk failure
+02:04 +240: /private/tmp/ustoz-flutter-check-81ac643/test/chat_draft_test.dart: Chat persists retry identity before sending and never sends after disk failure
+02:04 +241: /private/tmp/ustoz-flutter-check-81ac643/test/chat_draft_test.dart: Chat persists retry identity before sending and never sends after disk failure
+02:04 +242: /private/tmp/ustoz-flutter-check-81ac643/test/chat_draft_test.dart: Chat persists retry identity before sending and never sends after disk failure
+02:04 +243: /private/tmp/ustoz-flutter-check-81ac643/test/chat_draft_test.dart: Chat persists retry identity before sending and never sends after disk failure
+02:04 +244: /private/tmp/ustoz-flutter-check-81ac643/test/chat_draft_test.dart: Chat persists retry identity before sending and never sends after disk failure
+02:04 +245: /private/tmp/ustoz-flutter-check-81ac643/test/chat_draft_test.dart: Chat persists retry identity before sending and never sends after disk failure
+02:05 +246: /private/tmp/ustoz-flutter-check-81ac643/test/home_feed_widget_test.dart: Vertical feed all card types fit 320.0 text scale 1.0
+02:08 +247: /private/tmp/ustoz-flutter-check-81ac643/test/home_feed_widget_test.dart: Vertical feed all card types fit 320.0 text scale 1.0
+02:08 +248: /private/tmp/ustoz-flutter-check-81ac643/test/home_feed_widget_test.dart: Vertical feed all card types fit 320.0 text scale 1.0
+02:08 +249: /private/tmp/ustoz-flutter-check-81ac643/test/home_feed_widget_test.dart: Vertical feed all card types fit 320.0 text scale 1.0
+02:08 +250: /private/tmp/ustoz-flutter-check-81ac643/test/home_feed_widget_test.dart: Vertical feed all card types fit 320.0 text scale 1.0
+02:08 +251: /private/tmp/ustoz-flutter-check-81ac643/test/home_feed_widget_test.dart: Vertical feed all card types fit 320.0 text scale 1.0
+02:08 +252: /private/tmp/ustoz-flutter-check-81ac643/test/home_feed_widget_test.dart: Vertical feed all card types fit 320.0 text scale 1.0
+02:08 +253: /private/tmp/ustoz-flutter-check-81ac643/test/home_feed_widget_test.dart: Vertical feed all card types fit 320.0 text scale 1.0
+02:08 +254: /private/tmp/ustoz-flutter-check-81ac643/test/home_feed_widget_test.dart: Vertical feed all card types fit 320.0 text scale 1.0
+02:10 +255: /private/tmp/ustoz-flutter-check-81ac643/test/home_feed_widget_test.dart: Vertical feed all card types fit 320.0 text scale 1.0
+02:10 +256: /private/tmp/ustoz-flutter-check-81ac643/test/home_feed_widget_test.dart: Vertical feed all card types fit 320.0 text scale 1.0
+02:11 +257: /private/tmp/ustoz-flutter-check-81ac643/test/home_feed_widget_test.dart: Vertical feed all card types fit 320.0 text scale 1.0
+02:11 +258: /private/tmp/ustoz-flutter-check-81ac643/test/home_feed_widget_test.dart: Vertical feed all card types fit 320.0 text scale 1.0
+02:11 +259: /private/tmp/ustoz-flutter-check-81ac643/test/home_feed_widget_test.dart: Vertical feed all card types fit 320.0 text scale 1.0
+02:11 +260: /private/tmp/ustoz-flutter-check-81ac643/test/home_feed_widget_test.dart: Vertical feed all card types fit 320.0 text scale 1.0
+02:11 +261: /private/tmp/ustoz-flutter-check-81ac643/test/home_feed_widget_test.dart: Vertical feed all card types fit 320.0 text scale 1.0
+02:11 +262: /private/tmp/ustoz-flutter-check-81ac643/test/home_feed_widget_test.dart: Vertical feed all card types fit 320.0 text scale 1.0
+02:12 +263: /private/tmp/ustoz-flutter-check-81ac643/test/widget_test.dart: Five destinations open their matching pages
+02:13 +264: /private/tmp/ustoz-flutter-check-81ac643/test/language_tools_workflow_test.dart: Three independent offline directions give real converted text
+02:13 +265: /private/tmp/ustoz-flutter-check-81ac643/test/language_tools_workflow_test.dart: Three independent offline directions give real converted text
+02:14 +266: /private/tmp/ustoz-flutter-check-81ac643/test/language_tools_workflow_test.dart: Three independent offline directions give real converted text
+02:15 +267: /private/tmp/ustoz-flutter-check-81ac643/test/admission_swipe_test.dart: Vertical peek, hidden solution, one answer, course destination and responsive layout
+02:15 +268: /private/tmp/ustoz-flutter-check-81ac643/test/admission_swipe_test.dart: Vertical peek, hidden solution, one answer, course destination and responsive layout
+02:15 +269: /private/tmp/ustoz-flutter-check-81ac643/test/admission_swipe_test.dart: Vertical peek, hidden solution, one answer, course destination and responsive layout
+02:15 +270: /private/tmp/ustoz-flutter-check-81ac643/test/admission_swipe_test.dart: Vertical peek, hidden solution, one answer, course destination and responsive layout
+02:16 +271: /private/tmp/ustoz-flutter-check-81ac643/test/admission_swipe_test.dart: Vertical peek, hidden solution, one answer, course destination and responsive layout
+02:16 +272: /private/tmp/ustoz-flutter-check-81ac643/test/admission_swipe_test.dart: Vertical peek, hidden solution, one answer, course destination and responsive layout
+02:16 +273: /private/tmp/ustoz-flutter-check-81ac643/test/admission_swipe_test.dart: Vertical peek, hidden solution, one answer, course destination and responsive layout
+02:16 +274: /private/tmp/ustoz-flutter-check-81ac643/test/admission_swipe_test.dart: Vertical peek, hidden solution, one answer, course destination and responsive layout
+02:16 +275: /private/tmp/ustoz-flutter-check-81ac643/test/admission_swipe_test.dart: Vertical peek, hidden solution, one answer, course destination and responsive layout
+02:16 +276: /private/tmp/ustoz-flutter-check-81ac643/test/admission_swipe_test.dart: Vertical peek, hidden solution, one answer, course destination and responsive layout
+02:16 +277: /private/tmp/ustoz-flutter-check-81ac643/test/admission_swipe_test.dart: Vertical peek, hidden solution, one answer, course destination and responsive layout
+02:16 +278: /private/tmp/ustoz-flutter-check-81ac643/test/admission_swipe_test.dart: Vertical peek, hidden solution, one answer, course destination and responsive layout
+02:17 +279: /private/tmp/ustoz-flutter-check-81ac643/test/admission_swipe_test.dart: Vertical peek, hidden solution, one answer, course destination and responsive layout
+02:19 +280: /private/tmp/ustoz-flutter-check-81ac643/test/home_feed_widget_test.dart: Vertical feed all card types fit 390.0 text scale 1.0
+02:19 +281: /private/tmp/ustoz-flutter-check-81ac643/test/widget_test.dart: Layouts fit compact phones, tablets and enlarged text
+02:21 +282: /private/tmp/ustoz-flutter-check-81ac643/test/widget_test.dart: Layouts fit compact phones, tablets and enlarged text
+02:21 +283: /private/tmp/ustoz-flutter-check-81ac643/test/widget_test.dart: Layouts fit compact phones, tablets and enlarged text
+02:21 +284: /private/tmp/ustoz-flutter-check-81ac643/test/widget_test.dart: Layouts fit compact phones, tablets and enlarged text
+02:21 +285: /private/tmp/ustoz-flutter-check-81ac643/test/widget_test.dart: Layouts fit compact phones, tablets and enlarged text
+02:21 +286: /private/tmp/ustoz-flutter-check-81ac643/test/widget_test.dart: Layouts fit compact phones, tablets and enlarged text
+02:21 +287: /private/tmp/ustoz-flutter-check-81ac643/test/widget_test.dart: Layouts fit compact phones, tablets and enlarged text
+02:21 +288: /private/tmp/ustoz-flutter-check-81ac643/test/widget_test.dart: Layouts fit compact phones, tablets and enlarged text
+02:21 +289: /private/tmp/ustoz-flutter-check-81ac643/test/widget_test.dart: Layouts fit compact phones, tablets and enlarged text
+02:21 +290: /private/tmp/ustoz-flutter-check-81ac643/test/widget_test.dart: Layouts fit compact phones, tablets and enlarged text
+02:21 +291: /private/tmp/ustoz-flutter-check-81ac643/test/widget_test.dart: Layouts fit compact phones, tablets and enlarged text
+02:21 +292: /private/tmp/ustoz-flutter-check-81ac643/test/widget_test.dart: Layouts fit compact phones, tablets and enlarged text
+02:22 +293: /private/tmp/ustoz-flutter-check-81ac643/test/widget_test.dart: Layouts fit compact phones, tablets and enlarged text
+02:22 +294: /private/tmp/ustoz-flutter-check-81ac643/test/widget_test.dart: Layouts fit compact phones, tablets and enlarged text
+02:22 +295: /private/tmp/ustoz-flutter-check-81ac643/test/widget_test.dart: Layouts fit compact phones, tablets and enlarged text
+02:22 +296: /private/tmp/ustoz-flutter-check-81ac643/test/widget_test.dart: Layouts fit compact phones, tablets and enlarged text
+02:22 +297: /private/tmp/ustoz-flutter-check-81ac643/test/widget_test.dart: Layouts fit compact phones, tablets and enlarged text
+02:22 +298: /private/tmp/ustoz-flutter-check-81ac643/test/widget_test.dart: Layouts fit compact phones, tablets and enlarged text
+02:22 +299: /private/tmp/ustoz-flutter-check-81ac643/test/widget_test.dart: Layouts fit compact phones, tablets and enlarged text
+02:22 +300: /private/tmp/ustoz-flutter-check-81ac643/test/widget_test.dart: Layouts fit compact phones, tablets and enlarged text
+02:22 +301: /private/tmp/ustoz-flutter-check-81ac643/test/widget_test.dart: Layouts fit compact phones, tablets and enlarged text
+02:22 +302: /private/tmp/ustoz-flutter-check-81ac643/test/widget_test.dart: Layouts fit compact phones, tablets and enlarged text
+02:22 +303: /private/tmp/ustoz-flutter-check-81ac643/test/widget_test.dart: Layouts fit compact phones, tablets and enlarged text
+02:22 +304: /private/tmp/ustoz-flutter-check-81ac643/test/widget_test.dart: Layouts fit compact phones, tablets and enlarged text
+02:22 +305: /private/tmp/ustoz-flutter-check-81ac643/test/widget_test.dart: Layouts fit compact phones, tablets and enlarged text
+02:22 +306: /private/tmp/ustoz-flutter-check-81ac643/test/widget_test.dart: Layouts fit compact phones, tablets and enlarged text
+02:22 +307: /private/tmp/ustoz-flutter-check-81ac643/test/widget_test.dart: Layouts fit compact phones, tablets and enlarged text
+02:22 +308: /private/tmp/ustoz-flutter-check-81ac643/test/widget_test.dart: Layouts fit compact phones, tablets and enlarged text
+02:22 +309: /private/tmp/ustoz-flutter-check-81ac643/test/widget_test.dart: Layouts fit compact phones, tablets and enlarged text
+02:22 +310: /private/tmp/ustoz-flutter-check-81ac643/test/widget_test.dart: Layouts fit compact phones, tablets and enlarged text
+02:23 +311: /private/tmp/ustoz-flutter-check-81ac643/test/widget_test.dart: Layouts fit compact phones, tablets and enlarged text
+02:23 +312: /private/tmp/ustoz-flutter-check-81ac643/test/widget_test.dart: Layouts fit compact phones, tablets and enlarged text
+02:23 +313: /private/tmp/ustoz-flutter-check-81ac643/test/widget_test.dart: Layouts fit compact phones, tablets and enlarged text
+02:23 +314: /private/tmp/ustoz-flutter-check-81ac643/test/widget_test.dart: Layouts fit compact phones, tablets and enlarged text
+02:23 +315: /private/tmp/ustoz-flutter-check-81ac643/test/widget_test.dart: Layouts fit compact phones, tablets and enlarged text
+02:23 +316: /private/tmp/ustoz-flutter-check-81ac643/test/widget_test.dart: Layouts fit compact phones, tablets and enlarged text
+02:23 +317: /private/tmp/ustoz-flutter-check-81ac643/test/widget_test.dart: Layouts fit compact phones, tablets and enlarged text
+02:23 +318: /private/tmp/ustoz-flutter-check-81ac643/test/widget_test.dart: Layouts fit compact phones, tablets and enlarged text
+02:23 +319: /private/tmp/ustoz-flutter-check-81ac643/test/widget_test.dart: Layouts fit compact phones, tablets and enlarged text
+02:23 +320: /private/tmp/ustoz-flutter-check-81ac643/test/admission_swipe_visual_test.dart: Render real Flutter daily feed and admission track screenshots
+02:23 +321: /private/tmp/ustoz-flutter-check-81ac643/test/admission_swipe_visual_test.dart: Render real Flutter daily feed and admission track screenshots
+02:25 +322: /private/tmp/ustoz-flutter-check-81ac643/test/admission_swipe_visual_test.dart: Render real Flutter daily feed and admission track screenshots
+02:25 +323: /private/tmp/ustoz-flutter-check-81ac643/test/admission_swipe_visual_test.dart: Render real Flutter daily feed and admission track screenshots
+02:25 +324: /private/tmp/ustoz-flutter-check-81ac643/test/admission_swipe_visual_test.dart: Render real Flutter daily feed and admission track screenshots
+02:25 +325: /private/tmp/ustoz-flutter-check-81ac643/test/admission_swipe_visual_test.dart: Render real Flutter daily feed and admission track screenshots
+02:25 +326: /private/tmp/ustoz-flutter-check-81ac643/test/admission_swipe_visual_test.dart: Render real Flutter daily feed and admission track screenshots
+02:26 +327: /private/tmp/ustoz-flutter-check-81ac643/test/admission_swipe_visual_test.dart: Render real Flutter daily feed and admission track screenshots
+02:26 +328: /private/tmp/ustoz-flutter-check-81ac643/test/admission_swipe_visual_test.dart: Render real Flutter daily feed and admission track screenshots
+02:27 +329: /private/tmp/ustoz-flutter-check-81ac643/test/admission_swipe_visual_test.dart: Render real Flutter daily feed and admission track screenshots
+02:27 +330: /private/tmp/ustoz-flutter-check-81ac643/test/admission_swipe_visual_test.dart: Render real Flutter daily feed and admission track screenshots
+02:27 +331: /private/tmp/ustoz-flutter-check-81ac643/test/admission_swipe_visual_test.dart: Render real Flutter daily feed and admission track screenshots
+02:27 +332: /private/tmp/ustoz-flutter-check-81ac643/test/admission_swipe_visual_test.dart: Render real Flutter daily feed and admission track screenshots
+02:28 +333: /private/tmp/ustoz-flutter-check-81ac643/test/journey_test.dart: Actual scrolling teleprompter emits once on exit without microphone
+02:29 +334: /private/tmp/ustoz-flutter-check-81ac643/test/language_integration_test.dart: Checker offers manual suggestions and clears stale result
+02:29 +335: /private/tmp/ustoz-flutter-check-81ac643/test/language_integration_test.dart: Checker offers manual suggestions and clears stale result
+02:29 +336: /private/tmp/ustoz-flutter-check-81ac643/test/language_integration_test.dart: Checker offers manual suggestions and clears stale result
+02:29 +337: /private/tmp/ustoz-flutter-check-81ac643/test/language_integration_test.dart: Checker offers manual suggestions and clears stale result
+02:29 +338: /private/tmp/ustoz-flutter-check-81ac643/test/language_integration_test.dart: Checker offers manual suggestions and clears stale result
+02:29 +339: /private/tmp/ustoz-flutter-check-81ac643/test/language_integration_test.dart: Checker offers manual suggestions and clears stale result
+02:30 +340: /private/tmp/ustoz-flutter-check-81ac643/test/home_feed_widget_test.dart: Actual promo/CV/test routes, vertical drag, answer and screenshot evidence
+02:31 +341: /private/tmp/ustoz-flutter-check-81ac643/test/home_feed_widget_test.dart: Actual promo/CV/test routes, vertical drag, answer and screenshot evidence
+02:31 +342: /private/tmp/ustoz-flutter-check-81ac643/test/home_feed_widget_test.dart: Actual promo/CV/test routes, vertical drag, answer and screenshot evidence
+02:32 +343: /private/tmp/ustoz-flutter-check-81ac643/test/home_feed_widget_test.dart: Actual promo/CV/test routes, vertical drag, answer and screenshot evidence
+02:32 +344: /private/tmp/ustoz-flutter-check-81ac643/test/journey_test.dart: Existing daily card hides and changes safely on small screen
+02:33 +345: /private/tmp/ustoz-flutter-check-81ac643/test/notiqlik_test.dart: (setUpAll)
+02:33 +345: /private/tmp/ustoz-flutter-check-81ac643/test/notiqlik_test.dart: Reminder calendar survives DST, keeps two local slots and unique IDs
+02:33 +346: /private/tmp/ustoz-flutter-check-81ac643/test/notiqlik_test.dart: Timezone conversion uses the selected zone and never schedules past times
+02:33 +347: /private/tmp/ustoz-flutter-check-81ac643/test/notiqlik_test.dart: Malformed private state is read-only and the original is not overwritten
+02:33 +348: /private/tmp/ustoz-flutter-check-81ac643/test/notiqlik_test.dart: All six source PNGs have original manifest SHA256 and size
+02:34 +349: /private/tmp/ustoz-flutter-check-81ac643/test/spelling_highlight_test.dart: Red spans preserve exact original text and UTF16 offsets after emoji
+02:34 +350: /private/tmp/ustoz-flutter-check-81ac643/test/spelling_highlight_test.dart: Red spans preserve exact original text and UTF16 offsets after emoji
+02:34 +351: /private/tmp/ustoz-flutter-check-81ac643/test/spelling_highlight_test.dart: Red spans preserve exact original text and UTF16 offsets after emoji
+02:34 +352: /private/tmp/ustoz-flutter-check-81ac643/test/spelling_highlight_test.dart: Red spans preserve exact original text and UTF16 offsets after emoji
+02:34 +353: /private/tmp/ustoz-flutter-check-81ac643/test/spelling_highlight_test.dart: Red spans preserve exact original text and UTF16 offsets after emoji
+02:34 +354: /private/tmp/ustoz-flutter-check-81ac643/test/spelling_highlight_test.dart: Red spans preserve exact original text and UTF16 offsets after emoji
+02:34 +355: /private/tmp/ustoz-flutter-check-81ac643/test/spelling_highlight_test.dart: Red spans preserve exact original text and UTF16 offsets after emoji
+02:34 +356: /private/tmp/ustoz-flutter-check-81ac643/test/spelling_highlight_test.dart: Red spans preserve exact original text and UTF16 offsets after emoji
+02:34 +357: /private/tmp/ustoz-flutter-check-81ac643/test/spelling_highlight_test.dart: Red spans preserve exact original text and UTF16 offsets after emoji
+02:34 +358: /private/tmp/ustoz-flutter-check-81ac643/test/spelling_highlight_test.dart: Red spans preserve exact original text and UTF16 offsets after emoji
+02:34 +359: /private/tmp/ustoz-flutter-check-81ac643/test/spelling_highlight_test.dart: Red spans preserve exact original text and UTF16 offsets after emoji
+02:34 +360: /private/tmp/ustoz-flutter-check-81ac643/test/spelling_highlight_test.dart: Red spans preserve exact original text and UTF16 offsets after emoji
+02:34 +361: /private/tmp/ustoz-flutter-check-81ac643/test/spelling_highlight_test.dart: Red spans preserve exact original text and UTF16 offsets after emoji
+02:35 +362: /private/tmp/ustoz-flutter-check-81ac643/test/spelling_highlight_test.dart: Red spans preserve exact original text and UTF16 offsets after emoji
+02:35 +363: /private/tmp/ustoz-flutter-check-81ac643/test/spelling_highlight_test.dart: Red spans preserve exact original text and UTF16 offsets after emoji
+02:35 +364: /private/tmp/ustoz-flutter-check-81ac643/test/spelling_highlight_test.dart: Red spans preserve exact original text and UTF16 offsets after emoji
+02:35 +365: /private/tmp/ustoz-flutter-check-81ac643/test/spelling_highlight_test.dart: Red spans preserve exact original text and UTF16 offsets after emoji
+02:36 +366: /private/tmp/ustoz-flutter-check-81ac643/test/spelling_highlight_test.dart: Red spans preserve exact original text and UTF16 offsets after emoji
+02:36 +367: /private/tmp/ustoz-flutter-check-81ac643/test/spelling_highlight_test.dart: Red spans preserve exact original text and UTF16 offsets after emoji
+02:36 +368: /private/tmp/ustoz-flutter-check-81ac643/test/spelling_highlight_test.dart: Red spans preserve exact original text and UTF16 offsets after emoji
+02:36 +369: /private/tmp/ustoz-flutter-check-81ac643/test/spelling_highlight_test.dart: Red spans preserve exact original text and UTF16 offsets after emoji
+02:36 +370: /private/tmp/ustoz-flutter-check-81ac643/test/spelling_highlight_test.dart: Red spans preserve exact original text and UTF16 offsets after emoji
+02:36 +371: /private/tmp/ustoz-flutter-check-81ac643/test/spelling_highlight_test.dart: Red spans preserve exact original text and UTF16 offsets after emoji
+02:36 +372: /private/tmp/ustoz-flutter-check-81ac643/test/spelling_highlight_test.dart: Red spans preserve exact original text and UTF16 offsets after emoji
+02:36 +373: /private/tmp/ustoz-flutter-check-81ac643/test/spelling_highlight_test.dart: Red spans preserve exact original text and UTF16 offsets after emoji
+02:36 +374: /private/tmp/ustoz-flutter-check-81ac643/test/spelling_highlight_test.dart: Red spans preserve exact original text and UTF16 offsets after emoji
+02:36 +375: /private/tmp/ustoz-flutter-check-81ac643/test/spelling_highlight_test.dart: Red spans preserve exact original text and UTF16 offsets after emoji
+02:36 +376: /private/tmp/ustoz-flutter-check-81ac643/test/spelling_highlight_test.dart: Red spans preserve exact original text and UTF16 offsets after emoji
+02:36 +377: /private/tmp/ustoz-flutter-check-81ac643/test/spelling_highlight_test.dart: Red spans preserve exact original text and UTF16 offsets after emoji
+02:36 +378: /private/tmp/ustoz-flutter-check-81ac643/test/spelling_highlight_test.dart: Red spans preserve exact original text and UTF16 offsets after emoji
+02:36 +379: /private/tmp/ustoz-flutter-check-81ac643/test/spelling_highlight_test.dart: Red spans preserve exact original text and UTF16 offsets after emoji
+02:36 +380: /private/tmp/ustoz-flutter-check-81ac643/test/spelling_highlight_test.dart: Red spans preserve exact original text and UTF16 offsets after emoji
+02:36 +381: /private/tmp/ustoz-flutter-check-81ac643/test/spelling_highlight_test.dart: Red spans preserve exact original text and UTF16 offsets after emoji
+02:37 +382: /private/tmp/ustoz-flutter-check-81ac643/test/spelling_highlight_test.dart: Red spans preserve exact original text and UTF16 offsets after emoji
+02:37 +383: /private/tmp/ustoz-flutter-check-81ac643/test/notiqlik_test.dart: Five course cards, optional modes, no forced recording
+02:37 +384: /private/tmp/ustoz-flutter-check-81ac643/test/notiqlik_test.dart: Five course cards, optional modes, no forced recording
+02:38 +385: /private/tmp/ustoz-flutter-check-81ac643/test/domain/cv_pdf_test.dart: Ten distinct A4 PDFs with selectable Latin and Cyrillic text and long content
+02:38 +386: /private/tmp/ustoz-flutter-check-81ac643/test/domain/cv_pdf_test.dart: Ten distinct A4 PDFs with selectable Latin and Cyrillic text and long content
+02:38 +387: /private/tmp/ustoz-flutter-check-81ac643/test/domain/cv_pdf_test.dart: Ten distinct A4 PDFs with selectable Latin and Cyrillic text and long content
+02:38 +388: /private/tmp/ustoz-flutter-check-81ac643/test/domain/cv_pdf_test.dart: Ten distinct A4 PDFs with selectable Latin and Cyrillic text and long content
+02:39 +389: /private/tmp/ustoz-flutter-check-81ac643/test/spelling_highlight_test.dart: Selecting a correction changes only its occurrence and rechecks others
+02:39 +390: /private/tmp/ustoz-flutter-check-81ac643/test/spelling_highlight_test.dart: Selecting a correction changes only its occurrence and rechecks others
+02:40 +391: /private/tmp/ustoz-flutter-check-81ac643/test/account_admin_feature_test.dart: AccountPage displays linked accounts and admin entrance for admin user
+02:40 +392: /private/tmp/ustoz-flutter-check-81ac643/test/account_admin_feature_test.dart: AccountPage displays linked accounts and admin entrance for admin user
+02:41 +393: /private/tmp/ustoz-flutter-check-81ac643/test/account_admin_feature_test.dart: AccountPage displays linked accounts and admin entrance for admin user
+02:41 +394: /private/tmp/ustoz-flutter-check-81ac643/test/account_admin_feature_test.dart: AccountPage displays linked accounts and admin entrance for admin user
+02:42 +395: /private/tmp/ustoz-flutter-check-81ac643/test/account_admin_feature_test.dart: AccountPage displays linked accounts and admin entrance for admin user
+02:42 +396: /private/tmp/ustoz-flutter-check-81ac643/test/notiqlik_test.dart: Breathing completes actual cycles and pauses on background
+02:42 +397: /private/tmp/ustoz-flutter-check-81ac643/test/account_admin_feature_test.dart: AccountPage offers safe Telegram handoff without technical token entry
+02:43 +398: /private/tmp/ustoz-flutter-check-81ac643/test/account_admin_feature_test.dart: AdminPage blocks unauthorized user without admin or editor role
+02:44 +399: All tests passed!

@@ -1,0 +1,12 @@
+Android emulator evidence — 2026-11-08
+
+No physical Android device was attached.
+
+The existing Android API 36 AVD contained an existing installation of uz.ustozjurnalist.app. It was not updated and its app data was not erased. During a cold boot, the Android logo remained on screen and `sys.boot_completed` remained empty. Logcat recorded:
+
+ActivityManager: Timeout executing service: ServiceRecord{... com.android.systemui/.SystemUIService ...}
+ActivityManager: Collecting stacks for pid ... (SystemUI)
+
+The app was not launched. A separate fresh AVD was also attempted without wiping any existing AVD; it remained on a black boot screen and did not set `sys.boot_completed`. Only the fresh AVD created for this attempt was removed afterward.
+
+Conclusion: emulator UI/startup failure occurred before app execution. It does not establish an APK crash or app defect.

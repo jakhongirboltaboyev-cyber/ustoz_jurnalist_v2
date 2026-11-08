@@ -1,0 +1,8 @@
+Telegram Mini App regression evidence — 2026-11-08
+
+The Mini App test was run from source commit 81ac643 with:
+flutter test --dart-define=USTOZ_VARIANT=miniapp test/product_variant_test.dart
+
+Result: 8 tests passed. Coverage includes exactly two Mini App destinations, no CV shortcut, and rejection of the old programmatic CV route.
+
+The release build used USTOZ_VARIANT=store. A path diff from baseline e9379df to 81ac643 showed no changes to web, backend, or bot source. No live Mini App, Telegram bot, server, or Neon database was changed or deployed.

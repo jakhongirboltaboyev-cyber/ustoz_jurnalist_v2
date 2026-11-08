@@ -1,0 +1,27 @@
+Android release build evidence — 2026-11-08
+
+Source commit: 81ac643
+Variant: USTOZ_VARIANT=store
+Application ID: uz.ustozjurnalist.app
+Version: 1.2.0
+Version code: 4
+
+APK command:
+USTOZ_APPLICATION_ID=uz.ustozjurnalist.app flutter build apk --release --dart-define=USTOZ_VARIANT=store --dart-define-from-file=config/release.public.json
+Result: success
+File: build/app/outputs/flutter-apk/app-release.apk
+Size: 96,793,725 bytes
+SHA-256: bbc7afc99ddabd0ec2aa3dc9e25ee224df149a7eae6cd96ade83dd53ec3abd12
+Signature verification: apksigner verify succeeded.
+Signer certificate SHA-256: d3462358b0597d7aa200345874faa057bec513f2de1ee829abdac141fe21445a
+The signer certificate fingerprint matches Desktop/Ustoz_Jurnalist_Test.apk (versionCode 3).
+
+AAB command:
+USTOZ_APPLICATION_ID=uz.ustozjurnalist.app flutter build appbundle --release --dart-define=USTOZ_VARIANT=store --dart-define-from-file=config/release.public.json
+Result: success
+File: build/app/outputs/bundle/release/app-release.aab
+Size: 93,082,996 bytes
+SHA-256: 4f220a1244575918f8c7253c39709b6520b4cc05532c1bed5d40f4858654d179
+Signature verification: jarsigner reported "jar verified." The AAB certificate SHA-256 matches the APK signer. Java also emitted self-signed, no-timestamp, and JAR stream consistency warnings. Play acceptance was not validated; no Play Console upload or bundletool validation was performed.
+
+No signing key or private signing configuration is included in this evidence or the delivery ZIP.

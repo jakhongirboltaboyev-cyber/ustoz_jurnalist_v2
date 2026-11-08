@@ -1,0 +1,11 @@
+iOS Simulator build evidence — 2026-11-08
+
+Source commit: 81ac643
+Build: store variant, version 1.2.0, build number 4
+Command:
+flutter build ios --simulator --debug --build-name=1.2.0 --build-number=4 --dart-define=USTOZ_VARIANT=store --dart-define-from-file=config/release.public.json
+
+Result: Xcode build succeeded. Bundle ID: uz.ustozjurnalist.app.
+The app was installed and launched on iPhone 17 Pro Max and iPad A16 simulators. A first-launch logo/splash was visible, then both devices showed the account setup page stating that sign-in is not configured on this device. No account was used, and full navigation was not claimed.
+
+The Simulator app is not a device archive or IPA. `security find-identity -v -p codesigning` returned 0 valid identities; no Apple Team/distribution signing was available.
