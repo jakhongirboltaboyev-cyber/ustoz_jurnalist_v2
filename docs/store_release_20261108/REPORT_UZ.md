@@ -32,7 +32,7 @@ Platforma varianti xato tanlanmagan: iOS build konfiguratsiyasida `USTOZ_VARIANT
 | `flutter analyze` | O‘TDI | Xato topilmadi. |
 | Flutter test to‘plami | O‘TDI | 399 test o‘tdi. |
 | Mini App variant testi | O‘TDI | `USTOZ_VARIANT=miniapp` bilan 8 test o‘tdi; ikki yo‘nalish va eski CV marshrutining rad etilishi tekshirildi. |
-| Backend/skript testlari | O‘TDI | 203 test, 7 subtest o‘tdi; 4 test skip qilindi. |
+| Backend/skript testlari | O‘TDI | 203 test, 7 subtest o‘tdi; 4 test skip qilindi. Bitta mavjud Starlette/httpx deprecation ogohlantirishi chiqdi. |
 | Android release APK | O‘TDI | `flutter build apk --release`; 96,793,725 bayt; APK imzosi tekshirildi. |
 | Android release AAB | O‘TDI | `flutter build appbundle --release`; 93,082,996 bayt; JAR imzosi tekshirildi. |
 | Android package va versiya | O‘TDI | APK: `uz.ustozjurnalist.app`, `1.2.0`, versionCode `4`. |
