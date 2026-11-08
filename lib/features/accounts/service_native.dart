@@ -42,6 +42,32 @@ Uri accountEndpoint(String base, String path) {
   );
 }
 
+String googleSignInFailureMessage(
+  GoogleSignInException error, {
+  required bool isIOS,
+}) => switch (error.code) {
+  GoogleSignInExceptionCode.canceled =>
+    isIOS
+        ? 'Google orqali kirish bekor qilindi. Qayta urinib ko‘rishingiz mumkin.'
+        : 'Google orqali kirish yakunlanmadi. Agar hisobni tanlagan bo‘lsangiz, Android OAuth package ID va release SHA-1 sozlamalarini tekshiring.',
+  GoogleSignInExceptionCode.interrupted =>
+    'Google orqali kirish uzilib qoldi. Ilovani qayta ochib urinib ko‘ring.',
+  GoogleSignInExceptionCode.clientConfigurationError =>
+    isIOS
+        ? 'Google orqali kirish sozlamalari mos emas. Yordamga murojaat qiling.'
+        : 'Google Android OAuth sozlamasi mos emas. Package ID, release SHA-1 va Web client ID ni tekshiring.',
+  GoogleSignInExceptionCode.providerConfigurationError =>
+    isIOS
+        ? 'Google orqali kirish hozir mavjud emas. Keyinroq qayta urinib ko‘ring.'
+        : 'Google Play xizmatlari yoki Google OAuth consent sozlamasi tayyor emas.',
+  GoogleSignInExceptionCode.uiUnavailable =>
+    'Google kirish oynasini ochib bo‘lmadi. Ilovani qayta ochib urinib ko‘ring.',
+  GoogleSignInExceptionCode.userMismatch =>
+    'Tanlangan Google hisobi joriy akkauntga mos kelmadi.',
+  GoogleSignInExceptionCode.unknownError =>
+    'Google orqali kirishda noma’lum xato yuz berdi. Internet va OAuth sozlamalarini tekshiring.',
+};
+
 class AccountApi {
   final String base;
   AccountApi(this.base);
@@ -321,7 +347,12 @@ class AccountController extends ChangeNotifier {
       await _googleInit;
       final google = await GoogleSignIn.instance.authenticate();
       final idToken = google.authentication.idToken;
-      if (idToken == null) throw const AccountExpired();
+      if (idToken == null) {
+        throw const GoogleSignInException(
+          code: GoogleSignInExceptionCode.clientConfigurationError,
+          description: 'Google returned no ID token',
+        );
+      }
       final response = await AccountApi(base)
           .call('POST', '/v1/auth/google', data: {'id_token': idToken});
       await _acceptSession(
@@ -330,21 +361,8 @@ class AccountController extends ChangeNotifier {
         photo: google.photoUrl,
       );
     } on GoogleSignInException catch (error) {
-      message = switch (error.code) {
-        GoogleSignInExceptionCode.canceled =>
-          Platform.isIOS
-              ? 'Google akkaunt tanlanmadi. Qayta urinib ko‘rishingiz mumkin.'
-              : 'Google akkaunt tanlanmadi. Android qurilmaga Google hisobini qo‘shing va qayta urinib ko‘ring.',
-        GoogleSignInExceptionCode.clientConfigurationError =>
-          Platform.isIOS
-              ? 'Google orqali kirish sozlamalari mos emas. Yordamga murojaat qiling.'
-              : 'Google Android OAuth package va SHA sozlamalarini tekshirish kerak.',
-        GoogleSignInExceptionCode.providerConfigurationError =>
-          Platform.isIOS
-              ? 'Google orqali kirish hozir mavjud emas. Keyinroq qayta urinib ko‘ring.'
-              : 'Google Play xizmatlari yoki Google hisob sozlamalari tayyor emas.',
-        _ => 'Google orqali kirish bajarilmadi. Qurilmadagi Google hisobini tekshiring.',
-      };
+      debugPrint('Google Sign-In failed: ${error.code.name}');
+      message = googleSignInFailureMessage(error, isIOS: Platform.isIOS);
     } on HandshakeException {
       message = 'Server HTTPS sertifikati tasdiqlanmadi. Xavfsiz ulanish sozlamalarini tekshiring.';
     } on SocketException {
