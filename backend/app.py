@@ -176,7 +176,8 @@ def verify_google(token, audience):
 
 
 def create_app(database_url=None, audience=None, verifier=verify_google, *, testing=False, telegram_token=None,
-               bootstrap=True, serve_web=True, engine_options=None, health_paths=('/health',), transport_policy='direct-https', apple_gateway=None):
+               bootstrap=True, serve_web=True, engine_options=None, health_paths=('/health',), transport_policy='direct-https',
+               apple_gateway=None, account_deletion_origin=None):
     # Only the cloud factory opts in; local policy never follows env/HTTP headers.
     if transport_policy not in ('direct-https', 'render-edge-https'):
         raise ValueError('Invalid transport policy')
@@ -661,24 +662,31 @@ def create_app(database_url=None, audience=None, verifier=verify_google, *, test
         session.commit()
         return {'revision': record.revision}
 
-    @app.delete('/v1/me', status_code=204)
-    def remove(who=Depends(auth), session: Session = Depends(db)):
-        lock_active_user(session,who.user_id,active=False)
-        manual_apple=app.state.revoke_apple_user(session,who.user_id)
-        app.state.link_requests.purge_owner(who.user_id)
-        app.state.pdf_store.purge_owner(who.user_id)
+    def remove_account(session, user_id):
+        manual_apple=app.state.revoke_apple_user(session,user_id)
+        app.state.link_requests.purge_owner(user_id)
+        app.state.pdf_store.purge_owner(user_id)
         # Explicit deletion also works in test SQLite without relying on FK pragma.
         if 'community_messages' in inspect(session.bind).get_table_names():
-            session.execute(delete(ChatMessage).where(ChatMessage.user_id == who.user_id))
-            session.execute(delete(ChatBlock).where((ChatBlock.user_id == who.user_id) | (ChatBlock.blocked_id == who.user_id)))
-            session.execute(delete(ChatReport).where(ChatReport.user_id == who.user_id))
+            session.execute(delete(ChatMessage).where(ChatMessage.user_id == user_id))
+            session.execute(delete(ChatBlock).where((ChatBlock.user_id == user_id) | (ChatBlock.blocked_id == user_id)))
+            session.execute(delete(ChatReport).where(ChatReport.user_id == user_id))
         for model in (UserSession, CVData, Learning, TestResults, SyncRecord, Profile, Identity):
-            session.execute(delete(model).where(model.user_id == who.user_id))
+            session.execute(delete(model).where(model.user_id == user_id))
         if 'user_roles' in inspect(session.bind).get_table_names():
-            session.execute(delete(UserRole).where(UserRole.user_id == who.user_id))
-        session.execute(delete(User).where(User.id == who.user_id))
+            session.execute(delete(UserRole).where(UserRole.user_id == user_id))
+        session.execute(delete(User).where(User.id == user_id))
         session.commit()
         return Response(status_code=204,headers={'X-Apple-Revocation':'manual'} if manual_apple else {})
+
+    @app.delete('/v1/me', status_code=204)
+    def remove(who=Depends(auth), session: Session = Depends(db)):
+        lock_active_user(session, who.user_id, active=False)
+        return remove_account(session, who.user_id)
+
+    if account_deletion_origin is not None:
+        from backend.account_deletion import install_account_deletion
+        install_account_deletion(app, db, account_deletion_origin, audience, verifier, remove_account)
 
     from backend.release_features import install_release_routes
     install_release_routes(app, db, auth, require_role)

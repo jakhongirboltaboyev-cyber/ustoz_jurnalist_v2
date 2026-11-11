@@ -54,7 +54,7 @@ def create_app(*, settings=None, sender=None, testing=False, web_root=None):
         options.update(pool_size=2, max_overflow=2, pool_timeout=10, pool_recycle=300)
     app = local_app(settings.database_url, telegram_token=settings.token,
                     testing=testing, bootstrap=False, serve_web=False, engine_options=options, health_paths=('/health', '/ready'),
-                    transport_policy=settings.transport)
+                    transport_policy=settings.transport, account_deletion_origin=origin)
     engine = app.state.engine
     root = Path(web_root) if web_root is not None else Path(__file__).resolve().parent.parent/'build/web'
     if not (root/'index.html').is_file():
@@ -104,11 +104,23 @@ def create_app(*, settings=None, sender=None, testing=False, web_root=None):
                 return Response(status_code=400)
             request._body = bytes(data)
         try:
-            return await call_next(request)
+            response = await call_next(request)
         except Exception:
             # Never log SQL parameters, Telegram payloads, URLs or exceptions.
             logging.getLogger(__name__).warning('Cloud request failed; private details suppressed')
             return Response('Service temporarily unavailable', status_code=503)
+        if request.url.path == '/delete-account.html':
+            response.headers['X-Frame-Options'] = 'DENY'
+            response.headers['Referrer-Policy'] = 'strict-origin-when-cross-origin'
+            response.headers['Cross-Origin-Opener-Policy'] = 'same-origin-allow-popups'
+            response.headers['Content-Security-Policy'] = (
+                "default-src 'none'; base-uri 'none'; frame-ancestors 'none'; "
+                "script-src 'self' https://accounts.google.com/gsi/client; "
+                "connect-src 'self' https://accounts.google.com/gsi/; "
+                "frame-src https://accounts.google.com/gsi/; "
+                "style-src 'unsafe-inline' https://accounts.google.com/gsi/style"
+            )
+        return response
 
     app.add_middleware(TrustedHostMiddleware,
                        allowed_hosts=[urlsplit(origin).hostname], www_redirect=False)
