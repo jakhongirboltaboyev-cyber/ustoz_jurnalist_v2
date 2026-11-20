@@ -8,7 +8,8 @@ import '../ui/design.dart';
 enum WorkshopService {
   analysis('Tahlilchi', Icons.spellcheck_rounded, Palette.red),
   translation('O‘girish', Icons.translate_rounded, Palette.blue),
-  teleprompter('Suflyor', Icons.subtitles_outlined, Palette.green);
+  teleprompter('Suflyor', Icons.subtitles_outlined, Palette.green),
+  pr('PR Ustasi', Icons.campaign_rounded, Color(0xFF4F46E5));
 
   final String label;
   final IconData icon;
@@ -77,13 +78,13 @@ class WorkshopQuickServices extends StatelessWidget {
   );
 }
 
-/// A real 2×2 widget grid, with three service icons and an empty fourth cell.
+/// A real 2×2 widget grid, with four service icons.
 class WorkshopFolderPreview extends StatelessWidget {
   const WorkshopFolderPreview({super.key});
 
   @override
   Widget build(BuildContext context) => Semantics(
-    label: 'Ichida Tahlilchi, O‘girish va Suflyor',
+    label: 'Ichida Tahlilchi, O‘girish, Suflyor va PR Ustasi',
     child: DecoratedBox(
       decoration: BoxDecoration(
         gradient: const LinearGradient(
@@ -100,7 +101,7 @@ class WorkshopFolderPreview extends StatelessWidget {
           children: [
             for (final row in [
               [WorkshopService.analysis, WorkshopService.translation],
-              [WorkshopService.teleprompter, null],
+              [WorkshopService.teleprompter, WorkshopService.pr],
             ]) ...[
               if (row.first == WorkshopService.teleprompter)
                 const SizedBox(height: 5),

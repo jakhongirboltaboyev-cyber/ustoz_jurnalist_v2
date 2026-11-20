@@ -5,6 +5,7 @@ import '../features/accounts/page.dart';
 import '../features/accounts/service.dart';
 import '../features/workshop.dart';
 import '../features/notiqlik/session.dart';
+import '../features/pr/page.dart';
 import '../pages/courses.dart';
 import '../pages/tools.dart';
 import '../ui/design.dart';
@@ -27,6 +28,7 @@ class _LimitedShellState extends State<LimitedShell> {
         state: widget.state,
         entry: NotiqlikEntry.suflyor,
       ),
+      WorkshopService.pr => PrPage(state: widget.state),
     });
   }
 
