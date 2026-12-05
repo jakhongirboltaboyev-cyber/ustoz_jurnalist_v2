@@ -1,0 +1,3 @@
+00:00 +0: loading /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/pr_center_screenshots_test.dart
+00:00 +0: Capture actual Flutter rendering with explicitly synthetic transport
+00:04 +1: All tests passed!

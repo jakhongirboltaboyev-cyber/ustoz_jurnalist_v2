@@ -5,6 +5,8 @@ from pathlib import Path
 def main():
  p=argparse.ArgumentParser();p.add_argument('--pr-source',type=Path,required=True);p.add_argument('--state',type=Path,required=True);p.add_argument('--web',type=Path);p.add_argument('--port',type=int,default=18906);a=p.parse_args()
  sys.path.insert(0,str(a.pr_source.resolve()))
+ from pr_center.native_preflight import prepare
+ prepare()
  from backend.app import create_app
  from fastapi.staticfiles import StaticFiles
  root=a.state.resolve();root.mkdir(parents=True,mode=0o700,exist_ok=True)

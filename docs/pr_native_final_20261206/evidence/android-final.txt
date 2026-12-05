@@ -1,0 +1,17 @@
+00:00 +0: loading /Users/macbookpro/Documents/ustoz_jurnalist_v2/integration_test/pr_center_native_device_test.dart
+Running Gradle task 'assembleDebug'...                             42,4s
+✓ Built build/app/outputs/flutter-apk/app-debug.apk
+adb shell am force-stop failed: ProcessException: Process timed out:
+
+  Command: /Users/macbookpro/Library/Android/sdk/platform-tools/adb -s emulator-5554 shell am force-stop com.example.ustoz_jurnalist
+Installing build/app/outputs/flutter-apk/app-debug.apk...          20,1s
+Error: ADB exited with exit code 1
+Performing Streamed Install
+
+adb: failed to install /Users/macbookpro/Documents/ustoz_jurnalist_v2/build/app/outputs/flutter-apk/app-debug.apk: cmd: Failure calling service package: Broken pipe (32)
+00:00 +0 -1: loading /Users/macbookpro/Documents/ustoz_jurnalist_v2/integration_test/pr_center_native_device_test.dart [E]
+  Failed to load "/Users/macbookpro/Documents/ustoz_jurnalist_v2/integration_test/pr_center_native_device_test.dart": Unable to start the app on the device.
+00:00 +0 -1: Some tests failed.
+
+Failing tests:
+  /Users/macbookpro/Documents/ustoz_jurnalist_v2/integration_test/pr_center_native_device_test.dart: loading /Users/macbookpro/Documents/ustoz_jurnalist_v2/integration_test/pr_center_native_device_test.dart

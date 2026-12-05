@@ -1,0 +1,9 @@
+Analyzing ustoz_jurnalist_v2...
+
+warning • The value of the field '_aiMode' isn't used. Try removing the field, or using it • lib/features/pr/page.dart:84:10 • unused_field
+warning • The operand can't be 'null', so the condition is always 'false'. Try removing the condition, an enclosing condition, or the whole conditional statement • lib/features/workshop.dart:114:40 • unnecessary_null_comparison
+warning • Dead code. Try removing the code, or fixing the code before it so that it can be reached • lib/features/workshop.dart:115:31 • dead_code
+warning • Unused import: 'package:flutter/services.dart'. Try removing the import directive • test/pr_test.dart:2:8 • unused_import
+warning • Unused import: 'package:ustoz_jurnalist/features/workshop.dart'. Try removing the import directive • test/pr_test.dart:6:8 • unused_import
+
+5 issues found. (ran in 9.7s)

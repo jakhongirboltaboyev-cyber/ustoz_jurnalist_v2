@@ -1,0 +1,5 @@
+00:00 +0: loading /Users/macbookpro/Documents/ustoz_jurnalist_v2/integration_test/pr_center_native_device_test.dart
+Running Gradle task 'assembleDebug'...                             56,3s
+✓ Built build/app/outputs/flutter-apk/app-debug.apk
+Installing build/app/outputs/flutter-apk/app-debug.apk...           9,8s
+00:00 +0: Ustoz app native PR complete synthetic authenticated workday

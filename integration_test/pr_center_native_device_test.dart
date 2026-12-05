@@ -24,10 +24,10 @@ void main() {
       token: () => null,
       demo: true,
     );
-    await api.connect();
+    await t.runAsync(api.connect);
     final state = DemoState();
     await t.pumpWidget(UstozApp(state: state));
-    await t.pumpAndSettle();
+    await t.pump(const Duration(seconds: 1));
     final nav = Navigator.of(t.element(find.byType(AppShell)));
     nav.push(
       MaterialPageRoute<void>(

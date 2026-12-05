@@ -1,0 +1,35 @@
+/Users/macbookpro/.gemini/antigravity/scratch/pr-ai/venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+......................................................................................................................qwen2.5-1.5b-q4_k_m: latin_release 1.00s
+qwen2.5-1.5b-q4_k_m: cyrillic_crisis 1.00s
+qwen2.5-1.5b-q4_k_m: latin_statement 1.00s
+qwen2.5-1.5b-q4_k_m: cyrillic_pitch 1.00s
+qwen2.5-1.5b-q4_k_m: latin_analysis 1.00s
+qwen2.5-1.5b-q4_k_m: cyrillic_release 1.00s
+qwen2.5-1.5b-q4_k_m: holdout_latin_crisis 1.00s
+qwen2.5-1.5b-q4_k_m: holdout_cyrillic_statement 1.00s
+qwen2.5-1.5b-q4_k_m: holdout_latin_release 1.00s
+..............................................................................................................................................................................................................................................................................................................=================================================================
+PR AI - Benchmark Sinovi: MockEngine
+Jami testlar soni: 8
+=================================================================
+[1/8] PR-01: IT-park yangi filiali press-relizi -> Ball: 85.0/100 (0.00s)
+[2/8] PR-02: Қурилишдаги авария бўйича шошилинч баёнот -> Ball: 45.0/100 (0.00s)
+[3/8] PR-03: AI suv tejash texnologiyasi pitch xati -> Ball: 87.5/100 (0.00s)
+[4/8] PR-04: Jamoat transporti narxi bo'yicha Q&A -> Ball: 95.0/100 (0.00s)
+[5/8] PR-05: Yashil shahar ekologik PR strategiyasi -> Ball: 45.0/100 (0.00s)
+[6/8] PR-06: Сохта хабарни рад этиш баёноти -> Ball: 45.0/100 (0.00s)
+[7/8] PR-07: Oylik PR monitoring hisoboti tahlili -> Ball: 52.5/100 (0.00s)
+[8/8] PR-08: Milliy kitobxonlik haftaligi kampaniyasi -> Ball: 45.0/100 (0.00s)
+Model: qwen2.5-1.5b-q4_k_m | Litsenziya: Apache 2.0
+Yuklanmoqda: fixture.gguf (0.00 GB)
+[XATO] Modelni yuklash yakunlanmadi: Fayl hajmi yoki SHA-256 mos kelmadi: fixture.gguf
+Model: qwen2.5-1.5b-q4_k_m | Litsenziya: Apache 2.0
+Yuklanmoqda: fixture.gguf (0.00 GB)
+....................................................................................................................................................................................................................
+----------------------------------------------------------------------
+Ran 632 tests in 126.891s
+
+OK
+[SAQLANDI] /var/folders/lm/bnrnpn2j2cn8ksgx7d2ksqqm0000gn/T/tmp2zvild0d/fixture.gguf
+[MAVJUD] SHA-256 tasdiqlandi: /var/folders/lm/bnrnpn2j2cn8ksgx7d2ksqqm0000gn/T/tmp2zvild0d/fixture.gguf
