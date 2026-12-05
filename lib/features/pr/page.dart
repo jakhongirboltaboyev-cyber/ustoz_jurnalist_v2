@@ -6,6 +6,7 @@ import 'package:http/http.dart' as http;
 import '../../data/catalog.dart';
 import '../../ui/design.dart';
 import '../accounts/service.dart';
+import '../pr_center/page.dart';
 
 const String _defaultServerUrl = String.fromEnvironment(
   'USTOZ_ACCOUNT_SERVER',
@@ -345,6 +346,13 @@ class _PrPageState extends State<PrPage> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                FilledButton.icon(
+                  key: const ValueKey('open-native-pr-center'),
+                  onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const PrCenterPage())),
+                  icon: const Icon(Icons.business_center_outlined),
+                  label: const Padding(padding: EdgeInsets.all(12), child: Text('PR markazini oçiş')),
+                ),
+                const SizedBox(height: 16),
                 // Top task selector
                 const Text(
                   'PR Vositasini Tanlang',

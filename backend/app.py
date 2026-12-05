@@ -177,7 +177,7 @@ def verify_google(token, audience):
 
 def create_app(database_url=None, audience=None, verifier=verify_google, *, testing=False, telegram_token=None,
                bootstrap=True, serve_web=True, engine_options=None, health_paths=('/health',), transport_policy='direct-https',
-               apple_gateway=None, account_deletion_origin=None):
+               apple_gateway=None, account_deletion_origin=None, pr_center_root=None):
     # Only the cloud factory opts in; local policy never follows env/HTTP headers.
     if transport_policy not in ('direct-https', 'render-edge-https'):
         raise ValueError('Invalid transport policy')
@@ -694,6 +694,10 @@ def create_app(database_url=None, audience=None, verifier=verify_google, *, test
     install_pdf_routes(app, auth)
     from backend.pr_routes import install_pr_routes
     install_pr_routes(app, auth, transport_policy=transport_policy)
+
+    if pr_center_root is not None:
+        from pr_center.native_api import install_native_routes
+        install_native_routes(app, auth, pr_center_root)
 
     web_root = Path(__file__).resolve().parent.parent / 'build' / 'web'
     if serve_web and web_root.is_dir():
