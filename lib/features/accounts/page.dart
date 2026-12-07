@@ -10,6 +10,7 @@ import '../../ui/design.dart';
 import '../admin/admin_page.dart';
 import 'service.dart';
 import 'link_page.dart';
+import 'google_login_button.dart';
 
 import 'package:flutter/foundation.dart' show kIsWeb;
 
@@ -124,7 +125,20 @@ class _AccountPageState extends State<AccountPage> {
         Text(c.message),
         const SizedBox(height: 16),
         if (!c.configured) Text(c.setupMessage),
-        if (!c.signedIn && c.canLoginPrimary)
+        if (kIsWeb && !c.signedIn && AccountController.clientId.isNotEmpty)
+          GoogleWebLoginButton(
+            clientId: AccountController.clientId,
+            onCredential: (credential) => action(() async {
+              await c.loginGoogleCredential(credential);
+              if (!context.mounted) return;
+              if (c.signedIn && Navigator.of(context).canPop()) {
+                Navigator.of(context).pop();
+              }
+            }),
+          ),
+        if (!c.signedIn &&
+            c.canLoginPrimary &&
+            !(kIsWeb && AccountController.clientId.isNotEmpty))
           FilledButton.icon(
             onPressed: working || c.busy ? null : () => action(c.login),
             icon: const Icon(Icons.login),
@@ -138,11 +152,15 @@ class _AccountPageState extends State<AccountPage> {
           ),
         if (c.signedIn) ...[
           OutlinedButton.icon(
-            onPressed: working || c.busy ? null : () => action(() async {
-              if (await confirm('Boshqa qurilmalardagi barcha sessiyalarni bekor qilasizmi?')) {
-                await c.revokeOtherSessions();
-              }
-            }),
+            onPressed: working || c.busy
+                ? null
+                : () => action(() async {
+                    if (await confirm(
+                      'Boshqa qurilmalardagi barcha sessiyalarni bekor qilasizmi?',
+                    )) {
+                      await c.revokeOtherSessions();
+                    }
+                  }),
             icon: const Icon(Icons.devices),
             label: const Text('Boshqa qurilmalardan chiqish'),
           ),

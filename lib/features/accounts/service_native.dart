@@ -60,12 +60,10 @@ String googleSignInFailureMessage(
     isIOS
         ? 'Google orqali kirish hozir mavjud emas. Keyinroq qayta urinib ko‘ring.'
         : 'Google Play xizmatlari yoki Google OAuth consent sozlamasi tayyor emas.',
-  GoogleSignInExceptionCode.uiUnavailable =>
-    'Google kirish oynasini ochib bo‘lmadi. Ilovani qayta ochib urinib ko‘ring.',
+  GoogleSignInExceptionCode.uiUnavailable => 'Google kirish oynasini ochib bo‘lmadi. Ilovani qayta ochib urinib ko‘ring.',
   GoogleSignInExceptionCode.userMismatch =>
     'Tanlangan Google hisobi joriy akkauntga mos kelmadi.',
-  GoogleSignInExceptionCode.unknownError =>
-    'Google orqali kirishda noma’lum xato yuz berdi. Internet va OAuth sozlamalarini tekshiring.',
+  GoogleSignInExceptionCode.unknownError => 'Google orqali kirishda noma’lum xato yuz berdi. Internet va OAuth sozlamalarini tekshiring.',
 };
 
 class AccountApi {
@@ -488,8 +486,12 @@ class AccountController extends ChangeNotifier {
     await fetchAccountDetails();
   }
 
+  Future<void> loginGoogleCredential(String credential) async =>
+      throw UnsupportedError('Use native Google authentication');
+
   Future<void> revokeOtherSessions() async {
-    await AccountApi(base).call('POST', '/v1/me/sessions/revoke-others', token: token);
+    await AccountApi(base)
+        .call('POST', '/v1/me/sessions/revoke-others', token: token);
     message = 'Boshqa qurilmalardagi sessiyalar bekor qilindi.';
     notifyListeners();
   }

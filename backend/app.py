@@ -185,7 +185,7 @@ def verify_google(token, audience):
 
 def create_app(database_url=None, audience=None, verifier=verify_google, *, testing=False, telegram_token=None,
                bootstrap=True, serve_web=True, engine_options=None, health_paths=('/health',), transport_policy='direct-https',
-               apple_gateway=None, account_deletion_origin=None, pr_center_root=None):
+               apple_gateway=None, account_deletion_origin=None, pr_center_root=None, owner_google_subject=None):
     # Only the cloud factory opts in; local policy never follows env/HTTP headers.
     if transport_policy not in ('direct-https', 'render-edge-https'):
         raise ValueError('Invalid transport policy')
@@ -248,10 +248,20 @@ def create_app(database_url=None, audience=None, verifier=verify_google, *, test
             raise HTTPException(403, 'Hisob bloklangan yoki mavjud emas')
         return entry
 
+    def roles_for(session, user_id):
+        roles = get_user_roles(session, user_id)
+        expected = owner_google_subject or os.environ.get('USTOZ_OWNER_GOOGLE_SUB', '')
+        if testing and not expected:
+            return roles
+        owner = session.scalar(select(Identity.user_id).where(
+            Identity.user_id == user_id, Identity.provider == 'google', Identity.subject == expected)) if expected else None
+        # A DB role, email supplied by the frontend, or username alone is never ownership proof.
+        return roles if owner else {'user'}
+
     def require_role(min_role: str):
         min_level = ROLE_LEVELS[min_role]
         def checker(who=Depends(auth), session: Session = Depends(db)):
-            roles = get_user_roles(session, who.user_id)
+            roles = roles_for(session, who.user_id)
             user_level = max(ROLE_LEVELS.get(r, 0) for r in roles)
             if user_level < min_level:
                 raise HTTPException(403, 'Ushbu amal uchun yetarli huquq yo‘q')
@@ -320,6 +330,11 @@ def create_app(database_url=None, audience=None, verifier=verify_google, *, test
         if (not session.get(Profile, uid).avatar and isinstance(picture, str)
                 and picture.startswith('https://lh3.googleusercontent.com/') and len(picture) <= 2048):
             session.get(Profile, uid).avatar = picture
+        if (claims.get('email_verified') is True
+                and claims.get('email') == 'jakhongirboltaboyev@gmail.com'):
+            record_audit(session, uid, 'owner_google_verified', 'user', uid,
+                         {'google_subject_sha256': hashlib.sha256(subject.encode()).hexdigest()})
+        # Verification evidence never grants a role by itself.
         token = secrets.token_urlsafe(32)
         expires = int(time.time()) + min(max(int(os.environ.get('SESSION_DAYS', '30')), 1), 30)*86400
         session.add(UserSession(token_hash=hashlib.sha256(token.encode()).hexdigest(),
@@ -350,7 +365,7 @@ def create_app(database_url=None, audience=None, verifier=verify_google, *, test
                'avatar': profile.avatar if profile else None}
         if roles:
             user = session.get(User, who.user_id)
-            user_roles = get_user_roles(session, who.user_id)
+            user_roles = roles_for(session, who.user_id)
             res.update({
                 'roles': sorted(list(user_roles)),
                 'status': user.status if user else 'active',
@@ -362,7 +377,7 @@ def create_app(database_url=None, audience=None, verifier=verify_google, *, test
     def me_account(who=Depends(auth), session: Session = Depends(db)):
         profile = session.get(Profile, who.user_id)
         user = session.get(User, who.user_id)
-        user_roles = get_user_roles(session, who.user_id)
+        user_roles = roles_for(session, who.user_id)
         return {
             'user_id': who.user_id,
             'nickname': profile.nickname if profile else None,
@@ -471,7 +486,7 @@ def create_app(database_url=None, audience=None, verifier=verify_google, *, test
         rows = session.execute(stmt.order_by(User.created_at.desc()).limit(limit).offset(offset)).all()
         items = []
         for u, p in rows:
-            roles = sorted(list(get_user_roles(session, u.id)))
+            roles = sorted(list(roles_for(session, u.id)))
             items.append({
                 'id': u.id,
                 'nickname': p.nickname if p else None,
@@ -490,8 +505,8 @@ def create_app(database_url=None, audience=None, verifier=verify_google, *, test
         target_user = session.get(User, user_id)
         if target_user is None:
             raise HTTPException(404, 'Foydalanuvchi topilmadi.')
-        target_roles = get_user_roles(session, user_id)
-        actor_roles = get_user_roles(session, who.user_id)
+        target_roles = roles_for(session, user_id)
+        actor_roles = roles_for(session, who.user_id)
         if 'superadmin' in target_roles:
             raise HTTPException(403, 'Superadmin hisobini bloklash taqiqlanadi.')
         if 'admin' in target_roles and 'superadmin' not in actor_roles:
@@ -568,7 +583,7 @@ def create_app(database_url=None, audience=None, verifier=verify_google, *, test
             from backend.release_features import validate_news
             try: validate_news(body.payload)
             except (ValueError, TypeError): raise HTTPException(422, 'Yangilik sarlavhasi va HTTPS havolalarini tekshiring') from None
-        roles = get_user_roles(session, who.user_id)
+        roles = roles_for(session, who.user_id)
         actor_level = max(ROLE_LEVELS.get(r, 0) for r in roles)
         if body.status in ('published', 'archived') and actor_level < ROLE_LEVELS['admin']:
             raise HTTPException(403, 'Nashr qilish yoki arxivlash uchun kamida Admin roli talab qilinadi.')

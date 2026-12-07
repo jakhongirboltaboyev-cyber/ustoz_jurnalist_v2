@@ -29,3 +29,18 @@ def test_username_avatar_and_session_ownership(tmp_path):
   assert c.get('/v1/me',headers=b).status_code==401
   assert c.get('/v1/me',headers=h).status_code==200
   assert c.get('/v1/me/sessions').status_code==401
+
+def test_owner_binding_rejects_other_privileged_role(tmp_path):
+ from backend.admin_models import AdminBase,UserRole
+ app=create_app('sqlite:///'+str(tmp_path/'roles.sqlite'),'test',lambda t,a:{'sub':t},testing=True,serve_web=False,owner_google_subject='verified-owner-google-subject')
+ AdminBase.metadata.create_all(app.state.engine)
+ with TestClient(app,base_url='https://testserver')as c:
+  def login(sub):
+   b=c.post('/v1/auth/google',json={'id_token':sub}).json();return b['user_id'],{'Authorization':'Bearer '+b['session_token']}
+  owner,a=login('verified-owner-google-subject');other,b=login('ordinary-google-subject')
+  with Session(app.state.engine)as db:
+   db.add_all([UserRole(user_id=owner,role='superadmin'),UserRole(user_id=other,role='superadmin')]);db.commit()
+  assert c.get('/v1/admin/users',headers=a).status_code==200
+  assert c.get('/v1/admin/users',headers=b).status_code==403
+  assert c.get('/v1/me/account',headers=b).json()['roles']==['user']
+  assert c.post('/v1/admin/users/'+owner+'/status',headers=b,json={'status':'blocked'}).status_code==403
