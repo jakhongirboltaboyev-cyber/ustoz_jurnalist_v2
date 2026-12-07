@@ -2,12 +2,13 @@
 Never logs secrets, tokens, or credentials.
 """
 import argparse
+import hashlib
 import os
 import time
 import uuid
 from sqlalchemy import create_engine, select, text
 from sqlalchemy.orm import Session
-from backend.app import Base, User
+from backend.app import Base, User, Identity
 from backend.admin_models import AdminBase, UserRole, AdminAudit
 from backend.cloud_config import validate_database_url
 
@@ -22,6 +23,18 @@ def bootstrap_superadmin(database_url: str, user_id: str, *, force: bool = False
             user = session.get(User, user_id)
             if user is None:
                 raise ValueError('User does not exist')
+            if not testing:
+                expected = os.environ.get('USTOZ_OWNER_GOOGLE_SUB', '')
+                identity = session.scalar(select(Identity).where(
+                    Identity.user_id == user_id,
+                    Identity.provider == 'google',
+                    Identity.subject == expected)) if expected else None
+                evidence = session.scalars(select(AdminAudit).where(AdminAudit.actor_user_id == user_id,
+                    AdminAudit.action == 'owner_google_verified', AdminAudit.target_id == user_id)).all()
+                if identity is None or not any((row.metadata_redacted or {}).get('google_subject_sha256') == hashlib.sha256(expected.encode()).hexdigest() for row in evidence):
+                    raise ValueError('Verified owner Google identity evidence and explicit subject configuration required')
+                if force:
+                    raise ValueError('Production owner bootstrap cannot override an existing owner')
             # Check existing superadmins
             existing_superadmins = session.scalars(
                 select(UserRole).where(UserRole.role == 'superadmin')

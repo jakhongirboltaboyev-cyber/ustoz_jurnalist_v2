@@ -16,7 +16,7 @@ from backend.telegram_auth import verify_telegram
 from fastapi import Depends, FastAPI, Header, HTTPException, Request, Response
 from google.auth.transport.requests import Request as GoogleRequest
 from google.oauth2 import id_token
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 from sqlalchemy import (JSON, BigInteger, ForeignKey, Integer, String, UniqueConstraint,
                         create_engine, delete, func, inspect, select, update)
 from sqlalchemy.exc import IntegrityError
@@ -102,7 +102,15 @@ class TelegramLogin(Input):
 
 
 class Nickname(Input):
-    nickname: str = Field(min_length=3, max_length=24, pattern=r'^[a-zA-Z0-9_]+$')
+    nickname: str = Field(min_length=4, max_length=24, pattern=r'^[a-zA-Z0-9_]+$')
+
+    @field_validator('nickname')
+    @classmethod
+    def safe_nickname(cls, value):
+        value = value.lower()
+        if value in {'admin','administrator','support','system','ustozjurnalist','ustoz_jurnalist','moderator','root'}:
+            raise ValueError('Bu username xizmat uchun rezerv qilingan')
+        return value
 
 
 class Sync(Input):
@@ -177,7 +185,7 @@ def verify_google(token, audience):
 
 def create_app(database_url=None, audience=None, verifier=verify_google, *, testing=False, telegram_token=None,
                bootstrap=True, serve_web=True, engine_options=None, health_paths=('/health',), transport_policy='direct-https',
-               apple_gateway=None, account_deletion_origin=None):
+               apple_gateway=None, account_deletion_origin=None, owner_google_subject=None):
     # Only the cloud factory opts in; local policy never follows env/HTTP headers.
     if transport_policy not in ('direct-https', 'render-edge-https'):
         raise ValueError('Invalid transport policy')
@@ -240,10 +248,20 @@ def create_app(database_url=None, audience=None, verifier=verify_google, *, test
             raise HTTPException(403, 'Hisob bloklangan yoki mavjud emas')
         return entry
 
+    def roles_for(session, user_id):
+        roles = get_user_roles(session, user_id)
+        expected = owner_google_subject or os.environ.get('USTOZ_OWNER_GOOGLE_SUB', '')
+        if testing and not expected:
+            return roles
+        owner = session.scalar(select(Identity.user_id).where(
+            Identity.user_id == user_id, Identity.provider == 'google', Identity.subject == expected)) if expected else None
+        # A DB role, email supplied by the frontend, or username alone is never ownership proof.
+        return roles if owner else {'user'}
+
     def require_role(min_role: str):
         min_level = ROLE_LEVELS[min_role]
         def checker(who=Depends(auth), session: Session = Depends(db)):
-            roles = get_user_roles(session, who.user_id)
+            roles = roles_for(session, who.user_id)
             user_level = max(ROLE_LEVELS.get(r, 0) for r in roles)
             if user_level < min_level:
                 raise HTTPException(403, 'Ushbu amal uchun yetarli huquq yo‘q')
@@ -264,7 +282,7 @@ def create_app(database_url=None, audience=None, verifier=verify_google, *, test
             session.flush()
             session.add_all([Identity(id=str(uuid.uuid4()), user_id=uid,
                                      provider=provider, subject=subject, linked_at=now),
-                             Profile(user_id=uid), SyncRecord(user_id=uid, revision=0)])
+                             Profile(user_id=uid, nickname=('uj_' + secrets.token_hex(8)) if provider == 'google' else None), SyncRecord(user_id=uid, revision=0)])
             try:
                 session.commit()
             except IntegrityError:
@@ -309,8 +327,14 @@ def create_app(database_url=None, audience=None, verifier=verify_google, *, test
             raise HTTPException(401, 'Google tasdig‘i yaroqsiz')
         uid = identity_user(session, 'google', subject)
         picture = claims.get('picture', '')
-        if isinstance(picture, str) and picture.startswith('https://lh3.googleusercontent.com/') and len(picture) <= 2048:
+        if (not session.get(Profile, uid).avatar and isinstance(picture, str)
+                and picture.startswith('https://lh3.googleusercontent.com/') and len(picture) <= 2048):
             session.get(Profile, uid).avatar = picture
+        if (claims.get('email_verified') is True
+                and claims.get('email') == 'jakhongirboltaboyev@gmail.com'):
+            record_audit(session, uid, 'owner_google_verified', 'user', uid,
+                         {'google_subject_sha256': hashlib.sha256(subject.encode()).hexdigest()})
+        # Verification evidence never grants a role by itself.
         token = secrets.token_urlsafe(32)
         expires = int(time.time()) + min(max(int(os.environ.get('SESSION_DAYS', '30')), 1), 30)*86400
         session.add(UserSession(token_hash=hashlib.sha256(token.encode()).hexdigest(),
@@ -341,7 +365,7 @@ def create_app(database_url=None, audience=None, verifier=verify_google, *, test
                'avatar': profile.avatar if profile else None}
         if roles:
             user = session.get(User, who.user_id)
-            user_roles = get_user_roles(session, who.user_id)
+            user_roles = roles_for(session, who.user_id)
             res.update({
                 'roles': sorted(list(user_roles)),
                 'status': user.status if user else 'active',
@@ -353,7 +377,7 @@ def create_app(database_url=None, audience=None, verifier=verify_google, *, test
     def me_account(who=Depends(auth), session: Session = Depends(db)):
         profile = session.get(Profile, who.user_id)
         user = session.get(User, who.user_id)
-        user_roles = get_user_roles(session, who.user_id)
+        user_roles = roles_for(session, who.user_id)
         return {
             'user_id': who.user_id,
             'nickname': profile.nickname if profile else None,
@@ -462,7 +486,7 @@ def create_app(database_url=None, audience=None, verifier=verify_google, *, test
         rows = session.execute(stmt.order_by(User.created_at.desc()).limit(limit).offset(offset)).all()
         items = []
         for u, p in rows:
-            roles = sorted(list(get_user_roles(session, u.id)))
+            roles = sorted(list(roles_for(session, u.id)))
             items.append({
                 'id': u.id,
                 'nickname': p.nickname if p else None,
@@ -481,8 +505,8 @@ def create_app(database_url=None, audience=None, verifier=verify_google, *, test
         target_user = session.get(User, user_id)
         if target_user is None:
             raise HTTPException(404, 'Foydalanuvchi topilmadi.')
-        target_roles = get_user_roles(session, user_id)
-        actor_roles = get_user_roles(session, who.user_id)
+        target_roles = roles_for(session, user_id)
+        actor_roles = roles_for(session, who.user_id)
         if 'superadmin' in target_roles:
             raise HTTPException(403, 'Superadmin hisobini bloklash taqiqlanadi.')
         if 'admin' in target_roles and 'superadmin' not in actor_roles:
@@ -559,7 +583,7 @@ def create_app(database_url=None, audience=None, verifier=verify_google, *, test
             from backend.release_features import validate_news
             try: validate_news(body.payload)
             except (ValueError, TypeError): raise HTTPException(422, 'Yangilik sarlavhasi va HTTPS havolalarini tekshiring') from None
-        roles = get_user_roles(session, who.user_id)
+        roles = roles_for(session, who.user_id)
         actor_level = max(ROLE_LEVELS.get(r, 0) for r in roles)
         if body.status in ('published', 'archived') and actor_level < ROLE_LEVELS['admin']:
             raise HTTPException(403, 'Nashr qilish yoki arxivlash uchun kamida Admin roli talab qilinadi.')
@@ -601,13 +625,43 @@ def create_app(database_url=None, audience=None, verifier=verify_google, *, test
     @app.put('/v1/me/nickname')
     def nickname(body: Nickname, who=Depends(auth), session: Session = Depends(db)):
         profile = session.get(Profile, who.user_id)
-        profile.nickname = body.nickname.lower()
+        lock_active_user(session, who.user_id)
+        taken = session.scalar(select(Profile.user_id).where(
+            func.lower(Profile.nickname) == body.nickname, Profile.user_id != who.user_id))
+        if taken:
+            raise HTTPException(409, 'Bu nik band')
+        profile.nickname = body.nickname
         try:
             session.commit()
         except IntegrityError:
             session.rollback()
             raise HTTPException(409, 'Bu nik band') from None
         return {'nickname': profile.nickname}
+
+    @app.get('/v1/me/nickname/availability')
+    def nickname_availability(value: str, who=Depends(auth), session: Session = Depends(db)):
+        try:
+            normalized = Nickname(nickname=value).nickname
+        except ValueError:
+            raise HTTPException(422, 'Username 4–24 ta harf, raqam yoki _; xizmat nomlari rezerv qilingan') from None
+        owner = session.scalar(select(Profile.user_id).where(func.lower(Profile.nickname) == normalized))
+        return {'nickname': normalized, 'available': owner is None or owner == who.user_id}
+
+    @app.get('/v1/me/sessions')
+    def own_sessions(who=Depends(auth), session: Session = Depends(db)):
+        # Never return bearer token or its persisted hash as a session identifier.
+        now = int(time.time())
+        entries = session.scalars(select(UserSession).where(UserSession.user_id == who.user_id,
+            UserSession.expires > now).order_by(UserSession.expires.desc()).limit(100)).all()
+        return {'sessions': [{'expires_at': e.expires, 'current': e.token_hash == who.token_hash} for e in entries], 'limit': 100}
+
+    @app.post('/v1/me/sessions/revoke-others', status_code=204)
+    def revoke_other_sessions(who=Depends(auth), session: Session = Depends(db)):
+        lock_active_user(session, who.user_id)
+        session.execute(delete(UserSession).where(UserSession.user_id == who.user_id,
+            UserSession.token_hash != who.token_hash))
+        session.commit()
+        return Response(status_code=204)
 
     @app.post('/v1/auth/logout', status_code=204)
     def logout(who=Depends(auth), session: Session = Depends(db)):
@@ -692,6 +746,8 @@ def create_app(database_url=None, audience=None, verifier=verify_google, *, test
     install_release_routes(app, db, auth, require_role)
     from backend.cv_delivery import install_pdf_routes
     install_pdf_routes(app, auth)
+    from backend.pr_routes import install_pr_routes
+    install_pr_routes(app, auth, transport_policy=transport_policy)
 
     web_root = Path(__file__).resolve().parent.parent / 'build' / 'web'
     if serve_web and web_root.is_dir():

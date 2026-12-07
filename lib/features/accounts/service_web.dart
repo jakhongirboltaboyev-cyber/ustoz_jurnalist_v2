@@ -146,12 +146,13 @@ class AccountController extends ChangeNotifier {
   String message = 'Mehmon rejimi. Ma’lumotlar shu qurilmada.';
   Timer? timer;
   FileRepository? local, queue, metadata;
-  String get providerLabel => 'Telegram';
+  String sessionProvider = 'telegram';
+  String get providerLabel => sessionProvider == 'google' ? 'Google' : 'Telegram';
   String get loginLabel => 'Telegram bilan kirish';
   String get setupMessage =>
       'Ilovani @ustozjurnalistbot orqali oching. HTTPS server sozlangan bo‘lishi kerak.';
   bool get configured =>
-      base.startsWith('https://') && telegramInitData.isNotEmpty;
+      base.startsWith('https://') && (telegramInitData.isNotEmpty || clientId.isNotEmpty);
   bool get canLoginPrimary => configured;
   bool get canLoginApple => false;
   bool get canLinkApple => false;
@@ -160,7 +161,7 @@ class AccountController extends ChangeNotifier {
   Future<void> linkAppleInteractive() async =>
       throw UnsupportedError('Native iOS only');
   bool get canLinkGoogle => configured && signedIn;
-  bool get canLinkTelegram => configured;
+  bool get canLinkTelegram => base.startsWith('https://') && telegramInitData.isNotEmpty;
   bool get signedIn => uid != null && token != null;
   bool get accountActive => bound && signedIn;
   String? storageUid;
@@ -272,6 +273,69 @@ class AccountController extends ChangeNotifier {
       message = 'Telegram kirishi bajarilmadi. Botni yopib, qayta oching yoki keyinroq urinib ko‘ring. Lokal nusxa saqlandi.';
     }
     busy = false;
+    notifyListeners();
+  }
+
+  Future<void> loginGoogleCredential(String credential) async {
+    if (!base.startsWith('https://') || clientId.isEmpty) {
+      message = 'Hisobga kirish hozir mavjud emas. Mehmon rejimi ishlaydi.';
+      notifyListeners();
+      return;
+    }
+    if (busy) return;
+    busy = true;
+    notifyListeners();
+    try {
+      final response = await AccountApi(base)
+          .call('POST', '/v1/auth/google', data: {'id_token': credential});
+      roles = [];
+      identities = [];
+      status = 'active';
+      sessionProvider = 'google';
+      uid = response['user_id'];
+      token = response['session_token'];
+      await _repositories();
+      final me = await AccountApi(base).call('GET', '/v1/me', token: token);
+      nickname = me['nickname'];
+      avatar = me['avatar'];
+      final prior = await metadata!.read();
+      bound = prior?['bound'] == true;
+      active = guest;
+      storageUid = null;
+      if (bound) {
+        active = await DemoState.restore(
+          QueuedAccountRepository(local!, queue!, _queued),
+        );
+        storageUid = bound ? uid : null;
+      }
+      if (bound) {
+        await captureExistingModules(
+          active,
+          'account:$base:$uid',
+          localOnly: true,
+        );
+      }
+      await _meta((prior?['revision'] as int?) ?? 0);
+      await fetchAccountDetails();
+      message = bound
+          ? 'Akkaunt ochildi.'
+          : 'Akkaunt ochildi. Ma’lumotlarni bog‘lash usulini tanlang.';
+    } catch (_) {
+      uid = null;
+      token = null;
+      bound = false;
+      active = guest;
+      storageUid = null;
+      message = 'Google kirishi bajarilmadi. Internetni tekshirib qayta urining. Lokal nusxa saqlandi.';
+    }
+    busy = false;
+    notifyListeners();
+  }
+
+  Future<void> revokeOtherSessions() async {
+    await AccountApi(base)
+        .call('POST', '/v1/me/sessions/revoke-others', token: token);
+    message = 'Boshqa qurilmalardagi sessiyalar bekor qilindi.';
     notifyListeners();
   }
 
