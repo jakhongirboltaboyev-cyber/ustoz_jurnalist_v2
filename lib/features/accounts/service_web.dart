@@ -275,6 +275,12 @@ class AccountController extends ChangeNotifier {
     notifyListeners();
   }
 
+  Future<void> revokeOtherSessions() async {
+    await AccountApi(base).call('POST', '/v1/me/sessions/revoke-others', token: token);
+    message = 'Boshqa qurilmalardagi sessiyalar bekor qilindi.';
+    notifyListeners();
+  }
+
   Future<void> setNickname(String value) async {
     final result = await AccountApi(
       base,

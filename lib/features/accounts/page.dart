@@ -137,6 +137,15 @@ class _AccountPageState extends State<AccountPage> {
             label: const Text('Apple bilan kirish'),
           ),
         if (c.signedIn) ...[
+          OutlinedButton.icon(
+            onPressed: working || c.busy ? null : () => action(() async {
+              if (await confirm('Boshqa qurilmalardagi barcha sessiyalarni bekor qilasizmi?')) {
+                await c.revokeOtherSessions();
+              }
+            }),
+            icon: const Icon(Icons.devices),
+            label: const Text('Boshqa qurilmalardan chiqish'),
+          ),
           if (c.canLinkApple || c.isAppleLinked)
             ListTile(
               leading: const Icon(Icons.apple),
@@ -217,7 +226,7 @@ class _AccountPageState extends State<AccountPage> {
             maxLength: 24,
             decoration: const InputDecoration(
               labelText: 'Ochiq nik',
-              helperText: '3–24 ta lotin harfi, raqam yoki _',
+              helperText: '4–24 ta lotin harfi, raqam yoki _',
             ),
           ),
           FilledButton(

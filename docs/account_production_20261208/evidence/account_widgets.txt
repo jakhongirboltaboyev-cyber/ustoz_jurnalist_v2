@@ -1,0 +1,8 @@
+00:00 +0: loading /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/account_admin_feature_test.dart
+00:00 +0: Failed account verification removes cached administrator affordances
+00:00 +1: AccountController role and identity getters evaluate correctly
+00:00 +2: Unlink rejects if only 1 identity is linked
+00:00 +3: AccountPage displays linked accounts and admin entrance for admin user
+00:02 +4: AccountPage offers safe Telegram handoff without technical token entry
+00:03 +5: AdminPage blocks unauthorized user without admin or editor role
+00:03 +6: All tests passed!

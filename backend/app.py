@@ -16,7 +16,7 @@ from backend.telegram_auth import verify_telegram
 from fastapi import Depends, FastAPI, Header, HTTPException, Request, Response
 from google.auth.transport.requests import Request as GoogleRequest
 from google.oauth2 import id_token
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 from sqlalchemy import (JSON, BigInteger, ForeignKey, Integer, String, UniqueConstraint,
                         create_engine, delete, func, inspect, select, update)
 from sqlalchemy.exc import IntegrityError
@@ -102,7 +102,15 @@ class TelegramLogin(Input):
 
 
 class Nickname(Input):
-    nickname: str = Field(min_length=3, max_length=24, pattern=r'^[a-zA-Z0-9_]+$')
+    nickname: str = Field(min_length=4, max_length=24, pattern=r'^[a-zA-Z0-9_]+$')
+
+    @field_validator('nickname')
+    @classmethod
+    def safe_nickname(cls, value):
+        value = value.lower()
+        if value in {'admin','administrator','support','system','ustozjurnalist','ustoz_jurnalist','moderator','root'}:
+            raise ValueError('Bu username xizmat uchun rezerv qilingan')
+        return value
 
 
 class Sync(Input):
@@ -264,7 +272,7 @@ def create_app(database_url=None, audience=None, verifier=verify_google, *, test
             session.flush()
             session.add_all([Identity(id=str(uuid.uuid4()), user_id=uid,
                                      provider=provider, subject=subject, linked_at=now),
-                             Profile(user_id=uid), SyncRecord(user_id=uid, revision=0)])
+                             Profile(user_id=uid, nickname=('uj_' + secrets.token_hex(8)) if provider == 'google' else None), SyncRecord(user_id=uid, revision=0)])
             try:
                 session.commit()
             except IntegrityError:
@@ -309,7 +317,8 @@ def create_app(database_url=None, audience=None, verifier=verify_google, *, test
             raise HTTPException(401, 'Google tasdig‘i yaroqsiz')
         uid = identity_user(session, 'google', subject)
         picture = claims.get('picture', '')
-        if isinstance(picture, str) and picture.startswith('https://lh3.googleusercontent.com/') and len(picture) <= 2048:
+        if (not session.get(Profile, uid).avatar and isinstance(picture, str)
+                and picture.startswith('https://lh3.googleusercontent.com/') and len(picture) <= 2048):
             session.get(Profile, uid).avatar = picture
         token = secrets.token_urlsafe(32)
         expires = int(time.time()) + min(max(int(os.environ.get('SESSION_DAYS', '30')), 1), 30)*86400
@@ -601,13 +610,43 @@ def create_app(database_url=None, audience=None, verifier=verify_google, *, test
     @app.put('/v1/me/nickname')
     def nickname(body: Nickname, who=Depends(auth), session: Session = Depends(db)):
         profile = session.get(Profile, who.user_id)
-        profile.nickname = body.nickname.lower()
+        lock_active_user(session, who.user_id)
+        taken = session.scalar(select(Profile.user_id).where(
+            func.lower(Profile.nickname) == body.nickname, Profile.user_id != who.user_id))
+        if taken:
+            raise HTTPException(409, 'Bu nik band')
+        profile.nickname = body.nickname
         try:
             session.commit()
         except IntegrityError:
             session.rollback()
             raise HTTPException(409, 'Bu nik band') from None
         return {'nickname': profile.nickname}
+
+    @app.get('/v1/me/nickname/availability')
+    def nickname_availability(value: str, who=Depends(auth), session: Session = Depends(db)):
+        try:
+            normalized = Nickname(nickname=value).nickname
+        except ValueError:
+            raise HTTPException(422, 'Username 4–24 ta harf, raqam yoki _; xizmat nomlari rezerv qilingan') from None
+        owner = session.scalar(select(Profile.user_id).where(func.lower(Profile.nickname) == normalized))
+        return {'nickname': normalized, 'available': owner is None or owner == who.user_id}
+
+    @app.get('/v1/me/sessions')
+    def own_sessions(who=Depends(auth), session: Session = Depends(db)):
+        # Never return bearer token or its persisted hash as a session identifier.
+        now = int(time.time())
+        entries = session.scalars(select(UserSession).where(UserSession.user_id == who.user_id,
+            UserSession.expires > now).order_by(UserSession.expires.desc()).limit(100)).all()
+        return {'sessions': [{'expires_at': e.expires, 'current': e.token_hash == who.token_hash} for e in entries], 'limit': 100}
+
+    @app.post('/v1/me/sessions/revoke-others', status_code=204)
+    def revoke_other_sessions(who=Depends(auth), session: Session = Depends(db)):
+        lock_active_user(session, who.user_id)
+        session.execute(delete(UserSession).where(UserSession.user_id == who.user_id,
+            UserSession.token_hash != who.token_hash))
+        session.commit()
+        return Response(status_code=204)
 
     @app.post('/v1/auth/logout', status_code=204)
     def logout(who=Depends(auth), session: Session = Depends(db)):
