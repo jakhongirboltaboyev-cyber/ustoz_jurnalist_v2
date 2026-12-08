@@ -746,8 +746,6 @@ def create_app(database_url=None, audience=None, verifier=verify_google, *, test
     install_release_routes(app, db, auth, require_role)
     from backend.cv_delivery import install_pdf_routes
     install_pdf_routes(app, auth)
-    from backend.pr_routes import install_pr_routes
-    install_pr_routes(app, auth, transport_policy=transport_policy)
 
     web_root = Path(__file__).resolve().parent.parent / 'build' / 'web'
     if serve_web and web_root.is_dir():
