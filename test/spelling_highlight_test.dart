@@ -13,7 +13,7 @@ import 'package:ustoz_jurnalist/ui/design.dart';
 void main() {
   final reference = LanguageReference({'kitob', 'shahar'}, []);
   testWidgets(
-    'Red spans preserve exact original text and UTF16 offsets after emoji',
+    'Neutral spans preserve exact original text and UTF16 offsets after emoji',
     (tester) async {
       final editor = SpellingEditorController()..text = '😊 kitb, kitb! Chrome';
       addTearDown(editor.dispose);
@@ -28,14 +28,15 @@ void main() {
         withComposing: true,
       );
       expect(span.toPlainText(), editor.text);
-      final red = span.children!
+      final neutral = span.children!
           .whereType<TextSpan>()
-          .where((s) => s.style?.color == const Color(0xFFB3261E))
+          .where((s) => s.style?.decorationStyle == TextDecorationStyle.dotted)
           .toList();
-      expect(red.map((s) => s.text), ['kitb', 'kitb']);
-      expect(editor.marked.first.start, 3);
-      expect(red.first.style?.decoration, TextDecoration.underline);
-      expect(red.first.style?.decorationStyle, TextDecorationStyle.wavy);
+      expect(neutral.map((s) => s.text), ['kitb', 'kitb', 'Chrome']);
+      expect(editor.findings.first.start, 3);
+      expect(editor.marked, isEmpty);
+      expect(neutral.first.style?.decoration, TextDecoration.underline);
+      expect(neutral.first.style?.color, isNull);
       editor.text = 'kitob';
       expect(editor.marked, isEmpty);
     },
@@ -86,13 +87,14 @@ void main() {
       final editor =
           (tester.widget<TextField>(find.byType(TextField))).controller!
               as SpellingEditorController;
-      expect(editor.marked.length, 2);
+      expect(editor.findings.length, 2);
+      expect(editor.marked, isEmpty);
       await tester.ensureVisible(find.byType(ActionChip).first);
       await tester.tap(find.byType(ActionChip).first);
       await tester.pumpAndSettle();
       expect(editor.text, 'kitob, kitb');
-      expect(editor.marked.single.word, 'kitb');
-      expect(editor.marked.single.start, 7);
+      expect(editor.findings.single.word, 'kitb');
+      expect(editor.findings.single.start, 7);
       await tester.enterText(find.byType(TextField), 'kitob');
       await tester.pump();
       expect(editor.marked, isEmpty);
@@ -143,14 +145,14 @@ void main() {
         ),
       ),
     );
-    await tester.enterText(find.byType(TextField), 'kitb, kitob.');
+    await tester.enterText(find.byType(TextField), 'kitobʻ, kitob.');
     await tester.ensureVisible(find.text('Imlo tekshirish'));
     await tester.tap(find.text('Imlo tekshirish'));
     await tester.pumpAndSettle();
     final editor =
         (tester.widget<TextField>(find.byType(TextField))).controller!
             as SpellingEditorController;
-    expect(editor.marked.single.word, 'kitb');
+    expect(editor.marked.single.word, 'kitobʻ');
     final boundary =
         key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
     await tester.runAsync(() async {
@@ -161,4 +163,74 @@ void main() {
       image.dispose();
     });
   });
+  testWidgets(
+    'Only explicit rule violations are red, including without fixes',
+    (tester) async {
+      final editor = SpellingEditorController()
+        ..text = 'shahar yangiTerm kitobʻ abcҳ';
+      addTearDown(editor.dispose);
+      editor.annotate(
+        reference.analyze(editor.text, profile: WritingProfile.proposedLatin),
+      );
+      expect(editor.findings.map((f) => f.kind), [
+        SpellingKind.alphabetSuggestion,
+        SpellingKind.unknownWord,
+        SpellingKind.error,
+        SpellingKind.error,
+      ]);
+      expect(editor.marked.last.suggestions, isEmpty);
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(body: TextField(controller: editor)),
+        ),
+      );
+      final span = editor.buildTextSpan(
+        context: tester.element(find.byType(TextField)),
+        withComposing: true,
+      );
+      expect(
+        span.children!
+            .whereType<TextSpan>()
+            .where((s) => s.style?.color == const Color(0xFFB3261E))
+            .map((s) => s.text),
+        ['kitobʻ', 'abcҳ'],
+      );
+      expect(span.toPlainText(), editor.text);
+    },
+  );
+
+  testWidgets(
+    'Changing spelling profile clears annotations and preserves text',
+    (tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: appTheme(),
+          home: AnalysisPage(reference: reference),
+        ),
+      );
+      await tester.enterText(find.byType(TextField), 'Shahar Шаҳар');
+      await tester.ensureVisible(find.text('Imlo tekshirish'));
+      await tester.tap(find.text('Imlo tekshirish'));
+      await tester.pumpAndSettle();
+      final editor =
+          tester.widget<TextField>(find.byType(TextField)).controller!
+              as SpellingEditorController;
+      expect(editor.findings, isEmpty);
+
+      final selector = find.byType(DropdownButton<WritingProfile>);
+      await tester.ensureVisible(selector);
+      await tester.tap(selector);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Yangi lotin (Ş, Ğ, Ö, Ç)').last);
+      await tester.pumpAndSettle();
+      expect(editor.findings, isEmpty);
+      await tester.ensureVisible(find.text('Imlo tekshirish'));
+      await tester.tap(find.text('Imlo tekshirish'));
+      await tester.pumpAndSettle();
+      expect(editor.findings.single.kind, SpellingKind.alphabetSuggestion);
+      expect(editor.findings.single.suggestions, ['Şahar']);
+      expect(editor.marked, isEmpty);
+      expect(editor.text, 'Shahar Шаҳар');
+    },
+  );
 }

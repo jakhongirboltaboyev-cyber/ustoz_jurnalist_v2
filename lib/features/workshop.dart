@@ -8,8 +8,7 @@ import '../ui/design.dart';
 enum WorkshopService {
   analysis('Tahlilchi', Icons.spellcheck_rounded, Palette.red),
   translation('O‘girish', Icons.translate_rounded, Palette.blue),
-  teleprompter('Suflyor', Icons.subtitles_outlined, Palette.green),
-  pr('PR Ustasi', Icons.campaign_rounded, Color(0xFF4F46E5));
+  teleprompter('Suflyor', Icons.subtitles_outlined, Palette.green);
 
   final String label;
   final IconData icon;
@@ -78,13 +77,13 @@ class WorkshopQuickServices extends StatelessWidget {
   );
 }
 
-/// A real 2×2 widget grid, with four service icons.
+/// Workshop preview for the three available tools.
 class WorkshopFolderPreview extends StatelessWidget {
   const WorkshopFolderPreview({super.key});
 
   @override
   Widget build(BuildContext context) => Semantics(
-    label: 'Ichida Tahlilchi, O‘girish, Suflyor va PR Ustasi',
+    label: 'Ichida Tahlilchi, O‘girish va Suflyor',
     child: DecoratedBox(
       decoration: BoxDecoration(
         gradient: const LinearGradient(
@@ -101,7 +100,7 @@ class WorkshopFolderPreview extends StatelessWidget {
           children: [
             for (final row in [
               [WorkshopService.analysis, WorkshopService.translation],
-              [WorkshopService.teleprompter, WorkshopService.pr],
+              [WorkshopService.teleprompter],
             ]) ...[
               if (row.first == WorkshopService.teleprompter)
                 const SizedBox(height: 5),
@@ -111,19 +110,17 @@ class WorkshopFolderPreview extends StatelessWidget {
                     for (final (index, service) in row.indexed) ...[
                       if (index == 1) const SizedBox(width: 5),
                       Expanded(
-                        child: service == null
-                            ? const SizedBox.shrink()
-                            : LayoutBuilder(
-                                builder: (_, box) => Center(
-                                  child: _Glyph(
-                                    key: ValueKey('mini-${service.name}'),
-                                    icon: service.icon,
-                                    color: service.color,
-                                    size: box.biggest.shortestSide,
-                                    mini: true,
-                                  ),
-                                ),
-                              ),
+                        child: LayoutBuilder(
+                          builder: (_, box) => Center(
+                            child: _Glyph(
+                              key: ValueKey('mini-${service.name}'),
+                              icon: service.icon,
+                              color: service.color,
+                              size: box.biggest.shortestSide,
+                              mini: true,
+                            ),
+                          ),
+                        ),
                       ),
                     ],
                   ],

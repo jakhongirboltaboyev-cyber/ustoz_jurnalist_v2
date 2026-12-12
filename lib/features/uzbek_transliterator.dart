@@ -300,6 +300,11 @@ class UzbekTransliterator {
     for (var i = 0; i < word.length; i++) {
       if (i + 1 < word.length) {
         final pair = word.substring(i, i + 2);
+        // y + oʻ is й + ў. Let the next iteration consume oʻ as a unit.
+        if (word.startsWith('yoʻ', i)) {
+          out.write('й');
+          continue;
+        }
         // Without a lexical match, preserve the two separate sounds.
         if (pair == 'ts') {
           out.write('тс');

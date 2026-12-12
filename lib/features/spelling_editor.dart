@@ -9,7 +9,7 @@ class SpellingEditorController extends TextEditingController {
   List<SpellingFinding> get findings =>
       text == _checkedText ? _findings : const [];
   List<SpellingFinding> get marked =>
-      findings.where((f) => f.mixedScript || f.suggestions.isNotEmpty).toList();
+      findings.where((f) => f.kind == SpellingKind.error).toList();
   void annotate(List<SpellingFinding> findings) {
     _checkedText = text;
     _findings = List.unmodifiable(findings);
@@ -38,17 +38,31 @@ class SpellingEditorController extends TextEditingController {
     }
     final spans = <InlineSpan>[];
     var offset = 0;
-    for (final f in marked) {
+    for (final f in findings) {
+      final (color, decoration) = switch (f.kind) {
+        SpellingKind.error => (
+          const Color(0xFFB3261E),
+          TextDecorationStyle.wavy,
+        ),
+        SpellingKind.unknownWord => (
+          Theme.of(context).colorScheme.onSurfaceVariant,
+          TextDecorationStyle.dotted,
+        ),
+        SpellingKind.alphabetSuggestion => (
+          Theme.of(context).colorScheme.primary,
+          TextDecorationStyle.solid,
+        ),
+      };
       if (f.start < offset || f.end > text.length || f.start >= f.end) continue;
       spans.add(TextSpan(text: text.substring(offset, f.start)));
       spans.add(
         TextSpan(
           text: text.substring(f.start, f.end),
-          style: const TextStyle(
-            color: Color(0xFFB3261E),
+          style: TextStyle(
             decoration: TextDecoration.underline,
-            decorationColor: Color(0xFFB3261E),
-            decorationStyle: TextDecorationStyle.wavy,
+            decorationColor: color,
+            color: f.kind == SpellingKind.error ? color : null,
+            decorationStyle: decoration,
             decorationThickness: 2,
           ),
         ),

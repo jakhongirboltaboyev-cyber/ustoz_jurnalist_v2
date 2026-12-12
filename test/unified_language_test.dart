@@ -120,4 +120,31 @@ void main() {
       expect(input, 'xatosoz ' * 500);
     },
   );
+  test(
+    'Official suffix rules, Cyrillic and apostrophes stay conservative',
+    () async {
+      final r = await LanguageReference.load();
+      final metall = r.analyze('metalllar').single;
+      expect(metall.kind, SpellingKind.error);
+      expect(metall.suggestions.first, 'metallar');
+      expect(r.analyze('metallar'), isEmpty);
+      expect(r.analyze('йўлакка', profile: WritingProfile.cyrillic), isEmpty);
+      final yulak = r
+          .analyze('йўлакга', profile: WritingProfile.cyrillic)
+          .single;
+      expect(yulak.kind, SpellingKind.error);
+      expect(yulak.suggestions.first, 'йўлакка');
+      expect(yulak.suggestions, everyElement(matches(r'^[а-яёўқғҳ]+$')));
+      expect(r.analyze('йўлакга', profile: WritingProfile.latin), isEmpty);
+      expect(r.analyze('kitb', profile: WritingProfile.cyrillic), isEmpty);
+      expect(
+        r.analyze('e’lon masʼul kitob’', profile: WritingProfile.proposedLatin),
+        isEmpty,
+      );
+      expect(r.analyze('kitobʻ').single.kind, SpellingKind.error);
+      expect(r.analyze('sanat').single.suggestions.first, 'sanʼat');
+      expect(r.analyze('masul').single.suggestions.first, 'masʼul');
+      expect(r.analyze('sanat').single.kind, SpellingKind.unknownWord);
+    },
+  );
 }

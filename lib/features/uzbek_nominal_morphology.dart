@@ -27,6 +27,8 @@ class UzbekNominalMorphology {
     'avzo',
     'dohiy',
   };
+  // Rule 31 names these borrowed stems with doubled final consonants.
+  static const _doubledFinal = {'metall', 'kilogramm', 'kilovatt', 'kongress'};
   static const _plainCases = {'ni', 'ning', 'da', 'dan', 'ga', 'ka', 'qa'};
   static Map<String, Set<String>> _build() {
     final result = <String, Set<String>>{};
@@ -61,6 +63,22 @@ class UzbekNominalMorphology {
     return result;
   }
 
+  String? orthographicCorrection(String word) {
+    for (final stem in _doubledFinal) {
+      if (!nouns.contains(stem) || !word.startsWith(stem)) continue;
+      final suffix = word.substring(stem.length);
+      if (suffix.startsWith(stem[stem.length - 1]) &&
+          _tails[suffix]?.contains('consonant') == true) {
+        return stem.substring(0, stem.length - 1) + suffix;
+      }
+    }
+    if (word.endsWith('kga') || word.endsWith('qga')) {
+      final base = word.substring(0, word.length - 2);
+      if (nouns.contains(base)) return '$base${base[base.length - 1]}a';
+    }
+    return null;
+  }
+
   ({String base, String suffix})? parse(String word) {
     for (final entry in _tails.entries) {
       if (!word.endsWith(entry.key) || word.length <= entry.key.length + 1) {
@@ -72,7 +90,19 @@ class UzbekNominalMorphology {
           entry.key.startsWith('i')) {
         return (base: _elided[base]!, suffix: entry.key);
       }
+      if (entry.value.contains('consonant') &&
+          base.isNotEmpty &&
+          entry.key.startsWith(base[base.length - 1])) {
+        final doubled = base + base[base.length - 1];
+        if (_doubledFinal.contains(doubled) && nouns.contains(doubled)) {
+          return (base: doubled, suffix: entry.key);
+        }
+      }
       if (!nouns.contains(base)) continue;
+      if (_doubledFinal.contains(base) &&
+          entry.key.startsWith(base[base.length - 1])) {
+        continue;
+      }
       if ((_elided.containsValue(base) ||
               _irregularPossessive.contains(base)) &&
           !entry.key.startsWith('lar') &&

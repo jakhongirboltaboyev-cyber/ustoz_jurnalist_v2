@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'morphology/uzbek_morphology.dart';
 import 'uzbek_transliterator.dart';
 import 'uzbek_nominal_morphology.dart';
 
@@ -8,18 +9,22 @@ import 'package:flutter/foundation.dart';
 
 enum WritingProfile { cyrillic, latin, proposedLatin }
 
+enum SpellingKind { error, unknownWord, alphabetSuggestion }
+
 class SpellingFinding {
   final String word;
   final int start, end;
   final bool mixedScript;
+  final SpellingKind kind;
   final List<String> suggestions;
   const SpellingFinding(
     this.word,
     this.start,
     this.end,
     this.mixedScript,
-    this.suggestions,
-  );
+    this.suggestions, {
+    required this.kind,
+  });
 }
 
 /// Versioned offline lexicon; absence and edit distance never establish error.
@@ -27,18 +32,32 @@ class LanguageReference {
   final Set<String> words;
   final Set<String> names;
   final Set<String> nounRoots;
+  final Set<String> _officialForms;
   late final nominal = UzbekNominalMorphology(nounRoots);
+  late final _extendedMorphology = UzbekMorphology(nounRoots);
+  final _morphologyCache = <String, bool>{};
+
+  bool _knownMorphology(String key) {
+    if (_morphologyCache.length >= 12000) _morphologyCache.clear();
+    return _morphologyCache.putIfAbsent(
+      key,
+      () => _extendedMorphology.recognizes(key),
+    );
+  }
+
   final List<Map<String, dynamic>> equivalents;
   final Map<String, Map<String, dynamic>> morphology;
   LanguageReference(
     Set<String> words,
     this.equivalents, {
     this.morphology = const {},
+    Set<String> officialForms = const {},
     Set<String> names = const {},
     Set<String> nounRoots = const {},
   }) : words = Set.unmodifiable(words.map(_oldLatin)),
        names = Set.unmodifiable(names.map(_oldLatin)),
-       nounRoots = Set.unmodifiable(nounRoots.map(_oldLatin));
+       nounRoots = Set.unmodifiable(nounRoots.map(_oldLatin)),
+       _officialForms = Set.unmodifiable(officialForms.map(_oldLatin));
   static LanguageReference? _cached;
   static bool _licenseRegistered = false;
   static Future<LanguageReference> load() async {
@@ -80,13 +99,15 @@ class LanguageReference {
         'data/uzbek_language/licensed/wiktionary/pairs.json',
       ),
     ) as Map;
+    final officialForms = rows.map((r) => r['form'] as String).toSet();
     return LanguageReference(
-      {...rows.map((r) => r['form'] as String), ...extraWords},
+      {...officialForms, ...extraWords},
       [
         ...pairs.map((x) => Map<String, dynamic>.from(x as Map)),
         for (final e in extraPairs.entries)
           {'old_latin': e.key, 'cyrillic': e.value},
       ],
+      officialForms: officialForms,
       names: names,
       nounRoots: nouns,
       morphology: {
@@ -114,7 +135,7 @@ class LanguageReference {
       .replaceAllMapped(RegExp("([oOgG])'"), (m) => '${m[1]}ʻ')
       .replaceAll("'", 'ʼ');
   static final token = RegExp(
-    r"\p{L}[\p{L}\p{M}]*(?:[ʻʼ'‘’`][\p{L}\p{M}]+)*",
+    r"(?![ʻʼ])\p{L}[\p{L}\p{M}]*(?:[ʻʼ'‘’`][\p{L}\p{M}]+)*",
     unicode: true,
   );
   // Protected spans never participate in correction or script conversion.
@@ -156,16 +177,21 @@ class LanguageReference {
     return _keyCache.putIfAbsent(
       key,
       () =>
-          words.contains(key) ||
-          names.contains(key) ||
-          nominal.parse(key) != null,
+          _officialForms.contains(key) ||
+          nominal.orthographicCorrection(key) == null &&
+              (words.contains(key) ||
+                  names.contains(key) ||
+                  nominal.parse(key) != null),
     );
   }
 
   bool known(String w) {
     if (mixed(w)) return false;
     final key = _key(w);
-    if (!_knownKey(key)) return false;
+    return _knownKey(key) && _matchesScript(w, key);
+  }
+
+  bool _matchesScript(String w, String key) {
     if (_cyrillic(w)) {
       final expected = transliterator.convert(
         key,
@@ -180,100 +206,210 @@ class LanguageReference {
 
   List<String> unknown(String input) =>
       analyze(input).map((f) => f.word).toSet().toList();
-  List<SpellingFinding> analyze(String input) {
+
+  List<SpellingFinding> analyze(String input, {WritingProfile? profile}) =>
+      _analyze(input, profile);
+
+  /// The editor uses the extended analyzer. Conversion and draft APIs retain
+  /// their existing lookup and suggestion policies.
+  List<SpellingFinding> analyzeSpelling(
+    String input, {
+    required WritingProfile profile,
+  }) => _analyze(input, profile, extended: true);
+
+  List<SpellingFinding> _analyze(
+    String input,
+    WritingProfile? profile, {
+    bool includeCyrillic = false,
+    bool extended = false,
+  }) {
     final findings = <SpellingFinding>[];
-    final recognized = <String, bool>{};
-    final suggestions = <String, List<String>>{};
+    final checked =
+        <String, ({SpellingKind kind, List<String> suggestions})?>{};
     for (final match in _scan.allMatches(input)) {
       if (match[1] == null) continue;
       final word = match[0]!;
-      if (recognized.putIfAbsent(word, () => known(word))) continue;
-      final isMixed = mixed(word);
+      final result = checked.putIfAbsent(
+        word,
+        () => _checkWord(
+          word,
+          profile,
+          includeCyrillic: includeCyrillic,
+          extended: extended,
+        ),
+      );
+      if (result == null) continue;
       findings.add(
         SpellingFinding(
           word,
           match.start,
           match.end,
-          isMixed,
-          isMixed ? [] : suggestions.putIfAbsent(word, () => suggest(word)),
+          mixed(word),
+          result.suggestions,
+          kind: result.kind,
         ),
       );
     }
     return findings;
   }
 
-  List<String> suggest(String word) {
-    final key = _key(word);
-    if (key.length < 3 || key.length > 32 || mixed(word)) return [];
-    final candidates = <String>{};
-    if (_cyrillic(word) && _knownKey(key) && !known(word)) candidates.add(key);
-    void accept(String value) {
-      if (_knownKey(value) && !names.contains(value) && value != key) {
-        candidates.add(value);
-      }
+  ({SpellingKind kind, List<String> suggestions})? _checkWord(
+    String word,
+    WritingProfile? profile, {
+    bool includeCyrillic = false,
+    bool extended = false,
+  }) {
+    if (mixed(word)) return (kind: SpellingKind.error, suggestions: []);
+    final cyrillic = _cyrillic(word);
+    if (!cyrillic && !_latin(word)) return null;
+    if (profile == WritingProfile.cyrillic && !cyrillic ||
+        profile != null &&
+            profile != WritingProfile.cyrillic &&
+            cyrillic &&
+            !includeCyrillic) {
+      return null;
     }
 
-    const alphabet = 'abdefghijklmnopqrstuvxyzʻʼ';
+    final key = _key(word);
+    final existingRule = _officialForms.contains(key)
+        ? null
+        : nominal.orthographicCorrection(key);
+    final baselineKnown = existingRule == null && known(word);
+    final morphologyKnown = extended && _knownMorphology(key);
+    final ruleCorrection =
+        existingRule ??
+        (extended && !baselineKnown && !morphologyKnown
+            ? _extendedMorphology.ruleCorrection(key)
+            : null);
+    // Modifier apostrophes are letters. A typographic closing quote is
+    // punctuation and is left alone by the tokenizer.
+    final danglingMark = !cyrillic && key.endsWith('ʼ');
+    if (ruleCorrection == null &&
+        !danglingMark &&
+        (baselineKnown || morphologyKnown && _matchesScript(word, key))) {
+      if (cyrillic || profile == null || !_regularCase(word)) return null;
+      final composed = UzbekTransliterator.compose(word);
+      final target = profile == WritingProfile.proposedLatin
+          ? _proposed(key)
+          : key;
+      if (canonical(composed).toLowerCase() == target) return null;
+      return (
+        kind: SpellingKind.alphabetSuggestion,
+        suggestions: [_case(word, target)],
+      );
+    }
+
+    final candidates = _suggest(word, key, cyrillic, ruleCorrection, extended);
+    return (
+      kind: ruleCorrection != null || danglingMark
+          ? SpellingKind.error
+          : SpellingKind.unknownWord,
+      suggestions: profile == WritingProfile.proposedLatin && !cyrillic
+          ? candidates.map((s) => _case(s, _proposed(s.toLowerCase()))).toList()
+          : candidates,
+    );
+  }
+
+  List<String> suggest(String word) {
+    final key = _key(word);
+    if (mixed(word)) return [];
+    return _suggest(
+      word,
+      key,
+      _cyrillic(word),
+      _officialForms.contains(key) ? null : nominal.orthographicCorrection(key),
+      false,
+    );
+  }
+
+  List<String> _suggest(
+    String word,
+    String key,
+    bool cyrillic,
+    String? ruleCorrection,
+    bool extended,
+  ) {
+    if (ruleCorrection != null) {
+      final correction = _renderSuggestion(word, ruleCorrection, cyrillic);
+      return correction == null ? [] : [correction];
+    }
+    if (key.length < 3 || key.length > 32) return [];
+    final candidates = <String, int>{};
+    if (cyrillic && _knownKey(key) && !known(word)) candidates[key] = 0;
+    void accept(String value, int cost) {
+      if (value == key || names.contains(value)) return;
+      final known = _knownKey(value);
+      if (!known && !(extended && cost <= 5 && _knownMorphology(value))) return;
+      final score =
+          cost +
+          (_officialForms.contains(value) ? 0 : 1) +
+          (words.contains(value)
+              ? 0
+              : known
+              ? 2
+              : 3);
+      final previous = candidates[value];
+      if (previous == null || score < previous) candidates[value] = score;
+    }
+
+    final letters = 'abcdefghijklmnopqrstuvxyzʻʼ'.split('');
     for (var i = 0; i < key.length; i++) {
-      accept(key.substring(0, i) + key.substring(i + 1));
-      for (final c in alphabet.split('')) {
-        accept(key.substring(0, i) + c + key.substring(i + 1));
+      final letter = key[i];
+      final before = key.substring(0, i);
+      final after = key.substring(i + 1);
+      final duplicate =
+          i > 0 && key[i - 1] == letter ||
+          i + 1 < key.length && key[i + 1] == letter;
+      accept(before + after, duplicate || 'ʻʼ'.contains(letter) ? 2 : 5);
+      for (final c in letters) {
+        final similar = letter == 'h' && c == 'x' || letter == 'x' && c == 'h';
+        accept(before + c + after, similar ? 2 : 6);
       }
-      if (i + 1 < key.length) {
-        accept(
-          key.substring(0, i) + key[i + 1] + key[i] + key.substring(i + 2),
-        );
+      if (i + 1 < key.length && letter != key[i + 1]) {
+        accept(before + key[i + 1] + letter + key.substring(i + 2), 3);
       }
     }
     for (var i = 0; i <= key.length; i++) {
-      for (final c in alphabet.split('')) {
-        accept(key.substring(0, i) + c + key.substring(i));
+      final before = key.substring(0, i);
+      final after = key.substring(i);
+      for (final c in letters) {
+        final duplicate = before.endsWith(c) || after.startsWith(c);
+        accept(before + c + after, duplicate || 'ʻʼ'.contains(c) ? 2 : 5);
       }
     }
-    final sorted = candidates.toList()..sort();
-    return sorted
-        .take(5)
-        .map(
-          (candidate) => _case(
-            word,
-            _cyrillic(word)
-                ? transliterator
-                      .convert(
-                        candidate,
-                        from: UzbekScript.latin,
-                        to: UzbekScript.cyrillic,
-                      )
-                      .text
-                : candidate,
-          ),
-        )
-        .toList();
+    final ranked = candidates.keys.toList()
+      ..sort((a, b) {
+        final score = candidates[a]!.compareTo(candidates[b]!);
+        return score == 0 ? a.compareTo(b) : score;
+      });
+    final suggestions = <String>{};
+    for (final candidate in ranked) {
+      final suggestion = _renderSuggestion(word, candidate, cyrillic);
+      if (suggestion != null) suggestions.add(suggestion);
+      if (suggestions.length == 5) break;
+    }
+    return suggestions.toList();
   }
 
-  /// Ş/Ğ/Ö/Ç suggestions use the same attested lexicon, never invented forms.
-  List<SpellingFinding> analyzeProposed(String input) {
-    final findings = [
-      for (final f in analyze(input))
-        SpellingFinding(f.word, f.start, f.end, f.mixedScript, [
-          for (final s in f.suggestions)
-            _case(f.word, _proposed(s.toLowerCase())),
-        ]),
-    ];
-    final occupied = findings.map((f) => f.start).toSet();
-    for (final match in _scan.allMatches(input)) {
-      if (match[1] == null || occupied.contains(match.start)) continue;
-      final word = match[0]!;
-      if (_cyrillic(word) || !_regularCase(word) || !known(word)) continue;
-      final target = _case(word, _proposed(_oldLatin(word)));
-      if (UzbekTransliterator.compose(word) != target) {
-        findings.add(
-          SpellingFinding(word, match.start, match.end, false, [target]),
-        );
-      }
+  String? _renderSuggestion(String word, String candidate, bool cyrillic) {
+    if (!cyrillic) return _case(word, candidate);
+    final result = transliterator.convert(
+      candidate,
+      from: UzbekScript.latin,
+      to: UzbekScript.cyrillic,
+    );
+    if (result.review.isNotEmpty ||
+        !_cyrillic(result.text) ||
+        mixed(result.text) ||
+        result.text.toLowerCase() == word.toLowerCase()) {
+      return null;
     }
-    findings.sort((a, b) => a.start.compareTo(b.start));
-    return findings;
+    return _case(word, result.text);
   }
+
+  /// Compatibility for callers that check both new Latin and Cyrillic.
+  List<SpellingFinding> analyzeProposed(String input) =>
+      _analyze(input, WritingProfile.proposedLatin, includeCyrillic: true);
 
   ({String text, int changed, int unresolved}) draftProposed(String input) {
     var changed = 0;

@@ -185,7 +185,7 @@ def verify_google(token, audience):
 
 def create_app(database_url=None, audience=None, verifier=verify_google, *, testing=False, telegram_token=None,
                bootstrap=True, serve_web=True, engine_options=None, health_paths=('/health',), transport_policy='direct-https',
-               apple_gateway=None, account_deletion_origin=None, pr_center_root=None, owner_google_subject=None):
+               apple_gateway=None, account_deletion_origin=None, owner_google_subject=None):
     # Only the cloud factory opts in; local policy never follows env/HTTP headers.
     if transport_policy not in ('direct-https', 'render-edge-https'):
         raise ValueError('Invalid transport policy')
@@ -248,15 +248,17 @@ def create_app(database_url=None, audience=None, verifier=verify_google, *, test
             raise HTTPException(403, 'Hisob bloklangan yoki mavjud emas')
         return entry
 
-    def roles_for(session, user_id):
-        roles = get_user_roles(session, user_id)
+    def has_owner_identity(session, user_id):
         expected = owner_google_subject or os.environ.get('USTOZ_OWNER_GOOGLE_SUB', '')
         if testing and not expected:
-            return roles
-        owner = session.scalar(select(Identity.user_id).where(
-            Identity.user_id == user_id, Identity.provider == 'google', Identity.subject == expected)) if expected else None
-        # A DB role, email supplied by the frontend, or username alone is never ownership proof.
-        return roles if owner else {'user'}
+            return True
+        if not expected:
+            return False
+        return session.scalar(select(Identity.user_id).where(
+            Identity.user_id == user_id, Identity.provider == 'google', Identity.subject == expected)) is not None
+
+    def roles_for(session, user_id):
+        return get_user_roles(session, user_id) if has_owner_identity(session, user_id) else {'user'}
 
     def require_role(min_role: str):
         min_level = ROLE_LEVELS[min_role]
@@ -278,13 +280,18 @@ def create_app(database_url=None, audience=None, verifier=verify_google, *, test
         if identity is None:
             uid = str(uuid.uuid4())
             now = int(time.time())
-            session.add(User(id=uid, created_at=now, status='active'))
-            session.flush()
-            session.add_all([Identity(id=str(uuid.uuid4()), user_id=uid,
-                                     provider=provider, subject=subject, linked_at=now),
-                             Profile(user_id=uid, nickname=('uj_' + secrets.token_hex(8)) if provider == 'google' else None), SyncRecord(user_id=uid, revision=0)])
             try:
-                session.commit()
+                session.add(User(id=uid, created_at=now, status='active'))
+                session.flush()
+                session.add_all([
+                    Identity(id=str(uuid.uuid4()), user_id=uid, provider=provider,
+                             subject=subject, linked_at=now),
+                    Profile(user_id=uid, nickname='uj_' + secrets.token_hex(8)
+                            if provider == 'google' else None),
+                    SyncRecord(user_id=uid, revision=0),
+                ])
+                # Keep the new identity, profile and session in one transaction.
+                session.flush()
             except IntegrityError:
                 session.rollback()
                 identity = session.scalar(select(Identity).where(
@@ -294,12 +301,7 @@ def create_app(database_url=None, audience=None, verifier=verify_google, *, test
                 uid = identity.user_id
         else:
             uid = identity.user_id
-            user = session.get(User, uid)
-            if user and user.status == 'blocked':
-                raise HTTPException(403, 'Hisob bloklangan')
-        user = session.get(User, uid)
-        if user is None or user.status != 'active':
-            raise HTTPException(403, 'Hisob faol emas')
+        lock_active_user(session, uid)
         return uid
 
     def issue_session(session,uid,days=30):
@@ -523,6 +525,8 @@ def create_app(database_url=None, audience=None, verifier=verify_google, *, test
         target_user = session.get(User, body.user_id)
         if target_user is None:
             raise HTTPException(404, 'Foydalanuvchi topilmadi.')
+        if not has_owner_identity(session, body.user_id):
+            raise HTTPException(403, 'Boshqaruv vakolati faqat tasdiqlangan loyiha egasiga beriladi.')
         existing = session.scalar(select(UserRole).where(
             UserRole.user_id == body.user_id, UserRole.role == body.role))
         if existing is not None:
@@ -664,8 +668,11 @@ def create_app(database_url=None, audience=None, verifier=verify_google, *, test
         return Response(status_code=204)
 
     @app.post('/v1/auth/logout', status_code=204)
-    def logout(who=Depends(auth), session: Session = Depends(db)):
-        session.delete(who)
+    def logout(authorization: str = Header(default=''), session: Session = Depends(db)):
+        if not authorization.startswith('Bearer ') or not 8 <= len(authorization) <= 256:
+            raise HTTPException(401, 'Kirish talab qilinadi')
+        token_hash = hashlib.sha256(authorization[7:].encode()).hexdigest()
+        session.execute(delete(UserSession).where(UserSession.token_hash == token_hash))
         session.commit()
         return Response(status_code=204)
 
@@ -746,12 +753,6 @@ def create_app(database_url=None, audience=None, verifier=verify_google, *, test
     install_release_routes(app, db, auth, require_role)
     from backend.cv_delivery import install_pdf_routes
     install_pdf_routes(app, auth)
-    from backend.pr_routes import install_pr_routes
-    install_pr_routes(app, auth, transport_policy=transport_policy)
-
-    if pr_center_root is not None:
-        from pr_center.native_api import install_native_routes
-        install_native_routes(app, auth, pr_center_root)
 
     web_root = Path(__file__).resolve().parent.parent / 'build' / 'web'
     if serve_web and web_root.is_dir():

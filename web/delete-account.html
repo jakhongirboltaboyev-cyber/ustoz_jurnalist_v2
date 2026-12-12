@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hisobni o‘chirish — Ustoz jurnalist</title>
+  <style>
+    body { margin: 0; background: #f4f6fa; color: #16233b; font: 1rem/1.55 system-ui, sans-serif; }
+    main { max-width: 42rem; margin: 2rem auto; padding: 1.5rem; background: #fff; border-radius: 1rem; }
+    h1, h2 { line-height: 1.2; }
+    h2 { font-size: 1.2rem; margin-top: 1.5rem; }
+    a { color: #154487; }
+    button { padding: .65rem 1rem; border: 0; border-radius: .5rem; background: #173c75; color: #fff; font: inherit; }
+    button:disabled { opacity: .65; }
+    #delete { background: #a51d30; }
+    #google-button { margin-top: .75rem; }
+    #status { min-height: 1.55em; }
+    @media (max-width: 45rem) { main { margin: 1rem; } }
+  </style>
+  <script src="/delete-account.js" defer></script>
+</head>
+<body>
+  <main>
+    <p><strong>Ustoz jurnalist</strong></p>
+    <h1>Hisobni o‘chirish</h1>
+    <p>Bu amal hisobingiz, profil, serverga sinxronlangan dars natijalari va CV, hamda chat xabarlaringizni o‘chiradi. Hisob sessiyalari yopiladi. Amalni qaytarib bo‘lmaydi.</p>
+    <p>Qurilmangizdagi alohida fayllar, ovoz yozuvlari va eksport qilingan nusxalarni qurilmaning o‘zidan boshqaring.</p>
+
+    <section aria-labelledby="google">
+      <h2 id="google">Google bilan bog‘langan hisob</h2>
+      <p>Ustoz jurnalist’da ishlatgan Google hisobini tanlang. So‘ng o‘chirishni alohida tasdiqlang.</p>
+      <button type="button" id="start">Google orqali tasdiqlashni boshlash</button>
+      <div id="google-button"></div>
+      <div id="confirmation" hidden>
+        <p id="selected-account"></p>
+        <button type="button" id="delete">Hisobni butunlay o‘chirish</button>
+        <button type="button" id="cancel">Bekor qilish</button>
+      </div>
+      <p id="status" role="status" aria-live="polite"></p>
+      <noscript><p>Brauzerda Google orqali tasdiqlash uchun JavaScript kerak.</p></noscript>
+    </section>
+
+    <section aria-labelledby="other">
+      <h2 id="other">Telegram yoki Apple orqali kirganmisiz?</h2>
+      <p>Faqat Telegram bilan bog‘langan hisob uchun <a href="https://t.me/ustozjurnalistbot">Ustoz jurnalist botini</a> oching. Mini App’da <strong>Mening akkauntim → Akkauntni o‘chirish</strong> bo‘limidan foydalaning.</p>
+      <p>Apple orqali kirilgan hisob uchun iOS ilovasida <strong>Mening akkauntim → Akkauntni o‘chirish</strong> bo‘limidan foydalaning.</p>
+    </section>
+    <p><a href="/privacy.html">Maxfiylik siyosati</a></p>
+  </main>
+</body>
+</html>

@@ -136,9 +136,7 @@ class _AccountPageState extends State<AccountPage> {
               }
             }),
           ),
-        if (!c.signedIn &&
-            c.canLoginPrimary &&
-            !(kIsWeb && AccountController.clientId.isNotEmpty))
+        if (!c.signedIn && c.canLoginPrimary)
           FilledButton.icon(
             onPressed: working || c.busy ? null : () => action(c.login),
             icon: const Icon(Icons.login),

@@ -10,7 +10,6 @@ import '../pages/tools.dart';
 import 'learning.dart';
 import 'workshop.dart';
 import 'notiqlik/session.dart';
-import 'pr/page.dart';
 
 class EcosystemHome extends StatefulWidget {
   final DemoState state;
@@ -138,8 +137,6 @@ class _EcosystemHomeState extends State<EcosystemHome> {
           context,
           NotiqlikHost(state: widget.state, entry: NotiqlikEntry.suflyor),
         );
-      case WorkshopService.pr:
-        openPage(context, PrPage(state: widget.state));
     }
   }
 }

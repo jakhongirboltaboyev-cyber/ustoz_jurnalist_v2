@@ -147,13 +147,16 @@ class AccountController extends ChangeNotifier {
   Timer? timer;
   FileRepository? local, queue, metadata;
   String sessionProvider = 'telegram';
-  String get providerLabel => sessionProvider == 'google' ? 'Google' : 'Telegram';
+  String get providerLabel =>
+      sessionProvider == 'google' ? 'Google' : 'Telegram';
   String get loginLabel => 'Telegram bilan kirish';
   String get setupMessage =>
       'Ilovani @ustozjurnalistbot orqali oching. HTTPS server sozlangan bo‘lishi kerak.';
   bool get configured =>
-      base.startsWith('https://') && (telegramInitData.isNotEmpty || clientId.isNotEmpty);
-  bool get canLoginPrimary => configured;
+      base.startsWith('https://') &&
+      (telegramInitData.isNotEmpty || clientId.isNotEmpty);
+  bool get canLoginPrimary =>
+      base.startsWith('https://') && telegramInitData.isNotEmpty;
   bool get canLoginApple => false;
   bool get canLinkApple => false;
   bool get isAppleLinked => identities.any((i) => i['provider'] == 'apple');
@@ -161,7 +164,8 @@ class AccountController extends ChangeNotifier {
   Future<void> linkAppleInteractive() async =>
       throw UnsupportedError('Native iOS only');
   bool get canLinkGoogle => configured && signedIn;
-  bool get canLinkTelegram => base.startsWith('https://') && telegramInitData.isNotEmpty;
+  bool get canLinkTelegram =>
+      base.startsWith('https://') && telegramInitData.isNotEmpty;
   bool get signedIn => uid != null && token != null;
   bool get accountActive => bound && signedIn;
   String? storageUid;
@@ -201,16 +205,6 @@ class AccountController extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> _repositories() async {
-    if (uid == null || !RegExp(r'^[a-f0-9-]{36}$').hasMatch(uid!)) {
-      throw const FormatException('Akkaunt identifikatori yaroqsiz');
-    }
-    final prefix = 'ustoz.account.$uid';
-    local = FileRepository('$prefix.snapshot');
-    queue = FileRepository('$prefix.outbox');
-    metadata = FileRepository('$prefix.meta');
-  }
-
   Future<void> _meta(int revision) async => metadata!.write({
     'schemaVersion': 1,
     'revision': revision,
@@ -218,118 +212,128 @@ class AccountController extends ChangeNotifier {
     'nickname': nickname,
     'avatar': avatar,
   });
-  Future<void> login() async {
-    if (!configured) {
-      message = 'Hisobga kirish hozir mavjud emas. Mehmon rejimi ishlaydi.';
-      notifyListeners();
-      return;
-    }
-    if (busy) return;
-    busy = true;
-    notifyListeners();
-    try {
-      final response = await AccountApi(base).call(
-        'POST',
-        '/v1/auth/telegram',
-        data: {'init_data': telegramInitData},
-      );
-      roles = [];
-      identities = [];
-      status = 'active';
-      uid = response['user_id'];
-      token = response['session_token'];
-      await _repositories();
-      final me = await AccountApi(base).call('GET', '/v1/me', token: token);
-      nickname = me['nickname'];
-      avatar = me['avatar'];
-      final prior = await metadata!.read();
-      bound = prior?['bound'] == true;
-      active = guest;
-      storageUid = null;
-      if (bound) {
-        active = await DemoState.restore(
-          QueuedAccountRepository(local!, queue!, _queued),
-        );
-        storageUid = bound ? uid : null;
-      }
-      if (bound) {
-        await captureExistingModules(
-          active,
-          'account:$base:$uid',
-          localOnly: true,
-        );
-      }
-      await _meta((prior?['revision'] as int?) ?? 0);
-      await fetchAccountDetails();
-      message = bound
-          ? 'Akkaunt ochildi.'
-          : 'Akkaunt ochildi. Ma’lumotlarni bog‘lash usulini tanlang.';
-    } catch (_) {
-      uid = null;
-      token = null;
-      bound = false;
-      active = guest;
-      storageUid = null;
-      message = 'Telegram kirishi bajarilmadi. Botni yopib, qayta oching yoki keyinroq urinib ko‘ring. Lokal nusxa saqlandi.';
-    }
-    busy = false;
-    notifyListeners();
-  }
+  Future<void> login() => _login(
+    provider: 'telegram',
+    enabled: canLoginPrimary,
+    data: {'init_data': telegramInitData},
+  );
 
-  Future<void> loginGoogleCredential(String credential) async {
-    if (!base.startsWith('https://') || clientId.isEmpty) {
+  Future<void> loginGoogleCredential(String credential) => _login(
+    provider: 'google',
+    enabled: base.startsWith('https://') && clientId.isNotEmpty,
+    data: {'id_token': credential},
+  );
+
+  Future<void> _login({
+    required String provider,
+    required bool enabled,
+    required Map<String, dynamic> data,
+  }) async {
+    if (busy || !initialized || signedIn || _disposed) return;
+    if (!enabled) {
       message = 'Hisobga kirish hozir mavjud emas. Mehmon rejimi ishlaydi.';
       notifyListeners();
       return;
     }
-    if (busy) return;
     busy = true;
     notifyListeners();
+    String? candidateToken;
+    DemoState? candidateState;
     try {
-      final response = await AccountApi(base)
-          .call('POST', '/v1/auth/google', data: {'id_token': credential});
-      roles = [];
-      identities = [];
-      status = 'active';
-      sessionProvider = 'google';
-      uid = response['user_id'];
-      token = response['session_token'];
-      await _repositories();
-      final me = await AccountApi(base).call('GET', '/v1/me', token: token);
-      nickname = me['nickname'];
-      avatar = me['avatar'];
-      final prior = await metadata!.read();
-      bound = prior?['bound'] == true;
-      active = guest;
-      storageUid = null;
-      if (bound) {
-        active = await DemoState.restore(
-          QueuedAccountRepository(local!, queue!, _queued),
-        );
-        storageUid = bound ? uid : null;
+      final api = _api();
+      final response = await api.call('POST', '/v1/auth/$provider', data: data);
+      candidateToken = response['session_token'] as String?;
+      final candidateUid = response['user_id'];
+      if (candidateToken == null ||
+          candidateToken.isEmpty ||
+          candidateUid is! String ||
+          !RegExp(r'^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$')
+              .hasMatch(candidateUid)) {
+        throw const FormatException('Invalid account session');
       }
-      if (bound) {
+      if (_disposed) throw StateError('Account controller disposed');
+      final account = await api.call(
+        'GET',
+        '/v1/me/account',
+        token: candidateToken,
+      );
+      if (account['user_id'] != candidateUid || account['status'] != 'active') {
+        throw const FormatException('Account session mismatch');
+      }
+      final identityResult = await api.call(
+        'GET',
+        '/v1/me/identities',
+        token: candidateToken,
+      );
+      final candidateIdentities = (identityResult['identities'] as List)
+          .map((entry) => Map<String, dynamic>.from(entry as Map))
+          .toList();
+      if (!candidateIdentities.any((entry) => entry['provider'] == provider)) {
+        throw const FormatException('Session provider is absent from account');
+      }
+      final candidateRoles = List<String>.from(account['roles'] as List);
+      final candidateNickname = account['nickname'] as String?;
+      final candidateAvatar = account['avatar'] as String?;
+      final prefix = 'ustoz.account.$candidateUid';
+      final candidateLocal = FileRepository('$prefix.snapshot');
+      final candidateQueue = FileRepository('$prefix.outbox');
+      final candidateMeta = FileRepository('$prefix.meta');
+      final prior = await candidateMeta.read();
+      final candidateBound = prior?['bound'] == true;
+      if (candidateBound) {
+        candidateState = await DemoState.restore(
+          QueuedAccountRepository(candidateLocal, candidateQueue, _queued),
+        );
+        if (candidateState.readOnly) {
+          throw StateError('Account repository is not ready');
+        }
         await captureExistingModules(
-          active,
-          'account:$base:$uid',
+          candidateState,
+          'account:$base:$candidateUid',
           localOnly: true,
         );
       }
-      await _meta((prior?['revision'] as int?) ?? 0);
-      await fetchAccountDetails();
+      if (_disposed) throw StateError('Account controller disposed');
+      await candidateMeta.write({
+        'schemaVersion': 1,
+        'revision': (prior?['revision'] as int?) ?? 0,
+        'bound': candidateBound,
+        'nickname': candidateNickname,
+        'avatar': candidateAvatar,
+      });
+      if (_disposed) throw StateError('Account controller disposed');
+      uid = candidateUid;
+      token = candidateToken;
+      sessionProvider = provider;
+      nickname = candidateNickname;
+      avatar = candidateAvatar;
+      identities = candidateIdentities;
+      roles = candidateRoles;
+      status = 'active';
+      local = candidateLocal;
+      queue = candidateQueue;
+      metadata = candidateMeta;
+      bound = candidateBound;
+      storageUid = candidateBound ? candidateUid : null;
+      active = candidateState ?? guest;
+      conflict = false;
       message = bound
           ? 'Akkaunt ochildi.'
           : 'Akkaunt ochildi. Ma’lumotlarni bog‘lash usulini tanlang.';
     } catch (_) {
-      uid = null;
-      token = null;
-      bound = false;
-      active = guest;
-      storageUid = null;
-      message = 'Google kirishi bajarilmadi. Internetni tekshirib qayta urining. Lokal nusxa saqlandi.';
+      candidateState?.dispose();
+      if (candidateToken != null && candidateToken.isNotEmpty) {
+        try {
+          await _api().call('POST', '/v1/auth/logout', token: candidateToken);
+        } catch (_) {
+          debugPrint('Pending account session could not be revoked.');
+        }
+      }
+      message = 'Kirish bajarilmadi. Hisob, internet va serverni tekshiring. Lokal nusxa saqlandi.';
+    } finally {
+      busy = false;
+      if (!_disposed) notifyListeners();
     }
-    busy = false;
-    notifyListeners();
   }
 
   Future<void> revokeOtherSessions() async {
@@ -399,6 +403,13 @@ class AccountController extends ChangeNotifier {
     if (_disposed || token != requestedToken || uid != requestedUid) return;
     token = null;
     roles = [];
+    identities = [];
+    nickname = null;
+    avatar = null;
+    active = guest;
+    storageUid = null;
+    bound = false;
+    conflict = false;
     message = reason;
     notifyListeners();
   }
@@ -720,14 +731,11 @@ class AccountController extends ChangeNotifier {
     }
     await active.flush();
     final deletingUid = uid;
+    final outgoingToken = token;
     String? cleanupNotice;
-    if (token != null) {
-      // Require confirmation of server revocation before claiming logout.
-      await AccountApi(base).call(
-        deleteAccount ? 'DELETE' : 'POST',
-        deleteAccount ? '/v1/me' : '/v1/auth/logout',
-        token: token,
-      );
+    if (deleteAccount) {
+      if (outgoingToken == null) throw const AccountExpired();
+      await _api().call('DELETE', '/v1/me', token: outgoingToken);
     }
     if (deleteAccount && deletingUid != null) {
       try {
@@ -753,6 +761,18 @@ class AccountController extends ChangeNotifier {
             ? 'Hisob va unga tegishli brauzer nusxalari o‘chirildi. Mehmon ma’lumotlari saqlandi.'
             : 'Akkaunt yopildi. Lokal nusxalar saqlandi.');
     notifyListeners();
+    if (!deleteAccount && outgoingToken != null) {
+      try {
+        await _api().call('POST', '/v1/auth/logout', token: outgoingToken);
+      } on AccountExpired {
+        // Older servers return 401 for an already expired or revoked session.
+      } catch (_) {
+        if (!_disposed && token == null && !busy) {
+          message = 'Lokal akkaunt yopildi. Server sessiyasi bekor qilingani tasdiqlanmadi.';
+          notifyListeners();
+        }
+      }
+    }
   }
 
   @override

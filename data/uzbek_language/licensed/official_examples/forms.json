@@ -4471,5 +4471,27 @@
       }
     ],
     "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "eʼlon",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 32,
+        "url": "https://www.lex.uz/uz/docs/-1625271"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
+  },
+  {
+    "form": "masʼul",
+    "references": [
+      {
+        "source_id": "law_orthography",
+        "rule": 32,
+        "url": "https://www.lex.uz/uz/docs/-1625271"
+      }
+    ],
+    "status": "official_text_attestation_not_lemma_or_expert_review"
   }
 ]

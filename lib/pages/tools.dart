@@ -14,8 +14,14 @@ import '../ui/design.dart';
 export '../features/cv_editor.dart' show CvPage;
 
 List<SpellingFinding> _checkSpellingInBackground(
-  (LanguageReference, String) args,
-) => args.$1.analyzeProposed(args.$2);
+  (LanguageReference, String, WritingProfile) args,
+) => args.$1.analyzeSpelling(args.$2, profile: args.$3);
+
+const _spellingProfiles = {
+  WritingProfile.latin: 'Amaldagi lotin',
+  WritingProfile.proposedLatin: 'Yangi lotin (Ş, Ğ, Ö, Ç)',
+  WritingProfile.cyrillic: 'Kirill',
+};
 
 class AnalysisPage extends StatefulWidget {
   final LanguageReference? reference;
@@ -33,7 +39,7 @@ class _AnalysisPageState extends State<AnalysisPage> {
   final journeyRouteId = DateTime.now().microsecondsSinceEpoch.toString();
   bool failed = false;
   SpellingFinding? selected;
-  int unresolved = 0;
+  WritingProfile profile = WritingProfile.latin;
   @override
   void initState() {
     super.initState();
@@ -57,6 +63,16 @@ class _AnalysisPageState extends State<AnalysisPage> {
     }
   }
 
+  void _clearCheck() {
+    controller.clearAnnotations();
+    setState(() {
+      checkGeneration++;
+      checking = false;
+      checked = false;
+      selected = null;
+    });
+  }
+
   Future<void> _check() async {
     if (reference == null) return;
     if (controller.text.trim().isEmpty) {
@@ -64,13 +80,18 @@ class _AnalysisPageState extends State<AnalysisPage> {
       return;
     }
     final text = controller.text;
+    final activeProfile = profile;
     final generation = ++checkGeneration;
     setState(() => checking = true);
     List<SpellingFinding> findings;
     try {
       findings = text.length > 200
-          ? await compute(_checkSpellingInBackground, (reference!, text))
-          : reference!.analyzeProposed(text);
+          ? await compute(_checkSpellingInBackground, (
+              reference!,
+              text,
+              activeProfile,
+            ))
+          : reference!.analyzeSpelling(text, profile: activeProfile);
     } catch (_) {
       if (mounted && generation == checkGeneration) {
         setState(() => checking = false);
@@ -109,7 +130,6 @@ class _AnalysisPageState extends State<AnalysisPage> {
       checking = false;
       checked = true;
       selected = findings.isEmpty ? null : findings.first;
-      unresolved = findings.length - controller.marked.length;
     });
   }
 
@@ -129,13 +149,19 @@ class _AnalysisPageState extends State<AnalysisPage> {
     _check();
   }
 
+  String _findingLabel(SpellingKind kind) => switch (kind) {
+    SpellingKind.error => 'Imlo xatosi',
+    SpellingKind.unknownWord => 'Lug‘atda aniqlanmagan shakl',
+    SpellingKind.alphabetSuggestion => 'Yozuv tavsiyasi',
+  };
+
   void _serviceInfo() {
     showDialog<void>(
       context: context,
       builder: (context) => AlertDialog(
         title: const Text('Imlo tekshiruvi haqida'),
         content: const Text(
-          'Faqat so‘zlar imlosi tekshiriladi. Matn mazmuni baholanmaydi va internetga yuborilmaydi. Qizil belgi — tekshirish tavsiyasi, yakuniy hukm emas. Ismlar, joy nomlari va yangi terminlar lug‘atda bo‘lmasligi mumkin. Taklif faqat o‘zingiz tanlasangiz qo‘llanadi.',
+          'Faqat so‘zlar imlosi tekshiriladi. Matn mazmuni baholanmaydi va internetga yuborilmaydi. Qizil chiziq imlo qoidasiga zid joyni, nuqtali chiziq lug‘atda aniqlanmagan so‘zni, tekis chiziq yozuv tavsiyasini ko‘rsatadi. Tanlangan yozuvdan boshqa alifbodagi so‘zlar o‘tkazib yuboriladi, bitta so‘zdagi aralash yozuv belgilanadi. Taklif faqat o‘zingiz tanlasangiz qo‘llanadi.',
         ),
         actions: [
           TextButton(
@@ -158,11 +184,13 @@ class _AnalysisPageState extends State<AnalysisPage> {
     title: 'Tahlilchi — faqat imlo',
     children: [
       Text(
-        'Yangi lotin va kirill imlosi',
+        'Imlo tekshiruvi',
         style: Theme.of(context).textTheme.headlineMedium,
       ),
       Text(
-        'Ş, Ğ, Ö, Ç yozuvi va kirilldagi so‘zlarni tekshiring. Ehtimoliy xatolar qizil belgilanadi, taxminiy variantlar pastda chiqadi. ${reference == null ? 'Lokal lug‘at yuklanmoqda.' : 'Lokal lug‘at: ${reference!.words.length} tayanch shakl.'} Ism yoki termin lug‘atda bo‘lmasligi mumkin.',
+        reference == null
+            ? 'Lokal lug‘at yuklanmoqda.'
+            : 'Lokal lug‘at: ${reference!.words.length} tayanch shakl.',
       ),
       Align(
         alignment: Alignment.centerLeft,
@@ -182,27 +210,34 @@ class _AnalysisPageState extends State<AnalysisPage> {
         ),
       ),
       const SizedBox(height: 20),
+      DropdownButtonFormField<WritingProfile>(
+        initialValue: profile,
+        isExpanded: true,
+        decoration: const InputDecoration(labelText: 'Tekshiruv yozuvi'),
+        items: [
+          for (final entry in _spellingProfiles.entries)
+            DropdownMenuItem(value: entry.key, child: Text(entry.value)),
+        ],
+        onChanged: (value) {
+          if (value == null || value == profile) return;
+          profile = value;
+          _clearCheck();
+        },
+      ),
+      const SizedBox(height: 12),
       TextField(
         controller: controller,
         minLines: 6,
         maxLines: 12,
         maxLength: 5000,
         decoration: const InputDecoration(labelText: 'Imlo uchun matn'),
-        onChanged: (_) {
-          controller.clearAnnotations();
-          setState(() {
-            checkGeneration++;
-            checking = false;
-            checked = false;
-            selected = null;
-          });
-        },
+        onChanged: (_) => _clearCheck(),
         onTap: () {
           WidgetsBinding.instance.addPostFrameCallback((_) {
             if (!mounted) return;
             final offset = controller.selection.extentOffset;
-            for (final finding in controller.marked) {
-              if (offset >= finding.start && offset <= finding.end) {
+            for (final finding in controller.findings) {
+              if (offset >= finding.start && offset < finding.end) {
                 setState(() => selected = finding);
                 return;
               }
@@ -232,12 +267,18 @@ class _AnalysisPageState extends State<AnalysisPage> {
           padding: const EdgeInsets.only(top: 12),
           child: Text(
             controller.marked.isEmpty
-                ? 'Lokal bazada belgilanadigan xato topilmadi. Bu matn to‘liq tekshirildi degani emas.'
-                : '${controller.marked.length} ta tekshiriladigan joy qizil bilan belgilandi.',
+                ? 'Tanlangan yozuvda qoidaga zid shakl topilmadi.'
+                : '${controller.marked.length} ta imlo xatosi qizil bilan belgilandi.',
           ),
         ),
-        if (unresolved > 0)
-          Text('$unresolved ta so‘z bo‘yicha bazada yetarli ma’lumot yo‘q.'),
+        for (final kind in [
+          SpellingKind.unknownWord,
+          SpellingKind.alphabetSuggestion,
+        ])
+          if (controller.findings.any((f) => f.kind == kind))
+            Text(
+              '${controller.findings.where((f) => f.kind == kind).length} ta ${_findingLabel(kind).toLowerCase()}.',
+            ),
         if (selected != null)
           Card(
             child: Padding(
@@ -246,7 +287,7 @@ class _AnalysisPageState extends State<AnalysisPage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Tekshiring: ${selected!.word}',
+                    '${_findingLabel(selected!.kind)} · ${selected!.word}',
                     style: const TextStyle(fontWeight: FontWeight.bold),
                   ),
                   if (selected!.mixedScript)
@@ -269,9 +310,7 @@ class _AnalysisPageState extends State<AnalysisPage> {
                     ),
                   ],
                   if (selected!.suggestions.isEmpty && !selected!.mixedScript)
-                    const Text(
-                      'Ishonchli variant topilmadi. Ism, termin yoki yozilishni qo‘lda tekshiring.',
-                    ),
+                    const Text('Tuzatish varianti topilmadi.'),
                   if (controller.findings.length > 1)
                     TextButton(
                       onPressed: () {

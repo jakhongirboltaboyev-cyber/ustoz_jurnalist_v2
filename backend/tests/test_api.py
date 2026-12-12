@@ -37,6 +37,7 @@ def test_login_stable_subject_and_logout(client):
     assert a['session_token'] != b['session_token']
     assert client.get('/v1/me', headers=h).status_code == 200
     assert client.post('/v1/auth/logout', headers=h).status_code == 204
+    assert client.post('/v1/auth/logout', headers=h).status_code == 204
     assert client.get('/v1/me', headers=h).status_code == 401
 
 
@@ -68,6 +69,20 @@ def test_sync_isolation_retry_and_conflict(client):
     assert client.put('/v1/sync', headers=h, json=body).status_code == 409
     assert client.get('/v1/sync?user_id=other', headers=h).json()['snapshot']['cv']['name']=='Private'
     assert client.put('/v1/sync', headers=h, json={**body,'user_id':'other'}).status_code == 422
+
+
+def test_delayed_mutation_cannot_replace_newer_revision(client):
+    _, headers = login(client)
+    first = {'base_revision': 0, 'mutation_id': 'mutation-replay-001',
+             'snapshot': {'schemaVersion': 1, 'cv': {'about': 'first'}}}
+    second = {'base_revision': 1, 'mutation_id': 'mutation-replay-002',
+              'snapshot': {'schemaVersion': 1, 'cv': {'about': 'second'}}}
+    assert client.put('/v1/sync', headers=headers, json=first).json() == {'revision': 1}
+    assert client.put('/v1/sync', headers=headers, json=second).json() == {'revision': 2}
+    assert client.put('/v1/sync', headers=headers, json=first).status_code == 409
+    assert client.get('/v1/sync', headers=headers).json() == {
+        'revision': 2, 'snapshot': second['snapshot'],
+    }
 
 
 def test_same_mutation_cannot_change_payload(client):

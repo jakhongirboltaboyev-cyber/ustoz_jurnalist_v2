@@ -196,6 +196,7 @@ class AccountController extends ChangeNotifier {
   String status = 'active';
   bool _disposed = false;
   bool initialized = false;
+  bool _initializing = false;
   bool bound = false, busy = false, conflict = false;
   String message = 'Mehmon rejimi. Ma’lumotlar shu qurilmada.';
   Timer? timer;
@@ -239,82 +240,62 @@ class AccountController extends ChangeNotifier {
   }
   AccountApi _api() => _apiFactory(base);
   Future<void> initialize() async {
+    if (_initializing || initialized) return;
+    _initializing = true;
     try {
       root = await getApplicationSupportDirectory();
       final saved = await secure.read(key: 'ustoz-session');
       if (saved != null) {
-        final s = jsonDecode(saved);
-        if (s['server'] != base) {
+        final session = jsonDecode(saved) as Map<String, dynamic>;
+        if (session['server'] != base) {
           throw const FormatException('Server binding mismatch');
         }
-        uid = s['uid'];
-        token = s['token'];
-        sessionProvider = s['provider'] as String? ?? 'google';
-        appleSubject = s['appleSubject'] as String?;
+        final provider = session['provider'] as String? ?? 'google';
+        final subject = session['appleSubject'] as String?;
         if (Platform.isIOS &&
-            sessionProvider == 'apple' &&
-            appleSubject != null) {
-          final status = await SignInWithApple.getCredentialState(
-            appleSubject!,
-          );
-          if (status != CredentialState.authorized) {
-            await secure.delete(key: 'ustoz-session');
-            uid = null;
-            token = null;
-          }
+            provider == 'apple' &&
+            subject != null &&
+            await SignInWithApple.getCredentialState(subject) !=
+                CredentialState.authorized) {
+          throw const AccountExpired();
         }
-        if (uid != null && RegExp(r'^[a-f0-9-]{36}$').hasMatch(uid!)) {
-          await _repositories();
-          final m = await metadata!.read();
-          bound = m?['bound'] == true;
-          nickname = m?['nickname'];
-          avatar = m?['avatar'];
-          if (bound) {
-            active = await DemoState.restore(
-              QueuedAccountRepository(local!, queue!, _queued),
-            );
-            storageUid = bound ? uid : null;
-          }
-          await fetchAccountDetails();
-        } else {
-          uid = null;
-          token = null;
-        }
+        await _acceptSession(
+          {'user_id': session['uid'], 'session_token': session['token']},
+          provider: provider,
+          subject: subject,
+          restoring: true,
+        );
       }
+    } on AccountExpired {
+      await _removeStoredSession();
+      message = 'Sessiya tugagan. Qayta kiring. Lokal qoralamalar saqlandi.';
+    } on AccountForbidden {
+      await _removeStoredSession();
+      message = 'Hisobga kirish cheklangan. Lokal qoralamalar saqlandi.';
     } catch (_) {
-      message =
-          'Himoyalangan akkaunt xotirasi ochilmadi. Lokal rejim saqlandi.';
-      uid = null;
-      token = null;
-      bound = false;
+      message = 'Saqlangan sessiyani tekshirib bo‘lmadi. Qayta kiring. Lokal qoralamalar saqlandi.';
+    } finally {
+      _initializing = false;
+      if (!_disposed) {
+        timer = Timer.periodic(const Duration(seconds: 30), (_) => sync());
+        initialized = true;
+        notifyListeners();
+      }
     }
-    if (hasLocalAccount) {
-      await captureExistingModules(
-        active,
-        'account:$base:$storageUid',
-        localOnly: true,
-      );
+  }
+
+  Future<void> _removeStoredSession() async {
+    try {
+      await secure.delete(key: 'ustoz-session');
+    } catch (_) {
+      debugPrint('Account secure storage could not remove an invalid session.');
     }
-    timer = Timer.periodic(const Duration(seconds: 30), (_) => sync());
-    initialized = true;
-    notifyListeners();
   }
 
   void _queued() {
     if (busy) return; // Do not publish a half-completed account transition.
     message = 'O‘zgarishlar telefonda saqlandi. Sinxronlash kutilmoqda.';
     notifyListeners();
-  }
-
-  Future<void> _repositories() async {
-    if (uid == null || !RegExp(r'^[a-f0-9-]{36}$').hasMatch(uid!)) {
-      throw const FormatException('Akkaunt identifikatori yaroqsiz');
-    }
-    final dir = Directory('${root.path}/accounts/$uid');
-    await dir.create(recursive: true);
-    local = FileRepository(File('${dir.path}/ecosystem-v1.json'));
-    queue = FileRepository(File('${dir.path}/outbox.json'));
-    metadata = FileRepository(File('${dir.path}/sync-meta.json'));
   }
 
   Future<void> _meta(int revision) async => metadata!.write({
@@ -330,7 +311,7 @@ class AccountController extends ChangeNotifier {
       notifyListeners();
       return;
     }
-    if (busy) return;
+    if (busy || !initialized || signedIn) return;
     busy = true;
     notifyListeners();
     try {
@@ -369,7 +350,7 @@ class AccountController extends ChangeNotifier {
       message = 'Kirish bajarilmadi. Internet, Google va server sozlamalarini tekshiring.';
     }
     busy = false;
-    notifyListeners();
+    if (!_disposed) notifyListeners();
   }
 
   Future<void> _acceptSession(
@@ -377,49 +358,117 @@ class AccountController extends ChangeNotifier {
     required String provider,
     String? subject,
     String? photo,
+    bool restoring = false,
   }) async {
-    roles = [];
-    identities = [];
-    status = 'active';
-    uid = response['user_id'];
-    token = response['session_token'];
-    sessionProvider = provider;
-    appleSubject = subject;
-    await secure.write(
-      key: 'ustoz-session',
-      value: jsonEncode({
-        'uid': uid,
-        'token': token,
-        'server': base,
-        'provider': provider,
-        'appleSubject': subject,
-      }),
-    );
-    await _repositories();
-    final me = await _api().call('GET', '/v1/me', token: token);
-    nickname = me['nickname'];
-    avatar = me['avatar'] ?? photo;
-    final prior = await metadata!.read();
-    bound = prior?['bound'] == true;
-    active = bound
-        ? await DemoState.restore(
-            QueuedAccountRepository(local!, queue!, _queued),
-          )
-        : guest;
-    storageUid = bound ? uid : null;
-    if (bound) {
-      await captureExistingModules(
-        active,
-        'account:$base:$uid',
-        localOnly: true,
-      );
+    final candidateUid = response['user_id'];
+    final candidateToken = response['session_token'];
+    if (candidateUid is! String ||
+        !RegExp(r'^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$')
+            .hasMatch(candidateUid) ||
+        candidateToken is! String ||
+        candidateToken.isEmpty) {
+      throw const FormatException('Invalid account session');
     }
-    await _meta((prior?['revision'] as int?) ?? 0);
-    await fetchAccountDetails();
-    if (signedIn) {
+    DemoState? candidateState;
+    try {
+      final api = _api();
+      final account = await api.call(
+        'GET',
+        '/v1/me/account',
+        token: candidateToken,
+      );
+      if (account['user_id'] != candidateUid || account['status'] != 'active') {
+        throw const FormatException('Account session mismatch');
+      }
+      final identityResult = await api.call(
+        'GET',
+        '/v1/me/identities',
+        token: candidateToken,
+      );
+      final candidateIdentities = (identityResult['identities'] as List)
+          .map((entry) => Map<String, dynamic>.from(entry as Map))
+          .toList();
+      if (!candidateIdentities.any((entry) => entry['provider'] == provider)) {
+        throw const FormatException('Session provider is absent from account');
+      }
+      final candidateRoles = List<String>.from(account['roles'] as List);
+      final dir = Directory('${root.path}/accounts/$candidateUid');
+      await dir.create(recursive: true);
+      final candidateLocal = FileRepository(
+        File('${dir.path}/ecosystem-v1.json'),
+      );
+      final candidateQueue = FileRepository(File('${dir.path}/outbox.json'));
+      final candidateMeta = FileRepository(File('${dir.path}/sync-meta.json'));
+      final prior = await candidateMeta.read();
+      final candidateBound = prior?['bound'] == true;
+      final candidateNickname = account['nickname'] as String?;
+      final candidateAvatar = (account['avatar'] as String?) ?? photo;
+      if (candidateBound) {
+        candidateState = await DemoState.restore(
+          QueuedAccountRepository(candidateLocal, candidateQueue, _queued),
+        );
+        if (candidateState.readOnly) {
+          throw StateError('Account repository is not ready');
+        }
+        await captureExistingModules(
+          candidateState,
+          'account:$base:$candidateUid',
+          localOnly: true,
+        );
+      }
+      await candidateMeta.write({
+        'schemaVersion': 1,
+        'revision': (prior?['revision'] as int?) ?? 0,
+        'bound': candidateBound,
+        'nickname': candidateNickname,
+        'avatar': candidateAvatar,
+      });
+      if (_disposed) throw StateError('Account controller disposed');
+      if (!restoring) {
+        await secure.write(
+          key: 'ustoz-session',
+          value: jsonEncode({
+            'uid': candidateUid,
+            'token': candidateToken,
+            'server': base,
+            'provider': provider,
+            'appleSubject': subject,
+          }),
+        );
+        if (_disposed) {
+          await _removeStoredSession();
+          throw StateError('Account controller disposed');
+        }
+      }
+      uid = candidateUid;
+      token = candidateToken;
+      sessionProvider = provider;
+      appleSubject = subject;
+      roles = candidateRoles;
+      identities = candidateIdentities;
+      status = 'active';
+      nickname = candidateNickname;
+      avatar = candidateAvatar;
+      local = candidateLocal;
+      queue = candidateQueue;
+      metadata = candidateMeta;
+      bound = candidateBound;
+      active = candidateState ?? guest;
+      storageUid = candidateBound ? candidateUid : null;
+      conflict = false;
       message = bound
           ? 'Akkaunt ochildi.'
           : 'Akkaunt ochildi. Lokal yoki server ma’lumotini tanlang.';
+    } catch (_) {
+      candidateState?.dispose();
+      if (!restoring) {
+        try {
+          await _api().call('POST', '/v1/auth/logout', token: candidateToken);
+        } catch (_) {
+          debugPrint('Pending account session could not be revoked.');
+        }
+      }
+      rethrow;
     }
   }
 
@@ -449,7 +498,7 @@ class AccountController extends ChangeNotifier {
   }
 
   Future<void> loginApple() async {
-    if (busy) return;
+    if (busy || !initialized || signedIn) return;
     busy = true;
     notifyListeners();
     try {
@@ -470,7 +519,7 @@ class AccountController extends ChangeNotifier {
       message = 'Apple kirishini bajarib bo‘lmadi. Hisob, internet va server sozlamalarini tekshiring.';
     } finally {
       busy = false;
-      notifyListeners();
+      if (!_disposed) notifyListeners();
     }
   }
 
@@ -556,6 +605,13 @@ class AccountController extends ChangeNotifier {
     if (_disposed || token != requestedToken || uid != requestedUid) return;
     token = null;
     roles = [];
+    identities = [];
+    nickname = null;
+    avatar = null;
+    active = guest;
+    storageUid = null;
+    bound = false;
+    conflict = false;
     message = reason;
     try {
       await secure.delete(key: 'ustoz-session');
