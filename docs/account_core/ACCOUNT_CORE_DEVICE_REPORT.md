@@ -20,7 +20,7 @@ OAuth APK o‘rnatilib, ilovaning Google tugmasi orqali Android Google Play Serv
 
 - Abituriyent testida test endi sahifadagi haqiqiy checkboxlarni bosib, faollashgan yakunlash tugmasini kutadi. Retry’da esse yakunlandi va qayta ochildi, suhbat ssenariysi hamda fixture ma’lumotlar ajratilishi PASS bo‘ldi (`/private/tmp/ustoz-emulator-admission-retry.log`).
 - Journey sinovida Tahlilchi bazasi asinxron yuklanishini kutish qo‘shildi. Headless Android 16 API 36 AVD (`Ustoz_Language_V1_Test_20261102`, emulator-5556) guest/recommendation/progress/Notiqlik/Tahlilchi/O‘girish/Suflyor oqimini bajardi: `JOURNEY_DEVICE:PASS` (`/private/tmp/ustoz-emulator-hostgpu-regressions.log`).
-- Shu emulatordagi Suflyor scroll up/down/left/right va lokal screenshot PASS. Native `RECORD_AUDIO` oynasida “While using the app” tanlangach haqiqiy 46,941 baytli OGG yozuvi yaratildi va qayta ijro qilindi; SAF orqali Downloads’ga saqlandi va Android share sheet ochildi. Hech qanday recipient tanlanmadi. Ssenariy to‘liq PASS (`/private/tmp/ustoz-emulator-suflyor-device.log`).
+- Shu emulatordagi Suflyor scroll up/down/left/right va lokal screenshot PASS. Native `RECORD_AUDIO` oynasida “While using the app” tanlangach haqiqiy 46,783 baytli OGG yozuvi yaratildi va qayta ijro qilindi; SAF orqali Downloads’ga saqlandi va Android share sheet ochildi. Hech qanday recipient tanlanmadi. Ssenariy to‘liq PASS (`/private/tmp/ustoz-emulator-suflyor-device.log`).
 - ADB orqali permission prompt’ni ko‘rish va aniq test ilovasiga “While using the app” berish zarur bo‘ldi; keyingi yozuvda emulator audio input real fayl yaratdi. Bu debug emulator sinovi production device mic quality’ni tasdiqlamaydi.
 
 ## Kutilayotgan foydalanuvchi amali
