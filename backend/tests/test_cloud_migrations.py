@@ -1,7 +1,11 @@
+from pathlib import Path
+
 import pytest
 from sqlalchemy import create_engine, inspect, text
 from sqlalchemy.exc import SQLAlchemyError
+from alembic import command
 from alembic.autogenerate import compare_metadata
+from alembic.config import Config
 from alembic.migration import MigrationContext
 from backend.app import Base
 from backend.apple_auth import AppleBase
@@ -33,6 +37,29 @@ def test_readiness_requires_session_storage(tmp_path):
             connection.execute(text('DROP TABLE user_sessions'))
         with pytest.raises(SQLAlchemyError):
             schema_ready(engine)
+    finally:
+        engine.dispose()
+
+
+def test_upgrade_from_community_preserves_account_profile(deployment_url):
+    engine = create_engine(deployment_url)
+    try:
+        config = Config(str(Path(__file__).resolve().parents[2] / 'alembic.ini'))
+        with engine.begin() as connection:
+            config.attributes['connection'] = connection
+            command.upgrade(config, '0004_community')
+            connection.execute(text("INSERT INTO users(id) VALUES ('upgrade-account-fixture')"))
+            connection.execute(text(
+                "INSERT INTO profiles(user_id, nickname) VALUES ('upgrade-account-fixture', 'upgrade_fixture')"
+            ))
+
+        migrate(deployment_url, testing=True)
+        with engine.connect() as connection:
+            assert connection.execute(text('SELECT version_num FROM alembic_version')).scalar_one() == '0005_apple_credentials'
+            assert connection.execute(text(
+                "SELECT nickname FROM profiles WHERE user_id = 'upgrade-account-fixture'"
+            )).scalar_one() == 'upgrade_fixture'
+        schema_ready(engine)
     finally:
         engine.dispose()
 

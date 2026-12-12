@@ -1,10 +1,11 @@
 from concurrent.futures import ThreadPoolExecutor
+from threading import Barrier
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine,select,func
 from sqlalchemy.orm import Session
 from backend.cloud_migrate import migrate
-from backend.app import create_app,User
+from backend.app import create_app, Identity, Profile, SyncRecord, User, UserSession
 from backend.community_models import ChatMessage
 
 @pytest.fixture
@@ -24,6 +25,37 @@ def test_postgres_parallel_chat_idempotence(pg_system):
   results=list(pool.map(lambda _:c.post('/v1/community/messages',headers=h,json=body),range(2)))
  assert [r.status_code for r in results]==[200,200]
  assert len(c.get('/v1/community/messages',headers=h).json()['items'])==1
+
+
+def test_postgres_parallel_first_google_login(pg_system):
+    client, _, _ = pg_system
+    subject = 'postgres-parallel-google-fixture'
+    start = Barrier(20, timeout=10)
+
+    def login(_):
+        start.wait()
+        return client.post('/v1/auth/google', json={'id_token': subject})
+
+    with ThreadPoolExecutor(max_workers=20) as pool:
+        responses = list(pool.map(login, range(20)))
+
+    assert [response.status_code for response in responses] == [200] * 20
+    payloads = [response.json() for response in responses]
+    users = {payload['user_id'] for payload in payloads}
+    assert len(users) == 1
+    assert len({payload['session_token'] for payload in payloads}) == 20
+    user_id = users.pop()
+    with Session(client.app.state.engine) as db:
+        identity = db.scalars(select(Identity).where(
+            Identity.provider == 'google', Identity.subject == subject,
+        )).one()
+        assert identity.user_id == user_id
+        assert db.get(User, user_id) is not None
+        assert db.get(Profile, user_id) is not None
+        assert db.get(SyncRecord, user_id).revision == 0
+        assert db.scalar(select(func.count()).select_from(UserSession).where(
+            UserSession.user_id == user_id,
+        )) == 20
 
 
 def test_postgres_parallel_chat_rate_limit(pg_system):

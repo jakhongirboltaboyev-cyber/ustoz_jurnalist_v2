@@ -196,14 +196,14 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('workshop-analysis')));
       await tester.pumpAndSettle();
       expect(find.byType(AnalysisPage), findsOneWidget);
+      final checkSpelling = find.widgetWithText(
+        FilledButton,
+        'Imlo tekshirish',
+      );
       await waitFor(
         () =>
-            tester
-                .widget<FilledButton>(
-                  find.widgetWithText(FilledButton, 'Imlo tekshirish'),
-                )
-                .onPressed !=
-            null,
+            checkSpelling.evaluate().isNotEmpty &&
+            tester.widget<FilledButton>(checkSpelling).onPressed != null,
       );
       await tester.enterText(find.byType(TextField), 'sаlom');
       FocusManager.instance.primaryFocus?.unfocus();

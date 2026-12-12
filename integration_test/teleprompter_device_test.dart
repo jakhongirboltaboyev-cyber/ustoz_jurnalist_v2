@@ -42,7 +42,8 @@ void main() {
           'Bugun yangilikni aniq, tushunarli va ravon yetkazamiz. ';
       await tester.enterText(
         find.byKey(const ValueKey('prompter-input')),
-        sample * 3,
+        // Keep enough scroll runway on tall emulator viewports to test pause.
+        sample * 11,
       );
       FocusManager.instance.primaryFocus?.unfocus();
       await tester.pumpAndSettle();
@@ -81,10 +82,18 @@ void main() {
         final before = scroll.offset;
         expect(await WakelockPlus.enabled, true);
         await tester.tap(find.byTooltip('Boshlash'));
-        await tester.pump();
-        await tester.pump(const Duration(seconds: 1));
+        for (var frame = 0; frame < 20 && scroll.offset == before; frame++) {
+          await tester.pump(const Duration(milliseconds: 100));
+        }
         expect((scroll.offset - before) * direction.sign, greaterThan(0));
-        await tester.tap(find.byTooltip('Pauza'));
+        final pause = find.byTooltip('Pauza');
+        expect(
+          pause,
+          findsOneWidget,
+          reason: '${direction.name}: offset=${scroll.offset}, '
+              'extent=${scroll.position.maxScrollExtent}',
+        );
+        await tester.tap(pause);
         await tester.pumpAndSettle();
         final paused = scroll.offset;
         await tester.pump(const Duration(milliseconds: 500));

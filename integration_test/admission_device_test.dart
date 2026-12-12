@@ -82,11 +82,30 @@ void main() {
         'Kirish, asosiy fikr va xulosaning izchilligini ko‘rdim',
         'Javobimning mavzuga mosligini tekshirdim',
       ]) {
-        await tapText(text);
+        final criterion = find.widgetWithText(CheckboxListTile, text);
+        await tester.ensureVisible(criterion);
+        await tester.pumpAndSettle();
+        await tester.tap(criterion);
+        await tester.pumpAndSettle();
+        expect(tester.widget<CheckboxListTile>(criterion).value, isTrue);
       }
       await shot('02-intro-practice');
+      final finishLesson = find.widgetWithText(
+        FilledButton,
+        'Dars va amaliy savolni yakunlash',
+      );
+      expect(tester.widget<FilledButton>(finishLesson).onPressed, isNotNull);
       await tapText('Dars va amaliy savolni yakunlash');
+      // A settled animation can precede completion of the native file write.
+      final completionDeadline = DateTime.now().add(
+        const Duration(seconds: 10),
+      );
+      while (DateTime.now().isBefore(completionDeadline) &&
+          !((await repo.read())!['completed'] as List).contains('esse_nima')) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
       expect((await repo.read())!['completed'], contains('esse_nima'));
+      await tester.pumpAndSettle();
       await tapText('Amaliy esse yozish ustaxonasi');
       await fill(
         'Mahalliy muammo haqida shaxsiy qoralama. Sinov nusxasi, haqiqiy foydalanuvchi natijasi emas.',
