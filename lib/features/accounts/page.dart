@@ -24,6 +24,7 @@ class AccountPage extends StatefulWidget {
 class _AccountPageState extends State<AccountPage> {
   final nick = TextEditingController();
   bool working = false;
+  int _actionGeneration = 0;
   AccountController get c => widget.controller;
 
   @override
@@ -36,6 +37,7 @@ class _AccountPageState extends State<AccountPage> {
 
   @override
   void dispose() {
+    c.cancelLogin(notify: false);
     nick.dispose();
     super.dispose();
   }
@@ -61,6 +63,7 @@ class _AccountPageState extends State<AccountPage> {
       false;
 
   Future<void> action(Future<void> Function() fn) async {
+    final generation = ++_actionGeneration;
     setState(() => working = true);
     try {
       await fn();
@@ -90,7 +93,9 @@ class _AccountPageState extends State<AccountPage> {
         );
       }
     }
-    if (mounted) setState(() => working = false);
+    if (mounted && generation == _actionGeneration) {
+      setState(() => working = false);
+    }
   }
 
   @override
@@ -127,10 +132,15 @@ class _AccountPageState extends State<AccountPage> {
         if (!c.configured) Text(c.setupMessage),
         if (kIsWeb && !c.signedIn && AccountController.clientId.isNotEmpty)
           GoogleWebLoginButton(
+            key: ValueKey(c.loginCancellationCount),
             clientId: AccountController.clientId,
             onCredential: (credential) => action(() async {
+              final cancellationCount = c.loginCancellationCount;
               await c.loginGoogleCredential(credential);
-              if (!context.mounted) return;
+              if (!context.mounted ||
+                  cancellationCount != c.loginCancellationCount) {
+                return;
+              }
               if (c.signedIn && Navigator.of(context).canPop()) {
                 Navigator.of(context).pop();
               }
@@ -148,6 +158,17 @@ class _AccountPageState extends State<AccountPage> {
             icon: const Icon(Icons.apple),
             label: const Text('Apple bilan kirish'),
           ),
+        if (c.loginInProgress) ...[
+          const LinearProgressIndicator(),
+          TextButton(
+            onPressed: () {
+              _actionGeneration++;
+              c.cancelLogin();
+              setState(() => working = false);
+            },
+            child: const Text('Kirishni bekor qilish'),
+          ),
+        ],
         if (c.signedIn) ...[
           OutlinedButton.icon(
             onPressed: working || c.busy

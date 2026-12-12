@@ -195,6 +195,28 @@ class AccountController extends ChangeNotifier {
   List<String> roles = [];
   String status = 'active';
   bool _disposed = false;
+  Object? _loginAttempt;
+  int loginCancellationCount = 0;
+  bool get loginInProgress => _loginAttempt != null;
+
+  bool _ownsLogin(Object attempt) =>
+      !_disposed && identical(_loginAttempt, attempt);
+
+  void _checkLogin(Object attempt) {
+    if (!_ownsLogin(attempt)) throw StateError('Login attempt ended');
+  }
+
+  void cancelLogin({bool notify = true}) {
+    if (!loginInProgress) return;
+    _loginAttempt = null;
+    loginCancellationCount++;
+    busy = false;
+    message = 'Kirish bekor qilindi. Lokal ma’lumotlar saqlandi.';
+    if (notify && !_disposed) notifyListeners();
+  }
+
+  bool _providerOpen = false, _writingCredential = false;
+
   bool initialized = false;
   bool _initializing = false;
   bool bound = false, busy = false, conflict = false;
@@ -311,12 +333,22 @@ class AccountController extends ChangeNotifier {
       notifyListeners();
       return;
     }
-    if (busy || !initialized || signedIn) return;
+    if (busy ||
+        !initialized ||
+        signedIn ||
+        _disposed ||
+        _providerOpen ||
+        _writingCredential) {
+      return;
+    }
+    final attempt = Object();
+    _loginAttempt = attempt;
     busy = true;
     notifyListeners();
     try {
       accountEndpoint(base, '/v1/me');
       await AccountApi(base).call('GET', '/health');
+      _checkLogin(attempt);
       message = 'HTTPS serverga ulandi. Google akkauntni tanlang.';
       notifyListeners();
       _googleInit ??= GoogleSignIn.instance.initialize(
@@ -324,7 +356,15 @@ class AccountController extends ChangeNotifier {
         clientId: Platform.isIOS ? iosClientId : null,
       );
       await _googleInit;
-      final google = await GoogleSignIn.instance.authenticate();
+      _checkLogin(attempt);
+      _providerOpen = true;
+      final GoogleSignInAccount google;
+      try {
+        google = await GoogleSignIn.instance.authenticate();
+      } finally {
+        _providerOpen = false;
+      }
+      _checkLogin(attempt);
       final idToken = google.authentication.idToken;
       if (idToken == null) {
         throw const GoogleSignInException(
@@ -337,20 +377,27 @@ class AccountController extends ChangeNotifier {
       await _acceptSession(
         response,
         provider: 'google',
+        attempt: attempt,
         photo: google.photoUrl,
       );
     } on GoogleSignInException catch (error) {
       debugPrint('Google Sign-In failed: ${error.code.name}');
-      message = googleSignInFailureMessage(error, isIOS: Platform.isIOS);
+      if (_ownsLogin(attempt)) {
+        message = googleSignInFailureMessage(error, isIOS: Platform.isIOS);
+      }
     } on HandshakeException {
-      message = 'Server HTTPS sertifikati tasdiqlanmadi. Xavfsiz ulanish sozlamalarini tekshiring.';
+      if (_ownsLogin(attempt)) message = 'Server HTTPS sertifikati tasdiqlanmadi. Xavfsiz ulanish sozlamalarini tekshiring.';
     } on SocketException {
-      message = 'MacBook serveriga ulanilmadi. Lokal xizmatlar ishlashda davom etadi.';
+      if (_ownsLogin(attempt)) message = 'MacBook serveriga ulanilmadi. Lokal xizmatlar ishlashda davom etadi.';
     } catch (_) {
-      message = 'Kirish bajarilmadi. Internet, Google va server sozlamalarini tekshiring.';
+      if (_ownsLogin(attempt)) message = 'Kirish bajarilmadi. Internet, Google va server sozlamalarini tekshiring.';
+    } finally {
+      if (_ownsLogin(attempt)) {
+        _loginAttempt = null;
+        busy = false;
+        notifyListeners();
+      }
     }
-    busy = false;
-    if (!_disposed) notifyListeners();
   }
 
   Future<void> _acceptSession(
@@ -359,7 +406,13 @@ class AccountController extends ChangeNotifier {
     String? subject,
     String? photo,
     bool restoring = false,
+    Object? attempt,
   }) async {
+    void checkPending() {
+      if (_disposed) throw StateError('Account controller disposed');
+      if (attempt != null) _checkLogin(attempt);
+    }
+
     final candidateUid = response['user_id'];
     final candidateToken = response['session_token'];
     if (candidateUid is! String ||
@@ -371,12 +424,14 @@ class AccountController extends ChangeNotifier {
     }
     DemoState? candidateState;
     try {
+      checkPending();
       final api = _api();
       final account = await api.call(
         'GET',
         '/v1/me/account',
         token: candidateToken,
       );
+      checkPending();
       if (account['user_id'] != candidateUid || account['status'] != 'active') {
         throw const FormatException('Account session mismatch');
       }
@@ -385,6 +440,7 @@ class AccountController extends ChangeNotifier {
         '/v1/me/identities',
         token: candidateToken,
       );
+      checkPending();
       final candidateIdentities = (identityResult['identities'] as List)
           .map((entry) => Map<String, dynamic>.from(entry as Map))
           .toList();
@@ -394,12 +450,14 @@ class AccountController extends ChangeNotifier {
       final candidateRoles = List<String>.from(account['roles'] as List);
       final dir = Directory('${root.path}/accounts/$candidateUid');
       await dir.create(recursive: true);
+      checkPending();
       final candidateLocal = FileRepository(
         File('${dir.path}/ecosystem-v1.json'),
       );
       final candidateQueue = FileRepository(File('${dir.path}/outbox.json'));
       final candidateMeta = FileRepository(File('${dir.path}/sync-meta.json'));
       final prior = await candidateMeta.read();
+      checkPending();
       final candidateBound = prior?['bound'] == true;
       final candidateNickname = account['nickname'] as String?;
       final candidateAvatar = (account['avatar'] as String?) ?? photo;
@@ -407,6 +465,7 @@ class AccountController extends ChangeNotifier {
         candidateState = await DemoState.restore(
           QueuedAccountRepository(candidateLocal, candidateQueue, _queued),
         );
+        checkPending();
         if (candidateState.readOnly) {
           throw StateError('Account repository is not ready');
         }
@@ -416,6 +475,7 @@ class AccountController extends ChangeNotifier {
           localOnly: true,
         );
       }
+      checkPending();
       await candidateMeta.write({
         'schemaVersion': 1,
         'revision': (prior?['revision'] as int?) ?? 0,
@@ -423,21 +483,26 @@ class AccountController extends ChangeNotifier {
         'nickname': candidateNickname,
         'avatar': candidateAvatar,
       });
-      if (_disposed) throw StateError('Account controller disposed');
+      checkPending();
       if (!restoring) {
-        await secure.write(
-          key: 'ustoz-session',
-          value: jsonEncode({
-            'uid': candidateUid,
-            'token': candidateToken,
-            'server': base,
-            'provider': provider,
-            'appleSubject': subject,
-          }),
-        );
-        if (_disposed) {
+        _writingCredential = true;
+        try {
+          await secure.write(
+            key: 'ustoz-session',
+            value: jsonEncode({
+              'uid': candidateUid,
+              'token': candidateToken,
+              'server': base,
+              'provider': provider,
+              'appleSubject': subject,
+            }),
+          );
+          checkPending();
+        } catch (_) {
           await _removeStoredSession();
-          throw StateError('Account controller disposed');
+          rethrow;
+        } finally {
+          _writingCredential = false;
         }
       }
       uid = candidateUid;
@@ -472,11 +537,12 @@ class AccountController extends ChangeNotifier {
     }
   }
 
-  Future<Map<String, dynamic>> _appleCredential() async {
+  Future<Map<String, dynamic>> _appleCredential({Object? attempt}) async {
     if (!canLoginApple) {
       throw UnsupportedError('Apple kirishi hali sozlanmagan');
     }
     final challenge = await _api().call('POST', '/v1/auth/apple/challenge');
+    if (attempt != null) _checkLogin(attempt);
     final credential = await SignInWithApple.getAppleIDCredential(
       scopes: [
         AppleIDAuthorizationScopes.email,
@@ -498,11 +564,27 @@ class AccountController extends ChangeNotifier {
   }
 
   Future<void> loginApple() async {
-    if (busy || !initialized || signedIn) return;
+    if (busy ||
+        !initialized ||
+        signedIn ||
+        _disposed ||
+        _providerOpen ||
+        _writingCredential) {
+      return;
+    }
+    final attempt = Object();
+    _loginAttempt = attempt;
     busy = true;
     notifyListeners();
     try {
-      final payload = await _appleCredential();
+      _providerOpen = true;
+      final Map<String, dynamic> payload;
+      try {
+        payload = await _appleCredential(attempt: attempt);
+      } finally {
+        _providerOpen = false;
+      }
+      _checkLogin(attempt);
       final response = await _api().call(
         'POST',
         '/v1/auth/apple',
@@ -511,15 +593,19 @@ class AccountController extends ChangeNotifier {
       await _acceptSession(
         response,
         provider: 'apple',
+        attempt: attempt,
         subject: response['apple_subject'] as String?,
       );
     } on SignInWithAppleAuthorizationException {
-      message = 'Apple kirishi bekor qilindi yoki Apple hisobi tayyor emas. Qoralamalar saqlandi.';
+      if (_ownsLogin(attempt)) message = 'Apple kirishi bekor qilindi yoki Apple hisobi tayyor emas. Qoralamalar saqlandi.';
     } catch (_) {
-      message = 'Apple kirishini bajarib bo‘lmadi. Hisob, internet va server sozlamalarini tekshiring.';
+      if (_ownsLogin(attempt)) message = 'Apple kirishini bajarib bo‘lmadi. Hisob, internet va server sozlamalarini tekshiring.';
     } finally {
-      busy = false;
-      if (!_disposed) notifyListeners();
+      if (_ownsLogin(attempt)) {
+        _loginAttempt = null;
+        busy = false;
+        notifyListeners();
+      }
     }
   }
 
@@ -974,6 +1060,10 @@ class AccountController extends ChangeNotifier {
   }
 
   Future<void> logout({bool deleteAccount = false}) async {
+    if (loginInProgress && !deleteAccount) {
+      cancelLogin();
+      return;
+    }
     if (busy) {
       throw const AccountBadRequest(
         'Sinxronlash tugashini kuting va qayta urining.',

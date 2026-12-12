@@ -1,5 +1,6 @@
 import pytest
 from sqlalchemy import create_engine, inspect, text
+from sqlalchemy.exc import SQLAlchemyError
 from alembic.autogenerate import compare_metadata
 from alembic.migration import MigrationContext
 from backend.app import Base
@@ -7,6 +8,7 @@ from backend.apple_auth import AppleBase
 from backend.webhook_models import WebhookBase
 from backend.admin_models import AdminBase
 from backend.baseline_models import BaselineBase
+from backend.cloud import schema_ready
 from backend.cloud_migrate import migrate
 from backend.cloud_config import CloudSettings, validate_database_url
 
@@ -19,6 +21,20 @@ def test_empty_upgrade_is_repeatable_and_matches_models(deployment_url):
         assert c.execute(text('SELECT version_num FROM alembic_version')).scalar()=='0005_apple_credentials'
         assert compare_metadata(MigrationContext.configure(c),[Base.metadata,WebhookBase.metadata,AdminBase.metadata,AppleBase.metadata])==[]
     engine.dispose()
+
+
+def test_readiness_requires_session_storage(tmp_path):
+    url = f"sqlite:///{tmp_path / 'missing-sessions.sqlite'}"
+    migrate(url, testing=True)
+    engine = create_engine(url)
+    try:
+        schema_ready(engine)
+        with engine.begin() as connection:
+            connection.execute(text('DROP TABLE user_sessions'))
+        with pytest.raises(SQLAlchemyError):
+            schema_ready(engine)
+    finally:
+        engine.dispose()
 
 
 def test_restored_schema_requires_adoption_and_keeps_data(deployment_url):

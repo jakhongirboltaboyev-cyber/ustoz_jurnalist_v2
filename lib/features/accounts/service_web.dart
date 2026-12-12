@@ -48,7 +48,7 @@ class AccountApi {
     Map<String, dynamic>? data,
   }) async {
     final endpoint = accountEndpoint(base, path);
-    final response = http.Request(method, endpoint);
+    final response = http.Request(method, endpoint)..followRedirects = false;
     response.headers['Content-Type'] = 'application/json';
     if (token != null) response.headers['Authorization'] = 'Bearer $token';
     if (data != null) response.body = jsonEncode(data);
@@ -141,6 +141,26 @@ class AccountController extends ChangeNotifier {
   List<String> roles = [];
   String status = 'active';
   bool _disposed = false;
+  Object? _loginAttempt;
+  int loginCancellationCount = 0;
+  bool get loginInProgress => _loginAttempt != null;
+
+  bool _ownsLogin(Object attempt) =>
+      !_disposed && identical(_loginAttempt, attempt);
+
+  void _checkLogin(Object attempt) {
+    if (!_ownsLogin(attempt)) throw StateError('Login attempt ended');
+  }
+
+  void cancelLogin({bool notify = true}) {
+    if (!loginInProgress) return;
+    _loginAttempt = null;
+    loginCancellationCount++;
+    busy = false;
+    message = 'Kirish bekor qilindi. Lokal ma’lumotlar saqlandi.';
+    if (notify && !_disposed) notifyListeners();
+  }
+
   bool initialized = false;
   bool bound = false, busy = false, conflict = false;
   String message = 'Mehmon rejimi. Ma’lumotlar shu qurilmada.';
@@ -235,6 +255,8 @@ class AccountController extends ChangeNotifier {
       notifyListeners();
       return;
     }
+    final attempt = Object();
+    _loginAttempt = attempt;
     busy = true;
     notifyListeners();
     String? candidateToken;
@@ -251,12 +273,13 @@ class AccountController extends ChangeNotifier {
               .hasMatch(candidateUid)) {
         throw const FormatException('Invalid account session');
       }
-      if (_disposed) throw StateError('Account controller disposed');
+      _checkLogin(attempt);
       final account = await api.call(
         'GET',
         '/v1/me/account',
         token: candidateToken,
       );
+      _checkLogin(attempt);
       if (account['user_id'] != candidateUid || account['status'] != 'active') {
         throw const FormatException('Account session mismatch');
       }
@@ -265,6 +288,7 @@ class AccountController extends ChangeNotifier {
         '/v1/me/identities',
         token: candidateToken,
       );
+      _checkLogin(attempt);
       final candidateIdentities = (identityResult['identities'] as List)
           .map((entry) => Map<String, dynamic>.from(entry as Map))
           .toList();
@@ -279,11 +303,13 @@ class AccountController extends ChangeNotifier {
       final candidateQueue = FileRepository('$prefix.outbox');
       final candidateMeta = FileRepository('$prefix.meta');
       final prior = await candidateMeta.read();
+      _checkLogin(attempt);
       final candidateBound = prior?['bound'] == true;
       if (candidateBound) {
         candidateState = await DemoState.restore(
           QueuedAccountRepository(candidateLocal, candidateQueue, _queued),
         );
+        _checkLogin(attempt);
         if (candidateState.readOnly) {
           throw StateError('Account repository is not ready');
         }
@@ -293,7 +319,7 @@ class AccountController extends ChangeNotifier {
           localOnly: true,
         );
       }
-      if (_disposed) throw StateError('Account controller disposed');
+      _checkLogin(attempt);
       await candidateMeta.write({
         'schemaVersion': 1,
         'revision': (prior?['revision'] as int?) ?? 0,
@@ -301,7 +327,7 @@ class AccountController extends ChangeNotifier {
         'nickname': candidateNickname,
         'avatar': candidateAvatar,
       });
-      if (_disposed) throw StateError('Account controller disposed');
+      _checkLogin(attempt);
       uid = candidateUid;
       token = candidateToken;
       sessionProvider = provider;
@@ -329,10 +355,13 @@ class AccountController extends ChangeNotifier {
           debugPrint('Pending account session could not be revoked.');
         }
       }
-      message = 'Kirish bajarilmadi. Hisob, internet va serverni tekshiring. Lokal nusxa saqlandi.';
+      if (_ownsLogin(attempt)) message = 'Kirish bajarilmadi. Hisob, internet va serverni tekshiring. Lokal nusxa saqlandi.';
     } finally {
-      busy = false;
-      if (!_disposed) notifyListeners();
+      if (_ownsLogin(attempt)) {
+        _loginAttempt = null;
+        busy = false;
+        notifyListeners();
+      }
     }
   }
 
@@ -706,7 +735,7 @@ class AccountController extends ChangeNotifier {
       _invalidateSession(
         requestedToken,
         requestedUid,
-        'Sessiya tugagan. Botni qayta ochib kiring. Lokal nusxa saqlandi.',
+        'Sessiya tugagan. Qayta kiring. Lokal nusxa saqlandi.',
       );
     } on AccountForbidden {
       _invalidateSession(
@@ -724,6 +753,10 @@ class AccountController extends ChangeNotifier {
   }
 
   Future<void> logout({bool deleteAccount = false}) async {
+    if (loginInProgress && !deleteAccount) {
+      cancelLogin();
+      return;
+    }
     if (busy) {
       throw const AccountBadRequest(
         'Sinxronlash tugashini kuting va qayta urining.',
