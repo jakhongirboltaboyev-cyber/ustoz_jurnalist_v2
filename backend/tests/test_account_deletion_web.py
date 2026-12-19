@@ -74,6 +74,9 @@ def confirm(client, proof, sub, **token_overrides):
 
 
 def test_public_page_and_script_from_cloud_static_mount(client):
+    canonical = client.get('/delete-account')
+    assert canonical.status_code == 200
+    assert 'Ustoz jurnalist' in canonical.text
     response = client.get('/delete-account.html')
     assert response.status_code == 200
     assert 'Ustoz jurnalist' in response.text

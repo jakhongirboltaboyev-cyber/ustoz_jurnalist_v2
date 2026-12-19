@@ -7,6 +7,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from fastapi import Response, Request
+from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy import text
 from starlette.middleware.trustedhost import TrustedHostMiddleware
@@ -115,7 +116,7 @@ def create_app(*, settings=None, sender=None, testing=False, web_root=None):
             # Never log SQL parameters, Telegram payloads, URLs or exceptions.
             logging.getLogger(__name__).warning('Cloud request failed; private details suppressed')
             return Response('Service temporarily unavailable', status_code=503)
-        if request.url.path == '/delete-account.html':
+        if request.url.path in ('/delete-account', '/delete-account.html'):
             response.headers['X-Frame-Options'] = 'DENY'
             response.headers['Referrer-Policy'] = 'strict-origin-when-cross-origin'
             response.headers['Cross-Origin-Opener-Policy'] = 'same-origin-allow-popups'
@@ -132,5 +133,10 @@ def create_app(*, settings=None, sender=None, testing=False, web_root=None):
                        allowed_hosts=[urlsplit(origin).hostname], www_redirect=False)
     app.add_middleware(CloudTransportMiddleware, origin=origin, mode=settings.transport)
     app.state.public_origin = origin
+    # Google Play requires a stable, public account-deletion URL. Keep the
+    # legacy .html address working while exposing the requested canonical path.
+    @app.get('/delete-account', include_in_schema=False)
+    async def delete_account_page():
+        return FileResponse(root / 'delete-account.html', media_type='text/html')
     app.mount('/', StaticFiles(directory=root, html=True), name='miniapp')
     return app
