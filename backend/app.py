@@ -14,6 +14,7 @@ from fastapi.staticfiles import StaticFiles
 from backend.telegram_auth import verify_telegram
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Request, Response
+from fastapi.responses import FileResponse
 from google.auth.transport.requests import Request as GoogleRequest
 from google.oauth2 import id_token
 from pydantic import BaseModel, ConfigDict, Field, field_validator
@@ -757,5 +758,8 @@ def create_app(database_url=None, audience=None, verifier=verify_google, *, test
     web_root = Path(__file__).resolve().parent.parent / 'build' / 'web'
     if serve_web and web_root.is_dir():
         # Only the compiled public directory is exposed, never source or .env.
+        @app.api_route('/privacy-policy', methods=['GET', 'HEAD'], include_in_schema=False)
+        async def privacy_policy_page():
+            return FileResponse(web_root / 'privacy-policy.html', media_type='text/html')
         app.mount('/', StaticFiles(directory=web_root, html=True), name='miniapp')
     return app
