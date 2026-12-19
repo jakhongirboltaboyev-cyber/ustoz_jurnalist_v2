@@ -33,7 +33,7 @@ def client(deployment_url, tmp_path, monkeypatch):
     web_root = tmp_path / 'flutter-web'
     web_root.mkdir()
     (web_root / 'index.html').write_text('Flutter web fixture')
-    for name in ('delete-account.html', 'delete-account.js', 'privacy.html'):
+    for name in ('delete-account.html', 'delete-account.js', 'privacy.html', 'privacy-policy.html'):
         shutil.copyfile(WEB_SOURCE / name, web_root / name)
 
     settings = CloudSettings(deployment_url, '123456789:synthetic-test-bot',
@@ -87,6 +87,12 @@ def test_public_page_and_script_from_cloud_static_mount(client):
     assert client.head('/delete-account.html').status_code == 200
     assert client.get('/delete-account.js').status_code == 200
     assert '/delete-account.html' in client.get('/privacy.html').text
+    policy = client.get('/privacy-policy')
+    assert policy.status_code == 200
+    assert 'Ustoz Jurnalist' in policy.text
+    assert '/delete-account' in policy.text
+    assert 'English' in policy.text
+    assert client.head('/privacy-policy').status_code == 200
     assert client.get(CONFIRM).status_code == 404  # The static mount handles unmatched GETs.
     assert client.get('/ready').status_code == 200
     assert client.delete('/v1/me').status_code == 401

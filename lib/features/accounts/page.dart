@@ -107,7 +107,7 @@ class _AccountPageState extends State<AccountPage> {
       children: [
         TextButton.icon(
           onPressed: () => launchUrl(
-            Uri.parse('${AccountController.base}/privacy.html'),
+            Uri.parse('${AccountController.base}/privacy-policy'),
             mode: LaunchMode.externalApplication,
           ),
           icon: const Icon(Icons.privacy_tip_outlined),

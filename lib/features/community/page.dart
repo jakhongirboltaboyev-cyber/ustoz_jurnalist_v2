@@ -328,7 +328,7 @@ class _CommunityChatState extends State<CommunityChat>
             ),
             TextButton(
               onPressed: () => launchUrl(
-                Uri.parse('${AccountController.base}/privacy.html'),
+                Uri.parse('${AccountController.base}/privacy-policy'),
                 mode: LaunchMode.externalApplication,
               ),
               child: const Text('Maxfiylik'),

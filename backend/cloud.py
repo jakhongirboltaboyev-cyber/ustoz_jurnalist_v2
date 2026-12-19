@@ -116,7 +116,7 @@ def create_app(*, settings=None, sender=None, testing=False, web_root=None):
             # Never log SQL parameters, Telegram payloads, URLs or exceptions.
             logging.getLogger(__name__).warning('Cloud request failed; private details suppressed')
             return Response('Service temporarily unavailable', status_code=503)
-        if request.url.path in ('/delete-account', '/delete-account.html'):
+        if request.url.path in ('/delete-account', '/delete-account.html', '/privacy-policy', '/privacy-policy.html'):
             response.headers['X-Frame-Options'] = 'DENY'
             response.headers['Referrer-Policy'] = 'strict-origin-when-cross-origin'
             response.headers['Cross-Origin-Opener-Policy'] = 'same-origin-allow-popups'
@@ -138,5 +138,8 @@ def create_app(*, settings=None, sender=None, testing=False, web_root=None):
     @app.get('/delete-account', include_in_schema=False)
     async def delete_account_page():
         return FileResponse(root / 'delete-account.html', media_type='text/html')
+    @app.api_route('/privacy-policy', methods=['GET', 'HEAD'], include_in_schema=False)
+    async def privacy_policy_page():
+        return FileResponse(root / 'privacy-policy.html', media_type='text/html')
     app.mount('/', StaticFiles(directory=root, html=True), name='miniapp')
     return app
