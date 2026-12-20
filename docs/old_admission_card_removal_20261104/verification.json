@@ -1,0 +1,79 @@
+{
+  "commit": "4352c21cacf53aebda79448938d4ca9afcd776e1",
+  "branch": "feat/home-feed-promo-20261104",
+  "render_deploy": "dep-dblg40u417fc738f5970",
+  "render_status": "live",
+  "render_finished_utc": "2026-11-04T10:01:05.133922Z",
+  "github_ci": {
+    "run": 41810702122,
+    "result": "success"
+  },
+  "flutter_analyze": "passed",
+  "flutter_tests": 314,
+  "web_release_build": "passed",
+  "additional_full_home_render_test": "passed",
+  "removed_text_checks": [
+    {
+      "text": "Jurnalistikaga kirish uchun qaysi fanlardan tayyorlanish kerak?",
+      "baseline_present": true,
+      "new_build_absent": true,
+      "live_bundle_absent": true
+    },
+    {
+      "text": "Ijodiy imtihonga tayyorlanish",
+      "baseline_present": true,
+      "new_build_absent": true,
+      "live_bundle_absent": true
+    }
+  ],
+  "shared_admission_course_tail_sha256": "b171d6e14f100e03cc44c3a65d0d7d5ca85b1e305b56b5b16f94c19a4e5a4002",
+  "live_http": {
+    "checks": [
+      {
+        "path": "/",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "path": "/ready",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "path": "/assets/assets/admission/bosh_sahifa_kartasi.json",
+        "status": 404,
+        "passed": true
+      }
+    ],
+    "main_bundle_sha256": "b97c5d67a6009d5caea2176cf81282a5bcb818819ddda4ee0fa7d338e40009d5",
+    "all_http_checks_passed": true,
+    "shared_course_files_unchanged": true,
+    "compiled_ui_checks": {
+      "old_baseline_contains_removed_title": true,
+      "local_new_bundle_lacks_title": true,
+      "live_bundle_lacks_title": true,
+      "live_promo_route_preserved": true,
+      "live_new_feed_preserved": true
+    }
+  },
+  "app_error_logs": 0,
+  "telegram_menu_origin_matches_render": true,
+  "telegram_ui_e2e": "not independently verified; native click tool noWindowsAvailable and browser host unavailable",
+  "images": {
+    "live-chrome-home.png": "Actual CUA screenshot while selected Chrome AX window reported the live release URL; not a Telegram-native E2E claim",
+    "mobile-home-flutter-render.png": "Actual complete Flutter widget render from this exact source; not presented as live Telegram screenshot"
+  },
+  "changed_files": [
+    "assets/admission/bosh_sahifa_kartasi.json",
+    "docs/home_feed/protected-course.sha256.json",
+    "integration_test/admission_device_test.dart",
+    "lib/features/admission/page.dart",
+    "lib/features/home.dart",
+    "test/ecosystem_navigation_test.dart",
+    "test/home_feed_test.dart"
+  ],
+  "database_modified": false,
+  "backend_modified": false,
+  "new_course_content_modified": false,
+  "old_card_hidden_instead_of_removed": false
+}

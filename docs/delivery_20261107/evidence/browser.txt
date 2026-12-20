@@ -1,0 +1,3 @@
+Release loaded
+JS errors: []
+{"two_tabs_no_forbidden_navigation": true, "published_courses_visible": true, "legacy_cv_deeplink_denied": true, "javascript_errors": []}

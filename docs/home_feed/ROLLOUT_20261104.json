@@ -1,0 +1,199 @@
+{
+  "commit": "f0cbe87f87b29b3a324c483d30ed0592d7bcd4a2",
+  "branch": "feat/home-feed-promo-20261104",
+  "github_ci_run": 41807781139,
+  "github_ci": "success",
+  "render_deploy": "dep-dblfnh0u01pc73a3g00g",
+  "render_status": "live",
+  "finished_at_utc": "2026-11-04T09:34:37.245904Z",
+  "render_url": "https://ustoz-jurnalist-v2.onrender.com",
+  "auto_deploy": "off",
+  "health_check": "/ready",
+  "rights_confirmed_by_user": true,
+  "push_and_deploy_authorized_by_user": true,
+  "database_migration_run": false,
+  "environment_values_changed": false,
+  "telegram_configuration_changed": false,
+  "existing_local_services_changed": false,
+  "app_error_logs_after_deploy": 0,
+  "live_http_verification": {
+    "api": [
+      {
+        "path": "/",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "path": "/ready",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "path": "/health",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "path": "/v1/me",
+        "status": 401,
+        "passed": true
+      },
+      {
+        "path": "/v1/admin/stats",
+        "status": 401,
+        "passed": true
+      }
+    ],
+    "assets": [
+      {
+        "path": "/assets/assets/home_feed/promo_jurnalistika_ijodiy_imtihon.png",
+        "status": 200,
+        "matches_source": true
+      },
+      {
+        "path": "/assets/assets/home_feed/journalists.json",
+        "status": 200,
+        "matches_source": true
+      },
+      {
+        "path": "/assets/assets/home_feed/published_lessons.json",
+        "status": 200,
+        "matches_source": true
+      },
+      {
+        "path": "/assets/assets/admission/swipe/01_assets/journalists/sherzod_asadov.jpeg",
+        "status": 200,
+        "matches_source": true
+      },
+      {
+        "path": "/assets/assets/admission/swipe/01_assets/journalists/jahongir_olimov.jpg",
+        "status": 200,
+        "matches_source": true
+      },
+      {
+        "path": "/assets/assets/admission/swipe/01_assets/journalists/ilyos_safarov.jpeg",
+        "status": 200,
+        "matches_source": true
+      },
+      {
+        "path": "/assets/assets/admission/swipe/01_assets/journalists/jaloliddin_yusopov.jpeg",
+        "status": 200,
+        "matches_source": true
+      },
+      {
+        "path": "/assets/assets/admission/swipe/01_assets/journalists/anora_sodiqova.jpg",
+        "status": 200,
+        "matches_source": true
+      },
+      {
+        "path": "/assets/assets/admission/swipe/01_assets/journalists/sanjar_shams.jpeg",
+        "status": 200,
+        "matches_source": true
+      },
+      {
+        "path": "/assets/assets/admission/swipe/01_assets/journalists/jahongir_boltaboyev.jpg",
+        "status": 200,
+        "matches_source": true
+      },
+      {
+        "path": "/assets/assets/admission/swipe/01_assets/journalists/shirin_gofurova.jpeg",
+        "status": 200,
+        "matches_source": true
+      },
+      {
+        "path": "/assets/assets/admission/swipe/01_assets/journalists/dildora_sadullayeva.jpeg",
+        "status": 200,
+        "matches_source": true
+      },
+      {
+        "path": "/assets/assets/admission/swipe/01_assets/journalists/umid_sulaymonov.jpeg",
+        "status": 200,
+        "matches_source": true
+      }
+    ],
+    "new_main_bundle": true,
+    "safe_worker": true,
+    "custom_bootstrap": true,
+    "all_passed": true
+  },
+  "live_ui_verification": {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "origin": "https://ustoz-jurnalist-v2.onrender.com",
+    "production_answers_submitted": 0,
+    "checks": [
+      {
+        "assertion": "1/30",
+        "passed": true
+      },
+      {
+        "assertion": "Abituriyent jurnalist",
+        "passed": true
+      },
+      {
+        "assertion": "2/30",
+        "passed": true
+      },
+      {
+        "assertion": "Kunlik test",
+        "passed": true
+      },
+      {
+        "assertion": "3/30",
+        "passed": true
+      },
+      {
+        "assertion": "Professional hikoyangiz",
+        "passed": true
+      },
+      {
+        "assertion": "4/30",
+        "passed": true
+      },
+      {
+        "assertion": "Sanjar Shams",
+        "passed": true
+      },
+      {
+        "production_answers_submitted": 0,
+        "passed": true
+      }
+    ]
+  },
+  "android_ios_device_tests": "not run; no connected device",
+  "telegram_in_app_e2e": "not run",
+  "preflight_report": "REPORT.md is the historical pre-push snapshot; this rollout report supersedes its pending deployment status",
+  "changed_files_in_commit": [
+    "assets/home_feed/journalists.json",
+    "assets/home_feed/promo_jurnalistika_ijodiy_imtihon.png",
+    "assets/home_feed/published_lessons.json",
+    "docs/home_feed/REPORT.md",
+    "docs/home_feed/protected-course.sha256.json",
+    "docs/home_feed/verification.json",
+    "docs/home_feed/web-e2e-results.json",
+    "docs/screenshots/home_feed/07-real-web-home.png",
+    "docs/screenshots/home_feed/08-real-web-promo.png",
+    "docs/screenshots/home_feed/09-real-web-course.png",
+    "docs/screenshots/home_feed/10-real-web-daily-card.png",
+    "docs/screenshots/home_feed/11-real-web-daily-result.png",
+    "docs/screenshots/home_feed/12-real-web-cv.png",
+    "docs/screenshots/home_feed/13-real-web-journalist-answer.png",
+    "lib/features/home.dart",
+    "lib/features/home_feed/catalog.dart",
+    "lib/features/home_feed/controller.dart",
+    "lib/features/home_feed/published_page.dart",
+    "lib/features/home_feed/storage.dart",
+    "lib/features/home_feed/storage_base.dart",
+    "lib/features/home_feed/storage_native.dart",
+    "lib/features/home_feed/storage_web.dart",
+    "lib/features/home_feed/view.dart",
+    "pubspec.yaml",
+    "test/ecosystem_navigation_test.dart",
+    "test/home_feed_test.dart",
+    "test/home_feed_widget_test.dart",
+    "test/workshop_navigation_test.dart"
+  ],
+  "isolated_test_processes_stopped": true
+}

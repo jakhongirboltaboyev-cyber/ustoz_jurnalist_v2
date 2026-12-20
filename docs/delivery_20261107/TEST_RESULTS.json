@@ -1,0 +1,83 @@
+{
+  "date": "2026-11-08",
+  "source_commit": "e9379df5baf0dab27fc6ba46c8a134b3b3429d90",
+  "branch": "release/final-consolidated-20261107",
+  "render_branch": "feat/home-feed-promo-20261104",
+  "render_deploy": "dep-dbnob095efls73btc4f0",
+  "render_status": "live",
+  "github_actions": "https://github.com/jakhongirboltaboyev-cyber/ustoz_jurnalist_v2/actions/runs/42408172419",
+  "github_actions_conclusion": "success",
+  "passed": {
+    "flutter_analyze": "No issues found",
+    "flutter_tests": 399,
+    "miniapp_variant_tests": 8,
+    "backend_and_scripts_postgresql": 203,
+    "backend_sqlite": 199,
+    "backend_sqlite_postgres_only_skipped": 4,
+    "backend_subtests": 2,
+    "browser_cache_tests": 1,
+    "web_release_build": true,
+    "apk_release_build": true,
+    "aab_release_build": true,
+    "ios_simulator_debug_build": true,
+    "apk_original_signing_certificate": true,
+    "aab_signature": true,
+    "android_install_and_login_screen": true,
+    "android_offline_workshop_and_courses": true,
+    "android_offline_course_modules": true,
+    "android_back_navigation": true,
+    "ios_simulator_launch": true,
+    "local_chrome_miniapp": true,
+    "live_chrome_miniapp": true,
+    "legacy_cv_media_chat_profile_rating_routes_denied": true,
+    "live_health_ready_200": true,
+    "live_private_account_chat_401": true,
+    "render_errors_after_deploy": 0,
+    "cv_pdf_test_exports": 10,
+    "long_cv_pdf_fixture": true,
+    "protected_configs_unchanged": true,
+    "backup_archives_and_git_restore_verified": true,
+    "duplicate_copies_archived_and_git_fsck": true
+  },
+  "failed_and_recovered": [
+    {
+      "check": "Android SwiftShader rendering",
+      "result": "O‘TMADI",
+      "evidence": "Native splash, screenshot/activity service timeouts; host GPU restored real app UI. No production renderer changes were made."
+    }
+  ],
+  "not_tested": [
+    "Physical Android/iOS provider login and session restoration: no physical phone; Apple account/team absent",
+    "Google and Apple real-account end-to-end login",
+    "Two real accounts chat, moderation and cross-device identity linking",
+    "Real administrator publishing a news item to production; only isolated authorization/content tests were performed",
+    "Mobile CV PDF system share sheet on a physical phone",
+    "Signed iOS device/App Store build",
+    "Neon backup restore repeated in this session; only branch readiness and isolated PostgreSQL migrations were checked",
+    "Telegram embedded WebView on a physical phone; public live Chrome release was tested"
+  ],
+  "production_database": {
+    "before": {
+      "revision": "0004_community",
+      "tables": 16,
+      "users": 1
+    },
+    "after": {
+      "revision": "0004_community",
+      "tables": 16,
+      "users": 1
+    },
+    "migrations_executed": false,
+    "backup_branch": "backup-before-final-delivery-20261107",
+    "backup_ready": true
+  },
+  "warnings": [
+    "pytest FastAPI/httpx deprecation warning; test pass unaffected",
+    "Android SDK XML version warning; signed artifacts built",
+    "Render Free cold starts may reset in-memory handoff/challenges; expired requests fail closed",
+    "Apple optional flag is disabled until real credentials and provisioning exist",
+    "Store publication requires verified external account deletion request and moderation contact/process"
+  ],
+  "delivery_complete_for_available_environment": true,
+  "store_publication_ready": false
+}

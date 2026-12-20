@@ -1,0 +1,8 @@
+{
+  "/ready": 200,
+  "/health": 200,
+  "/privacy.html": 200,
+  "/v1/me": 401,
+  "/v1/community/messages": 401,
+  "/v1/news": 200
+}

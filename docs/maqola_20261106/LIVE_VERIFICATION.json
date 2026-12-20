@@ -1,0 +1,184 @@
+{
+  "checked_at": "2026-11-06T11:59:07.794467+00:00",
+  "ready_http": 200,
+  "root_http": 200,
+  "main_js_http": 200,
+  "compiled_maqola_registry": true,
+  "matching_assets": 29,
+  "maqola_assets": 12,
+  "preserved_reportaj_assets": 17,
+  "assets": [
+    {
+      "asset": "assets/maqola/README.md",
+      "http": 200,
+      "sha256_matches": true
+    },
+    {
+      "asset": "assets/maqola/manifest.json",
+      "http": 200,
+      "sha256_matches": true
+    },
+    {
+      "asset": "assets/maqola/darslar/02_sarlavha.md",
+      "http": 200,
+      "sha256_matches": true
+    },
+    {
+      "asset": "assets/maqola/darslar/01_maqola_nima.md",
+      "http": 200,
+      "sha256_matches": true
+    },
+    {
+      "asset": "assets/maqola/darslar/06_xabar.md",
+      "http": 200,
+      "sha256_matches": true
+    },
+    {
+      "asset": "assets/maqola/darslar/05_xulosa.md",
+      "http": 200,
+      "sha256_matches": true
+    },
+    {
+      "asset": "assets/maqola/darslar/04_umumiy_malumotlar_manbalar.md",
+      "http": 200,
+      "sha256_matches": true
+    },
+    {
+      "asset": "assets/maqola/darslar/07_tanqidiy_maqola.md",
+      "http": 200,
+      "sha256_matches": true
+    },
+    {
+      "asset": "assets/maqola/darslar/03_lid_oyin.md",
+      "http": 200,
+      "sha256_matches": true
+    },
+    {
+      "asset": "assets/maqola/darslar/08_ijodiy_maqola.md",
+      "http": 200,
+      "sha256_matches": true
+    },
+    {
+      "asset": "assets/maqola/integratsiya/QA_CHECKLIST.md",
+      "http": 200,
+      "sha256_matches": true
+    },
+    {
+      "asset": "assets/maqola/integratsiya/CODEX_TOPSHIRIQ.md",
+      "http": 200,
+      "sha256_matches": true
+    },
+    {
+      "asset": "assets/reportaj/README.md",
+      "http": 200,
+      "sha256_matches": true
+    },
+    {
+      "asset": "assets/reportaj/manifest.json",
+      "http": 200,
+      "sha256_matches": true
+    },
+    {
+      "asset": "assets/reportaj/SHA256SUMS.txt",
+      "http": 200,
+      "sha256_matches": true
+    },
+    {
+      "asset": "assets/reportaj/darslar/08_ocherk.md",
+      "http": 200,
+      "sha256_matches": true
+    },
+    {
+      "asset": "assets/reportaj/darslar/09_insert_intershum_fishka.md",
+      "http": 200,
+      "sha256_matches": true
+    },
+    {
+      "asset": "assets/reportaj/darslar/01_reportaj_nima.md",
+      "http": 200,
+      "sha256_matches": true
+    },
+    {
+      "asset": "assets/reportaj/darslar/05_voks_pop.md",
+      "http": 200,
+      "sha256_matches": true
+    },
+    {
+      "asset": "assets/reportaj/darslar/06_sinopsis.md",
+      "http": 200,
+      "sha256_matches": true
+    },
+    {
+      "asset": "assets/reportaj/darslar/07_reportajni_taxlash.md",
+      "http": 200,
+      "sha256_matches": true
+    },
+    {
+      "asset": "assets/reportaj/darslar/04_sinxron_xatolar.md",
+      "http": 200,
+      "sha256_matches": true
+    },
+    {
+      "asset": "assets/reportaj/darslar/03_kadr_orti_matni.md",
+      "http": 200,
+      "sha256_matches": true
+    },
+    {
+      "asset": "assets/reportaj/darslar/02_stand_up.md",
+      "http": 200,
+      "sha256_matches": true
+    },
+    {
+      "asset": "assets/reportaj/integratsiya/feed_snippets.json",
+      "http": 200,
+      "sha256_matches": true
+    },
+    {
+      "asset": "assets/reportaj/integratsiya/QA.md",
+      "http": 200,
+      "sha256_matches": true
+    },
+    {
+      "asset": "assets/reportaj/integratsiya/CODEX_TOPSHIRIQ.md",
+      "http": 200,
+      "sha256_matches": true
+    },
+    {
+      "asset": "assets/reportaj/media/doniyor_tosh_karikatura.jpeg",
+      "http": 200,
+      "sha256_matches": true
+    },
+    {
+      "asset": "assets/reportaj/media/sinopsis_namuna.jpeg",
+      "http": 200,
+      "sha256_matches": true
+    }
+  ],
+  "telegram_ui_verified": false,
+  "render": {
+    "deploy_id": "dep-dbms0o6i0phs73cmjnv0",
+    "status": "live",
+    "commit": "291c5280934e84713c024d9cb34d190b2ac1d19a",
+    "deployment_branch": "feat/home-feed-promo-20261104",
+    "work_branch": "feat/maqola-eight-lessons-20261106",
+    "auto_deploy": "off",
+    "finished_at_render_utc": "2026-11-06T11:58:01.871326Z",
+    "finished_at_tashkent": "2026-11-06T16:58:01.871326+05:00"
+  },
+  "github_ci": {
+    "work_branch_run": 42213220162,
+    "deployment_branch_run": 42213223644,
+    "conclusion": "success"
+  },
+  "compiled_reportaj_registry_preserved": true,
+  "runtime_logs": {
+    "checked_count": 13,
+    "startup_complete": true,
+    "error_indicators": 0,
+    "migration_upgrade_indicators": 0
+  },
+  "production_deployed": true,
+  "environment_modified": false,
+  "bot_configuration_modified": false,
+  "neon_migrations_performed": false
+}

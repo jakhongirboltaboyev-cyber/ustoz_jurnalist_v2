@@ -1,0 +1,11 @@
+{
+  "two_tabs": true,
+  "denied_routes": {
+    "cv": true,
+    "media": true,
+    "community": true,
+    "profile": true,
+    "rating": true
+  },
+  "javascript_errors": []
+}

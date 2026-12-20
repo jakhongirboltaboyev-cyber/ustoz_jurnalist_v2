@@ -1,0 +1,217 @@
+{
+  "release_commit": "44e0153b56bc57f09cb3e7173472b2908d906c03",
+  "release_branch": "fix/platform-recovery-20261104_112405",
+  "render_deploy": "dep-dbldl7ou01pc739u0avg",
+  "render_status": "live",
+  "finished_at_utc": "2026-11-04T07:13:05.520956Z",
+  "finished_at_tashkent": "2026-11-04 12:13:05 +05:00",
+  "auto_deploy": "off",
+  "bridge_commit": "086612684cc251c098ca4eb8df86213504e13e9a",
+  "bridge_deploy": "dep-dbldjqrm8hqs739055t0",
+  "migration": {
+    "migrated": true,
+    "revision": "0003_account_admin",
+    "table_count": 13,
+    "table_counts": {
+      "admin_audit": 0,
+      "admin_contents": 0,
+      "alembic_version": 1,
+      "auth_identities": 0,
+      "cv_data": 0,
+      "learning_progress": 0,
+      "profiles": 0,
+      "sync_records": 0,
+      "telegram_updates": 30,
+      "test_results": 0,
+      "user_roles": 0,
+      "user_sessions": 0,
+      "users": 0
+    },
+    "data_deleted": false,
+    "backup": "/Users/macbookpro/Documents/ustoz_jurnalist_backups/neon_recovery_20261104_120952/before.dump"
+  },
+  "backup": {
+    "backup_path": "/Users/macbookpro/Documents/ustoz_jurnalist_backups/neon_recovery_20261104_120952/before.dump",
+    "backup_bytes": 15951,
+    "read_only_snapshot": true,
+    "direct_tls": true,
+    "sslmode": "verify-full",
+    "hostname_verified": true,
+    "channel_binding": "require",
+    "revision": "0002_webhook",
+    "table_counts": {
+      "alembic_version": 1,
+      "auth_identities": 0,
+      "cv_data": 0,
+      "learning_progress": 0,
+      "profiles": 0,
+      "sync_records": 0,
+      "telegram_updates": 30,
+      "test_results": 0,
+      "user_sessions": 0,
+      "users": 0
+    },
+    "restore_verified": true,
+    "production_written": false
+  },
+  "http_verification": {
+    "api": [
+      {
+        "path": "/health",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "path": "/ready",
+        "status": 200,
+        "passed": true
+      },
+      {
+        "path": "/v1/me",
+        "status": 401,
+        "passed": true
+      },
+      {
+        "path": "/v1/me/account",
+        "status": 401,
+        "passed": true
+      },
+      {
+        "path": "/v1/me/identities",
+        "status": 401,
+        "passed": true
+      },
+      {
+        "path": "/v1/admin/stats",
+        "status": 401,
+        "passed": true
+      },
+      {
+        "path": "/v1/auth/telegram",
+        "status": 401,
+        "passed": true
+      },
+      {
+        "path": "/v1/auth/google",
+        "status": 401,
+        "passed": true
+      },
+      {
+        "path": "/telegram/webhook",
+        "status": 403,
+        "passed": true
+      }
+    ],
+    "assets": [
+      {
+        "path": "/flutter_service_worker.js",
+        "status": 200,
+        "matches_source": true
+      },
+      {
+        "path": "/assets/assets/admission/swipe/01_assets/journalists/sherzod_asadov.jpeg",
+        "status": 200,
+        "matches_source": true
+      },
+      {
+        "path": "/assets/assets/admission/swipe/01_assets/journalists/jahongir_olimov.jpg",
+        "status": 200,
+        "matches_source": true
+      },
+      {
+        "path": "/assets/assets/admission/swipe/01_assets/journalists/ilyos_safarov.jpeg",
+        "status": 200,
+        "matches_source": true
+      },
+      {
+        "path": "/assets/assets/admission/swipe/01_assets/journalists/jaloliddin_yusopov.jpeg",
+        "status": 200,
+        "matches_source": true
+      },
+      {
+        "path": "/assets/assets/admission/swipe/01_assets/journalists/anora_sodiqova.jpg",
+        "status": 200,
+        "matches_source": true
+      },
+      {
+        "path": "/assets/assets/admission/swipe/01_assets/journalists/sanjar_shams.jpeg",
+        "status": 200,
+        "matches_source": true
+      },
+      {
+        "path": "/assets/assets/admission/swipe/01_assets/journalists/jahongir_boltaboyev.jpg",
+        "status": 200,
+        "matches_source": true
+      },
+      {
+        "path": "/assets/assets/admission/swipe/01_assets/journalists/shirin_gofurova.jpeg",
+        "status": 200,
+        "matches_source": true
+      },
+      {
+        "path": "/assets/assets/admission/swipe/01_assets/journalists/dildora_sadullayeva.jpeg",
+        "status": 200,
+        "matches_source": true
+      },
+      {
+        "path": "/assets/assets/admission/swipe/01_assets/journalists/umid_sulaymonov.jpeg",
+        "status": 200,
+        "matches_source": true
+      }
+    ],
+    "custom_bootstrap": true,
+    "index_waits_for_cleanup": true,
+    "all_passed": true,
+    "telegram_ui_verified": false,
+    "ui_blocker": "noWindowsAvailable"
+  },
+  "lesson_resources": [
+    {
+      "path": "assets/admission/swipe/02_content/daily_people_quiz_10.json",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/admission/swipe/04_suhbat/suhbat_40_savol.json",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/admission/swipe/04_suhbat/uch_dars_interaktiv.json",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/admission/swipe/03_esse/esse_2_3_darslar.json",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/admission/swipe/03_esse/namunaviy_esse_AI.md",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/admission/swipe/first_lesson/lesson_01.json",
+      "status": 200,
+      "matches": true
+    },
+    {
+      "path": "assets/admission/lessons.json",
+      "status": 200,
+      "matches": true
+    }
+  ],
+  "telegram_bot_readonly": {
+    "webhook_points_to_render": true,
+    "pending_updates": 0,
+    "last_delivery_error_present": false,
+    "mini_app_menu_points_to_render": true
+  },
+  "application_error_logs_since_release": 0,
+  "real_telegram_ui_tested": false,
+  "telegram_ui_blocker": "noWindowsAvailable",
+  "google_web_interactive_supported": false,
+  "bot_configuration_changed": false,
+  "local_services_changed": false
+}

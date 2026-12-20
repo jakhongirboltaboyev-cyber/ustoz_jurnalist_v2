@@ -1,0 +1,401 @@
+00:00 +0: loading /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/admin_contract_test.dart
+00:00 +0: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/admin_contract_test.dart: Admin request matches FastAPI RoleGrant and query parameter contract
+00:03 +1: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/product_variant_test.dart: Build variants are explicit and invalid configuration fails closed
+00:03 +2: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/product_variant_test.dart: Limited routes deny shared sensitive pages but keep language tools
+00:03 +3: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/product_variant_test.dart: Mini App has exactly two destinations and no CV shortcut
+00:03 +4: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/product_variant_test.dart: Mini App has exactly two destinations and no CV shortcut
+00:03 +5: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/product_variant_test.dart: Mini App has exactly two destinations and no CV shortcut
+00:03 +6: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/product_variant_test.dart: Mini App has exactly two destinations and no CV shortcut
+00:03 +7: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/product_variant_test.dart: Mini App has exactly two destinations and no CV shortcut
+00:03 +8: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/product_variant_test.dart: Mini App has exactly two destinations and no CV shortcut
+00:03 +9: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/product_variant_test.dart: Mini App has exactly two destinations and no CV shortcut
+00:03 +10: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/product_variant_test.dart: Mini App has exactly two destinations and no CV shortcut
+00:04 +11: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/product_variant_test.dart: Mini App has exactly two destinations and no CV shortcut
+00:04 +12: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/product_variant_test.dart: Mini App has exactly two destinations and no CV shortcut
+00:04 +13: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/product_variant_test.dart: Mini App has exactly two destinations and no CV shortcut
+00:04 +14: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/product_variant_test.dart: Mini App has exactly two destinations and no CV shortcut
+00:04 +15: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/product_variant_test.dart: Mini App has exactly two destinations and no CV shortcut
+00:04 +16: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/product_variant_test.dart: Mini App has exactly two destinations and no CV shortcut
+00:04 +17: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/product_variant_test.dart: Mini App has exactly two destinations and no CV shortcut
+00:07 +18: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/product_variant_test.dart: Mini App has exactly two destinations and no CV shortcut
+00:07 +19: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/product_variant_test.dart: Mini App has exactly two destinations and no CV shortcut
+00:07 +20: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/product_variant_test.dart: Mini App has exactly two destinations and no CV shortcut
+00:07 +21: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/product_variant_test.dart: Mini App has exactly two destinations and no CV shortcut
+00:07 +22: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/product_variant_test.dart: Mini App has exactly two destinations and no CV shortcut
+00:07 +23: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/product_variant_test.dart: Mini App has exactly two destinations and no CV shortcut
+00:07 +24: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/product_variant_test.dart: Mini App has exactly two destinations and no CV shortcut
+00:07 +25: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/product_variant_test.dart: Mini App has exactly two destinations and no CV shortcut
+00:07 +26: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/product_variant_test.dart: Mini App has exactly two destinations and no CV shortcut
+00:07 +27: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/product_variant_test.dart: Mini App has exactly two destinations and no CV shortcut
+00:07 +28: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/product_variant_test.dart: Mini App has exactly two destinations and no CV shortcut
+00:07 +29: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/product_variant_test.dart: Mini App has exactly two destinations and no CV shortcut
+00:07 +30: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/product_variant_test.dart: Mini App has exactly two destinations and no CV shortcut
+00:07 +31: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:07 +32: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:07 +33: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:07 +34: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:07 +35: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:07 +36: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:08 +37: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:08 +38: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:08 +39: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:08 +40: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:08 +41: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:08 +42: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:08 +43: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:08 +44: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:08 +45: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:08 +46: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:08 +47: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:08 +48: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:08 +49: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:08 +50: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:08 +51: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:08 +52: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:08 +53: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:08 +54: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/core/home_integration_test.dart: Step opens actual page, records feedback, skip changes it
+00:08 +55: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/product_variant_test.dart: Store startup shows login, valid session opens shell, expiry preserves drafts
+00:10 +56: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/product_variant_test.dart: Store startup shows login, valid session opens shell, expiry preserves drafts
+00:10 +57: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/product_variant_test.dart: Store startup shows login, valid session opens shell, expiry preserves drafts
+00:10 +58: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/product_variant_test.dart: Store startup shows login, valid session opens shell, expiry preserves drafts
+00:10 +59: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/product_variant_test.dart: Store startup shows login, valid session opens shell, expiry preserves drafts
+00:10 +60: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/product_variant_test.dart: Store startup shows login, valid session opens shell, expiry preserves drafts
+00:10 +61: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/product_variant_test.dart: Store startup shows login, valid session opens shell, expiry preserves drafts
+00:10 +62: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/product_variant_test.dart: Store startup shows login, valid session opens shell, expiry preserves drafts
+00:10 +63: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/product_variant_test.dart: Store startup shows login, valid session opens shell, expiry preserves drafts
+00:10 +64: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/product_variant_test.dart: Store startup shows login, valid session opens shell, expiry preserves drafts
+00:10 +65: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/product_variant_test.dart: Store startup shows login, valid session opens shell, expiry preserves drafts
+00:10 +66: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/product_variant_test.dart: Store startup shows login, valid session opens shell, expiry preserves drafts
+00:10 +67: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/product_variant_test.dart: Store startup shows login, valid session opens shell, expiry preserves drafts
+00:10 +68: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/product_variant_test.dart: Store startup shows login, valid session opens shell, expiry preserves drafts
+00:10 +69: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/product_variant_test.dart: Store startup shows login, valid session opens shell, expiry preserves drafts
+00:10 +70: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/product_variant_test.dart: Store startup shows login, valid session opens shell, expiry preserves drafts
+00:10 +71: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/product_variant_test.dart: Store startup shows login, valid session opens shell, expiry preserves drafts
+00:10 +72: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/product_variant_test.dart: Store startup shows login, valid session opens shell, expiry preserves drafts
+00:10 +73: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/product_variant_test.dart: Store startup shows login, valid session opens shell, expiry preserves drafts
+00:10 +74: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/product_variant_test.dart: Store startup shows login, valid session opens shell, expiry preserves drafts
+00:10 +75: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/product_variant_test.dart: Store startup shows login, valid session opens shell, expiry preserves drafts
+00:10 +76: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/product_variant_test.dart: Store startup shows login, valid session opens shell, expiry preserves drafts
+00:10 +77: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/product_variant_test.dart: Store startup shows login, valid session opens shell, expiry preserves drafts
+00:10 +78: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/product_variant_test.dart: Store startup shows login, valid session opens shell, expiry preserves drafts
+00:10 +79: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/product_variant_test.dart: Store startup shows login, valid session opens shell, expiry preserves drafts
+00:10 +80: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/product_variant_test.dart: Store startup shows login, valid session opens shell, expiry preserves drafts
+00:10 +81: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/product_variant_test.dart: Store startup shows login, valid session opens shell, expiry preserves drafts
+00:10 +82: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/product_variant_test.dart: Store startup shows login, valid session opens shell, expiry preserves drafts
+00:10 +83: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/product_variant_test.dart: Store startup shows login, valid session opens shell, expiry preserves drafts
+00:10 +84: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/product_variant_test.dart: Store startup shows login, valid session opens shell, expiry preserves drafts
+00:10 +85: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/product_variant_test.dart: Store startup shows login, valid session opens shell, expiry preserves drafts
+00:10 +86: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/product_variant_test.dart: Store startup shows login, valid session opens shell, expiry preserves drafts
+00:10 +87: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/product_variant_test.dart: Store startup shows login, valid session opens shell, expiry preserves drafts
+00:10 +88: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/teleprompter_test.dart: Editor limits text, counts characters and enables open only for actual text
+00:10 +89: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/teleprompter_test.dart: Editor limits text, counts characters and enables open only for actual text
+00:11 +90: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/teleprompter_test.dart: Editor limits text, counts characters and enables open only for actual text
+00:17 +91: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/teleprompter_test.dart: Editor limits text, counts characters and enables open only for actual text
+00:17 +92: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/teleprompter_test.dart: Editor limits text, counts characters and enables open only for actual text
+00:17 +93: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/teleprompter_test.dart: Editor limits text, counts characters and enables open only for actual text
+00:18 +94: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/workshop_navigation_test.dart: Three equal shortcuts expose the three real mini icons
+00:20 +95: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/workshop_navigation_test.dart: Three equal shortcuts expose the three real mini icons
+00:20 +96: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/workshop_navigation_test.dart: Three equal shortcuts expose the three real mini icons
+00:20 +97: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/workshop_navigation_test.dart: Three equal shortcuts expose the three real mini icons
+00:20 +98: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/workshop_navigation_test.dart: Three equal shortcuts expose the three real mini icons
+00:20 +99: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/workshop_navigation_test.dart: Three equal shortcuts expose the three real mini icons
+00:20 +100: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/workshop_navigation_test.dart: Three equal shortcuts expose the three real mini icons
+00:20 +101: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/workshop_navigation_test.dart: Three equal shortcuts expose the three real mini icons
+00:20 +102: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/workshop_navigation_test.dart: Three equal shortcuts expose the three real mini icons
+00:20 +103: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/workshop_navigation_test.dart: Three equal shortcuts expose the three real mini icons
+00:20 +104: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/workshop_navigation_test.dart: Three equal shortcuts expose the three real mini icons
+00:20 +105: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/workshop_navigation_test.dart: Three equal shortcuts expose the three real mini icons
+00:20 +106: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/workshop_navigation_test.dart: Three equal shortcuts expose the three real mini icons
+00:20 +107: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/workshop_navigation_test.dart: Three equal shortcuts expose the three real mini icons
+00:20 +108: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/workshop_navigation_test.dart: Three equal shortcuts expose the three real mini icons
+00:20 +109: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/workshop_navigation_test.dart: Three equal shortcuts expose the three real mini icons
+00:20 +110: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/workshop_navigation_test.dart: Three equal shortcuts expose the three real mini icons
+00:20 +111: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/workshop_navigation_test.dart: Three equal shortcuts expose the three real mini icons
+00:20 +112: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/workshop_navigation_test.dart: Three equal shortcuts expose the three real mini icons
+00:20 +113: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/workshop_navigation_test.dart: Three equal shortcuts expose the three real mini icons
+00:20 +114: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/workshop_navigation_test.dart: Three equal shortcuts expose the three real mini icons
+00:20 +115: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/workshop_navigation_test.dart: Three equal shortcuts expose the three real mini icons
+00:20 +116: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/workshop_navigation_test.dart: Three equal shortcuts expose the three real mini icons
+00:20 +117: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/workshop_navigation_test.dart: Three equal shortcuts expose the three real mini icons
+00:20 +118: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/workshop_navigation_test.dart: Three equal shortcuts expose the three real mini icons
+00:20 +119: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/workshop_navigation_test.dart: Three equal shortcuts expose the three real mini icons
+00:20 +120: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/workshop_navigation_test.dart: Three equal shortcuts expose the three real mini icons
+00:20 +121: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/workshop_navigation_test.dart: Three equal shortcuts expose the three real mini icons
+00:20 +122: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/workshop_navigation_test.dart: Three equal shortcuts expose the three real mini icons
+00:20 +123: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/workshop_navigation_test.dart: Three equal shortcuts expose the three real mini icons
+00:20 +124: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+00:21 +125: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+00:21 +126: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+00:21 +127: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+00:22 +128: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+00:22 +129: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+00:22 +130: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+00:22 +131: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+00:24 +132: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+00:24 +133: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+00:25 +134: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+00:25 +135: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/fake_news/widget_test.dart: muhbir: small screen, complete, replay, exit
+00:25 +136: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/maqola_test.dart: Existing module opens eight real lessons and removes placeholders; back works
+00:25 +137: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/maqola_test.dart: Existing module opens eight real lessons and removes placeholders; back works
+00:28 +138: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/maqola_test.dart: Existing module opens eight real lessons and removes placeholders; back works
+00:28 +139: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/maqola_test.dart: Existing module opens eight real lessons and removes placeholders; back works
+00:28 +140: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/maqola_test.dart: Existing module opens eight real lessons and removes placeholders; back works
+00:28 +141: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/maqola_test.dart: Existing module opens eight real lessons and removes placeholders; back works
+00:28 +142: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/maqola_test.dart: Existing module opens eight real lessons and removes placeholders; back works
+00:29 +143: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/maqola_test.dart: Existing module opens eight real lessons and removes placeholders; back works
+00:29 +144: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/maqola_test.dart: Existing module opens eight real lessons and removes placeholders; back works
+00:29 +145: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/maqola_test.dart: Existing module opens eight real lessons and removes placeholders; back works
+00:29 +146: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/maqola_test.dart: Existing module opens eight real lessons and removes placeholders; back works
+00:29 +147: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/maqola_test.dart: Existing module opens eight real lessons and removes placeholders; back works
+00:30 +148: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/maqola_test.dart: Existing module opens eight real lessons and removes placeholders; back works
+00:30 +149: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/maqola_test.dart: Existing module opens eight real lessons and removes placeholders; back works
+00:30 +150: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/maqola_test.dart: Existing module opens eight real lessons and removes placeholders; back works
+00:30 +151: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/maqola_test.dart: Existing module opens eight real lessons and removes placeholders; back works
+00:31 +152: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/maqola_test.dart: Existing module opens eight real lessons and removes placeholders; back works
+00:31 +153: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/accessibility_audit_test.dart: All main pages remain usable at 320px with large text
+00:31 +154: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/accessibility_audit_test.dart: All main pages remain usable at 320px with large text
+00:31 +155: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/accessibility_audit_test.dart: All main pages remain usable at 320px with large text
+00:32 +156: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/accessibility_audit_test.dart: All main pages remain usable at 320px with large text
+00:33 +157: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/accessibility_audit_test.dart: All main pages remain usable at 320px with large text
+00:33 +158: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/accessibility_audit_test.dart: All main pages remain usable at 320px with large text
+00:33 +159: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/accessibility_audit_test.dart: All main pages remain usable at 320px with large text
+00:34 +160: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/accessibility_audit_test.dart: All main pages remain usable at 320px with large text
+00:34 +161: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/accessibility_audit_test.dart: All main pages remain usable at 320px with large text
+00:34 +162: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/accessibility_audit_test.dart: All main pages remain usable at 320px with large text
+00:35 +163: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/accessibility_audit_test.dart: All main pages remain usable at 320px with large text
+00:36 +164: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/accessibility_audit_test.dart: All main pages remain usable at 320px with large text
+00:37 +165: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/accessibility_audit_test.dart: All main pages remain usable at 320px with large text
+00:37 +166: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/accessibility_audit_test.dart: All main pages remain usable at 320px with large text
+00:38 +167: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/accessibility_audit_test.dart: All main pages remain usable at 320px with large text
+00:39 +168: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/accessibility_audit_test.dart: All main pages remain usable at 320px with large text
+00:39 +169: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/accessibility_audit_test.dart: All main pages remain usable at 320px with large text
+00:40 +170: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/accessibility_audit_test.dart: All main pages remain usable at 320px with large text
+00:40 +171: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/accessibility_audit_test.dart: All main pages remain usable at 320px with large text
+00:41 +172: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/accessibility_audit_test.dart: All main pages remain usable at 320px with large text
+00:41 +173: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/accessibility_audit_test.dart: All main pages remain usable at 320px with large text
+00:41 +174: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/accessibility_audit_test.dart: All main pages remain usable at 320px with large text
+00:42 +175: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/accessibility_audit_test.dart: All main pages remain usable at 320px with large text
+00:42 +176: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/accessibility_audit_test.dart: All main pages remain usable at 320px with large text
+00:42 +177: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/accessibility_audit_test.dart: All main pages remain usable at 320px with large text
+00:42 +178: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/accessibility_audit_test.dart: All main pages remain usable at 320px with large text
+00:43 +179: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/accessibility_audit_test.dart: All main pages remain usable at 320px with large text
+00:44 +180: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/accessibility_audit_test.dart: All main pages remain usable at 320px with large text
+00:45 +181: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/workshop_navigation_test.dart: Suflyor opens its editor; courses and CV use existing routes
+00:45 +182: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/workshop_navigation_test.dart: Suflyor opens its editor; courses and CV use existing routes
+00:47 +183: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/workshop_navigation_test.dart: Suflyor opens its editor; courses and CV use existing routes
+00:47 +184: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/workshop_navigation_test.dart: Suflyor opens its editor; courses and CV use existing routes
+00:48 +185: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/workshop_navigation_test.dart: Suflyor opens its editor; courses and CV use existing routes
+00:55 +186: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/workshop_navigation_test.dart: Suflyor opens its editor; courses and CV use existing routes
+00:55 +187: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/workshop_navigation_test.dart: Suflyor opens its editor; courses and CV use existing routes
+00:56 +188: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/workshop_navigation_test.dart: Suflyor opens its editor; courses and CV use existing routes
+00:59 +189: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/workshop_navigation_test.dart: Suflyor opens its editor; courses and CV use existing routes
+00:59 +190: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/workshop_navigation_test.dart: Suflyor opens its editor; courses and CV use existing routes
+01:00 +191: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/workshop_navigation_test.dart: Suflyor opens its editor; courses and CV use existing routes
+01:01 +192: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/workshop_navigation_test.dart: Suflyor opens its editor; courses and CV use existing routes
+01:02 +193: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/workshop_navigation_test.dart: Suflyor opens its editor; courses and CV use existing routes
+01:02 +194: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/workshop_navigation_test.dart: Suflyor opens its editor; courses and CV use existing routes
+01:02 +195: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/workshop_navigation_test.dart: Suflyor opens its editor; courses and CV use existing routes
+01:03 +196: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/workshop_navigation_test.dart: Suflyor opens its editor; courses and CV use existing routes
+01:03 +197: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/workshop_navigation_test.dart: Suflyor opens its editor; courses and CV use existing routes
+01:03 +198: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/workshop_navigation_test.dart: Suflyor opens its editor; courses and CV use existing routes
+01:03 +199: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/workshop_navigation_test.dart: Suflyor opens its editor; courses and CV use existing routes
+01:03 +200: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/workshop_navigation_test.dart: Suflyor opens its editor; courses and CV use existing routes
+01:04 +201: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/workshop_navigation_test.dart: Suflyor opens its editor; courses and CV use existing routes
+01:04 +202: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/admission_track_widgets_test.dart: New first lesson requires saved text and all four reflections
+01:04 +203: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/admission_track_widgets_test.dart: New first lesson requires saved text and all four reflections
+01:05 +204: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/admission_track_widgets_test.dart: New first lesson requires saved text and all four reflections
+01:05 +205: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/admission_track_widgets_test.dart: New first lesson requires saved text and all four reflections
+01:05 +206: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/admission_track_widgets_test.dart: New first lesson requires saved text and all four reflections
+01:05 +207: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/workshop_navigation_test.dart: Home and folder fit width 320.0 at text scale 2.0
+01:05 +208: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/workshop_navigation_test.dart: Home and folder fit width 320.0 at text scale 2.0
+01:05 +209: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/admin_recovery_widget_test.dart: Admin stats use real API field and fit compact large-text screen
+01:05 +210: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/admin_recovery_widget_test.dart: Admin stats use real API field and fit compact large-text screen
+01:06 +211: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/admission_track_widgets_test.dart: Existing Courses applicant tile opens existing Esse/Suhbat paths
+01:06 +212: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/admission_track_widgets_test.dart: Existing Courses applicant tile opens existing Esse/Suhbat paths
+01:06 +213: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/admission_track_widgets_test.dart: Existing Courses applicant tile opens existing Esse/Suhbat paths
+01:06 +214: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/admission_track_widgets_test.dart: Existing Courses applicant tile opens existing Esse/Suhbat paths
+01:06 +215: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/admission_track_widgets_test.dart: Existing Courses applicant tile opens existing Esse/Suhbat paths
+01:06 +216: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/admission_track_widgets_test.dart: Existing Courses applicant tile opens existing Esse/Suhbat paths
+01:06 +217: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/admission_track_widgets_test.dart: Existing Courses applicant tile opens existing Esse/Suhbat paths
+01:06 +218: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/admission_track_widgets_test.dart: Existing Courses applicant tile opens existing Esse/Suhbat paths
+01:06 +219: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/reportaj_test.dart: Actual snippet CTA opens canonical article, back retains vertical feed position
+01:06 +220: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/workshop_navigation_test.dart: Home and folder fit width 768.0 at text scale 2.0
+01:07 +221: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/reportaj_test.dart: Video UI exposes truthful offline message
+01:07 +222: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/chat_draft_test.dart: Chat persists retry identity before sending and never sends after disk failure
+01:09 +223: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/chat_draft_test.dart: Chat persists retry identity before sending and never sends after disk failure
+01:09 +224: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/chat_draft_test.dart: Chat persists retry identity before sending and never sends after disk failure
+01:09 +225: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/chat_draft_test.dart: Chat persists retry identity before sending and never sends after disk failure
+01:09 +226: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/chat_draft_test.dart: Chat persists retry identity before sending and never sends after disk failure
+01:09 +227: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/chat_draft_test.dart: Chat persists retry identity before sending and never sends after disk failure
+01:09 +228: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/chat_draft_test.dart: Chat persists retry identity before sending and never sends after disk failure
+01:09 +229: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/chat_draft_test.dart: Chat persists retry identity before sending and never sends after disk failure
+01:09 +230: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/chat_draft_test.dart: Chat persists retry identity before sending and never sends after disk failure
+01:10 +231: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/chat_draft_test.dart: Chat persists retry identity before sending and never sends after disk failure
+01:10 +232: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/chat_draft_test.dart: Chat persists retry identity before sending and never sends after disk failure
+01:10 +233: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/chat_draft_test.dart: Chat persists retry identity before sending and never sends after disk failure
+01:10 +234: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/chat_draft_test.dart: Chat persists retry identity before sending and never sends after disk failure
+01:10 +235: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/chat_draft_test.dart: Chat persists retry identity before sending and never sends after disk failure
+01:10 +236: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/chat_draft_test.dart: Chat persists retry identity before sending and never sends after disk failure
+01:10 +237: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/chat_draft_test.dart: Chat persists retry identity before sending and never sends after disk failure
+01:10 +238: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/chat_draft_test.dart: Chat persists retry identity before sending and never sends after disk failure
+01:10 +239: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/chat_draft_test.dart: Chat persists retry identity before sending and never sends after disk failure
+01:10 +240: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/chat_draft_test.dart: Chat persists retry identity before sending and never sends after disk failure
+01:10 +241: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/chat_draft_test.dart: Chat persists retry identity before sending and never sends after disk failure
+01:10 +242: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/chat_draft_test.dart: Chat persists retry identity before sending and never sends after disk failure
+01:10 +243: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/chat_draft_test.dart: Chat persists retry identity before sending and never sends after disk failure
+01:10 +244: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/chat_draft_test.dart: Chat persists retry identity before sending and never sends after disk failure
+01:10 +245: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/chat_draft_test.dart: Chat persists retry identity before sending and never sends after disk failure
+01:11 +246: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/home_feed_widget_test.dart: Vertical feed all card types fit 320.0 text scale 1.0
+01:13 +247: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/home_feed_widget_test.dart: Vertical feed all card types fit 320.0 text scale 1.0
+01:13 +248: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/home_feed_widget_test.dart: Vertical feed all card types fit 320.0 text scale 1.0
+01:13 +249: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/home_feed_widget_test.dart: Vertical feed all card types fit 320.0 text scale 1.0
+01:13 +250: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/home_feed_widget_test.dart: Vertical feed all card types fit 320.0 text scale 1.0
+01:13 +251: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/home_feed_widget_test.dart: Vertical feed all card types fit 320.0 text scale 1.0
+01:13 +252: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/home_feed_widget_test.dart: Vertical feed all card types fit 320.0 text scale 1.0
+01:13 +253: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/home_feed_widget_test.dart: Vertical feed all card types fit 320.0 text scale 1.0
+01:13 +254: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/home_feed_widget_test.dart: Vertical feed all card types fit 320.0 text scale 1.0
+01:15 +255: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/home_feed_widget_test.dart: Vertical feed all card types fit 320.0 text scale 1.0
+01:15 +256: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/home_feed_widget_test.dart: Vertical feed all card types fit 320.0 text scale 1.0
+01:15 +257: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/home_feed_widget_test.dart: Vertical feed all card types fit 320.0 text scale 1.0
+01:15 +258: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/home_feed_widget_test.dart: Vertical feed all card types fit 320.0 text scale 1.0
+01:15 +259: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/home_feed_widget_test.dart: Vertical feed all card types fit 320.0 text scale 1.0
+01:15 +260: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/home_feed_widget_test.dart: Vertical feed all card types fit 320.0 text scale 1.0
+01:15 +261: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/home_feed_widget_test.dart: Vertical feed all card types fit 320.0 text scale 1.0
+01:16 +262: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/home_feed_widget_test.dart: Vertical feed all card types fit 320.0 text scale 1.0
+01:16 +263: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/language_tools_workflow_test.dart: Three independent offline directions give real converted text
+01:16 +264: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/language_tools_workflow_test.dart: Three independent offline directions give real converted text
+01:17 +265: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/language_tools_workflow_test.dart: Three independent offline directions give real converted text
+01:18 +266: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/language_tools_workflow_test.dart: Three independent offline directions give real converted text
+01:18 +267: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/language_tools_workflow_test.dart: Three independent offline directions give real converted text
+01:18 +268: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/language_tools_workflow_test.dart: Three independent offline directions give real converted text
+01:19 +269: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/language_tools_workflow_test.dart: Three independent offline directions give real converted text
+01:19 +270: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/admission_swipe_test.dart: Vertical peek, hidden solution, one answer, course destination and responsive layout
+01:19 +271: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/admission_swipe_test.dart: Vertical peek, hidden solution, one answer, course destination and responsive layout
+01:19 +272: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/admission_swipe_test.dart: Vertical peek, hidden solution, one answer, course destination and responsive layout
+01:19 +273: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/admission_swipe_test.dart: Vertical peek, hidden solution, one answer, course destination and responsive layout
+01:19 +274: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/admission_swipe_test.dart: Vertical peek, hidden solution, one answer, course destination and responsive layout
+01:20 +275: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/admission_swipe_test.dart: Vertical peek, hidden solution, one answer, course destination and responsive layout
+01:20 +276: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/admission_swipe_test.dart: Vertical peek, hidden solution, one answer, course destination and responsive layout
+01:20 +277: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/admission_swipe_test.dart: Vertical peek, hidden solution, one answer, course destination and responsive layout
+01:20 +278: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/admission_swipe_test.dart: Vertical peek, hidden solution, one answer, course destination and responsive layout
+01:20 +279: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/admission_swipe_test.dart: Vertical peek, hidden solution, one answer, course destination and responsive layout
+01:20 +280: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/admission_swipe_test.dart: Vertical peek, hidden solution, one answer, course destination and responsive layout
+01:21 +281: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/widget_test.dart: Layouts fit compact phones, tablets and enlarged text
+01:22 +282: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/widget_test.dart: Layouts fit compact phones, tablets and enlarged text
+01:23 +283: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/widget_test.dart: Layouts fit compact phones, tablets and enlarged text
+01:23 +284: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/widget_test.dart: Layouts fit compact phones, tablets and enlarged text
+01:23 +285: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/widget_test.dart: Layouts fit compact phones, tablets and enlarged text
+01:23 +286: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/home_feed_widget_test.dart: Vertical feed all card types fit 768.0 text scale 1.0
+01:23 +287: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/home_feed_widget_test.dart: Vertical feed all card types fit 768.0 text scale 1.0
+01:23 +288: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/home_feed_widget_test.dart: Vertical feed all card types fit 768.0 text scale 1.0
+01:23 +289: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/home_feed_widget_test.dart: Vertical feed all card types fit 768.0 text scale 1.0
+01:23 +290: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/admission_swipe_visual_test.dart: Render real Flutter daily feed and admission track screenshots
+01:23 +291: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/admission_swipe_visual_test.dart: Render real Flutter daily feed and admission track screenshots
+01:23 +292: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/admission_swipe_visual_test.dart: Render real Flutter daily feed and admission track screenshots
+01:23 +293: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/admission_swipe_visual_test.dart: Render real Flutter daily feed and admission track screenshots
+01:23 +294: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/admission_swipe_visual_test.dart: Render real Flutter daily feed and admission track screenshots
+01:23 +295: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/admission_swipe_visual_test.dart: Render real Flutter daily feed and admission track screenshots
+01:23 +296: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/admission_swipe_visual_test.dart: Render real Flutter daily feed and admission track screenshots
+01:23 +297: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/admission_swipe_visual_test.dart: Render real Flutter daily feed and admission track screenshots
+01:23 +298: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/admission_swipe_visual_test.dart: Render real Flutter daily feed and admission track screenshots
+01:23 +299: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/admission_swipe_visual_test.dart: Render real Flutter daily feed and admission track screenshots
+01:23 +300: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/admission_swipe_visual_test.dart: Render real Flutter daily feed and admission track screenshots
+01:23 +301: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/admission_swipe_visual_test.dart: Render real Flutter daily feed and admission track screenshots
+01:23 +302: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/admission_swipe_visual_test.dart: Render real Flutter daily feed and admission track screenshots
+01:23 +303: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/admission_swipe_visual_test.dart: Render real Flutter daily feed and admission track screenshots
+01:23 +304: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/admission_swipe_visual_test.dart: Render real Flutter daily feed and admission track screenshots
+01:23 +305: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/admission_swipe_visual_test.dart: Render real Flutter daily feed and admission track screenshots
+01:23 +306: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/admission_swipe_visual_test.dart: Render real Flutter daily feed and admission track screenshots
+01:23 +307: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/admission_swipe_visual_test.dart: Render real Flutter daily feed and admission track screenshots
+01:23 +308: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/admission_swipe_visual_test.dart: Render real Flutter daily feed and admission track screenshots
+01:23 +309: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/admission_swipe_visual_test.dart: Render real Flutter daily feed and admission track screenshots
+01:23 +310: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/admission_swipe_visual_test.dart: Render real Flutter daily feed and admission track screenshots
+01:23 +311: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/admission_swipe_visual_test.dart: Render real Flutter daily feed and admission track screenshots
+01:24 +312: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/admission_swipe_visual_test.dart: Render real Flutter daily feed and admission track screenshots
+01:24 +313: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/admission_swipe_visual_test.dart: Render real Flutter daily feed and admission track screenshots
+01:24 +314: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/admission_swipe_visual_test.dart: Render real Flutter daily feed and admission track screenshots
+01:24 +315: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/admission_swipe_visual_test.dart: Render real Flutter daily feed and admission track screenshots
+01:24 +316: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/admission_swipe_visual_test.dart: Render real Flutter daily feed and admission track screenshots
+01:24 +317: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/admission_swipe_visual_test.dart: Render real Flutter daily feed and admission track screenshots
+01:24 +318: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/admission_swipe_visual_test.dart: Render real Flutter daily feed and admission track screenshots
+01:24 +319: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/admission_swipe_visual_test.dart: Render real Flutter daily feed and admission track screenshots
+01:24 +320: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/admission_swipe_visual_test.dart: Render real Flutter daily feed and admission track screenshots
+01:24 +321: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/admission_swipe_visual_test.dart: Render real Flutter daily feed and admission track screenshots
+01:24 +322: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/admission_swipe_visual_test.dart: Render real Flutter daily feed and admission track screenshots
+01:24 +323: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/admission_swipe_visual_test.dart: Render real Flutter daily feed and admission track screenshots
+01:24 +324: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/admission_swipe_visual_test.dart: Render real Flutter daily feed and admission track screenshots
+01:24 +325: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/admission_swipe_visual_test.dart: Render real Flutter daily feed and admission track screenshots
+01:24 +326: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/admission_swipe_visual_test.dart: Render real Flutter daily feed and admission track screenshots
+01:24 +327: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/admission_swipe_visual_test.dart: Render real Flutter daily feed and admission track screenshots
+01:24 +328: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/admission_swipe_visual_test.dart: Render real Flutter daily feed and admission track screenshots
+01:25 +329: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/admission_swipe_visual_test.dart: Render real Flutter daily feed and admission track screenshots
+01:25 +330: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/admission_swipe_visual_test.dart: Render real Flutter daily feed and admission track screenshots
+01:25 +331: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/admission_swipe_visual_test.dart: Render real Flutter daily feed and admission track screenshots
+01:25 +332: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/admission_swipe_visual_test.dart: Render real Flutter daily feed and admission track screenshots
+01:27 +333: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/admission_swipe_visual_test.dart: Render real Flutter daily feed and admission track screenshots
+01:27 +334: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/admission_swipe_visual_test.dart: Render real Flutter daily feed and admission track screenshots
+01:27 +335: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/admission_swipe_visual_test.dart: Render real Flutter daily feed and admission track screenshots
+01:27 +336: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/admission_swipe_visual_test.dart: Render real Flutter daily feed and admission track screenshots
+01:27 +337: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/admission_swipe_visual_test.dart: Render real Flutter daily feed and admission track screenshots
+01:27 +338: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/admission_swipe_visual_test.dart: Render real Flutter daily feed and admission track screenshots
+01:27 +339: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/language_integration_test.dart: Checker offers manual suggestions and clears stale result
+01:27 +340: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/language_integration_test.dart: Checker offers manual suggestions and clears stale result
+01:27 +341: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/language_integration_test.dart: Checker offers manual suggestions and clears stale result
+01:27 +342: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/language_integration_test.dart: Checker offers manual suggestions and clears stale result
+01:27 +343: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/language_integration_test.dart: Checker offers manual suggestions and clears stale result
+01:27 +344: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/journey_test.dart: Real Tahlilchi widget emits only after successful analysis
+01:27 +345: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/journey_test.dart: Real Tahlilchi widget emits only after successful analysis
+01:27 +346: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/journey_test.dart: Real Tahlilchi widget emits only after successful analysis
+01:27 +347: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/journey_test.dart: Real Tahlilchi widget emits only after successful analysis
+01:27 +348: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/journey_test.dart: Real Tahlilchi widget emits only after successful analysis
+01:28 +349: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/journey_test.dart: Real Tahlilchi widget emits only after successful analysis
+01:28 +350: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/journey_test.dart: Real Tahlilchi widget emits only after successful analysis
+01:28 +351: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/journey_test.dart: Real Tahlilchi widget emits only after successful analysis
+01:28 +352: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/journey_test.dart: Real Tahlilchi widget emits only after successful analysis
+01:28 +353: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/journey_test.dart: Real Tahlilchi widget emits only after successful analysis
+01:28 +354: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/journey_test.dart: Real Tahlilchi widget emits only after successful analysis
+01:28 +355: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/journey_test.dart: Real Tahlilchi widget emits only after successful analysis
+01:28 +356: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/journey_test.dart: Real Tahlilchi widget emits only after successful analysis
+01:28 +357: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/journey_test.dart: Real Tahlilchi widget emits only after successful analysis
+01:28 +358: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/journey_test.dart: Real Tahlilchi widget emits only after successful analysis
+01:28 +359: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/journey_test.dart: Real Tahlilchi widget emits only after successful analysis
+01:28 +360: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/spelling_highlight_test.dart: Red spans preserve exact original text and UTF16 offsets after emoji
+01:28 +361: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/spelling_highlight_test.dart: Red spans preserve exact original text and UTF16 offsets after emoji
+01:28 +362: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/spelling_highlight_test.dart: Red spans preserve exact original text and UTF16 offsets after emoji
+01:29 +363: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/notiqlik_test.dart: Five course cards, optional modes, no forced recording
+01:29 +364: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/notiqlik_test.dart: Five course cards, optional modes, no forced recording
+01:29 +365: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/notiqlik_test.dart: Five course cards, optional modes, no forced recording
+01:29 +366: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/notiqlik_test.dart: Five course cards, optional modes, no forced recording
+01:29 +367: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/notiqlik_test.dart: Five course cards, optional modes, no forced recording
+01:29 +368: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/notiqlik_test.dart: Five course cards, optional modes, no forced recording
+01:29 +369: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/notiqlik_test.dart: Five course cards, optional modes, no forced recording
+01:29 +370: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/notiqlik_test.dart: Five course cards, optional modes, no forced recording
+01:29 +371: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/notiqlik_test.dart: Five course cards, optional modes, no forced recording
+01:29 +372: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/notiqlik_test.dart: Five course cards, optional modes, no forced recording
+01:29 +373: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/notiqlik_test.dart: Five course cards, optional modes, no forced recording
+01:29 +374: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/notiqlik_test.dart: Five course cards, optional modes, no forced recording
+01:29 +375: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/notiqlik_test.dart: Five course cards, optional modes, no forced recording
+01:29 +376: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/notiqlik_test.dart: Five course cards, optional modes, no forced recording
+01:29 +377: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/notiqlik_test.dart: Five course cards, optional modes, no forced recording
+01:30 +378: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/spelling_highlight_test.dart: Selecting a correction changes only its occurrence and rechecks others
+01:30 +379: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/spelling_highlight_test.dart: Selecting a correction changes only its occurrence and rechecks others
+01:30 +380: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/spelling_highlight_test.dart: Selecting a correction changes only its occurrence and rechecks others
+01:30 +381: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/spelling_highlight_test.dart: Selecting a correction changes only its occurrence and rechecks others
+01:30 +382: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/spelling_highlight_test.dart: Selecting a correction changes only its occurrence and rechecks others
+01:30 +383: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/spelling_highlight_test.dart: Selecting a correction changes only its occurrence and rechecks others
+01:30 +384: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/spelling_highlight_test.dart: Selecting a correction changes only its occurrence and rechecks others
+01:30 +385: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/spelling_highlight_test.dart: Selecting a correction changes only its occurrence and rechecks others
+01:30 +386: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/spelling_highlight_test.dart: Selecting a correction changes only its occurrence and rechecks others
+01:30 +387: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/spelling_highlight_test.dart: Selecting a correction changes only its occurrence and rechecks others
+01:30 +388: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/spelling_highlight_test.dart: Selecting a correction changes only its occurrence and rechecks others
+01:30 +389: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/spelling_highlight_test.dart: Selecting a correction changes only its occurrence and rechecks others
+01:31 +390: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/domain/cv_pdf_test.dart: Ten distinct A4 PDFs with selectable Latin and Cyrillic text and long content
+01:31 +391: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/notiqlik_test.dart: All lessons fit 320.0x700.0 with large text
+01:31 +392: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/notiqlik_test.dart: All lessons fit 320.0x700.0 with large text
+01:31 +393: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/notiqlik_test.dart: All lessons fit 320.0x700.0 with large text
+01:32 +394: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/account_admin_feature_test.dart: AccountPage displays linked accounts and admin entrance for admin user
+01:32 +395: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/account_admin_feature_test.dart: AccountPage displays linked accounts and admin entrance for admin user
+01:32 +396: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/account_admin_feature_test.dart: AccountPage displays linked accounts and admin entrance for admin user
+01:33 +397: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/account_admin_feature_test.dart: AccountPage offers safe Telegram handoff without technical token entry
+01:33 +398: /Users/macbookpro/Documents/ustoz_jurnalist_v2/test/account_admin_feature_test.dart: AdminPage blocks unauthorized user without admin or editor role
+01:33 +399: All tests passed!

@@ -1,0 +1,121 @@
+{
+  "checked_at": "2026-11-06T08:14:50.847966+00:00",
+  "ready_http": 200,
+  "root_http": 200,
+  "main_js_http": 200,
+  "compiled_reportaj_registry": true,
+  "matching_assets": 17,
+  "assets": [
+    {
+      "asset": "assets/reportaj/README.md",
+      "http": 200,
+      "sha256_matches": true
+    },
+    {
+      "asset": "assets/reportaj/manifest.json",
+      "http": 200,
+      "sha256_matches": true
+    },
+    {
+      "asset": "assets/reportaj/SHA256SUMS.txt",
+      "http": 200,
+      "sha256_matches": true
+    },
+    {
+      "asset": "assets/reportaj/darslar/08_ocherk.md",
+      "http": 200,
+      "sha256_matches": true
+    },
+    {
+      "asset": "assets/reportaj/darslar/09_insert_intershum_fishka.md",
+      "http": 200,
+      "sha256_matches": true
+    },
+    {
+      "asset": "assets/reportaj/darslar/01_reportaj_nima.md",
+      "http": 200,
+      "sha256_matches": true
+    },
+    {
+      "asset": "assets/reportaj/darslar/05_voks_pop.md",
+      "http": 200,
+      "sha256_matches": true
+    },
+    {
+      "asset": "assets/reportaj/darslar/06_sinopsis.md",
+      "http": 200,
+      "sha256_matches": true
+    },
+    {
+      "asset": "assets/reportaj/darslar/07_reportajni_taxlash.md",
+      "http": 200,
+      "sha256_matches": true
+    },
+    {
+      "asset": "assets/reportaj/darslar/04_sinxron_xatolar.md",
+      "http": 200,
+      "sha256_matches": true
+    },
+    {
+      "asset": "assets/reportaj/darslar/03_kadr_orti_matni.md",
+      "http": 200,
+      "sha256_matches": true
+    },
+    {
+      "asset": "assets/reportaj/darslar/02_stand_up.md",
+      "http": 200,
+      "sha256_matches": true
+    },
+    {
+      "asset": "assets/reportaj/integratsiya/feed_snippets.json",
+      "http": 200,
+      "sha256_matches": true
+    },
+    {
+      "asset": "assets/reportaj/integratsiya/QA.md",
+      "http": 200,
+      "sha256_matches": true
+    },
+    {
+      "asset": "assets/reportaj/integratsiya/CODEX_TOPSHIRIQ.md",
+      "http": 200,
+      "sha256_matches": true
+    },
+    {
+      "asset": "assets/reportaj/media/doniyor_tosh_karikatura.jpeg",
+      "http": 200,
+      "sha256_matches": true
+    },
+    {
+      "asset": "assets/reportaj/media/sinopsis_namuna.jpeg",
+      "http": 200,
+      "sha256_matches": true
+    }
+  ],
+  "telegram_ui_verified": false,
+  "checked_at_clock_source": "execution_host_clock_not_validated",
+  "verification_performed_after_live_observation": true,
+  "render": {
+    "deploy_id": "dep-dbmop2etlv9c73bjq580",
+    "status": "live",
+    "commit": "8444929af4ac1385b96417453270f6e33e35155d",
+    "branch": "feat/home-feed-promo-20261104",
+    "finished_at_render_utc": "2026-11-06T08:18:05.258861Z",
+    "finished_at_tashkent": "2026-11-06T13:18:05.258861+05:00",
+    "auto_deploy": "off"
+  },
+  "github_ci": {
+    "reportaj_branch_run": 42182773275,
+    "deployment_branch_run": 42183951373,
+    "conclusion": "success"
+  },
+  "environment_change": {
+    "RUN_CLOUD_MIGRATIONS": "0",
+    "merge_only": true,
+    "other_values_changed": false
+  },
+  "runtime_logs": {
+    "startup_complete": true,
+    "error_indicators": 0
+  }
+}
