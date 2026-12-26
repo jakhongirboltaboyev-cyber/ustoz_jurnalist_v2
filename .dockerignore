@@ -37,3 +37,4 @@ docs
 test
 backend/tests
 .github
+!backend/mini.sql

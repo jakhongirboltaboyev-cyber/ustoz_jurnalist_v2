@@ -141,5 +141,8 @@ def create_app(*, settings=None, sender=None, testing=False, web_root=None):
     @app.api_route('/privacy-policy', methods=['GET', 'HEAD'], include_in_schema=False)
     async def privacy_policy_page():
         return FileResponse(root / 'privacy-policy.html', media_type='text/html')
+    from fastapi import Depends
+    from backend.mini import database, register_mini
+    register_mini(app, Depends(database))
     app.mount('/', StaticFiles(directory=root, html=True), name='miniapp')
     return app

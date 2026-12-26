@@ -30,6 +30,7 @@ COPY backend/requirements.lock.txt backend/requirements-cloud.txt ./backend/
 RUN pip install --no-cache-dir -r backend/requirements-cloud.txt
 COPY assets/news ./assets/news
 COPY backend/*.py ./backend/
+COPY backend/mini.sql backend/mini_catalog.json ./backend/
 COPY backend/migrations ./backend/migrations
 COPY alembic.ini ./
 COPY scripts/render_start.sh ./scripts/render_start.sh

@@ -1,0 +1,111 @@
+{
+  "course": {
+    "first": [
+      "b859b3b084ff4ad8",
+      "2965e6fec3670248",
+      "36377b317572ddb0",
+      "86adda018a29ec8b"
+    ],
+    "article": [
+      "0aead6ff4940152d",
+      "8603df404f49fa59",
+      "432c0144baa5ab63",
+      "803c50147373fadf",
+      "1fb90cc0e41796df",
+      "ee8e26006989cf59",
+      "7f9c398a86b720f1",
+      "68c5d710932146bd"
+    ],
+    "report": [
+      "27c4e0ff9ad2a422",
+      "e4401d0aba8c48ec",
+      "69fa9d92cdd40973",
+      "0e0110bb1257cfc6",
+      "5635e1387921e9f4",
+      "ba47614f2ad0b438",
+      "aa3fabb73147c625",
+      "7bf1d137edbdefd1",
+      "0bf814bc6986a98a"
+    ],
+    "voice": [
+      "7ae1bab8f386fa77",
+      "c91a88f116946f8b",
+      "ae3d4b21895b20fd",
+      "d1a93bd35de9a848"
+    ],
+    "essay": [
+      "e73c3921268c5ca8"
+    ],
+    "interview": [
+      "9b12ae5d8cf5358f",
+      "1bd8a51c5a672245",
+      "7e1d1ee18e4c5720",
+      "89292da07348b406",
+      "5d2b2b27368ad301",
+      "b5f4e912db6ef8de",
+      "e9c422f7f385c0b7",
+      "07bb82ccca702458",
+      "f12c8a0255497f6c",
+      "b245f28fe2bf90ad",
+      "2b4604645a4c83f7",
+      "1a88bc0148f4d609",
+      "da8b43303823b4ec",
+      "c3f845496c4a1801",
+      "ab7154fef20c7ac4",
+      "2d045fffbfe4c42a",
+      "8e44e48ad3823b0b",
+      "4027f8fe94326397",
+      "d7a6664ef940daaf",
+      "30c178b9b0d6e56b",
+      "1835c0b739897657",
+      "e8362e7274d3f882",
+      "e62d6c507ef4c5d4",
+      "ea7f7ee30a90106c",
+      "2267a83aad98b4ff",
+      "2c696eba5fabaafc",
+      "6aaa80d8d5157290",
+      "199d3d31edaaeacd",
+      "a01977f73137d6ab",
+      "a5ab52c1bd13e2ec",
+      "31b52a00950cec26",
+      "8e71e3a53b12a09c",
+      "718d3d2c78f08140",
+      "fe01fd845aa3340e",
+      "55c29a2d3520567f",
+      "9817cd31d95b17f2",
+      "ec6f9a26b4bfc57a",
+      "497c4f3d23fca3de",
+      "22675f1febc8b5ca",
+      "ff2205e3a34d97c8"
+    ]
+  },
+  "workshop": {
+    "facts": [
+      "bridge",
+      "concert",
+      "library",
+      "exam",
+      "sports",
+      "water",
+      "scholarship",
+      "actor",
+      "museum"
+    ],
+    "words": [
+      "öquvçi",
+      "ğoya",
+      "şahar",
+      "xabar",
+      "suhbat",
+      "jurnalist",
+      "maqola",
+      "özbek",
+      "çoğ",
+      "naşr",
+      "manba",
+      "nutq",
+      "tahlil",
+      "muhbir"
+    ]
+  }
+}
