@@ -15,6 +15,7 @@ from sqlalchemy.orm import Session
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.dialects.sqlite import insert as sqlite_insert
 
+from backend.cloud_transport import MINI_PAGES_URL
 from backend.telegram_handlers import reply_for_update
 from backend.webhook_models import WebhookUpdate
 
@@ -84,7 +85,7 @@ def process_update(engine, settings, sender, update):
             raise HTTPException(409, 'Update payload mismatch')
         if row.completed_at is not None:
             return {'ok': True, 'duplicate': True}
-        reply = reply_for_update(update, settings.mini_app_url, settings.bot_username)
+        reply = reply_for_update(update, MINI_PAGES_URL, settings.bot_username)
         delivery = 'ignored'
         if reply is not None:
             try:

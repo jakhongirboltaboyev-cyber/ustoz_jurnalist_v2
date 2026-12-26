@@ -7,7 +7,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from fastapi import Response, Request
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from sqlalchemy import text
 from starlette.middleware.trustedhost import TrustedHostMiddleware
@@ -15,7 +15,7 @@ from starlette.concurrency import run_in_threadpool
 
 from backend.app import create_app as local_app
 from backend.cloud_config import CloudSettings
-from backend.cloud_transport import (CloudTransportMiddleware, DIRECT_HTTPS, RENDER_EDGE,
+from backend.cloud_transport import (MINI_PAGES_URL, CloudTransportMiddleware, DIRECT_HTTPS, RENDER_EDGE,
                                      public_origin, transport_mode)
 from backend.telegram_webhook import TelegramSender, webhook_router
 
@@ -144,5 +144,10 @@ def create_app(*, settings=None, sender=None, testing=False, web_root=None):
     from fastapi import Depends
     from backend.mini import database, register_mini
     register_mini(app, Depends(database))
+    @app.api_route('/', methods=['GET', 'HEAD'], include_in_schema=False)
+    @app.api_route('/index.html', methods=['GET', 'HEAD'], include_in_schema=False)
+    async def mini_launch():
+        return RedirectResponse(MINI_PAGES_URL, headers={'Cache-Control': 'no-store'})
+
     app.mount('/', StaticFiles(directory=root, html=True), name='miniapp')
     return app

@@ -58,7 +58,7 @@ def test_commands_keep_launcher(client_data,command):
     assert c.post('/telegram/webhook',json=update(command=command),headers=HEADER).status_code==200
     payload=sender.calls[0]
     assert payload['chat_id']==456
-    assert payload['reply_markup']['inline_keyboard'][0][0]['web_app']['url']=='https://app.test/'
+    assert payload['reply_markup']['inline_keyboard'][0][0]['web_app']['url']=='https://ustoz-jurnalist-mini.pages.dev/'
     assert 'Yana bir qadam.' in payload['text']
 
 

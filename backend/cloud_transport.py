@@ -4,6 +4,7 @@ import re
 from urllib.parse import urlsplit, urlunsplit, urljoin
 from starlette.responses import Response
 
+MINI_PAGES_URL = 'https://ustoz-jurnalist-mini.pages.dev/'
 DIRECT_HTTPS = 'direct-https'
 RENDER_EDGE = 'render-edge-https'
 
@@ -79,7 +80,10 @@ class CloudTransportMiddleware:
                 headers = []
                 for key, value in message.get('headers', []):
                     if key.lower() == b'location':
-                        # Routes currently redirect only inside this application.
+                        if (scope.get('path') in ('/', '/index.html')
+                                and value == MINI_PAGES_URL.encode('ascii')):
+                            headers.append((key, value))
+                            continue
                         # Always discard any request-derived scheme/authority.
                         target = urlsplit(urljoin(self.origin + '/', value.decode('latin-1')))
                         value = (self.origin + urlunsplit(('', '', target.path or '/',

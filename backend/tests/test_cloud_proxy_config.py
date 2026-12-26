@@ -156,7 +156,7 @@ def test_webhook_secret_validation_dedup_and_public_url_in_edge_mode(edge_app):
         assert client.post('/telegram/webhook', json=body, headers=headers).status_code == 200
         assert len(edge_app.state.test_sender.calls) == 1
         sent = edge_app.state.test_sender.calls[0]
-        assert sent['reply_markup']['inline_keyboard'][0][0]['web_app']['url'] == 'https://app.test/'
+        assert sent['reply_markup']['inline_keyboard'][0][0]['web_app']['url'] == 'https://ustoz-jurnalist-mini.pages.dev/'
 
 
 def init_data():
@@ -188,3 +188,14 @@ def test_environment_settings_wire_edge_policy_and_canonical_origin():
     del env['RENDER']
     with pytest.raises(ValueError, match='Render'):
         CloudSettings.from_environ(env)
+
+
+@pytest.mark.parametrize('path', ['/', '/index.html'])
+def test_legacy_launch(edge_app, path):
+    with TestClient(edge_app, base_url='https://app.test') as client:
+        for method in ('GET', 'HEAD'):
+            response = client.request(method, path + '?url=https://evil.test', headers=FORGED,
+                                      follow_redirects=False)
+            assert response.status_code == 307
+            assert response.headers['location'] == 'https://ustoz-jurnalist-mini.pages.dev/'
+            assert 'no-store' in response.headers['cache-control']
